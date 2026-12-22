@@ -21,18 +21,21 @@ const staticRoutes = [
   "/contact",
   "/faq",
   "/government",
+  "/government/barangay-officials",
   "/government/officials",
   "/legal-history",
   "/legislative",
   "/news",
   "/population",
   "/privacy",
+  "/projects",
   "/security",
   "/services",
   "/sitemap",
   "/sources",
   "/statistics",
   "/terms",
+  "/visit",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

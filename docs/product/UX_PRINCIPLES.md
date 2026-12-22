@@ -96,16 +96,127 @@ to every rendered surface, including the header, hero, stats, cards, charts, and
 9. **BetterLGU compliance is the floor, not the ceiling.** The directory's five core areas (officials, budget, projects, ordinances/resolutions, contact) must stay present and prominent; art direction never hides them. Title/description/og:image must be Maddela-specific per `crawl-lgu-meta.js:122` boilerplate gate, under 400 KB, and robots must allow `BetterLGUDirectoryBot`.
 10. **Data reputation is structured, not stamped.** Provenance lives in the section-level sources row (`Sources: population, barangays, …`), the `/sources` directory, and the data files — never as per-card stamps, badges, or sublabels (round 4). Emergency contacts duplicate intentionally across the header strip + contact grid once verified. No pills.
 
+## Round 5 redesign (2026-12-22)
+
+The owner asked for a polished, clean, quick to read, uncluttered, premium interface.
+Round 4 likes and not-likes still bind. Where an older section describes a different
+layout, this section describes what the site now does.
+
+1. **One canvas.** White surface, ink type, hairlines, 12px corners. Gold is the one
+   signal color. Warm paper is reserved for a few supporting bands.
+2. **One header.** A slim ink bar carries the independent-project line, emergency
+   numbers and language. Below it, a sticky white header carries the primary nav and a
+   search button. The earlier hotline and civic-info strips are gone.
+3. **Search and map open the home page.** The hero is a search box beside an interactive
+   map of the 32 barangays. The same search opens from the header on every page.
+4. **Rows, not card grids.** Repeated records are hairline rows, left aligned, with the
+   name first and the value or date at the end.
+5. **Long lists fold.** Lists that run past a screen collapse into native `<details>`,
+   so everything stays on the page without making it long.
+6. **Sources stay one click away.** Each section ends with a quiet sources line that
+   links to the exact record on `/sources`.
+7. **Two stylesheets.** `public/assets/css/system.css` holds tokens, chrome and shared
+   components. `public/assets/css/pages.css` holds page layouts. `atlas.css` styles the
+   map only. New styles go in one of these.
+
+## Round 6: pictures first (2026-12-22)
+
+The owner found round 5 still too wordy and rejected its logo and gold theme. This
+section replaces round 5 items 1, 3 and 7. Everything else above still binds.
+
+1. **The headline is the answer.** Each block opens with a short sentence that states
+   the finding ("7 in 10 homes had concrete walls in 2020"), then one chart, map or photo,
+   then one line of context. Tables, laws and lists sit one tap below.
+2. **One idea per figure.** Use the shared parts in `src/components/viz`. Label parts
+   directly, never by color alone. Chart text stays at 13px or more, and phone charts
+   are drawn at phone size, not shrunk.
+3. **Charts must not mislead.** Bars start at zero and keep true proportions. Missing
+   years show as gaps. Plans, commitments and payments are never added together.
+4. **River palette.** Ink, river teal and forest green on white, with coral for the one
+   thing to notice. The colors come from the river and forest around the town, not from
+   the municipal seal. The gold theme is gone.
+5. **The name rides in the river boat.** The logo is the word BetterMaddela sitting in
+   the long wooden boat of Governor's Rapids, with the boatman standing at the back.
+   The tab icon is the boatman and boat alone. It must not resemble the municipal seal.
+6. **Real pictures only.** Use satellite images and photos with a documented reuse
+   basis. Crop out camera stamps and record the change in the attribution file.
+7. **Three stylesheets.** `system.css` holds tokens, chrome and shared parts,
+   `pages.css` page layouts, `viz.css` charts and maps.
+8. **Plain task names.** Services are named by what a person wants to do ("See a doctor
+   or clinic"), not by department.
+
+## Round 7: from the resident's side (2026-12-22)
+
+The owner liked round 6 and asked for pictures that are easier still, less basic, and
+seen from a resident's point of view. These rules add to round 6.
+
+1. **Start from a question a resident would ask.** "What does ₱500 buy?" comes before
+   "food price index". The home page opens five of these as slides, each with one
+   answer and one picture.
+2. **Use units people can count or hold.** One hundred neighbours, ₱100, a kilo of rice,
+   one school building, one week. Avoid bare percentages in headlines.
+3. **Keep the same objects between answers.** The 100 people or homes walk to new groups
+   when the question changes, so the reader never has to learn a new chart.
+4. **Let people try it.** The light bill slider, the food picker and the project
+   time-lapse answer "what about me?". Each works by keyboard, and the main answer is
+   on the page before anything is touched.
+5. **A comparison needs its limits beside it.** Say the years, the place and what is a
+   model or an estimate. Counts out of 100 are rounded so they always add up to 100.
+6. **Slides scroll sideways natively.** They snap, swipe and work without scripts. The
+   buttons are shortcuts, and part of the next slide always shows.
+7. **Motion explains.** It moves marks between groups or years, and it is skipped for
+   people who ask for less motion.
+
+## Round 8: the real place first (2026-12-22)
+
+The owner asked for real maps and photos in place of abstract shapes, on every screen.
+These rules add to round 7 and replace its land tiles.
+
+1. **If the subject is a place, show the map.** History, storms, land use and barangay
+   rankings are drawn on the satellite picture or on real borders, never as boxes.
+2. **Choosing a barangay shows where it is.** The map lights that barangay, dims the
+   rest, and opens a card with a photo and its main numbers. Its own page opens with the
+   same place on the town map.
+3. **A photo must be of the thing named.** Use a photo of that project or that barangay.
+   With none, use the satellite crop and say so. Never use a stand-in from elsewhere.
+   A photo of an official needs a caption that names them and a second source. A close-up
+   also needs permission. Leave the picture out rather than show a placeholder face.
+4. **Say what a map cannot show.** A project lights its whole barangay, not a spot.
+   The 1950 border is drawn from the words of the law, so it is labeled as approximate.
+5. **Keep the abstract picture when it explains better.** The ₱100 river stays. It shows
+   parts of a whole, which no photo can. Do not use pictures of real banknotes: BSP
+   Circular No. 829 (2014) bars reproducing them without permission.
+
+## Round 10: must-haves and one type scale (2026-12-23)
+
+The owner asked what other LGU sites have that this one lacks, without copying their
+design, and whether the fonts and sizes were sound. Evidence is in
+`research/2026-12-directory-and-budget.md`.
+
+1. **Borrow the need, not the layout.** Added: national budget lines for Maddela, a places
+   page, "Which hall do you go to?", a remembered barangay and larger text.
+2. **Eleven text sizes, three weights, five corners.** They are the `--text-*` and
+   `--radius*` tokens in `system.css`. `check:design` rejects anything else. Body text is
+   16px. The smallest is 14px, for captions and sources only.
+3. **Lines stay under about 60 characters wide** in `ch` units, and body line height is 1.6.
+4. **Anything you tap alone is at least 44px high.** Links inside a sentence are exempt.
+5. **Count money in coins.** One coin stands for a fixed amount, so years compare by eye.
+   Money set aside, contracts and the town's own budget are never added together.
+6. **A draft looks like a draft.** The 2027 budget is drawn as hollow coins and labeled
+   "not final" until the law is printed.
+7. **Say when a picture is not the place.** The places page captions its road photos as
+   roads, and shows the barangay from space when we have no photo we may use.
+
 ## Technology decisions (owner-approved 2026-08-26)
 
 - **Motion: GSAP only.** The repo already ships GSAP + the `Reveal` component. All
   new motion uses GSAP and CSS, honors `prefers-reduced-motion`, and adds no new
   animation dependencies.
 - **No shadcn/ui / Tailwind.** Adopting them would discard the closed-token CSS
-  system (enforced by `check:design`). The Golden Hour token system stays.
-- **Maps: Google Maps embed.** The standard Google Maps iframe (no API key) replaces
-  OpenStreetMap embeds for familiarity. The privacy page must disclose
-  Google's third-party involvement wherever the embed loads.
+  system (enforced by `check:design`). The token system stays; its colors changed in round 6.
+- **Maps: drawn in the page (round 6).** Satellite pictures and SVG outlines are served
+  from this site, so a map loads no third-party code. Barangay pages link out to Google
+  Maps. If an embed ever returns, the privacy page must disclose it.
 - **Weather: kept but demoted.** Weather is resident utility, not transparency; it
   must not dominate the homepage or outrank the transparency spine.
 

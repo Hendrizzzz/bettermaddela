@@ -1,0 +1,8 @@
+Flood dike beside the Cagayan River, Villa Hermosa Norte
+Taken 2026-04-22 for DPWH contract 25BK0084.
+Credit: Photograph published by the Department of Public Works and Highways on its InfraTrack service.
+Source: https://apps2.dpwh.gov.ph/proxy_infratrack/proxy.ashx?https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/service_30b3f0ce54a9483fac9774a40be43d3b/FeatureServer/0/79006/attachments/181119
+Rights: Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.
+Changes: Cropped to remove the agency logo and camera stamp. Nothing else was changed.
+Original SHA-256: bbede739d22f61fc5135c9a64f17463692f6e2a3a12bffa80a0403f6963f0b59
+Retrieved: 2026-12-22

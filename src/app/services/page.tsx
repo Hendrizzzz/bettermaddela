@@ -1,52 +1,51 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { RecordMeta } from "@/components/RecordMeta";
+import { WhichHall } from "@/components/WhichHall";
+import { getRecord } from "@/data/civic";
+import { serviceCategories } from "@/lib/service-categories";
+
+const voting = getRecord<{ registrationStart: string; registrationEnd: string; hours: string; localOffice: { email: string }; hearings: { applicationsFrom: string; applicationsTo: string }[] }>("national-voter-registration-2026-2027");
+const longDate = (value: string) => new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${value}T00:00:00+08:00`));
 
 export const metadata: Metadata = {
   title: "Services",
-  description:
-    "Service-information categories for Maddela with the topics each covers; requirements, fees, and processing times stay unpublished until verified.",
+  description: "Pick what you need to do in Maddela and see where to ask.",
 };
-
-const categories = [
-  { slug: "agriculture", title: "Agriculture & Economic Development", description: "Agriculture and local economic-development information." },
-  { slug: "business", title: "Business, Trade & Investment", description: "Business, trade, permit, and licensing information." },
-  { slug: "certificates", title: "Certificates & Vital Records", description: "Civil-registry and certificate information." },
-  { slug: "education", title: "Education & Scholarship", description: "Education and scholarship information." },
-  { slug: "environment", title: "Environment & Natural Resources", description: "Environment and natural-resources information." },
-  { slug: "health", title: "Health Services", description: "Local health-service information." },
-  { slug: "infrastructure", title: "Infrastructure & Public Works", description: "Infrastructure and public-works information." },
-  { slug: "public-safety", title: "Public Safety & Security", description: "Public-safety and preparedness information." },
-  { slug: "social-services", title: "Social Services & Assistance", description: "Social-welfare and assistance information." },
-  { slug: "tax-payments", title: "Taxation & Payments", description: "Taxation and payment information." },
-] as const;
 
 export default function ServicesDirectoryPage() {
   return (
     <>
-      <PageHeader
-        title="Services Directory"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]}
-      />
-
-      <section className="section">
+      <PageHeader title="What do you need to do?" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Services" }]} />
+      <section className="section section--lead">
         <div className="container">
-          <div className="service-status-note">
-            <p><strong>Before you visit:</strong> Detailed requirements, fees, and processing time are not yet verified. Please confirm directly with the responsible office.</p>
-          </div>
-
-          <h2 className="sr-only">Service categories</h2>
-          <div className="grid grid-3">
-            {categories.map((category) => (
-              <Link
-                key={category.slug}
-                href={`/services/${category.slug}`}
-                className="service-item-card service-item-link"
-              >
-                <h3 className="service-item-title">{category.title}</h3>
-                <p className="service-item-desc">{category.description}</p>
+          <h2 className="sr-only">Services</h2>
+          <div className="tiles tiles--big">
+            {Object.entries(serviceCategories).map(([slug, category]) => (
+              <Link href={`/services/${slug}`} className="tile" key={slug}>
+                <i className={category.icon} aria-hidden="true" />
+                <h3>{category.title}</h3>
               </Link>
             ))}
+          </div>
+          <p className="note">Fees, requirements and waiting times are not verified here yet. Ask the office before you go.</p>
+        </div>
+      </section>
+      <section className="section section--wash">
+        <div className="container">
+          <div className="section-head"><h2>Which hall do you go to?</h2></div>
+          <WhichHall />
+        </div>
+      </section>
+      <section className="section" id="vote">
+        <div className="container deadline">
+          <i className="bi bi-calendar-check" aria-hidden="true" />
+          <div>
+            <h2>Register to vote until <span className="text-coral">{longDate(voting.data.registrationEnd)}</span></h2>
+            <p>Go to the Comelec office in Maddela, {voting.data.hours.replace(" at local COMELEC offices and selected malls", "").replace(/\.$/, "")}. Sign-ups pause from December 30, 2026 to January 4, 2027.</p>
+            <p>Questions: <a href={`mailto:${voting.data.localOffice.email}`}>{voting.data.localOffice.email}</a></p>
+            <RecordMeta record={voting} />
           </div>
         </div>
       </section>

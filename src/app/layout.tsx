@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CivicInfoBar } from "@/components/CivicInfoBar";
-import { HotlineBar } from "@/components/HotlineBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
+import { TopBar, type EmergencyLine } from "@/components/TopBar";
+import { getRecord } from "@/data/civic";
+import { buildSearchIndex } from "@/lib/search-index";
 import { SITE_URL } from "@/lib/site";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -27,6 +27,16 @@ export const metadata: Metadata = {
   },
 };
 
+// Emergency numbers come only from the reviewed national-emergency-hotlines-2026
+// record; getRecord throws when it is absent, so nothing unreviewed can render.
+const emergencyLines: EmergencyLine[] = getRecord<{ entries: { details: string }[] }>(
+  "national-emergency-hotlines-2026",
+).data.entries.flatMap(({ details }): EmergencyLine[] => {
+  if (details === "911") return [{ number: details, kind: "national" }];
+  if (details === "143") return [{ number: details, kind: "red-cross" }];
+  return [];
+});
+const searchIndex = buildSearchIndex();
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
@@ -36,26 +46,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
         />
-        <link rel="stylesheet" href="/assets/css/leaflet.css" />
-        <link rel="stylesheet" href="/assets/css/style.css" />
-        <link rel="stylesheet" href="/assets/css/responsive.css" />
-        <link rel="stylesheet" href="/assets/css/accessibility.css" />
-        <link rel="stylesheet" href="/assets/css/footer.css" />
-        <link rel="stylesheet" href="/assets/css/statistics.css" />
-        <link rel="stylesheet" href="/assets/css/legal.css" />
-        <link rel="stylesheet" href="/assets/css/legislative.css" />
-        <link rel="stylesheet" href="/assets/css/transparency-v2.css" />
-        <link rel="stylesheet" href="/assets/css/maddela.css" />
-        <link rel="stylesheet" href="/assets/css/legal-history.css" />
-        <link rel="stylesheet" href="/assets/css/atlas.css" />
-        <link rel="stylesheet" href="/assets/css/officials-directory.css" />
+        <link rel="stylesheet" href="/assets/css/system.css" />
+        <link rel="stylesheet" href="/assets/css/pages.css" />
+        <link rel="stylesheet" href="/assets/css/viz.css" />
       </head>
       <body>
         <LanguageProvider>
           <SkipLink />
-          <HotlineBar />
-          <SiteHeader />
-          <CivicInfoBar />
+          <TopBar lines={emergencyLines} />
+          <SiteHeader searchIndex={searchIndex} />
           <main id="main-content" tabIndex={-1}>{children}</main>
           <SiteFooter />
         </LanguageProvider>

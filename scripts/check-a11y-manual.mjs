@@ -32,6 +32,7 @@ const REPRESENTATIVE_ROUTES = [
   "/projects",
   "/legislative",
   "/legal-history",
+  "/visit",
   "/news",
   "/contact",
   "/faq",
@@ -159,9 +160,6 @@ async function checkImagesAndIcons(page, route) {
       }
     }
     for (const svg of document.querySelectorAll("svg")) {
-      // Leaflet's internal SVG renderer is a drawing canvas inside an
-      // accessible-labelled map region; its container carries the name.
-      if (svg.closest(".leaflet-container")) continue;
       const hidden = svg.getAttribute("aria-hidden") === "true" || svg.closest("[aria-hidden='true']");
       if (hidden) continue;
       const labelled = svg.getAttribute("aria-label") || svg.querySelector("title");

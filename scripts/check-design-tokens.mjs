@@ -1,21 +1,19 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-// Design-token gate: the Golden Hour palette is closed. Any hex or rgba
-// channel outside this set fails the build so stray colors cannot return.
+// Design-token gate: colors, type sizes, weights and corners are closed sets.
+// Anything outside them fails the build so stray values cannot return.
 const approvedHex = new Set([
-  // core
-  "fffcf4", "ffffff", "221d14", "171208", "3a2f1b",
-  "f7efd8", "e8dfc8", "f5b301", "8a5e0f", "7a540d", "6b6353",
-  // semantic
-  "146c2e", "e6f4ea", "d62828",
+  // ink, text, surfaces
+  "0c2b2a", "17403f", "4d6364", "ffffff", "f5fafa", "eaf4f4", "d3e3e3", "bcd9dd",
+  // the mark: river and forest, with their light versions for dark surfaces
+  "0b7285", "1b6b45", "4fc3d9", "7bd3a4",
+  // the one highlight, with a darker version for text
+  "e4572e", "c23f16",
 ]);
-const approvedRgbaChannels = new Set(["34", "255", "247", "20"]);
+const approvedRgbaChannels = new Set(["12", "255"]);
 
 const cssDir = "public/assets/css";
-// Vendored third-party styles keep upstream integrity and are not authored
-// palette surface. The allowlist is explicit so stray files cannot slip in.
-const vendoredCss = new Set(["leaflet.css"]);
 const errors = [];
 
 function expand3(hex) {
@@ -26,7 +24,6 @@ function expand3(hex) {
 
 for (const file of readdirSync(cssDir)) {
   if (!file.endsWith(".css")) continue;
-  if (vendoredCss.has(file)) continue;
   const path = join(cssDir, file);
   const content = readFileSync(path, "utf8");
   for (const match of content.matchAll(/#([0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b/g)) {
@@ -40,6 +37,18 @@ for (const file of readdirSync(cssDir)) {
       errors.push(`${file}: unapproved rgba channel ${match[1]}`);
     }
   }
+  // Type and corners. The tokens themselves are defined in :root of system.css.
+  const rules = content.replace(/:root\s*\{[\s\S]*?\n\}/, "").replace(/@font-face\s*\{[^}]*\}/g, "");
+  const closed = [
+    ["font-size", /^(var\(--text-(meta|body|lead|title|large|figure|big|h2|h1|hero|giant)\)|120%|0\.9375em)$/],
+    ["font-weight", /^(400|600|700)$/],
+    ["border-radius", /^(0|4px|50%|var\(--radius(-sm|-lg)?\)| )+$/],
+  ];
+  for (const [property, allowed] of closed) {
+    for (const match of rules.matchAll(new RegExp(`(?<![\\w-])${property}:\\s*([^;}]+)`, "g"))) {
+      if (!allowed.test(match[1].trim())) errors.push(`${file}: unapproved ${property} ${match[1].trim()}`);
+    }
+  }
 }
 
 if (errors.length > 0) {
@@ -47,5 +56,5 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log("Design-token check passed: palette is closed.");
+  console.log("Design-token check passed: colors, type sizes, weights and corners are closed.");
 }

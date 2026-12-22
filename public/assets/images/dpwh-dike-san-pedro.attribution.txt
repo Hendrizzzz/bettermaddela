@@ -1,0 +1,8 @@
+Flood dike beside green fields, San Pedro
+Taken 2026-10-01 for DPWH contract 25BK0092.
+Credit: Photograph published by the Department of Public Works and Highways on its InfraTrack service.
+Source: https://apps2.dpwh.gov.ph/proxy_infratrack/proxy.ashx?https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/service_30b3f0ce54a9483fac9774a40be43d3b/FeatureServer/0/100774/attachments/233510
+Rights: Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.
+Changes: Cropped to remove the agency logo and camera stamp. Nothing else was changed.
+Original SHA-256: 10d8207cccbc73851ca2a8cda0e3b2e2d026f60e6ef85788afaa3c1f6f9776df
+Retrieved: 2026-12-22

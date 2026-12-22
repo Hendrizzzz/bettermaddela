@@ -13,7 +13,6 @@ import {
   BarangayMapSprite,
   BarangayMiniMap,
 } from "@/components/government/BarangayMapSprite";
-import atlasGeometry from "@/data/atlas/geometry.json";
 
 interface BarangayEntry {
   name: string;
@@ -58,10 +57,10 @@ const POSITION_META: Record<string, { bucket: DirectoryEntry["bucket"]; order: n
   "SK Treasurer": { bucket: "officer", order: 7 },
 };
 
-// Groups follow the canonical reviewed barangay order; any position outside
+// Groups run A to Z; any position outside
 // the known map still renders (bucketed as an appointed officer) so the
 // directory can never silently drop a listed person.
-const directoryGroups: DirectoryGroup[] = barangayRecord.data.barangays.flatMap((barangay) => {
+const directoryGroups: DirectoryGroup[] = [...barangayRecord.data.barangays].sort((a, b) => a.name.localeCompare(b.name)).flatMap((barangay) => {
   const entries = officialsRecord.data.officials.filter(
     (official) => official.barangay === barangay.name,
   );
@@ -96,50 +95,35 @@ const directoryGroups: DirectoryGroup[] = barangayRecord.data.barangays.flatMap(
 });
 
 const officialCount = officialsRecord.data.officials.length;
-const emailCount = officialsRecord.data.officials.filter(
-  (official) => official.email,
-).length;
 
-const atlasBarangays = (atlasGeometry as { barangays: { psgc: string; name: string }[] })
-  .barangays;
+// Joined on PSGC: the boundary dataset spells some names differently.
 const miniMapsBySlug: Record<string, ReactNode> = Object.fromEntries(
-  atlasBarangays.map((barangay) => [
+  barangayRecord.data.barangays.map((barangay) => [
     slugify(barangay.name),
-    <BarangayMiniMap key={barangay.psgc} psgc={barangay.psgc} />,
+    <BarangayMiniMap key={barangay.psgcCode} psgc={barangay.psgcCode} />,
   ]),
 );
 
 export const metadata: Metadata = {
   title: "Barangay officials directory",
   description:
-    "Search every Maddela barangay official listed in the reviewed DILG Barangay Officials Profiling System record, with filters by barangay, position, and published contact.",
+    "Search every Maddela barangay official listed by DILG, by name, barangay or position.",
 };
 
 export default function BarangayOfficialsPage() {
   return (
     <>
       <PageHeader
-        title="Barangay officials directory"
-        description="Every listed official across the barangays of Maddela — search by name, or filter by barangay, position, and published contact."
+        title="Barangay officials"
+        description="Elected in October 2023. A 2026 law moved the next barangay election to November 13, 2028."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Government", href: "/government" },
           { label: "Barangay officials" },
         ]}
       />
-      <section className="section brgy-prof">
+      <section className="section section--lead">
         <div className="container">
-          <ul className="brgy-dir-stats">
-            <li>
-              <strong>{officialCount.toLocaleString("en-PH")}</strong> listed officials
-            </li>
-            <li>
-              <strong>{directoryGroups.length}</strong> barangays
-            </li>
-            <li>
-              <strong>{emailCount}</strong> published emails
-            </li>
-          </ul>
           <BarangayMapSprite />
           <OfficialsDirectory
             groups={directoryGroups}
@@ -147,13 +131,10 @@ export default function BarangayOfficialsPage() {
             barangayCount={directoryGroups.length}
             maps={miniMapsBySlug}
           />
-          <p className="brgy-prof-awaiting">
-            Names are reproduced verbatim from the DILG Barangay Officials Profiling System
-            (Region 2 masterlist export, August 2026). Term ordinals appear where the source
-            states them; telephone numbers are shared barangay office lines, so a number
-            identifies the barangay office rather than an individual official; emails are shown
-            only where published. Seats not listed at source are omitted rather than shown as
-            vacant, and the listing is re-checked monthly.
+          <p className="record-meta">
+            Names are as listed in the DILG Barangay Officials Profiling System (Region 2 masterlist,
+            August 2026). Phone numbers are barangay office
+            lines, not personal numbers. Seats missing from the source are left out, not shown as vacant.
           </p>
           <RecordMeta record={officialsRecord} />
         </div>

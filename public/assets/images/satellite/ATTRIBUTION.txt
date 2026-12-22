@@ -1,0 +1,16 @@
+Satellite pictures of Maddela, Quirino (maddela, maddela-small, town and barangay files)
+Captured: 2026-11-17 by Copernicus Sentinel-2 (scene S2B_51QUU_20261117_0_L2A)
+Credit: Contains modified Copernicus Sentinel data 2026
+Terms: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+Changes: Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown.
+
+Satellite picture of Nueva Vizcaya and Quirino (region.webp)
+Captured: 136 Copernicus Sentinel-2 scenes, 2021 to 2026, listed in the source register
+Credit: Contains modified Copernicus Sentinel data 2021 to 2026
+Terms: as above
+Changes: Scenes joined, clearest pixels kept, colours brightened, sea smoothed.
+
+Land cover maps (land files)
+Credit: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: Recoloured, grouped into five kinds of land, reprojected, edges smoothed for display.

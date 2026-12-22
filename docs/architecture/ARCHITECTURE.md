@@ -44,15 +44,17 @@ boundary. Only a successful verified build output should reach hosting. The gene
 `out` directory contains public files and must never be treated as a private storage
 boundary.
 
-The browser executes the exported application. The interface requests the Inter font
-stylesheet from Google Fonts and the Bootstrap Icons stylesheet from jsDelivr. The
-homepage requests a public model forecast from Open-Meteo and embeds a general-area
-OpenStreetMap view; both are third-party network boundaries and receive ordinary
-request metadata. No third-party script is loaded into BetterMaddela's own document,
+The browser executes the exported application. Fonts (Bricolage
+Grotesque and Onest) are served from this site. The interface requests the Bootstrap
+Icons stylesheet from jsDelivr. The
+homepage requests a public model forecast from Open-Meteo. These are third-party
+network boundaries and receive ordinary request metadata. Maps are satellite images and
+SVG outlines served from this site. No third-party script is loaded into BetterMaddela's own document,
 and the site uses no analytics or advertising.
 
-Browser local storage contains the selected `en` or `fil` interface language and a
-short-lived Open-Meteo response cache. The current forecast cache is reused for up to
+Browser local storage contains the selected `en` or `fil` interface language, the
+barangay and larger-text choices when a visitor makes them, and a short-lived
+Open-Meteo response cache. The current forecast cache is reused for up to
 30 minutes, with a six-hour degraded fallback when the provider is unavailable. It
 contains forecast values, the technical forecast point, and a fetch time—not user
 submissions or resident records. Linked source documents and the external providers

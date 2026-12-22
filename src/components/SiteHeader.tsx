@@ -3,7 +3,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { Logo } from "@/components/Logo";
+import { ReadingControls } from "@/components/ReadingControls";
+import { SiteSearch } from "@/components/SiteSearch";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { SearchEntry } from "@/lib/search-index";
 
 const serviceLinks = [
   ["/services/certificates", "dropdown-certificates"],
@@ -19,17 +23,29 @@ const serviceLinks = [
 ] as const;
 
 function isMobileNavigation() {
-  return typeof window !== "undefined" && window.matchMedia("(max-width: 1024px)").matches;
+  return typeof window !== "undefined" && window.matchMedia("(max-width: 1247px)").matches;
 }
 
-export function SiteHeader() {
+const navLinks = [
+  ["/government", "nav-government"],
+  ["/barangays", "nav-barangays"],
+  ["/statistics", "nav-statistics"],
+  ["/budget", "nav-budget"],
+  ["/projects", "nav-projects"],
+  ["/legislative", "nav-legislative"],
+  ["/contact", "nav-contact"],
+] as const;
+
+export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const pathname = usePathname();
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<number | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const scrollPositionRef = useRef(0);
+  const searchRef = useRef<HTMLDialogElement>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const unlockBodyScroll = useCallback(() => {
     if (!document.body.classList.contains("mobile-menu-open")) return;
@@ -60,7 +76,13 @@ export function SiteHeader() {
 
   useEffect(() => {
     closeMenu();
+    searchRef.current?.close();
   }, [pathname, closeMenu]);
+
+  // The field mounts with the dialog so it always opens empty and focused.
+  useEffect(() => {
+    if (searchOpen) searchRef.current?.showModal();
+  }, [searchOpen]);
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
@@ -98,51 +120,58 @@ export function SiteHeader() {
     };
   }, [closeMenu]);
 
-  const renderLanguageControls = (mobile = false) => (
-    <div className={mobile ? "mobile-lang-actions" : "lang-selector"}>
-      <button type="button" className={`btn btn-secondary btn-sm lang-btn ${language === "en" ? "active" : ""}`} onClick={() => setLanguage("en")} aria-pressed={language === "en"} aria-label={t("lang-to-en")}>EN</button>
-      <button type="button" className={`btn btn-secondary btn-sm lang-btn ${language === "fil" ? "active" : ""}`} onClick={() => setLanguage("fil")} aria-pressed={language === "fil"} aria-label={t("lang-to-fil")}>FIL</button>
-    </div>
-  );
-
   return (
-    <header className="site-header site-header--allen" lang={language === "fil" ? "fil" : "en"}>
+    <header className="site-header" lang={language === "fil" ? "fil" : "en"}>
       <div className="container header-inner">
         <div className="logo-container">
           <Link href="/" aria-label="BetterMaddela home">
-            <img
-              src="/assets/images/logo/better-maddela-logo.svg"
-              alt="BetterMaddela logo"
-              className="logo-img"
-            />
+            <Logo />
           </Link>
         </div>
 
-        <button ref={toggleRef} type="button" className="mobile-menu-toggle" aria-controls="primary-navigation" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? t("a11y-close-nav") : t("a11y-open-nav")} onClick={() => (mobileMenuOpen ? closeMenu() : openMenu())}>
+        <button ref={toggleRef} type="button" className="icon-btn mobile-menu-toggle" aria-controls="primary-navigation" aria-expanded={mobileMenuOpen} aria-label={mobileMenuOpen ? t("a11y-close-nav") : t("a11y-open-nav")} onClick={() => (mobileMenuOpen ? closeMenu() : openMenu())}>
           <i className={`bi ${mobileMenuOpen ? "bi-x-lg" : "bi-list"}`} aria-hidden="true" />
         </button>
 
         <nav ref={navRef} id="primary-navigation" className={`main-nav ${mobileMenuOpen ? "active" : ""}`} aria-label={t("a11y-main-nav")}>
-          {renderLanguageControls(true)}
+          <ReadingControls className="reading--menu" />
           <ul>
-            <li><Link href="/" className={pathname === "/" ? "active" : ""}>{t("nav-home")}</Link></li>
             <li className={`has-dropdown ${openDropdown === 0 ? "dropdown-open" : ""}`}>
-              <Link href="/services" className={pathname.startsWith("/services") ? "active" : ""} aria-haspopup="true" aria-expanded={openDropdown === 0} onClick={(event) => toggleDropdown(0, event)}>{t("nav-services")}</Link>
+              <Link href="/services" className={pathname.startsWith("/services") ? "active" : ""} aria-haspopup="true" aria-expanded={openDropdown === 0} onClick={(event) => toggleDropdown(0, event)}>{t("nav-services")} <i className="bi bi-chevron-down nav-caret" aria-hidden="true" /></Link>
               <ul className="dropdown-menu">
                 {serviceLinks.map(([href, key]) => <li key={href}><Link href={href}>{t(key)}</Link></li>)}
               </ul>
             </li>
-            <li><Link href="/government" className={pathname.startsWith("/government") ? "active" : ""}>{t("nav-government")}</Link></li>
-            <li><Link href="/statistics" className={pathname.startsWith("/statistics") ? "active" : ""}>{t("nav-statistics")}</Link></li>
-            <li><Link href="/legislative" className={pathname.startsWith("/legislative") ? "active" : ""}>{t("nav-legislative")}</Link></li>
-            <li><Link href="/budget" className={pathname.startsWith("/budget") ? "active" : ""}>{t("nav-transparency")}</Link></li>
-            <li><Link href="/projects" className={pathname.startsWith("/projects") ? "active" : ""}>{t("nav-projects")}</Link></li>
-            <li><Link href="/contact" className={pathname.startsWith("/contact") ? "active" : ""}>{t("nav-contact")}</Link></li>
+            {navLinks.map(([href, key]) => {
+              const current = pathname.startsWith(href) || (href === "/barangays" && pathname.startsWith("/government/barangay"));
+              const active = current && !(href === "/government" && pathname.startsWith("/government/barangay"));
+              return (
+                <li key={href}>
+                  <Link href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>{t(key)}</Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
-        <div className="header-actions">{renderLanguageControls()}</div>
+        <div className="header-actions">
+          <button type="button" className="icon-btn" aria-label={t("a11y-open-search")} aria-haspopup="dialog" onClick={() => setSearchOpen(true)}>
+            <i className="bi bi-search" aria-hidden="true" />
+          </button>
+        </div>
       </div>
+
+      <dialog
+        ref={searchRef}
+        className="search-dialog"
+        aria-label={t("a11y-open-search")}
+        onClose={() => setSearchOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+      >
+        {searchOpen && <SiteSearch index={searchIndex} id="header-search" autoFocus />}
+      </dialog>
     </header>
   );
 }

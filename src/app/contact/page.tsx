@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { WhereMap } from "@/components/maps/WhereMap";
 import { RecordMeta } from "@/components/RecordMeta";
-import { getRecord, getSource } from "@/data/civic";
+import { getRecord, getSource, type CivicRecord } from "@/data/civic";
 
 const psaSource = getSource("psa-psgc-maddela");
 const postalSource = getSource("phlpost-zip-code-locator");
@@ -37,28 +39,70 @@ interface NationalContactsData {
 }
 
 export const metadata: Metadata = {
-  title: "Contact and Corrections",
+  title: "Contact",
   description:
-    "Published contact directory for Maddela offices, emergency and safety lines, provincial and national agencies - with source vintages and one clear disclaimer.",
+    "Published contact directory for Maddela offices, emergency and safety lines, provincial and national agencies, with the date each was retrieved.",
 };
 
-function DirectoryCard({
-  heading,
-  value,
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" })
+    .format(new Date(`${value}T00:00:00+08:00`));
+}
+
+const LINKABLE =
+  /([\w.+-]+@[\w-]+(?:\.[\w-]+)+|facebook\.com\/[\w.]+|\+63[\s-]?\d{3}[\s-]\d{3}[\s-]\d{4}|\(\+63 \d\) \d{4}-\d{4}|\(\+63 \d{3}\) \d{3}-\d{4}|\(0\d{2}\)\s?\d{3}-\d{4}|\b0\d{3}\s\d{3}\s\d{4}\b)/g;
+
+/** Turns the emails, full phone numbers and page link in a printed line into links. */
+function ContactText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(LINKABLE).map((part, index) => {
+        if (index % 2 === 0) return part;
+        if (part.includes("@")) return <a key={index} href={`mailto:${part}`}>{part}</a>;
+        if (part.startsWith("facebook.com")) {
+          return <a key={index} href={`https://www.${part}`} target="_blank" rel="noopener noreferrer">{part}</a>;
+        }
+        return <a key={index} href={`tel:${part.replace(/[^\d+]/g, "")}`}>{part}</a>;
+      })}
+    </>
+  );
+}
+
+function Directory({
+  title,
   note,
+  entries,
+  record,
+  children,
 }: {
-  heading: string;
-  value: string;
-  note?: string;
+  title: string;
+  note: string;
+  entries: { office: string; details: string; address?: string }[];
+  record: CivicRecord;
+  children?: ReactNode;
 }) {
   return (
-    <div className="contact-card">
-      <div className="contact-card-content">
-        <h3>{heading}</h3>
-        <span className="contact-card-value">{value}</span>
-        {note && <span className="contact-card-note">{note}</span>}
+    <section className="directory" aria-label={title}>
+      <div className="directory-intro">
+        <h2>{title}</h2>
+        <p className="fine">{note}</p>
+        {children}
+        <RecordMeta record={record} />
       </div>
-    </div>
+      <dl>
+        {entries.map((entry) => (
+          <div className="entry" key={entry.office}>
+            <dt>{entry.office}</dt>
+            <dd>
+              {entry.details.split("; ").map((line) => (
+                <span className="entry-line" key={line}><ContactText text={line.replace(/^[a-z]+(?=[ /])/, (word) => word.charAt(0).toUpperCase() + word.slice(1))} /></span>
+              ))}
+              {entry.address && <span className="entry-line">{entry.address}</span>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
   );
 }
 
@@ -71,144 +115,77 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader
-        title="Contact & Corrections"
+        title="Who to call"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <section className="section">
+      <section className="section section--lead" aria-labelledby="emergency-heading">
         <div className="container">
-          <div className="hotlines-header">
-            <div className="hotlines-title">
-              <h2>Contact directory</h2>
-            </div>
-            <p>
-              One disclaimer covers everything on this page: municipal directory lines are
-              reproduced from an April 2023 archive capture of the municipal government&apos;s own
-              website, which is currently unreachable; provincial and national agency entries come
-              from live official pages retrieved August 28, 2026. Only the national 911 and 143
-              hotlines are listed as emergency numbers — Maddela-specific emergency lines are
-              pending direct confirmation and are published nowhere on this site. BetterMaddela is
-              an independent information project, not an emergency or transaction channel — in an
-              emergency, call 911.
-            </p>
-          </div>
-
-          <div className="hotlines-header">
-            <div className="hotlines-title">
-              <h2>Municipal offices</h2>
-            </div>
-            <p>
-              As published on the LGU website contact page, archived April 2023 (Wayback Machine).
-            </p>
-          </div>
-          <div className="grid grid-2" style={{ gap: "var(--spacing-md)" }}>
-            {municipal.data.offices.map((office) => (
-              <DirectoryCard
-                key={office.office}
-                heading={office.office}
-                value={office.details}
-              />
-            ))}
-          </div>
-          <RecordMeta record={municipal} />
-
-          <div className="hotlines-header" style={{ marginTop: "var(--spacing-lg)" }}>
-            <div className="hotlines-title">
-              <h2>Emergency hotlines</h2>
-            </div>
-            <p>
-              National hotlines that serve every municipality in the Philippines, including
-              Maddela.
-            </p>
-          </div>
-          <div className="grid grid-2" style={{ gap: "var(--spacing-md)" }}>
+          <h2 className="sr-only" id="emergency-heading">Emergency hotlines</h2>
+          <div className="sos">
             {hotlines.data.entries.map((entry) => (
-              <DirectoryCard
-                key={entry.service}
-                heading={entry.service}
-                value={entry.details}
-                note={entry.basis}
-              />
+              <a key={entry.service} href={`tel:${entry.details}`}>
+                <span>{entry.service}</span>
+                <strong>{entry.details}</strong>
+              </a>
             ))}
           </div>
-          <div className="contact-pending">
-            <h3>Maddela emergency lines are pending confirmation</h3>
+          <div className="note">
+            <h3>Call 911 for police, fire and rescue</h3>
             <p>
-              Local emergency services — PNP Maddela, the Maddela Fire Station, the Municipal
-              DRRRMO, and the provincial Rescue 910 team — are listed here by name only. Their
-              numbers are not published on this site because they have not been confirmed directly
-              by the project. Do not rely on archived numbers from other websites. In an
-              emergency, call 911.
+              Direct numbers for Maddela&apos;s police, fire and rescue teams are not confirmed, so they are left out. This
+              website cannot take emergency calls.
             </p>
           </div>
           <RecordMeta record={hotlines} />
+        </div>
+      </section>
 
-          <div className="hotlines-header" style={{ marginTop: "var(--spacing-lg)" }}>
-            <div className="hotlines-title">
-              <h2>Provincial Government of Quirino</h2>
-            </div>
-            <p>Live provincial pages, retrieved August 28, 2026.</p>
-          </div>
-          <div className="grid grid-2" style={{ gap: "var(--spacing-md)" }}>
-            {provincial.data.entries.map((entry) => (
-              <DirectoryCard
-                key={entry.office}
-                heading={entry.office}
-                value={entry.details}
-              />
-            ))}
-          </div>
-          <RecordMeta record={provincial} />
+      <section className="section section--tight">
+        <div className="container">
+          <Directory
+            title="Municipal offices"
+            note="Only the mayor&apos;s office email appears in a recent government paper. Older phone numbers were removed because we could not confirm them."
+            entries={municipal.data.offices}
+            record={municipal}
+          >
+            <WhereMap near label="Map with Barangay Poblacion Norte lit. The municipal hall is there." spots={[{ slug: "poblacion-norte", text: "Poblacion Norte" }]} />
+          </Directory>
+          <Directory
+            title="Province of Quirino"
+            note={`From the province’s own pages, ${formatDate(provincial.data.retrievedOn)}.`}
+            entries={provincial.data.entries}
+            record={provincial}
+          />
+          <Directory
+            title="National agencies"
+            note={`From agency pages, ${formatDate(national.data.retrievedOn)}. These are regional or national offices.`}
+            entries={national.data.entries}
+            record={national}
+          />
+        </div>
+      </section>
 
-          <div className="hotlines-header" style={{ marginTop: "var(--spacing-lg)" }}>
-            <div className="hotlines-title">
-              <h2>National agencies</h2>
+      <section className="section section--wash" id="corrections">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>Found a mistake?</h2>
+              <p>
+                Tell the volunteers through the public issue tracker. Do not post private records or emergency
+                requests there.
+              </p>
             </div>
-            <p>Live agency pages, retrieved August 28, 2026.</p>
-          </div>
-          <div className="grid grid-2" style={{ gap: "var(--spacing-md)" }}>
-            {national.data.entries.map((entry) => (
-              <DirectoryCard
-                key={entry.office}
-                heading={entry.office}
-                value={entry.details}
-                note={entry.address}
-              />
-            ))}
-          </div>
-          <RecordMeta record={national} />
-
-          <div className="hotlines-header" style={{ marginTop: "var(--spacing-lg)" }}>
-            <div className="hotlines-title">
-              <h2>Official data and project channels</h2>
-            </div>
-          </div>
-          <div className="grid grid-2" style={{ gap: "var(--spacing-md)" }}>
-            <a href={psaSource.url} target="_blank" rel="noopener noreferrer" className="contact-card">
-              <div className="contact-card-content">
-                <h3>National statistics record</h3>
-                <span className="contact-card-note">{psaSource.publisher} <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></span>
-              </div>
-            </a>
-            <a href={postalSource.url} target="_blank" rel="noopener noreferrer" className="contact-card">
-              <div className="contact-card-content">
-                <h3>PHLPost ZIP Code Locator</h3>
-                <span className="contact-card-note">{postalSource.publisher} <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></span>
-              </div>
-            </a>
-            <Link href="/sources" className="contact-card">
-              <div className="contact-card-content">
-                <h3>Sources and verification</h3>
-                <span className="contact-card-note">Evidence, dates, and limitations</span>
-              </div>
-            </Link>
-            <a href="https://github.com/Hendrizzzz/bettermaddela/issues" target="_blank" rel="noopener noreferrer" className="contact-card">
-              <div className="contact-card-content">
-                <h3>Report a correction</h3>
-                <span className="contact-card-note">Do not submit private records or emergency requests <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></span>
-              </div>
+            <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues" target="_blank" rel="noopener noreferrer">
+              Report a correction <i className="bi bi-arrow-up-right" aria-hidden="true" />
             </a>
           </div>
+          <p className="fine">
+            Checking a figure yourself? See the{" "}
+            <a href={psaSource.url} target="_blank" rel="noopener noreferrer">PSA record for Maddela</a>, the{" "}
+            <a href={postalSource.url} target="_blank" rel="noopener noreferrer">PHLPost ZIP code locator</a> or{" "}
+            <Link href="/sources">all our sources</Link>.
+          </p>
         </div>
       </section>
     </>

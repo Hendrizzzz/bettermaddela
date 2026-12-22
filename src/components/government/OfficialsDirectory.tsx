@@ -2,8 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
-import { monogramInitials } from "@/lib/monogram";
-import { TermPips } from "@/components/government/TermPips";
+import { plainName } from "@/lib/names";
 
 export interface DirectoryEntry {
   name: string;
@@ -31,52 +30,19 @@ const ROLE_FILTERS: { value: RoleFilter; label: string }[] = [
   { value: "officer", label: "Appointed officers" },
 ];
 
-function entryRoleLabel(entry: DirectoryEntry) {
-  if (entry.position === "Sangguniang Barangay Member") return null;
-  return entry.position;
-}
-
-function DirectoryTile({ entry, telephone }: { entry: DirectoryEntry; telephone: string | null }) {
-  const role = entryRoleLabel(entry);
-  const isLead = entry.bucket === "pb";
+function DirectoryPerson({ entry, telephone }: { entry: DirectoryEntry; telephone: string | null }) {
   return (
-    <li className={`brgy-prof-tile${isLead ? " brgy-prof-tile--featured" : ""}`}>
-      <span className={`brgy-prof-mono${isLead ? " brgy-prof-mono--featured" : ""}`} aria-hidden="true">
-        {monogramInitials(entry.name)}
-      </span>
-      <span className="brgy-prof-tile-body">
-        {role && (
-          <span className="brgy-prof-tile-role">
-            {entry.bucket === "sk" ? (
-              <img
-                src="/assets/images/logo/sangguniang-kabataan-logo.svg"
-                alt=""
-                className="brgy-prof-org-mark brgy-prof-org-mark--sm"
-              />
-            ) : (
-              <i
-                className={`bi ${isLead ? "bi-star-fill" : entry.bucket === "officer" ? "bi-clipboard2-check" : "bi-person-badge"}`}
-                aria-hidden="true"
-              />
-            )}
-            {role}
-          </span>
-        )}
-        <span className="brgy-prof-tile-name">{entry.name}</span>
-        <TermPips ordinal={entry.termOrdinal} />
+    <li className="member">
+      <span className="member-body">
+        <strong>{plainName(entry.name)}</strong>
+        <span className="fine">
+          {entry.position === "Sangguniang Barangay Member" ? "Council member" : entry.position}
+          {entry.termOrdinal && `, ${entry.termOrdinal} term`}
+        </span>
         {(entry.email || telephone) && (
-          <span className="brgy-prof-contact-line">
-            {entry.email && (
-              <a href={`mailto:${entry.email}`}>
-                <i className="bi bi-envelope" aria-hidden="true" /> Email
-              </a>
-            )}
-            {entry.email && telephone && <span aria-hidden="true"> · </span>}
-            {telephone && (
-              <a href={`tel:${telephone}`}>
-                <i className="bi bi-telephone" aria-hidden="true" /> {telephone}
-              </a>
-            )}
+          <span className="contact-line">
+            {entry.email && <a href={`mailto:${entry.email}`}>{entry.email}</a>}
+            {telephone && <a href={`tel:${telephone}`}>{telephone}</a>}
           </span>
         )}
       </span>
@@ -129,110 +95,91 @@ export function OfficialsDirectory({
     setContactOnly(false);
   }
 
+  const leadBySlug = new Map(
+    groups.map((group) => [group.slug, group.entries.find((entry) => entry.bucket === "pb")?.name]),
+  );
+
   return (
-    <div className="brgy-dir">
-      <div className="brgy-dir-toolbar" role="group" aria-label="Directory filters">
-        <div className="brgy-dir-field brgy-dir-field--search">
+    <div>
+      <div className="dir-tools" role="group" aria-label="Directory filters">
+        <div className="field">
           <i className="bi bi-search" aria-hidden="true" />
           <input
             type="search"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a name, barangay, or position"
+            placeholder="Search a name or barangay"
             aria-label="Search officials by name, barangay, or position"
           />
         </div>
-        <div className="brgy-dir-field">
-          <select
-            value={barangay}
-            onChange={(event) => setBarangay(event.target.value)}
-            aria-label="Filter by barangay"
-          >
+        <div className="field">
+          <select value={barangay} onChange={(event) => setBarangay(event.target.value)} aria-label="Filter by barangay">
             <option value="all">All {barangayCount} barangays</option>
             {groups.map((group) => (
-              <option key={group.slug} value={group.barangay}>
-                {group.barangay}
-              </option>
+              <option key={group.slug} value={group.barangay}>{group.barangay}</option>
             ))}
           </select>
         </div>
-        <label className="brgy-dir-check">
-          <input
-            type="checkbox"
-            checked={contactOnly}
-            onChange={(event) => setContactOnly(event.target.checked)}
-          />
-          Has published contact
+        <div className="field">
+          <select value={role} onChange={(event) => setRole(event.target.value as RoleFilter)} aria-label="Filter by position">
+            {ROLE_FILTERS.map((filter) => (
+              <option key={filter.value} value={filter.value}>{filter.label}</option>
+            ))}
+          </select>
+        </div>
+      </div>
+
+      <div className="dir-status">
+        <p aria-live="polite">
+          {shownCount.toLocaleString("en-PH")} of {totalCount.toLocaleString("en-PH")} officials in {filtered.length}{" "}
+          {filtered.length === 1 ? "barangay" : "barangays"}
+        </p>
+        {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
+        <label className="check">
+          <input type="checkbox" checked={contactOnly} onChange={(event) => setContactOnly(event.target.checked)} />
+          Only with a published contact
         </label>
       </div>
 
-      <div className="brgy-dir-toolbar brgy-dir-toolbar--chips" role="group" aria-label="Filter by position">
-        {ROLE_FILTERS.map((filter) => (
-          <button
-            key={filter.value}
-            type="button"
-            className="brgy-dir-chip"
-            aria-pressed={role === filter.value}
-            onClick={() => setRole(filter.value)}
-          >
-            {filter.label}
-          </button>
-        ))}
-        {hasFilters && (
-          <button type="button" className="brgy-dir-clear" onClick={clearFilters}>
-            <i className="bi bi-x-circle" aria-hidden="true" /> Clear filters
-          </button>
-        )}
-      </div>
-
-      <p className="brgy-dir-count" aria-live="polite">
-        Showing {shownCount.toLocaleString("en-PH")} of {totalCount.toLocaleString("en-PH")} listed
-        officials across {filtered.length} {filtered.length === 1 ? "barangay" : "barangays"}.
-      </p>
-
       {filtered.length === 0 ? (
-        <div className="brgy-dir-empty">
-          <i className="bi bi-person-x" aria-hidden="true" />
+        <div className="empty">
           <p>No listed official matches these filters.</p>
-          <button type="button" className="btn btn-secondary" onClick={clearFilters}>
-            Clear filters
-          </button>
+          <button type="button" className="btn btn-secondary" onClick={clearFilters}>Clear filters</button>
         </div>
       ) : (
-        <div className="brgy-dir-groups">
+        <div className="rows">
           {filtered.map((group) => (
-            <section key={group.slug} className="brgy-dir-group" aria-labelledby={`brgy-dir-${group.slug}`}>
-              <header className="brgy-dir-group-head">
-                {maps?.[group.slug] && (
-                  <div className="brgy-dir-group-map" aria-hidden="true">
-                    {maps[group.slug]}
-                  </div>
-                )}
-                <h2 id={`brgy-dir-${group.slug}`}>{group.barangay}</h2>
-                <span className="brgy-dir-group-count">
-                  {group.entries.length} listed
+            <details key={group.slug} className="row dir-group disclose" open={hasFilters}>
+              <summary>
+                <span className="dir-group-head">
+                  {maps?.[group.slug]}
+                  <h2>{group.barangay}</h2>
+                  <span className="dir-lead">
+                    {leadBySlug.get(group.slug) && (
+                      <>{plainName(leadBySlug.get(group.slug)!)}<span>Punong Barangay</span></>
+                    )}
+                  </span>
+                  <span className="fine">{group.entries.length} listed</span>
                 </span>
-                <Link className="brgy-dir-group-link" href={`/government/barangays/${group.slug}`}>
-                  Barangay profile <i className="bi bi-arrow-right" aria-hidden="true" />
-                </Link>
-              </header>
-              {group.officeLine && (
-                <p className="brgy-prof-office-line">
-                  Office line{" "}
-                  <a href={`tel:${group.officeLine}`}>{group.officeLine}</a>{" "}
-                  — shared by listed officials of this barangay
+              </summary>
+              <div className="dir-body">
+                <ul className="dir-people">
+                  {group.entries.map((entry) => (
+                    <DirectoryPerson
+                      key={`${entry.position}-${entry.name}`}
+                      entry={entry}
+                      telephone={group.officeLine ? null : entry.telephone}
+                    />
+                  ))}
+                </ul>
+                <p className="fine">
+                  {group.officeLine && (
+                    <>Barangay office line <a href={`tel:${group.officeLine}`}>{group.officeLine}</a>. </>
+                  )}
+                  <Link href={`/government/barangays/${group.slug}`}>Open the {group.barangay} profile</Link>
                 </p>
-              )}
-              <ul className="brgy-prof-tile-grid brgy-dir-grid">
-                {group.entries.map((entry) => (
-                  <DirectoryTile
-                    key={`${entry.position}-${entry.name}`}
-                    entry={entry}
-                    telephone={group.officeLine ? null : entry.telephone}
-                  />
-                ))}
-              </ul>
-            </section>
+              </div>
+            </details>
           ))}
         </div>
       )}

@@ -1,0 +1,8 @@
+Road from Divisoria Sur to San Salvador
+Project: 25BK0058
+Credit: Photograph published by the Department of Public Works and Highways on its InfraTrack service.
+Source: https://apps2.dpwh.gov.ph/proxy_infratrack/proxy.ashx?https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/service_30b3f0ce54a9483fac9774a40be43d3b/FeatureServer/0/100362/attachments/232482
+Rights: Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.
+Changes: Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed.
+Original SHA-256: 93a8a9a4185adf33ee07708751d3f4628e0d8db77a5adaef2bcee397c3ac32a1
+Retrieved: 2026-12-22
