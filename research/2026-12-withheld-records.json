@@ -1,0 +1,2629 @@
+{
+  "note": "Records removed from public display on 2026-12-22. They stay here with the reason, and return to src/data/civic only after they are verified again.",
+  "records": [
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "CONFLICT: column years look one year off. The national tax amount shown as 2023 (408,855,727) is five times Maddela's FY 2022 development fund share, so the columns are probably 2022, 2023 and 2024. The source workbook could not be reopened: fdpp.dilg.gov.ph does not resolve as of 2026-12-22.",
+      "record": {
+        "id": "maddela-fdp-abr-fy2024",
+        "type": "transparency-document",
+        "label": "FDPP Annual Budget Report summary, FY 2024 (General Fund)",
+        "data": {
+          "documentForm": "FDPP Form 1b - Annual Budget Report, Summary",
+          "documentHeading": "PROGRAMMED APPROPRIATION AND OBLIGATION BY OBJECT OF EXPENDITURE",
+          "fundScope": "General Fund",
+          "publishingBody": "Municipality of Maddela",
+          "postingPeriod": "QUARTER 1 CY 2024",
+          "physicalPostingNote": "Listed on the DILG FDPP as also posted at the Municipal Public Market, Municipal Gymnasium, and Municipal Hall bulletin boards.",
+          "valueColumnSemantics": "Figures are from the printed Current Year TOTAL column (col F); Past Year (Actual) column is CY2023.",
+          "signatories": [
+            {
+              "name": "DARIO M. GABAY",
+              "role": "Municipal Treasurer"
+            },
+            {
+              "name": "MELANIE C. CADAVIS",
+              "role": "Municipal Budget Officer"
+            },
+            {
+              "name": "RIMEL C. TOLENTINO",
+              "role": "Municipal Mayor (Approved by)"
+            }
+          ],
+          "currencyUnit": "PHP",
+          "nationalTaxAllotmentCurrentYearTotal": 349694707,
+          "nationalTaxAllotmentPastYearActual": 408855727,
+          "totalReceiptsCurrentYearTotal": 366435771.83,
+          "totalReceiptsPastYearActual": 428307169.78,
+          "totalAvailableResourcesCurrentYearTotal": 442588892.76,
+          "totalPersonalServicesCurrentYearTotal": 149786638.96,
+          "totalMaintenanceAndOperatingExpensesCurrentYearTotal": 131680986,
+          "totalCapitalOutlayCurrentYearTotal": 40427162.5,
+          "totalSpecialPurposeAppropriationsCurrentYearTotal": 120694104.88,
+          "specialPurposeAppropriationTwentyPercentDevelopmentFund": 76627842.19,
+          "specialPurposeAppropriationLdrrmf": 36845516.34,
+          "specialPurposeAppropriationAidToBarangays": 32000,
+          "specialPurposeAppropriationOtherAuthorized": 7188746.35,
+          "totalExpenditureCurrentYearTotal": 442588892.34
+        },
+        "sourceIds": [
+          "fdpp-abr-fy2024-xlsx",
+          "fdpp-maddela-report-index"
+        ],
+        "claimSources": {
+          "documentForm": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "documentHeading": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "fundScope": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "publishingBody": [
+            "fdpp-maddela-report-index"
+          ],
+          "postingPeriod": [
+            "fdpp-maddela-report-index"
+          ],
+          "physicalPostingNote": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "valueColumnSemantics": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "signatories": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "currencyUnit": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "nationalTaxAllotmentCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "nationalTaxAllotmentPastYearActual": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalReceiptsCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalReceiptsPastYearActual": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalAvailableResourcesCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalPersonalServicesCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalMaintenanceAndOperatingExpensesCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalCapitalOutlayCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalSpecialPurposeAppropriationsCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "specialPurposeAppropriationTwentyPercentDevelopmentFund": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "specialPurposeAppropriationLdrrmf": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "specialPurposeAppropriationAidToBarangays": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "specialPurposeAppropriationOtherAuthorized": [
+            "fdpp-abr-fy2024-xlsx"
+          ],
+          "totalExpenditureCurrentYearTotal": [
+            "fdpp-abr-fy2024-xlsx"
+          ]
+        },
+        "status": "blocked",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
+        "acceptedAt": "2026-08-23T09:29:17+08:00",
+        "updateCadence": "per-document",
+        "nextReviewOn": "2027-08-23",
+        "owner": "BetterMaddela budget and finance reviewer",
+        "effectiveFrom": "2024-01-01",
+        "effectiveTo": "2024-12-31",
+        "notes": "LGU-prepared FDPP summary form, not the signed appropriations ordinance; no ordinance number or enactment date appears in the document, so ordinance details are unavailable. Printed column labels are preserved: 'First Semester (Actual)' and 'Second Semester (Estimate)' under 'Current Year'; 'Budget Year (Proposed)' column values (including a PHP 300,000,000.00 loan-funded SPA line and PHP 689,474,897.06 expenditure) are intentionally excluded because their relation to the enacted budget is unclarified. Figures are unaudited LGU estimates against CY2023 actuals."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Review was due 2026-11-23 and the source portal fdpp.dilg.gov.ph does not resolve. Loan releases also differ from the yearly receipts statements.",
+      "record": {
+        "id": "maddela-fdp-soipb-landbank-loan-cy2024",
+        "type": "transparency-document",
+        "label": "Statement of Indebtedness Payments and Balances, Q4 CY 2024 (Land Bank public-market loan)",
+        "data": {
+          "documentForm": "FDPP Form 2 - Annual Statement of Indebtedness, Payments and Balances",
+          "formAuthority": "DOF-BLGF Memorandum Circular No. 023-2019 dated September 19, 2019, Annex A",
+          "publishingBody": "Municipality of Maddela",
+          "postingPeriod": "QUARTER 1 CY 2025",
+          "asOfDatePrinted": "4th Qtr. December 31, 2024",
+          "lguIncomeClassification": "First Class",
+          "lendingInstitution": "Land Bank of the Philippines",
+          "certificateNumberNdscBc": "02-2023-09-266",
+          "certificateDate": "2023-10-17",
+          "loanApprovalDate": "2024-07-05",
+          "amountApproved": 296000000,
+          "currencyUnit": "PHP",
+          "maturityDate": "2039-07-05",
+          "instrumentType": "Loan (Secured or Unsecured)",
+          "purpose": "Construction or Repair of Public Market",
+          "termYears": 15,
+          "interestRate": 0.0675,
+          "paymentFrequency": "Monthly",
+          "annualAmortizationInterest": 2700000,
+          "paymentStartDate": "August 05, 2024",
+          "cumulativePrincipalPaid": 0,
+          "cumulativeInterestPaid": 1674889.1,
+          "totalAmountReleasedAvailment": 151636000,
+          "remainingUndrawnAmount": 144364000,
+          "outstandingLoanBalanceAfterPrincipalPayment": 151636000,
+          "arrearsPrincipal": 0,
+          "arrearsInterest": 0,
+          "certifiedBy": [
+            {
+              "name": "DARIO M. GABAY",
+              "role": "Local Treasurer"
+            }
+          ],
+          "certificationDateIssued": "2025-03-12"
+        },
+        "sourceIds": [
+          "fdpp-soipb-q4cy2024-xlsx",
+          "fdpp-maddela-report-index"
+        ],
+        "claimSources": {
+          "documentForm": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "formAuthority": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "publishingBody": [
+            "fdpp-maddela-report-index"
+          ],
+          "postingPeriod": [
+            "fdpp-maddela-report-index"
+          ],
+          "asOfDatePrinted": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "lguIncomeClassification": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "lendingInstitution": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "certificateNumberNdscBc": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "certificateDate": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "loanApprovalDate": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "amountApproved": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "currencyUnit": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "maturityDate": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "instrumentType": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "purpose": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "termYears": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "interestRate": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "paymentFrequency": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "annualAmortizationInterest": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "paymentStartDate": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "cumulativePrincipalPaid": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "cumulativeInterestPaid": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "totalAmountReleasedAvailment": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "remainingUndrawnAmount": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "outstandingLoanBalanceAfterPrincipalPayment": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "arrearsPrincipal": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "arrearsInterest": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "certifiedBy": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ],
+          "certificationDateIssued": [
+            "fdpp-soipb-q4cy2024-xlsx"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
+        "acceptedAt": "2026-08-23T09:29:17+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-23",
+        "owner": "BetterMaddela budget and finance reviewer",
+        "effectiveFrom": "2024-12-31",
+        "notes": "Point-in-time filing; supersede with later quarters rather than merging. Amount approved (PHP 296,000,000.00) is distinct from the FY2024 ABR proposed-column PHP 300,000,000.00 loan SPA label - related but different claims. Dates converted mechanically from Excel serials (45216, 45478, 45728, 50956)."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "CONFLICT: this form says 231,984,500 of 296,000,000 was released by 2025-12-31, while the 2024 and 2025 receipts statements report 151,636,000 plus 148,364,000 (300,000,000) in loans acquired. Review was due 2026-11-23 and the source portal does not resolve.",
+      "record": {
+        "id": "maddela-fdp-soipb-landbank-loan-cy2025",
+        "type": "transparency-document",
+        "label": "Statement of Indebtedness Payments and Balances, Q4 CY 2025 (Land Bank public-market loan)",
+        "data": {
+          "documentForm": "FDPP Form 2 - Annual Statement of Indebtedness, Payments and Balances",
+          "formAuthority": "DOF-BLGF Memorandum Circular No. 023-2019 dated September 19, 2019, Annex A",
+          "publishingBody": "Municipality of Maddela",
+          "postingPeriod": "QUARTER 1 CY 2026",
+          "asOfDatePrinted": "4th Qtr. December 31, 2025",
+          "lguIncomeClassification": "First Class",
+          "lendingInstitution": "Land Bank of the Philippines",
+          "certificateNumberNdscBc": "02-2023-09-266",
+          "certificateDate": "2023-10-17",
+          "loanApprovalDate": "2024-07-05",
+          "amountApproved": 296000000,
+          "currencyUnit": "PHP",
+          "maturityDate": "2039-07-05",
+          "instrumentType": "Loan (Secured or Unsecured)",
+          "purpose": "Construction or Repair of Public Market",
+          "termYears": 15,
+          "interestRate": 0.0675,
+          "paymentFrequency": "Monthly",
+          "paymentStartDate": "August 05, 2024",
+          "annualAmortizationPrincipalAsPrinted": 0,
+          "annualAmortizationInterestAsPrinted": 0,
+          "annualAmortizationGrtAsPrinted": 0,
+          "cumulativePrincipalPaid": 0,
+          "cumulativeInterestPaid": 13890499.15,
+          "totalAmountReleasedAvailment": 231984500,
+          "remainingUndrawnAmount": 64015500,
+          "outstandingLoanBalanceAfterPrincipalPayment": 231984500,
+          "arrearsPrincipal": 0,
+          "arrearsInterest": 0,
+          "certifiedBy": [
+            {
+              "name": "DARIO M. GABAY",
+              "role": "Local Treasurer"
+            }
+          ],
+          "certificationDateIssued": "2026-03-11"
+        },
+        "sourceIds": [
+          "fdpp-soipb-q4cy2025-xlsx",
+          "fdpp-maddela-report-index"
+        ],
+        "claimSources": {
+          "documentForm": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "formAuthority": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "publishingBody": [
+            "fdpp-maddela-report-index"
+          ],
+          "postingPeriod": [
+            "fdpp-maddela-report-index"
+          ],
+          "asOfDatePrinted": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "lguIncomeClassification": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "lendingInstitution": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "certificateNumberNdscBc": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "certificateDate": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "loanApprovalDate": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "amountApproved": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "currencyUnit": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "maturityDate": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "instrumentType": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "purpose": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "termYears": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "interestRate": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "paymentFrequency": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "paymentStartDate": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "annualAmortizationPrincipalAsPrinted": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "annualAmortizationInterestAsPrinted": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "annualAmortizationGrtAsPrinted": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "cumulativePrincipalPaid": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "cumulativeInterestPaid": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "totalAmountReleasedAvailment": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "remainingUndrawnAmount": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "outstandingLoanBalanceAfterPrincipalPayment": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "arrearsPrincipal": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "arrearsInterest": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "certifiedBy": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ],
+          "certificationDateIssued": [
+            "fdpp-soipb-q4cy2025-xlsx"
+          ]
+        },
+        "status": "blocked",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
+        "acceptedAt": "2026-08-23T09:29:17+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-23",
+        "owner": "BetterMaddela budget and finance reviewer",
+        "effectiveFrom": "2025-12-31",
+        "notes": "Corrected relative to the research handoff during independent review: certificate number 02-2023-09-266 is present in this filing; Date Issued 2026-03-11 added; posting-period description corrected to the live portal row. Zero-filled amortization rows conflict internally with monthly-payment terms and nonzero cumulative interest; values are reproduced as labeled, flagged rather than reconciled. If displayed together with the CY2024 filing, show both with their own as-of dates; never combine."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Review was due 2026-11-23 and the source portal fdpp.dilg.gov.ph does not resolve.",
+      "record": {
+        "id": "maddela-fdp-sre-q1cy2026",
+        "type": "transparency-document",
+        "label": "Statement of Receipts and Expenditures, Q1 CY 2026",
+        "data": {
+          "documentForm": "BLGF Form 3 - Statement of Receipts and Expenditures",
+          "publishingBody": "Municipality of Maddela",
+          "postingPeriod": "QUARTER 2 CY 2026",
+          "reportingPeriod": "CALENDAR YEAR 2026, QUARTER 1 (partial year)",
+          "columnScope": "All funds combined (printed 'Total' column)",
+          "currencyUnit": "PHP",
+          "totalCurrentOperatingIncomeActualQuarter": 155394713.78,
+          "totalCurrentOperatingIncomeBudget": 548927035,
+          "nationalTaxAllotmentBudget": 506912035,
+          "nationalTaxAllotmentActualQuarter": 126728010,
+          "debtServiceInterestExpenseBudget": 20000000,
+          "debtServiceInterestExpenseActualQuarter": 3947481.28,
+          "totalCurrentOperatingExpendituresActualQuarter": 79788302.22,
+          "totalCurrentOperatingExpendituresBudget": 430545025.39,
+          "netOperatingIncomeFromCurrentOperations": 75606411.56,
+          "capitalInvestmentExpendituresActualQuarter": 4024853.43,
+          "capitalInvestmentExpendituresBudget": 118382008.8,
+          "debtServicePrincipalPaidQuarter": 0,
+          "cashBalanceBeginning": 124675213.81,
+          "cashBalanceEnd": 195641678.14,
+          "totalAssetsNetOfAccumulatedDepreciation": 1305921911.74
+        },
+        "sourceIds": [
+          "fdpp-sre-q1cy2026-xlsx",
+          "fdpp-maddela-report-index"
+        ],
+        "claimSources": {
+          "documentForm": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "publishingBody": [
+            "fdpp-maddela-report-index"
+          ],
+          "postingPeriod": [
+            "fdpp-maddela-report-index"
+          ],
+          "reportingPeriod": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "columnScope": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "currencyUnit": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "totalCurrentOperatingIncomeActualQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "totalCurrentOperatingIncomeBudget": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "nationalTaxAllotmentBudget": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "nationalTaxAllotmentActualQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "debtServiceInterestExpenseBudget": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "debtServiceInterestExpenseActualQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "totalCurrentOperatingExpendituresActualQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "totalCurrentOperatingExpendituresBudget": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "netOperatingIncomeFromCurrentOperations": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "capitalInvestmentExpendituresActualQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "capitalInvestmentExpendituresBudget": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "debtServicePrincipalPaidQuarter": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "cashBalanceBeginning": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "cashBalanceEnd": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ],
+          "totalAssetsNetOfAccumulatedDepreciation": [
+            "fdpp-sre-q1cy2026-xlsx"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
+        "acceptedAt": "2026-08-23T09:29:17+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-23",
+        "owner": "BetterMaddela budget and finance reviewer",
+        "effectiveFrom": "2026-01-01",
+        "effectiveTo": "2026-03-31",
+        "notes": "Quarterly partial-year data; never present alongside annual totals without clear labeling. Its Budget column is not the Annual Budget Report and must not substitute for the unavailable FY2026 ABR. Total Assets value repeats the CY2025 figure as printed."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The NIA Region 2 website did not answer on 2026-12-22, so the stage could not be checked again.",
+      "record": {
+        "id": "nia-lusod-inip-close-conduit",
+        "type": "procurement-register",
+        "label": "Lusod Integrated National Irrigation Project: close-conduit package (NIA Region II)",
+        "data": {
+          "projectName": "Lusod Integrated National Irrigation Project",
+          "category": "National irrigation project",
+          "componentPackage": "Construction of Close Conduit at Sta. 3+574.68 – Sta. 4+600",
+          "location": "Maddela, Quirino; related land-acquisition areas reported in Dipantan (Nagtipunan), Abbag (Maddela) and Dipintin (Maddela)",
+          "implementingAgency": "National Irrigation Administration, Region II, through the Quirino Irrigation Management Office (NIA-QIMO)",
+          "referenceCodes": "NCB-RO2-QUI01-26 (original ITB); NCB-RO2-QUI01R-26 (re-bid); supplemental/bid bulletin #04-2026",
+          "amountLabel": "Approved Budget for the Contract (ABC)",
+          "amount": 62645314.3,
+          "amountNote": "Bidding budget as printed on the ITB postings; not a contract price.",
+          "stage": "Notice of Award posted July 1, 2026 for the close-conduit package",
+          "stageAsOf": "2026-07-01",
+          "contextNotes": "Pre-construction conferences were held June 16–18, 2026 for CY 2026 packages including Lusod ('contractors may now proceed with project mobilization based on the approved implementation schedules'); land acquisition and resettlement planning was ongoing as of March 18, 2026.",
+          "canonicalUrl": "https://region2.nia.gov.ph/content/contract-construction-close-conduit-sta357468-sta-460000-lusod-integrated-national-0",
+          "limitations": "An NOA proves award only, not commencement, delivery or completion. No contractor is published (the NOA PDF has no extractable text), and no fund source, overall INIP cost, construction schedule or physical progress percentage appears in the retrieved postings. The source's NOA title spells 'Madella' [sic]."
+        },
+        "sourceIds": [
+          "nia-r2-lusod-inip-noa",
+          "nia-r2-lusod-inip-itb-rebid",
+          "nia-r2-lusod-preconstruction",
+          "nia-r2-lusod-larp"
+        ],
+        "claimSources": {
+          "projectName": [
+            "nia-r2-lusod-inip-noa"
+          ],
+          "category": [
+            "nia-r2-lusod-inip-noa",
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "componentPackage": [
+            "nia-r2-lusod-inip-noa",
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "location": [
+            "nia-r2-lusod-larp"
+          ],
+          "implementingAgency": [
+            "nia-r2-lusod-preconstruction"
+          ],
+          "referenceCodes": [
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "amountLabel": [
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "amount": [
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "amountNote": [
+            "nia-r2-lusod-inip-itb-rebid"
+          ],
+          "stage": [
+            "nia-r2-lusod-inip-noa"
+          ],
+          "stageAsOf": [
+            "nia-r2-lusod-inip-noa"
+          ],
+          "contextNotes": [
+            "nia-r2-lusod-preconstruction",
+            "nia-r2-lusod-larp"
+          ],
+          "canonicalUrl": [
+            "nia-r2-lusod-inip-noa"
+          ],
+          "limitations": [
+            "nia-r2-lusod-inip-noa",
+            "nia-r2-lusod-inip-itb-rebid",
+            "nia-r2-lusod-preconstruction",
+            "nia-r2-lusod-larp"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-26",
+        "acceptedBy": "bettermaddela-review-2026-08-26-projects-a",
+        "acceptedAt": "2026-08-26T14:05:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-24",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from research/2026-08-projects-evidence.md (evidence retrieved from the cited NIA Region II pages on 2026-08-26 by the research preparer; the importer performed no independent re-fetch). Requires explicit owner approval before merge. Evidence grades procurement/awarding HIGH, anything beyond award MEDIUM-LOW."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The NIA Region 2 website did not answer on 2026-12-22, so the stage could not be checked again.",
+      "record": {
+        "id": "nia-solar-pump-14-unit-multi-site",
+        "type": "procurement-register",
+        "label": "14-unit solar-powered pump irrigation package, multi-municipality incl. Maddela (NIA Region II)",
+        "data": {
+          "projectName": "Construction of Fourteen (14) units 15HP Solar Powered Pump with AI Satellite-assisted Monitoring System, Aglipay, Cabarroguis, Diffun, Maddela & Saguday, Quirino and Enchague [sic], Isabela",
+          "category": "Solar-powered irrigation infrastructure",
+          "location": "Municipalities named only: Aglipay, Cabarroguis, Diffun, Maddela and Saguday (Quirino), Enchague [sic] (Isabela); per-unit site breakdown within Maddela is not stated",
+          "implementingAgency": "NIA Region II",
+          "referenceCode": "NCB-RO2-QUI02-26",
+          "amountLabel": "Approved Budget for the Contract (ABC)",
+          "amount": 132220450.79,
+          "amountNote": "Printed on the posting with spaces as '132, 220, 450.79'; bidding budget, not a contract price.",
+          "stage": "Invitation to Bid posted June 30, 2026; bids due July 20, 2026, 9:30 AM; status Open as posted",
+          "stageAsOf": "2026-06-30",
+          "outcomeCheck": "Outcome unverified: no matching Notice of Award was present on page 1 of NIA R2's Notice of Award listing as of 2026-08-26; deeper listing pages were not enumerated.",
+          "canonicalUrl": "https://region2.nia.gov.ph/content/construction-fourteen-14-units-15hp-solar-powered-pump-ai-satellite-assisted-monitoring",
+          "limitations": "Procurement-stage facts rest on a single official posting (MEDIUM-HIGH confidence); all other details are LOW confidence or absent. Fund source, contractor, per-unit Maddela locations and any award outcome are not established by the retrieved sources."
+        },
+        "sourceIds": [
+          "nia-r2-solar-pump-itb"
+        ],
+        "claimSources": {
+          "projectName": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "category": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "location": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "implementingAgency": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "referenceCode": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "amountLabel": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "amount": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "amountNote": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "stage": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "stageAsOf": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "outcomeCheck": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "canonicalUrl": [
+            "nia-r2-solar-pump-itb"
+          ],
+          "limitations": [
+            "nia-r2-solar-pump-itb"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-26",
+        "acceptedBy": "bettermaddela-review-2026-08-26-projects-a",
+        "acceptedAt": "2026-08-26T14:10:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-24",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from research/2026-08-projects-evidence.md (retrieved 2026-08-26). Requires explicit owner approval before merge. The bid outcome must be treated as unverified until an award or failure notice is read on an official page."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The NIA Region 2 website did not answer on 2026-12-22, so the stage could not be checked again.",
+      "record": {
+        "id": "nia-balligui-spip",
+        "type": "procurement-register",
+        "label": "Balligui Solar Pump Irrigation Project: completed and turned over February 17, 2022 (NIA Region II)",
+        "data": {
+          "projectName": "Balligui Solar Pump Irrigation Project (SPIP)",
+          "category": "Solar pump irrigation system (solar pump system, pump sump, water tanks, appurtenant structures)",
+          "locationConflict": "Municipality attribution is source-conflicted: the article's title and first paragraph place it in the Municipality of Maddela; a later paragraph states 'situated at Barangay Balligui, Diffun, Quirino.' A separate 2025 Provincial Government bid notice places Balligui in Maddela. Not resolved here.",
+          "implementingAgency": "NIA Region II through Quirino IMO",
+          "contractor": "JMD-68 Builders (named in the NIA article)",
+          "fundSource": "Establishment of Groundwater Pump Irrigation Project (EGPIP), General Appropriations Act (GAA) 2021",
+          "amountLabel": "Total project allocation",
+          "amount": 3000000,
+          "schedule": "Execution started April 30, 2021; completed January 19, 2022 (as stated in the article)",
+          "stage": "Inaugurated and turned over to the Balligui Irrigators Association on February 17, 2022",
+          "stageAsOf": "2022-02-17",
+          "serviceArea": "Potential service area 6 hectares; 9 farmer-beneficiaries; water source Nagtim-og Creek (as stated)",
+          "canonicalUrl": "https://region2.nia.gov.ph/content/nia-turns-over-first-solar-pump-irrigation-project-maddela-quirino",
+          "limitations": "The 2022 NIA article is the sole source retrieved; nothing later was found about the system's condition or operation. Municipality attribution is conflicted across official sources."
+        },
+        "sourceIds": [
+          "nia-r2-balligui-spip-turnover"
+        ],
+        "claimSources": {
+          "projectName": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "category": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "locationConflict": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "implementingAgency": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "contractor": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "fundSource": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "amountLabel": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "amount": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "schedule": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "stage": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "stageAsOf": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "serviceArea": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "canonicalUrl": [
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "limitations": [
+            "nia-r2-balligui-spip-turnover"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-26",
+        "acceptedBy": "bettermaddela-review-2026-08-26-projects-a",
+        "acceptedAt": "2026-08-26T14:15:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-24",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from research/2026-08-projects-evidence.md (retrieved 2026-08-26). Requires explicit owner approval before merge. 'Completed and turned over' is stated by the single cited article as of February 17, 2022; it is not a current-condition claim."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The NIA Region 2 website did not answer on 2026-12-22, so the stage could not be checked again.",
+      "record": {
+        "id": "dar-nia-carpic-cabaruan-cis",
+        "type": "procurement-register",
+        "label": "CARP-IC communal irrigation system, Cabaruan: turned over October 29, 2021 (DAR Quirino with NIA)",
+        "data": {
+          "projectName": "CARP-IC irrigation project: Communal Irrigation System (CIS) at Cabaruan (formal project name not given in the posting)",
+          "category": "Communal irrigation system",
+          "location": "Barangay Cabaruan, Maddela",
+          "implementingAgency": "Department of Agrarian Reform (DAR) Quirino, with NIA and the irrigators' association",
+          "turnoverTo": "Dumalata Irrigators' Association",
+          "stage": "Turned over October 29, 2021",
+          "stageAsOf": "2021-10-29",
+          "canonicalUrl": "https://region2.nia.gov.ph/content/ia-and-dar-turns-over-carp-ic-irrigation-project-quirino",
+          "limitations": "Contractor, fund source and amount are not stated in the retrieved summary. The headline and snippet were verified on the NIA page listing; the full article body was not independently inspected in the 2026-08 session. Historical item only; it does not describe a current build."
+        },
+        "sourceIds": [
+          "nia-r2-carpic-cabaruan-turnover"
+        ],
+        "claimSources": {
+          "projectName": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "category": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "location": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "implementingAgency": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "turnoverTo": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "stage": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "stageAsOf": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "canonicalUrl": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ],
+          "limitations": [
+            "nia-r2-carpic-cabaruan-turnover"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-26",
+        "acceptedBy": "bettermaddela-review-2026-08-26-projects-a",
+        "acceptedAt": "2026-08-26T14:20:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-24",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from research/2026-08-projects-evidence.md (retrieval 2026-08-26; evidence grades this item MEDIUM because the full article body was not fetched). Requires explicit owner approval before merge."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The NIA Region 2 website did not answer on 2026-12-22, so the stage could not be checked again.",
+      "record": {
+        "id": "nia-photo-balligui-spip",
+        "type": "media-item",
+        "label": "NIA Region II photograph on file — Balligui SPIP turn-over activity",
+        "data": {
+          "file": "/assets/images/nia-balligui-spip-photo.png",
+          "sha256": "f6564bcab410d483dcc6564af09a966967690f6cbf28627ad5e136f86a79475f",
+          "dimensions": "687x400",
+          "bytes": 583173,
+          "credit": "Photograph published by the National Irrigation Administration Region II.",
+          "license": "Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
+          "sourcePage": "https://region2.nia.gov.ph/sites/r2/files/field/image/NV%20SolarPump.png",
+          "alt": "Ribbon-cutting ceremony at the Balligui Small Scale Irrigation Project with officials and attendees",
+          "caption": "Turn-over activity at the Balligui Small Scale Irrigation Project, as published by NIA Region II.",
+          "modified": false
+        },
+        "sourceIds": [
+          "nia-r2-balligui-spip-photo-file",
+          "nia-r2-balligui-spip-turnover"
+        ],
+        "claimSources": {
+          "file": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "sha256": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "dimensions": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "bytes": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "credit": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "license": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "sourcePage": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "alt": [
+            "nia-r2-balligui-spip-photo-file"
+          ],
+          "caption": [
+            "nia-r2-balligui-spip-photo-file",
+            "nia-r2-balligui-spip-turnover"
+          ],
+          "modified": [
+            "nia-r2-balligui-spip-photo-file"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-29",
+        "acceptedBy": "owner-approval-2026-08-29",
+        "acceptedAt": "2026-08-29T12:40:00+08:00",
+        "nextReviewOn": "2026-09-28",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela projects and media data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Served copy hash-matches the publisher's original. Wide ceremony scene kept under the wide-ceremony lane; no close-up portraits. No capture date is stated on the image and none is claimed. Related record: nia-balligui-spip. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1 government works)."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The provincial website refused automated access on 2026-12-22.",
+      "record": {
+        "id": "quirino-bac-maddela-notices-2025",
+        "type": "procurement-register",
+        "label": "Provincial bid notices naming Maddela barangays: titles only, details unavailable at source (Provincial Government of Quirino, 2025)",
+        "data": {
+          "summary": "Six bid notices naming Maddela were posted on the Quirino provincial bids board between April 30 and September 26, 2025. Post bodies currently error out at the source, so only titles and posting dates are verifiable.",
+          "items": [
+            {
+              "title": "Improvement/Concreting of Farm to Market Road (FTMR), Buenavista, Maddela, Quirino",
+              "location": "Brgy. Buenavista, Maddela",
+              "postedAt": "2025-04-30"
+            },
+            {
+              "title": "Improvement/Concreting of Farm to Market Road (FTMR), Dipintin, Maddela, Quirino",
+              "location": "Brgy. Dipintin, Maddela",
+              "postedAt": "2025-04-30"
+            },
+            {
+              "title": "Improvement/Concreting of Farm to Market Road (FTMR), Dumabato Sur, Maddela, Quirino",
+              "location": "Brgy. Dumabato Sur, Maddela",
+              "postedAt": "2025-04-30"
+            },
+            {
+              "title": "Improvement/Concreting of Farm to Market Road (FTMR), Cabaruan, Maddela, Quirino",
+              "location": "Brgy. Cabaruan, Maddela",
+              "postedAt": "2025-04-30"
+            },
+            {
+              "title": "Construction of Water System at Balligui, Maddela, Quirino, Quirino",
+              "location": "Brgy. Balligui, Maddela (as titled; note the separate Balligui SPIP municipality conflict)",
+              "postedAt": "2025-09-05"
+            },
+            {
+              "title": "Construction/Completion of Multi-Purpose Building, Abbag, Maddela, Quirino",
+              "location": "Brgy. Abbag, Maddela",
+              "postedAt": "2025-09-26"
+            }
+          ],
+          "stage": "Bid notice posted on the dates shown; nothing later is evidenced",
+          "stageAsOf": "2026-08-26",
+          "canonicalUrl": "https://quirinoprovince.gov.ph/?s=Maddela",
+          "limitations": "Every individual /bac-post/ post body returns a WordPress critical error at the source (verified through three fetch methods as of 2026-08-26). Amounts, fund sources, deadlines, contractors and award outcomes are UNAVAILABLE; do not infer completion or ongoing construction from these titles."
+        },
+        "sourceIds": [
+          "quirino-bac-maddela-listing"
+        ],
+        "claimSources": {
+          "summary": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.0": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.1": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.2": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.3": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.4": [
+            "quirino-bac-maddela-listing"
+          ],
+          "items.5": [
+            "quirino-bac-maddela-listing"
+          ],
+          "stage": [
+            "quirino-bac-maddela-listing"
+          ],
+          "stageAsOf": [
+            "quirino-bac-maddela-listing"
+          ],
+          "canonicalUrl": [
+            "quirino-bac-maddela-listing"
+          ],
+          "limitations": [
+            "quirino-bac-maddela-listing"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-26",
+        "acceptedBy": "bettermaddela-review-2026-08-26-projects-a",
+        "acceptedAt": "2026-08-26T14:25:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-24",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from research/2026-08-projects-evidence.md (retrieved 2026-08-26). Included with an explicit unverified-fields limitation per the evidence file's recommendation ('details unavailable' state). Requires explicit owner approval before merge."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its November 2026 review date. The DPWH portal refused automated access on 2026-12-22. The 2025 contracts are covered by dpwh-maddela-contract-map-2016-2025; the 2026 list could not be checked again.",
+      "record": {
+        "id": "dpwh-maddela-cy2025-cy2026-contracts",
+        "type": "procurement-register",
+        "label": "DPWH contract records located at MADDELA, QUIRINO, infrastructure years 2025-2026 (56 records as listed)",
+        "data": {
+          "projectName": "DPWH contract records located at MADDELA, QUIRINO, infrastructure years 2025-2026",
+          "category": "National infrastructure (DPWH)",
+          "implementingAgency": "Department of Public Works and Highways (regional/district engineering office as listed per record)",
+          "summary": "56 DPWH transparency-portal contract records carry a 'MADDELA, QUIRINO' location for infrastructure years 2025 (29) and 2026 (27). CY 2025: 22 Completed, 7 On-Going. CY 2026: 1 On-Going (14.78%) and 26 For Procurement. Statuses and percentages are the portal's own values.",
+          "stage": "CY 2025: 22 Completed, 7 On-Going; CY 2026: 1 On-Going, 26 For Procurement (portal statuses)",
+          "stageAsOf": "2026-08-28",
+          "amountLabel": "DPWH portal budget figure",
+          "items": [
+            {
+              "code": "25BK0060",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF STA. MARIA ROAD, BARANGAY SANTA MARIA, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4802055.63,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0012",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF DIVISORIA NORTE ROAD, BARANGAY DIVISORIA NORTE, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4924652.93,
+              "contractor": "A CARE CONSTRUCTION (55340)"
+            },
+            {
+              "code": "25BK0056",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDING/S FACILITIES - CONSTRUCTION OF SAN SALVADOR ROAD, BARANGAY SAN SALVADOR, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4925015.81,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0085",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/ REHABILITATION OF FLOOD MITIGATION FACILITIES WITHIN MAJOR RIVER BASINS AND PRINCIPAL RIVERS - CONSTRUCTION OF CAGAYAN RIVER FLOOD CONCTROL (STO. NIÑO SECTION), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 28081383.72,
+              "contractor": "JMD-68 BUILDERS (36943)"
+            },
+            {
+              "code": "25BK0020",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION/ UPGRADING OF DAMAGED PAVED ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO) - K0360+946 - K0361+869, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 20135766.29,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0011",
+              "title": "ASSET PRESERVATION PROGRAM - PREVENTIVE MAINTENANCE - TERTIARY ROADS - ECHAGUE - JONES-MADDELA RD (VILLA NORTE-PANANG SECT) KO377-(-836) - K0377+(-046), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 25359958.84,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0038",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/FACILITIES - CONSTRUCTION OF MANGLAD ROAD, BARANGAY MANGLAD, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4924203.49,
+              "contractor": "JURIS CONSTRUCTION & BUILDERS (37443)"
+            },
+            {
+              "code": "25BK0074",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/FACILITIES TO SUPPORT SOCIAL SERVICES - CONSTRUCTION (COMPLETION) OF MULTI-PURPOSE BUILDING, MADDELA DISTRICT HOSPITAL, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 9598583.36,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0047",
+              "title": "SPECIAL ROAD FUND - MOTOR VEHICLE USERS CHARGE (MVUC) AS PER R.A. 11239 - INSTALLATION/APPLICATION OF ROAD SAFETY FACILITIES (ROADWAY LIGHTING) ALONG ECHAGUE - JONES - MADDELA RD (VILLA NORTE - PANANG SECT) - K0377+(-859) - K0380+298, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 19501922.29,
+              "contractor": "JHUERS CONSTRUCTION (51171)"
+            },
+            {
+              "code": "25BK0040",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/FACILITIES - CONSTRUCTION OF SAN DIONISIO I ROAD, BARANGAY SAN DIONISIO I, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4924499.4,
+              "contractor": "JURIS CONSTRUCTION & BUILDERS (37443)"
+            },
+            {
+              "code": "26BK0055",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES- CONSTRUCTION OF MUTI-PURPOSE BUILDING, VILLA  AGULLANA, MADDELA, QUIRINO, 16.340637, 121.728575",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0037",
+              "title": "NETWORK DEVELOPMENT PROGRAM - ROAD WIDENING - TERTIARY ROADS - ECHAGUE-JONES-MADDELA RD (VILLA NORTE -PANANG SECT), K0385+540 - K0385+650, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0075",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION OF ROADS WITH SLIPS, SLOPE COLLAPSE, AND LANDSLIDE - TERTIARY ROADS - NRJ VILLA SUR-SAN PEDRO-CABUA-AN-YSMAEL-DISIMUNGAL RD - K0370+550- K0370+630, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0027",
+              "title": "ASSET PRESERVATION PROGRAM - CONSTRUCTION/ UPRADING/ REHABILITATION OF DRAINAGE ALONG NATIONAL ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO) - K0368+935 - K0369+476, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0077",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION OF ROADS WITH SLIPS, SLOPE COLLAPSE, AND LANDSLIDE - TERTIARY ROADS - NRJ VILLA SUR - SAN PEDRO-CABUA-AN-YSMAEL-DISIMUNGAL RD - K0373+709 - K0373+804, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0023",
+              "title": "SPECIAL ROAD FUND - MOTOR VEHICLE USER'S CHARGE (MVUC) AS PER R.A. 11239 - INSTALLATION/ APPLICATION OF ROAD SAFETY FACILITIES (ROADWAY LIGHTING) ALONG CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO) - K0367+886 - K0370+326, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0016",
+              "title": "ASSET PRESERVATION PROGRAM - PREVENTIVE MAINTENANCE - TERTIARY ROADS - ECHAGUE JONES-MADDELA RD (VILLA NORTE-PANANG SECT) -K0377+612 - K0377+918, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 9924094.65,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "26BK0092",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITES - CONSTRUCTION OF PEDLISAN ROAD, BARANGAY PEDLISAN, MADDELA, QUIRINO - STA. 0+000",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0071",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/REHABILITATION OF FLOOD MITIGATION FACILITIES WITHIN MAJOR RIVER BASINS ANDPRINCIPAL RIVERS- CONSTRUCTION OF CAGAYAN RIVER FLOOD CONTROL (MANGLAD SECTION), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 33270280.7,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0077",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION/UPGRADING OF DAMAGED PAVED ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO) - K0362+437-K0363+350, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 45494774.15,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "26BK0069",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES - CONSTRUCTION OF MULTI-PURPOSE BUILDING, DUMABATO SUR, MADDELA, QUIRINO, 16.337779, 121.658190",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0112",
+              "title": "BASIC EDUCATIONAL FACILITIES FUND (BEFF) (BATCH 1) - REPAIR/ REHABILITATION OF CLASSROOMS LUSOD ELEMENTARY SCHOOL, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "69.57",
+              "amount": 6302065.42,
+              "contractor": "NC CONSTRUCTION (37808)"
+            },
+            {
+              "code": "26BK0088",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF BALLIGUI ROAD, BARANGAY BALLIGUI, MADDELA, QUIRINO - STA. 0+000",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0048",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF SAN MARTIN ROAD, BARANGAY SAN MARTIN, MADDELA, QUIRINO - STA.14",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0040",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF STA. MARIA ROAD, BARANGAY STA. MARIA, MADDELA, QUIRINO - STA. O",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0025",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - PUBLIC WATER SUPPLY SYSTEM - CONSTRUCTION OF WATER SYSTEM, DIDUYON, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0084",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/REHABILITATION OF FLOOD MITIGATION FACILITIES WITHIN MAJOR RIVER BASINS AND PRINCIPAL RIVERS - CONSTRUCTION OF CAGAYAN RIVER FLOOD CONTROL DOWNSTREAM (VILLA SUR SECTION), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 28535050.42,
+              "contractor": "A CARE CONSTRUCTION (55340)"
+            },
+            {
+              "code": "25BK0004",
+              "title": "CONVERGENCE AND SPECIAL PROGRAM-CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) ACCESS ROAD LEADING TO KIMMALUGONG FALLS, JOSE ANCHETA, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 4867980.13,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0115",
+              "title": "BASIC EDUCATIONAL FACILITIES FUND (BEFF) (BATCH 1) - REPAIR/ REHABILITATION OF CLASSROOMS DIDUYON ES, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "75.43",
+              "amount": 3149785.79,
+              "contractor": "NC CONSTRUCTION (37808)"
+            },
+            {
+              "code": "26BK0007",
+              "title": "SIPAG -ACCESS ROADS AND/OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF BUENAVISTA ROAD, BARANGAY BUENAVISTA, MADDELA. QUIRINO - STA 0+000 - STA. 0+382",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0042",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION/ UPGRADING OF DAMAGED PAVED ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (JCT DUMABATO - AURORA BDRY) - K0371+074 - K0371+575, K0371+659 - K0371+904, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 16746137.86,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0086",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/ MAINTENANCE OF FLOOD MITIGATION STRUCTURES AND DRAINAGE SYSTEMS - CONSTRUCTION OF RIVER FLOOD CONTROL STURCTURE, DIDUYON BRIDGE, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "97.05",
+              "amount": 28095295.89,
+              "contractor": "A CARE CONSTRUCTION (55340)"
+            },
+            {
+              "code": "26BK0063",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES- CONSTRUCTION OF MULTI-PURPOSE BUILDING, POBLACION NORTE, MADDELA, QUIRINO, 16.343060, 121.683032",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0028",
+              "title": "BRIDGE PROGRAM - CONSTRUCTION OF NEW BRIDGES - STA. MARIA BR. ALONG CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO), BARANGAY STA. MARIA, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0064",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI- PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES- CONSTRUCTION OF MULTI-PURPOSE BUILDING, JOSE ANCHETA, MADDELA, QUIRINO, 16.327818, 121.603775",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0043",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION/ UPGRADING OF DAMAGED PAVED ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (JCT DUMABATO - AURORA BDRY) - K0375+300 - K0375+509, K0375+561 - K0376+000, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 14253789.05,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "26BK0035",
+              "title": "NETWORK DEVELOPMENT PROGRAM - ROAD WIDENING - SECONDARY ROADS - CORDON - AURORA BDRY RD (ISABELA BDRY - JCT DUMABATO), K0360+946 - K0361+869, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0095",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROSAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTIO OF SAN BERNABE ROAD, BARANGAY SAN BERNABE, MADDELA, QUIRINO - STA.",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0044",
+              "title": "CONSTRUCTION/ REHABILITATION OF WATER SUPPLY/ SEPTAGE AND SEWERAGE/ RAIN WATER COLLECTORS - WATER SUPPLY SYSTEM - CONSTRUCTION OF MADDELA WATER SYSTEM, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "100",
+              "amount": 48755881.69,
+              "contractor": "JANN-NORRIS CONSTRUCTION AND SUPPLIES INC. (FORMELY: JANN-NORRIS CONSTRUCTION AND SUPPLIES) (35880)"
+            },
+            {
+              "code": "25BK0021",
+              "title": "NETWORK DEVELOPMENT PROGRAM - ROAD WIDENING - TERTIARY ROADS - ECHAGUE - JONES - MADDELA RD (VILLA NORTE - PANANG SECT) - K0383+000 - K0383+155, K0385+109 - K0385+540, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "100",
+              "amount": 19496435.79,
+              "contractor": "A CARE CONSTRUCTION (55340)"
+            },
+            {
+              "code": "25BK0033",
+              "title": "ASSET PRESERVATION PROGRAM - PREVENTIVE MAINTENANCE - TERTIARY ROADS - DUMABATO - BALLIGUI RD - K0372+877 - K0373+000, K0374+000 - K0374+468, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 20788988.96,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0007",
+              "title": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) ACCESS ROAD LEADING TO BANTAY ARAN, VILLA AGULLANA, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 9650316.8,
+              "contractor": "SCR CONSTRUCTION AND ENTERPRISES (44707)"
+            },
+            {
+              "code": "26BK0029",
+              "title": "BRIDGE PROGRAM - CONSTRUCTION OF NEW BRIDGES - VILLA SUR BR. ALONG NRJ VILLA SUR-SAN PEDRO-CABUA-AN-YSMAEL-DISIMUNGAL RD, BARANGAY VILLA SUR, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0092",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/ REHABILITATION OF FLOOD MITIGATION FACILITIES WITHIN MAJOR RIVER BASINS AND PRINCIPAL RIVERS - CONSTRUCTION OF CAGAYAN RIVER FLOOD CONTROL DOWNSTREAM (SAN PEDRO SECTION), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "100",
+              "amount": 28069364.12,
+              "contractor": "PACIFIC18 CONSTRUCTIONS INCORPORATED (50264)"
+            },
+            {
+              "code": "26BK0116",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF SAN SALVADOR ROAD, SAN SALVADOR, MADDELA, QUIRINO - STA. 0+000",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0072",
+              "title": "FLOOD MANAGEMENT PROGRAM - CONSTRUCTION/REHABILITATION OF FLOOD MITIGATION FACILITIES WITHIN MAJOR RIVER BASINS AND PRINCIPAL RIVERS - CONSTRUCTION OF CAGAYAN RIVER FLOOD CONTROL (LUSOD SECTION), MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 28080413.8,
+              "contractor": "PACIFIC18 CONSTRUCTIONS INCORPORATED (50264)"
+            },
+            {
+              "code": "25BK0087",
+              "title": "CONCRETING OF DIVISORIA FMR, BRGY. DIVISORIA NORTRE, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 14398147.5,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "25BK0105",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SOCIAL SERVICES - CONSTRUCTION OF MULTI-PURPOSE BUILDING, STA. MARIA, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "On-Going",
+              "progress": "0",
+              "amount": 38402477.96,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "26BK0096",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF SAN DIONISIO I ROAD, BARANGAY SAN DIONISIO I, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0068",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES - CONSTRUCTION OF MULTI-PURPOSE BUILDING, DUMABATO NORTE, MADDELA, QUIRINO, 16.340184, 121.662699",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "25BK0001",
+              "title": "CONVERGENCE AND SPECIAL SUPPORT PROGRAM - CONSTRUCTION/ IMPROVEMENT OF ACCESS ROADS LEADING TO DECLARED TOURISM DESTINATIONS (TOURISM ROAD INFRASTRUCTURE PROGRAM - TRIP) - ACCESS ROAD LEADING TO GOVERNOR'S RAPIDS, MADDELA, QUIRINO",
+              "year": "2025",
+              "status": "Completed",
+              "progress": "100",
+              "amount": 9744955.48,
+              "contractor": "A.P.D. CONSTRUCTION, INC. (FORMERLY: APD CONSTRUCTION) (17467)"
+            },
+            {
+              "code": "26BK0076",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION OF ROADS WITH SLIPS, SLOPE COLLAPSE, AND LANDSLIDE - TERTIARY ROADS - NRJ VILLA SUR - SAN PEDRO-CABUA-AN-YSMAEL-DISIMUNGAL RD - K0381+574 - K0381+604, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0013",
+              "title": "ASSET PRESERVATION PROGRAM - REHABILITATION/ RECONSTRUCTION/ UPGRADING OF DAMAGED PAVED ROADS - SECONDARY ROADS - CORDON - AURORA BDRY RD (ISABELA BDRY-JCT DUMABATO) - K0369+587 - K0370+313, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "On-Going",
+              "progress": "14.78",
+              "amount": 10498254.94,
+              "contractor": "JURIS CONSTRUCTION & BUILDERS (37443)"
+            },
+            {
+              "code": "26BK0054",
+              "title": "BASIC INFRASTRUCTURE PROGRAM (BIP) - MULTI-PURPOSE BUILDINGS/ FACILITIES TO SUPPORT SERVICES- CONSTRUCTION OF MULTI-PURPOSE BUILDING, DIVISORIA SUR, MADDELA, QUIRINO, 16.373882, 121.724861",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0044",
+              "title": "NETWORK DEVELOPMENT PRGORAM - ROAD WIDENING - SECONDARY ROADS - CORDON - AURORA BDRY RD (JCT DUMABATO - AURORA BDRY) - K0371+992 - K0372+447, MADDELA, QUIRINO",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            },
+            {
+              "code": "26BK0110",
+              "title": "SUSTAINABLE INFRASTRUCTURE PROJECTS ALLEVIATING GAPS (SIPAG) - ACCESS ROADS AND/ OR BRIDGES  FROM THE NATIONAL ROAD/S LEADING TO MAJOR/ STRATEGIC PUBLIC BUILDINGS/ FACILITIES - CONSTRUCTION OF STO. TOMAS ROAD, BARANGAY STO. TOMAS, MADDELA, QUIRINO - STA.",
+              "year": "2026",
+              "status": "For Procurement",
+              "progress": "0",
+              "amount": null,
+              "contractor": "null"
+            }
+          ],
+          "canonicalUrl": "https://transparency.dpwh.gov.ph/",
+          "limitations": "The API labels no figure as approved budget for the contract or contract price; amounts are the portal's display 'budget' values, and For Procurement rows carry zero. Progress percentages are portal values; rows showing On-Going at 100% are reproduced verbatim without inferring completion. Descriptions are verbatim, including a 'STURCTURE' misspelling and 'MADDELA. QUIRINO' punctuation variants at source."
+        },
+        "sourceIds": [
+          "dpwh-transparency-api-maddela"
+        ],
+        "claimSources": {
+          "projectName": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "category": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "implementingAgency": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "summary": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "stage": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "stageAsOf": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "amountLabel": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "canonicalUrl": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "limitations": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.0": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.1": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.2": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.3": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.4": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.5": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.6": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.7": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.8": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.9": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.10": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.11": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.12": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.13": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.14": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.15": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.16": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.17": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.18": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.19": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.20": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.21": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.22": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.23": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.24": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.25": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.26": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.27": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.28": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.29": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.30": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.31": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.32": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.33": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.34": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.35": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.36": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.37": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.38": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.39": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.40": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.41": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.42": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.43": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.44": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.45": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.46": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.47": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.48": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.49": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.50": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.51": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.52": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.53": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.54": [
+            "dpwh-transparency-api-maddela"
+          ],
+          "items.55": [
+            "dpwh-transparency-api-maddela"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-28",
+        "acceptedBy": "owner-approval-2026-08-28",
+        "acceptedAt": "2026-08-28T14:30:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-26",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Desk import from the DPWH transparency API dump in research/2026-08-dpwh-subaybayan-municipal-works.md. Amounts are labeled 'DPWH portal budget figure' per owner instruction; contract IDs are quoted as listed."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Out of date: SubayBAYAN listed 63 LIME records on 2026-12-22, not 43. The individual records replace these counts.",
+      "record": {
+        "id": "maddela-works-portal-aggregates",
+        "type": "procurement-register",
+        "label": "Earlier Maddela works in official portals: aggregate counts (retrieved 2026-08-28)",
+        "data": {
+          "summary": "Portal counts for earlier Maddela works as retrieved 2026-08-28: DILG SubayBAYAN lists 26 Locally Funded Projects (FY 2014-2022, all shown Completed; 23 show RSSA result Functional), 43 LIME-20 records of which 23 are CY 2025 (tracked separately above), and the DPWH transparency API returns 366 records matching 'Maddela', of which 318 carry a 'MADDELA, QUIRINO' location (262 of them in infrastructure years 2016-2024).",
+          "counts": {
+            "dilgLfpFy2014To2022": 26,
+            "dilgLimePre2025": 20,
+            "dpwhContracts2016To2024": 262
+          },
+          "stage": "Historical portal counts; per-record statuses not individually re-verified except as noted",
+          "stageAsOf": "2026-08-28",
+          "limitations": "Counts are what the portals state on retrieval; absence of records (e.g., no SubayBAYAN LFP entries after FY 2022) may be an encoding gap, not proof that no projects existed. The 20 pre-2025 LIME records and the 262 pre-2025 DPWH records were retrieved in full but not individually itemized or status-verified for publication."
+        },
+        "sourceIds": [
+          "subaybayan-lfp-maddela-listing",
+          "subaybayan-lfp-maddela-details",
+          "subaybayan-lime-maddela-listing",
+          "dpwh-transparency-api-maddela"
+        ],
+        "claimSources": {
+          "summary": [
+            "subaybayan-lfp-maddela-listing",
+            "subaybayan-lfp-maddela-details",
+            "subaybayan-lime-maddela-listing",
+            "dpwh-transparency-api-maddela"
+          ],
+          "counts": [
+            "subaybayan-lfp-maddela-listing",
+            "subaybayan-lfp-maddela-details",
+            "subaybayan-lime-maddela-listing",
+            "dpwh-transparency-api-maddela"
+          ],
+          "stage": [
+            "subaybayan-lfp-maddela-listing",
+            "subaybayan-lfp-maddela-details",
+            "subaybayan-lime-maddela-listing",
+            "dpwh-transparency-api-maddela"
+          ],
+          "stageAsOf": [
+            "subaybayan-lfp-maddela-listing",
+            "subaybayan-lfp-maddela-details",
+            "subaybayan-lime-maddela-listing",
+            "dpwh-transparency-api-maddela"
+          ],
+          "limitations": [
+            "subaybayan-lfp-maddela-listing",
+            "subaybayan-lfp-maddela-details",
+            "subaybayan-lime-maddela-listing",
+            "dpwh-transparency-api-maddela"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-28",
+        "acceptedBy": "owner-approval-2026-08-28",
+        "acceptedAt": "2026-08-28T14:30:00+08:00",
+        "updateCadence": "quarterly",
+        "nextReviewOn": "2026-11-26",
+        "owner": "BetterMaddela projects board editor",
+        "notes": "Aggregate-only record: earlier years are summarized rather than itemized to keep the board focused on current-year works, per owner direction."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its September 2026 review date. The PSA and House pages refused automated access and the DMW page returned an error on 2026-12-22. The mayor is covered by maddela-officials-2025-term.",
+      "record": {
+        "id": "maddela-leadership-snapshot",
+        "type": "official-snapshot",
+        "label": "Dated municipal and congressional leadership observations",
+        "data": {
+          "leaders": [
+            {
+              "name": "Rimel C. Tolentino",
+              "title": "Municipal Mayor",
+              "scope": "Municipality of Maddela",
+              "asOf": "2026-07-17",
+              "evidenceContext": "Identified as mayor in independent PSA and DMW government releases dated May and July 2026."
+            },
+            {
+              "name": "Midy N. Cua",
+              "title": "District Representative",
+              "scope": "Quirino, Lone District",
+              "asOf": "2026-08-18",
+              "evidenceContext": "Listed on the official House of Representatives member profile for the 20th Congress."
+            }
+          ],
+          "limitations": "This is a dated, partial snapshot. It does not establish exact term dates or supply a current vice mayor, complete Sangguniang Bayan roster, vacancies, acting appointments or ex-officio seats."
+        },
+        "sourceIds": [
+          "psa-cbms-board-maddela-2026",
+          "dmw-maddela-caravan-2026",
+          "house-midy-cua-20th"
+        ],
+        "claimSources": {
+          "leaders": [
+            "psa-cbms-board-maddela-2026",
+            "dmw-maddela-caravan-2026",
+            "house-midy-cua-20th"
+          ],
+          "leaders.0": [
+            "psa-cbms-board-maddela-2026",
+            "dmw-maddela-caravan-2026"
+          ],
+          "leaders.1": [
+            "house-midy-cua-20th"
+          ],
+          "limitations": [
+            "psa-cbms-board-maddela-2026",
+            "dmw-maddela-caravan-2026",
+            "house-midy-cua-20th"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-18-c",
+        "acceptedAt": "2026-08-18T01:25:03+08:00",
+        "nextReviewOn": "2026-09-23",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela governance data steward",
+        "notes": "Text-only observations; no portrait reuse rights are implied. Re-verified 2026-08-23 by the maintainer (Hendrizzzz) via direct confirmation of the cited sources; content confirmed current."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Past its September 2026 review date. The PSA pages refused automated access and the DMW page returned an error on 2026-12-22.",
+      "record": {
+        "id": "maddela-office-head-observations",
+        "type": "office-observation",
+        "label": "Dated municipal office-head observations",
+        "data": {
+          "observations": [
+            {
+              "office": "Municipal Civil Registry Office",
+              "person": "Nelia L. Culian",
+              "displayedTitle": "Municipal Civil Registrar",
+              "asOf": "2026-07-20",
+              "evidenceContext": "Named in the PSA release about APCAS going live in Maddela."
+            },
+            {
+              "office": "Public Employment Service Office",
+              "person": "Flordelie L. Sagabaen",
+              "displayedTitle": "PESO Manager",
+              "asOf": "2026-07-17",
+              "evidenceContext": "Named in the DMW Region 2 government-service-caravan planning release."
+            },
+            {
+              "office": "Municipal Planning and Development Office",
+              "person": "Lemuel Rey Maranion, EnP",
+              "displayedTitle": "MPDC",
+              "asOf": "2025-08-07",
+              "evidenceContext": "Named in the PSA release about the 2024 CBMS data-turnover event."
+            },
+            {
+              "office": "Municipal Economic Enterprise Office / Data Protection",
+              "person": "George O. Colebra",
+              "displayedTitle": "Municipal Economic Enterprise Officer; DPO-designate in the event context",
+              "asOf": "2025-08-07",
+              "evidenceContext": "Named in the PSA release about the 2024 CBMS data-turnover event."
+            }
+          ],
+          "limitations": "These are source-dated observations, not a complete signed directory. They do not establish current office hours, direct contacts, service requirements or continuity beyond each as-of date."
+        },
+        "sourceIds": [
+          "psa-apcas-maddela-2026",
+          "dmw-maddela-caravan-2026",
+          "psa-cbms-turnover-maddela-2025"
+        ],
+        "claimSources": {
+          "observations": [
+            "psa-apcas-maddela-2026",
+            "dmw-maddela-caravan-2026",
+            "psa-cbms-turnover-maddela-2025"
+          ],
+          "observations.0": [
+            "psa-apcas-maddela-2026"
+          ],
+          "observations.1": [
+            "dmw-maddela-caravan-2026"
+          ],
+          "observations.2": [
+            "psa-cbms-turnover-maddela-2025"
+          ],
+          "observations.3": [
+            "psa-cbms-turnover-maddela-2025"
+          ],
+          "limitations": [
+            "psa-apcas-maddela-2026",
+            "dmw-maddela-caravan-2026",
+            "psa-cbms-turnover-maddela-2025"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-23",
+        "acceptedBy": "bettermaddela-review-2026-08-18-c",
+        "acceptedAt": "2026-08-18T01:25:03+08:00",
+        "nextReviewOn": "2026-09-23",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela municipal-office data steward",
+        "notes": "Older or conflicting office-holder candidates are not included. Re-verified 2026-08-23 by the maintainer (Hendrizzzz) via direct confirmation of the cited sources; content confirmed current."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Community report past its September 2026 monthly review. No official or news source was found on 2026-12-22. It can return when the owner reconfirms it.",
+      "record": {
+        "id": "maddela-officials-exofficio-succession-2026-report",
+        "type": "official-snapshot",
+        "label": "Community-reported ex-officio seats and Sangguniang Bayan succession (reported 2026-08-30)",
+        "data": {
+          "leaders": [
+            {
+              "name": "Reynaldo Ramos",
+              "title": "ABC President (ex-officio Sangguniang Bayan Member)",
+              "scope": "Municipality of Maddela",
+              "asOf": "2026-08-30",
+              "evidenceContext": "Community report naming him ABC president for the current term. Corroboration: the published DILG BOPS Region 2 masterlist lists REYNALD GARMA RAMOS, Punong Barangay of San Pedro, on a third term - a matching surname and the eligibility to hold the ABC seat; the given-name spelling (Reynaldo vs Reynald) is unresolved and reproduced as reported."
+            },
+            {
+              "name": "Roxanne Valdez",
+              "title": "SK Federation President (ex-officio Sangguniang Bayan Member)",
+              "scope": "Municipality of Maddela",
+              "asOf": "2026-08-30",
+              "evidenceContext": "Community report naming her SK federation president for the current term. Corroboration: the published DILG BOPS Region 2 masterlist lists ROXANNE GRACE DECLARADOR VALDEZ, Sangguniang Kabataan Chairperson of Cofcaville, on a first term - a matching name and the eligibility rule that federation presidents are drawn from sitting SK chairpersons."
+            },
+            {
+              "name": "Rudy Rafael",
+              "title": "Indigenous Peoples Mandatory Representative (ex-officio Sangguniang Bayan Member)",
+              "scope": "Municipality of Maddela",
+              "asOf": "2026-08-30",
+              "evidenceContext": "Community report naming him IPMR. No held official data covers this claim: IPMRs are not listed in the DILG BOPS masterlist. The name is reproduced exactly as reported."
+            },
+            {
+              "name": "Melchor Sad-en",
+              "title": "Sangguniang Bayan Member (reported succession appointment)",
+              "scope": "Municipality of Maddela",
+              "asOf": "2026-08-30",
+              "evidenceContext": "Community report stating he was installed in the seat of the late Councilor Carlos Cajoga Naboye. Coherent with published records: the 2025 election snapshot lists Naboye as an elected councilor, no official succession instrument is held, and a project research roster lists a Melchor C. Sad-en as a 2019-2022 Sangguniang Bayan member. The date of death and the appointment effectivity are unknown."
+            }
+          ],
+          "limitations": "Every entry on this record is a community report, relayed through the project owner from a source the owner attests to as credible; no proclamation, appointment, signed roster, or official publication supports any entry. Names are reproduced as reported, with spelling variants left unresolved. A community report is evidence of a claim, not verification of it; any entry may be corrected or withdrawn when an official instrument arrives."
+        },
+        "sourceIds": [
+          "community-report-officials-2026-08",
+          "dilg-bops-region2-masterlist-2026-08"
+        ],
+        "claimSources": {
+          "leaders": [
+            "community-report-officials-2026-08"
+          ],
+          "limitations": [
+            "community-report-officials-2026-08"
+          ],
+          "leaders.0": [
+            "community-report-officials-2026-08",
+            "dilg-bops-region2-masterlist-2026-08"
+          ],
+          "leaders.1": [
+            "community-report-officials-2026-08",
+            "dilg-bops-region2-masterlist-2026-08"
+          ],
+          "leaders.2": [
+            "community-report-officials-2026-08"
+          ],
+          "leaders.3": [
+            "community-report-officials-2026-08"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-30",
+        "acceptedBy": "owner-override-2026-08-30",
+        "acceptedAt": "2026-08-30T14:00:00+08:00",
+        "nextReviewOn": "2026-09-30",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela governance data steward",
+        "notes": "Published under the owner-override exception in the data contract (Officials and rosters), authorized by the project owner on 2026-08-30. The owner attests the reporting source is credible; the reporter's identity is withheld at the owner's request."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Superseded by a July 2026 photo of the finished road; the 2025 construction photo no longer shows its condition.",
+      "record": {
+        "id": "dpwh-photo-kimmalugong-cw1-2025-10",
+        "type": "media-item",
+        "label": "DPWH photograph on file — access road leading to Kimmalugong Falls, component P00937839LZ-CW1 (2025-10-23)",
+        "data": {
+          "file": "/assets/images/dpwh-kimmalugong-access-road-2025-10-01.jpg",
+          "sha256": "db47eb113382c1c1d539c7429af4f0cb8ed2d5ac57a9c4089adaf35542593ec9",
+          "dimensions": "1280x720",
+          "bytes": 135599,
+          "credit": "Photograph published by the Department of Public Works and Highways on its transparency portal.",
+          "license": "Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
+          "sourcePage": "https://s3.transparency.dpwh.gov.ph/dpwh-gallery/fy2025/P00937839LZ-CW1/1_b91fd3ba-5ea1-45c1-b8b7-f8bd51caa34c.jpg",
+          "alt": "Concrete access road under construction with a STOP ROAD CLOSED sign and DPWH project billboards",
+          "caption": "Component P00937839LZ-CW1 of DPWH contract 25BK0004 — access road leading to Kimmalugong Falls, Jose Ancheta — photographed 2025-10-23.",
+          "capturedAt": "2025-10-23",
+          "modified": false
+        },
+        "sourceIds": [
+          "dpwh-s3-25bk0004-cw1-progress-photo-1",
+          "dpwh-transparency-api-25bk0004-images"
+        ],
+        "claimSources": {
+          "file": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "sha256": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "dimensions": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "bytes": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "credit": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "license": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "sourcePage": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "alt": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ],
+          "caption": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1",
+            "dpwh-transparency-api-25bk0004-images"
+          ],
+          "capturedAt": [
+            "dpwh-transparency-api-25bk0004-images"
+          ],
+          "modified": [
+            "dpwh-s3-25bk0004-cw1-progress-photo-1"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-12-22",
+        "acceptedBy": "bettermaddela-review-2026-12-22-a",
+        "acceptedAt": "2026-12-22T11:26:39+08:00",
+        "nextReviewOn": "2027-01-21",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela projects and media data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Served copy hash-matches the publisher's original. capturedAt was read from the API image listing earlier on 2026-08-29; the same endpoint returned 403/404 on a same-day re-check, so re-confirm at the next review. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1 government works)."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Superseded by a July 2026 photo of the finished road; the 2025 construction photo no longer shows its condition.",
+      "record": {
+        "id": "dpwh-photo-kimmalugong-cw2-2025-10",
+        "type": "media-item",
+        "label": "DPWH photograph on file — access road leading to Kimmalugong Falls, component P00937839LZ-CW2 (2025-10-23)",
+        "data": {
+          "file": "/assets/images/dpwh-kimmalugong-access-road-2025-10-02.jpg",
+          "sha256": "f0605935ac6dc42b85b6df3ecbf9b4d069fa1521402951658349467ace393419",
+          "dimensions": "1280x720",
+          "bytes": 244418,
+          "credit": "Photograph published by the Department of Public Works and Highways on its transparency portal.",
+          "license": "Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
+          "sourcePage": "https://s3.transparency.dpwh.gov.ph/dpwh-gallery/fy2025/P00937839LZ-CW2/1_35d0a3a1-8235-461f-8979-48743cceae66.jpg",
+          "alt": "Ongoing road construction with concrete works and heavy equipment",
+          "caption": "Component P00937839LZ-CW2 of DPWH contract 25BK0004 — access road leading to Kimmalugong Falls, Jose Ancheta — photographed 2025-10-23.",
+          "capturedAt": "2025-10-23",
+          "modified": false
+        },
+        "sourceIds": [
+          "dpwh-s3-25bk0004-cw2-progress-photo-1",
+          "dpwh-transparency-api-25bk0004-images"
+        ],
+        "claimSources": {
+          "file": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "sha256": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "dimensions": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "bytes": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "credit": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "license": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "sourcePage": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "alt": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ],
+          "caption": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1",
+            "dpwh-transparency-api-25bk0004-images"
+          ],
+          "capturedAt": [
+            "dpwh-transparency-api-25bk0004-images"
+          ],
+          "modified": [
+            "dpwh-s3-25bk0004-cw2-progress-photo-1"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-12-22",
+        "acceptedBy": "bettermaddela-review-2026-12-22-a",
+        "acceptedAt": "2026-12-22T11:26:39+08:00",
+        "nextReviewOn": "2027-01-21",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela projects and media data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Served copy hash-matches the publisher's original. capturedAt was read from the API image listing earlier on 2026-08-29; the same endpoint returned 403/404 on a same-day re-check, so re-confirm at the next review. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1 government works)."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "NOT NEEDED: the Luzon locator map was removed from the site",
+      "record": {
+        "id": "luzon-mainland-province-boundaries-codab-2026-08",
+        "type": "place",
+        "label": "Province boundary polygons for mainland Luzon from OCHA COD-AB, used only for the stylized Luzon locator map",
+        "sourceIds": [
+          "ocha-codab-phl-admin-boundaries-2026-08"
+        ],
+        "data": {
+          "attribution": "Administrative boundaries © UN OCHA Philippines COD-AB, CC BY-IGO 3.0",
+          "license": "CC BY-IGO 3.0",
+          "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+          "method": "Province polygons from the same OCHA COD-AB Philippines geodatabase (v03, features valid on 2025-02-13) used for the Maddela atlas, phl_admin2 layer. Mainland Luzon covers Regions I, II excluding Batanes, III, CAR, NCR, IV-A excluding island provinces, and V excluding Catanduanes and Masbate, as directed by the owner. The four NCR district rows are merged into a single Metropolitan Manila feature. Geometry is simplified at 0.012 degrees with islets under 0.015 degrees of bbox diagonal dropped for stylized web rendering. The artifact also carries the Maddela municipality polygon, reused from the reviewed maddela-boundaries-codab artifact of the same dataset, so the interactive locator can highlight it. Maddela is rebuilt from the reviewed municipal atlas geometry and re-projected into the same frame: its centroid sits within 2 km of the COD-AB municipal center and its area computes to 773 versus 770.62 square kilometers. Not an official survey boundary.",
+          "geometryArtifact": "/assets/data/luzon-mainland-boundaries-codab.geojson",
+          "provinceCount": 31,
+          "includesMunicipality": "Maddela (PSGC 0205704000), reused from the reviewed maddela-boundaries-codab artifact of the same OCHA COD-AB v03 dataset",
+          "ncrMergedFrom": 4,
+          "datasetVersion": "v03",
+          "validOn": "2025-02-13"
+        },
+        "claimSources": {
+          "attribution": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "license": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "licenseUrl": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "method": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "geometryArtifact": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "provinceCount": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "includesMunicipality": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "ncrMergedFrom": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "datasetVersion": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ],
+          "validOn": [
+            "ocha-codab-phl-admin-boundaries-2026-08"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-29",
+        "acceptedBy": "owner-approval-2026-08-29",
+        "acceptedAt": "2026-08-29T11:39:24+08:00",
+        "nextReviewOn": "2027-08-29",
+        "updateCadence": "annually",
+        "owner": "BetterMaddela barangay and statistics data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Research handoff: research/2026-08-29-luzon-context-map.md. Mainland scope (31 features incl. merged Metropolitan Manila) fixed by owner instruction on 2026-08-29; Batanes, Catanduanes, Masbate, Marinduque, Mindoro Occidental and Oriental, Romblon, and Palawan are excluded as island provinces. The locator is interactive context: it opens framed on Quirino with Maddela highlighted, and users may drag and zoom out to the rest of mainland Luzon; province names appear on hover, and no boundary is presented as a survey line. A static SVG rendering is kept as the no-JS fallback."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "NOT NEEDED: 23 approximate points, replaced by the 32 reviewed barangay boundaries",
+      "record": {
+        "id": "maddela-barangay-locations-osm-2026-08",
+        "type": "place",
+        "label": "Approximate barangay point locations from OpenStreetMap (23 of 32 barangays)",
+        "data": {
+          "attribution": "Map data © OpenStreetMap contributors",
+          "method": "Raw OpenStreetMap place-node coordinates (never interpolated), matched to the reviewed 32-name PSGC list. No administrative boundary polygons exist in OpenStreetMap for Maddela, so positions are points, not shapes. Nine barangays have no barangay-level OpenStreetMap feature and are listed as unmapped; nearby POIs such as schools or cemeteries were not used as barangay coordinates.",
+          "locations": [
+            {
+              "barangay": "Abbag",
+              "psgcCode": "0205704001",
+              "latitude": 16.271552,
+              "longitude": 121.65534,
+              "osmElement": "node/12709698237",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Balligui",
+              "psgcCode": "0205704003",
+              "latitude": 16.365048,
+              "longitude": 121.63297,
+              "osmElement": "node/8195101671",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Cabaruan",
+              "psgcCode": "0205704006",
+              "latitude": 16.291351,
+              "longitude": 121.646407,
+              "osmElement": "node/8195101675",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Cabua-an",
+              "psgcCode": "0205704007",
+              "latitude": 16.317247,
+              "longitude": 121.716719,
+              "osmElement": "node/4394437084",
+              "osmPlaceType": "village",
+              "match": "variant",
+              "matchName": "Kaboa-An",
+              "note": "OSM name 'Kaboa-An'; barangay hall node/4394437085 adjacent"
+            },
+            {
+              "barangay": "Cofcaville",
+              "psgcCode": "0205704008",
+              "latitude": 16.393875,
+              "longitude": 121.716505,
+              "osmElement": "node/8195100788",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Divisoria Norte",
+              "psgcCode": "0205704011",
+              "latitude": 16.396931,
+              "longitude": 121.730549,
+              "osmElement": "node/8195100787",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Divisoria Sur",
+              "psgcCode": "0205704004",
+              "latitude": 16.373815,
+              "longitude": 121.724879,
+              "osmElement": "node/8195100789",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Dumabato Sur",
+              "psgcCode": "0205704013",
+              "latitude": 16.337822,
+              "longitude": 121.658368,
+              "osmElement": "node/9421946567",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Manglad",
+              "psgcCode": "0205704015",
+              "latitude": 16.31789,
+              "longitude": 121.685504,
+              "osmElement": "node/10982611446",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Poblacion Norte",
+              "psgcCode": "0205704017",
+              "latitude": 16.341694,
+              "longitude": 121.685021,
+              "osmElement": "node/12657242300",
+              "osmPlaceType": "quarter",
+              "match": "exact"
+            },
+            {
+              "barangay": "Poblacion Sur",
+              "psgcCode": "0205704036",
+              "latitude": 16.339172,
+              "longitude": 121.684527,
+              "osmElement": "node/12657254201",
+              "osmPlaceType": "quarter",
+              "match": "exact"
+            },
+            {
+              "barangay": "San Bernabe",
+              "psgcCode": "0205704019",
+              "latitude": 16.368733,
+              "longitude": 121.700138,
+              "osmElement": "node/8195100786",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "San Dionisio I",
+              "psgcCode": "0205704021",
+              "latitude": 16.406416,
+              "longitude": 121.800715,
+              "osmElement": "node/4394262532",
+              "osmPlaceType": "village",
+              "match": "variant",
+              "matchName": "San Dionisio",
+              "note": "OSM name 'San Dionisio'; barangay hall way/1182794236 adjacent"
+            },
+            {
+              "barangay": "San Martin",
+              "psgcCode": "0205704023",
+              "latitude": 16.39153,
+              "longitude": 121.780115,
+              "osmElement": "node/9421940576",
+              "osmPlaceType": "village",
+              "match": "exact",
+              "note": "No municipality attribution at source; corroborated by adjacent barangay hall way/603339199"
+            },
+            {
+              "barangay": "San Pedro",
+              "psgcCode": "0205704024",
+              "latitude": 16.34888,
+              "longitude": 121.702789,
+              "osmElement": "node/4393678383",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "San Salvador",
+              "psgcCode": "0205704025",
+              "latitude": 16.409843,
+              "longitude": 121.684012,
+              "osmElement": "node/9476560618",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Santa Maria",
+              "psgcCode": "0205704039",
+              "latitude": 16.373345,
+              "longitude": 121.669711,
+              "osmElement": "node/8195101672",
+              "osmPlaceType": "village",
+              "match": "exact",
+              "note": "Attribution only to 'Quirino'; match justified positionally within the Maddela node cluster; lowest-confidence row"
+            },
+            {
+              "barangay": "Santo Tomas",
+              "psgcCode": "0205704027",
+              "latitude": 16.420968,
+              "longitude": 121.702321,
+              "osmElement": "node/9476359026",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Villa Agullana",
+              "psgcCode": "0205704034",
+              "latitude": 16.343977,
+              "longitude": 121.723865,
+              "osmElement": "node/4394267901",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Villa Gracia",
+              "psgcCode": "0205704028",
+              "latitude": 16.316818,
+              "longitude": 121.756609,
+              "osmElement": "node/5740760575",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Villa Hermosa Norte",
+              "psgcCode": "0205704030",
+              "latitude": 16.357811,
+              "longitude": 121.682146,
+              "osmElement": "node/12690386706",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Villa Hermosa Sur",
+              "psgcCode": "0205704029",
+              "latitude": 16.352885,
+              "longitude": 121.677784,
+              "osmElement": "node/12690386707",
+              "osmPlaceType": "village",
+              "match": "exact"
+            },
+            {
+              "barangay": "Villa Jose V Ylanan",
+              "psgcCode": "0205704037",
+              "latitude": 16.362015,
+              "longitude": 121.753111,
+              "osmElement": "node/4394405603",
+              "osmPlaceType": "village",
+              "match": "variant",
+              "matchName": "Villa Jose Ylanan",
+              "note": "OSM name 'Villa Jose Ylanan'; barangay hall node/4394405608 adjacent"
+            }
+          ],
+          "unmapped": [
+            {
+              "barangay": "Buenavista",
+              "psgcCode": "0205704005",
+              "note": "No barangay-level feature in OpenStreetMap as of 2026-08-29"
+            },
+            {
+              "barangay": "Diduyon",
+              "psgcCode": "0205704009",
+              "note": "Only a school POI (way/863800756) at the location; not a barangay coordinate"
+            },
+            {
+              "barangay": "Dipintin",
+              "psgcCode": "0205704010",
+              "note": "Only a school POI (way/863606569); the near-name node 'Dipantan' was refused as unverified"
+            },
+            {
+              "barangay": "Dumabato Norte",
+              "psgcCode": "0205704012",
+              "note": "No barangay-level feature in OpenStreetMap (Dumabato Sur is mapped)"
+            },
+            {
+              "barangay": "Jose Ancheta",
+              "psgcCode": "0205704038",
+              "note": "Nothing found; Photon returned 0 results"
+            },
+            {
+              "barangay": "Lusod",
+              "psgcCode": "0205704014",
+              "note": "Only cemetery (way/217381880) and school (way/862792696) POIs"
+            },
+            {
+              "barangay": "Pedlisan",
+              "psgcCode": "0205704016",
+              "note": "Only a school POI (way/771548647)"
+            },
+            {
+              "barangay": "Santo Niño",
+              "psgcCode": "0205704026",
+              "note": "The only nearby 'Santo Niño' node is in Jones, Isabela; refused as a wrong-place match"
+            },
+            {
+              "barangay": "Ysmael",
+              "psgcCode": "0205704032",
+              "note": "Only a school POI (way/929564505)"
+            }
+          ]
+        },
+        "sourceIds": [
+          "osm-overpass-maddela-place-nodes",
+          "osm-nominatim-maddela-lookup",
+          "osm-photon-maddela-fallback",
+          "wikidata-q53072-claims"
+        ],
+        "claimSources": {
+          "attribution": [
+            "osm-overpass-maddela-place-nodes",
+            "osm-nominatim-maddela-lookup"
+          ],
+          "method": [
+            "osm-overpass-maddela-place-nodes",
+            "osm-nominatim-maddela-lookup",
+            "osm-photon-maddela-fallback",
+            "wikidata-q53072-claims"
+          ],
+          "locations": [
+            "osm-overpass-maddela-place-nodes",
+            "osm-nominatim-maddela-lookup"
+          ],
+          "unmapped": [
+            "osm-overpass-maddela-place-nodes",
+            "osm-nominatim-maddela-lookup",
+            "osm-photon-maddela-fallback",
+            "wikidata-q53072-claims"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-08-29",
+        "acceptedBy": "owner-approval-2026-08-29",
+        "acceptedAt": "2026-08-29T05:01:30+08:00",
+        "nextReviewOn": "2027-08-29",
+        "updateCadence": "annually",
+        "owner": "BetterMaddela barangay and statistics data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Research handoff: research/2026-08-29-maddela-atlas-geo-verification.md. The three variant rows match the OSM element with a name assertion, not an exact string match; row-level notes carry the corroboration. Santa Maria is the lowest-confidence row (positional justification only). San Dionisio: OSM also holds an uncertifiable 'San Dionisio Ⅱ' node that is absent from the PSGC list; the discrepancy was surfaced to the dataset owner and deliberately not reconciled."
+      }
+    },
+    {
+      "withheldOn": "2026-12-22",
+      "reason": "Caption misread the road marker as 11 km; the photo shows 1.1 km. The photo was not in use",
+      "record": {
+        "id": "dpwh-photo-divisoria-fmr-2026-05",
+        "type": "media-item",
+        "label": "DPWH photograph on file — concreting of Divisoria FMR, component P00969101LZ-CW1 (2026-05-07)",
+        "data": {
+          "file": "/assets/images/dpwh-divisoria-fmr-2026-05.jpg",
+          "sha256": "8b6d97b4577bedfce428b958a95c5ac61e62f374724cf3f6916cf8b2670d8710",
+          "dimensions": "1280x720",
+          "bytes": 113557,
+          "credit": "Photograph published by the Department of Public Works and Highways on its transparency portal.",
+          "license": "Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
+          "sourcePage": "https://apps2.dpwh.gov.ph/proxy_infratrack/proxy.ashx?https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/service_30b3f0ce54a9483fac9774a40be43d3b/FeatureServer/0/82310/attachments/189464",
+          "alt": "Completed concrete farm-to-market road lane with a DPWH project marker",
+          "caption": "Component P00969101LZ-CW1 of DPWH contract 25BK0087 — concreting of Divisoria FMR, Barangay Divisoria Norte — photographed 2026-05-07. The marker in frame reads \"2025 FMR LENGTH 11 KM\".",
+          "capturedAt": "2026-05-07",
+          "modified": false
+        },
+        "sourceIds": [
+          "dpwh-arcgis-25bk0087-cw1-completion-photo-1",
+          "dpwh-transparency-api-25bk0087-images"
+        ],
+        "claimSources": {
+          "file": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "sha256": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "dimensions": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "bytes": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "credit": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "license": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "sourcePage": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "alt": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ],
+          "caption": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1",
+            "dpwh-transparency-api-25bk0087-images"
+          ],
+          "capturedAt": [
+            "dpwh-transparency-api-25bk0087-images"
+          ],
+          "modified": [
+            "dpwh-arcgis-25bk0087-cw1-completion-photo-1"
+          ]
+        },
+        "status": "needs-reverification",
+        "lastVerified": "2026-12-22",
+        "acceptedBy": "bettermaddela-review-2026-12-22-a",
+        "acceptedAt": "2026-12-22T11:26:39+08:00",
+        "nextReviewOn": "2027-01-21",
+        "updateCadence": "monthly",
+        "owner": "BetterMaddela projects and media data steward",
+        "effectiveFrom": "2026-08-29",
+        "notes": "Served copy hash-matches the publisher's original. capturedAt was read from the API image listing earlier on 2026-08-29; the same endpoint returned 403 on a same-day re-check, so re-confirm at the next review. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1 government works)."
+      }
+    }
+  ]
+}
