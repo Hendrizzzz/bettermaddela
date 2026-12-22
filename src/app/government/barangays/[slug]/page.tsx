@@ -2,153 +2,31 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
-import { RecordMeta } from "@/components/RecordMeta";
-import { Reveal } from "@/components/motion/Reveal";
-import BarangayOrganigram from "@/components/government/BarangayOrganigram";
+import { RecordMetaGroup } from "@/components/RecordMeta";
+import { BarangayPeople, type ListedOfficial } from "@/components/government/BarangayPeople";
+import { DotStrip, Trend } from "@/components/viz/charts";
+import { Figure } from "@/components/viz/Figure";
+import { LandMap, landParts } from "@/components/maps/LandMap";
+import { WhereMap } from "@/components/maps/WhereMap";
+import { TenPeople } from "@/components/viz/scenes";
 import { getRecord } from "@/data/civic";
-import { MaddelaAtlas, maddelaBoundariesRecord } from "@/components/MaddelaAtlas";
+import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
+import { ageRecord, historyRecord, householdRecord, pick, places } from "@/lib/barangays";
+import { photoByCode } from "@/lib/photos";
 import { slugify } from "@/lib/slugify";
-import atlasGeometry from "@/data/atlas/geometry.json";
+import { spots } from "@/lib/visit";
+import { allWorks, dpwhRecord, municipalRecords, shortPeso } from "@/lib/works";
 
-interface BoundaryGeometryEntry {
-  psgc: string;
-  name: string;
-  d: string;
-  center: [number, number];
-  geoCenter: [number, number];
-  label: boolean;
-  areaSqkm: number;
-}
+type Row = { psgcCode: string };
+const barangayRecord = getRecord<{ barangays: (Row & { name: string; classification: string; population: number })[] }>("barangay-dataset-2026q2");
+const landRecord = getRecord<{ barangays: (Row & { sharePct: Record<string, number> })[] }>("maddela-land-cover-2021");
+const officialsRecord = getRecord<{ officials: (ListedOfficial & { barangay: string })[] }>("maddela-barangay-officials-2026-dilg-bops");
+const landMapRecord = getRecord("maddela-land-cover-maps-2021");
+const boundariesRecord = getRecord("maddela-barangay-boundaries-codab-2026-08");
+const satelliteRecord = getRecord("maddela-satellite-image-2026-11-17");
 
-const polygonByPsgc = new Map(
-  (atlasGeometry as unknown as { barangays: BoundaryGeometryEntry[] }).barangays.map((entry) => [
-    entry.psgc,
-    entry,
-  ]),
-);
-
-interface BarangayEntry {
-  name: string;
-  psgcCode: string;
-  correspondenceCode: string;
-  classification: "Urban" | "Rural";
-  population: number;
-}
-
-interface BarangayDataset {
-  populationReferenceDate: string;
-  urbanRuralBasis: string;
-  barangays: BarangayEntry[];
-}
-
-interface OfficialEntry {
-  barangay: string;
-  position: string;
-  termOrdinal: string | null;
-  name: string;
-  email: string | null;
-  telephone: string | null;
-}
-
-interface OfficialsDataset {
-  listingBasis: string;
-  termBasis: string;
-  officials: OfficialEntry[];
-  limitations: string;
-}
-
-const barangayRecord = getRecord<BarangayDataset>("barangay-dataset-2026q2");
-const officialsRecord = getRecord<OfficialsDataset>("maddela-barangay-officials-2026-dilg-bops");
-const osmLocationRecord = getRecord<{
-  unmapped: { barangay: string; psgcCode: string; note: string }[];
-}>("maddela-barangay-locations-osm-2026-08");
-
-interface BarangayOfficials {
-  punongBarangay?: OfficialEntry;
-  members: OfficialEntry[];
-  skChairperson?: OfficialEntry;
-  skMembers: OfficialEntry[];
-  treasurer?: OfficialEntry;
-  secretary?: OfficialEntry;
-  skSecretary?: OfficialEntry;
-  skTreasurer?: OfficialEntry;
-}
-
-const officialsBySlug = new Map<string, BarangayOfficials>();
-for (const entry of officialsRecord.data.officials) {
-  const slug = slugify(entry.barangay);
-  const group = officialsBySlug.get(slug) ?? { members: [], skMembers: [] };
-  if (entry.position === "Punong Barangay") group.punongBarangay = entry;
-  else if (entry.position === "Sangguniang Barangay Member") group.members.push(entry);
-  else if (entry.position === "SK Chairperson") group.skChairperson = entry;
-  else if (entry.position === "SK Member") group.skMembers.push(entry);
-  else if (entry.position === "Barangay Treasurer") group.treasurer = entry;
-  else if (entry.position === "Barangay Secretary") group.secretary = entry;
-  else if (entry.position === "SK Secretary") group.skSecretary = entry;
-  else if (entry.position === "SK Treasurer") group.skTreasurer = entry;
-  officialsBySlug.set(slug, group);
-}
-
-// Derived context is recomputed from the same reviewed record; nothing hardcoded.
-const rankedBarangays = [...barangayRecord.data.barangays]
-  .sort((a, b) => b.population - a.population || a.name.localeCompare(b.name))
-  .map((entry, index) => ({ ...entry, rank: index + 1 }));
-const largestBarangay = rankedBarangays[0];
-const smallestBarangay = rankedBarangays[rankedBarangays.length - 1];
-const municipalTotalPopulation = barangayRecord.data.barangays.reduce(
-  (sum, entry) => sum + entry.population,
-  0,
-);
-// Municipal median population, computed from the reviewed record at render.
-const sortedPopulations = barangayRecord.data.barangays
-  .map((entry) => entry.population)
-  .sort((a, b) => a - b);
-const middle = Math.floor(sortedPopulations.length / 2);
-const medianPopulation =
-  sortedPopulations.length % 2 === 0
-    ? (sortedPopulations[middle - 1] + sortedPopulations[middle]) / 2
-    : sortedPopulations[middle];
-
-const shareFormat = new Intl.NumberFormat("en-PH", { maximumFractionDigits: 1 });
-
-function formatPopulation(value: number) {
-  return value.toLocaleString("en-PH");
-}
-
-function positionBetween(value: number, low: number, high: number) {
-  if (high <= low) return 50;
-  return Math.min(100, Math.max(0, ((value - low) / (high - low)) * 100));
-}
-
-// Compact computed facts for the hero quiet line — same reviewed record, restyled.
-function buildFacts(name: string, rank: number, population: number) {
-  const count = rankedBarangays.length;
-  const share =
-    municipalTotalPopulation > 0 ? (population / municipalTotalPopulation) * 100 : 0;
-  let standing: string;
-  if (largestBarangay.psgcCode === undefined || smallestBarangay.psgcCode === undefined) {
-    return "";
-  }
-  if (largestBarangay.name === name) {
-    standing = `the most populous of the ${count} barangays`;
-  } else if (smallestBarangay.name === name) {
-    standing = `the least populous of the ${count} barangays`;
-  } else {
-    standing = `#${rank} of ${count} by population`;
-  }
-  return `${standing.charAt(0).toUpperCase()}${standing.slice(1)}, ${shareFormat.format(
-    share,
-  )}% of the municipal population, computed from the same reviewed PSA dataset.`;
-}
-
-function formatLongDate(value: string) {
-  return new Intl.DateTimeFormat("en-PH", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "Asia/Manila",
-  }).format(new Date(`${value}T00:00:00+08:00`));
-}
+const ranked = [...barangayRecord.data.barangays].sort((a, b) => b.population - a.population);
+const format = (value: number) => value.toLocaleString("en-PH");
 
 export function generateStaticParams() {
   return barangayRecord.data.barangays.map((barangay) => ({ slug: slugify(barangay.name) }));
@@ -156,240 +34,174 @@ export function generateStaticParams() {
 
 export const dynamicParams = false;
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const barangay = barangayRecord.data.barangays.find(
-    (item) => slugify(item.name) === slug,
-  );
-
+  const barangay = barangayRecord.data.barangays.find((item) => slugify(item.name) === slug);
   if (!barangay) return { title: "Barangay not found" };
-
   return {
     title: `Barangay ${barangay.name}`,
-      description: `Structured profile for Barangay ${barangay.name}, Maddela, with reviewed population figures and barangay officials as listed by the DILG Barangay Officials Profiling System; projects and contacts follow verification.`,
+    description: `Barangay ${barangay.name}, Maddela, from above: its people, land, public works and officials.`,
   };
 }
 
-const KAGAWAD_SEATS = 7;
+const LAND_WORDS: Record<string, string> = { "trees, orchards included": "covered in trees" };
+
+function growthTitle(name: string, change: number, percent: number) {
+  if (Math.abs(percent) < 2) return `${name} has stayed about the same size since 2015`;
+  return change > 0
+    ? <>{name} has {format(change)} more people than in 2015</>
+    : <>{name} has {format(-change)} fewer people than in 2015</>;
+}
 
 export default async function BarangayDetailPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const barangay = barangayRecord.data.barangays.find((item) => slugify(item.name) === slug);
   if (!barangay) notFound();
+  const { name, psgcCode, population } = barangay;
 
-  const rankedEntry = rankedBarangays.find((entry) => entry.psgcCode === barangay.psgcCode);
-  if (!rankedEntry) notFound();
-  const facts = buildFacts(barangay.name, rankedEntry.rank, barangay.population);
+  const rank = ranked.findIndex((entry) => entry.psgcCode === psgcCode) + 1;
+  const past = pick(historyRecord.data.barangays, psgcCode).population;
+  const homes = pick(householdRecord.data.barangays, psgcCode);
+  const ages = pick(ageRecord.data.barangays, psgcCode);
+  const land = landParts(pick(landRecord.data.barangays, psgcCode).sharePct);
+  // Works with a photo come first, so the page shows the real thing before the list.
+  const works = allWorks.filter((work) => work.barangay === slug).sort((a, b) => Number(Boolean(photoByCode[b.code])) - Number(Boolean(photoByCode[a.code])));
+  const seen = works.filter((work) => photoByCode[work.code]).length;
+  const officials = officialsRecord.data.officials.filter((entry) => slugify(entry.barangay) === slug);
 
-  const rangeLow = smallestBarangay.population;
-  const rangeHigh = largestBarangay.population;
-  const barangayPosition = positionBetween(barangay.population, rangeLow, rangeHigh);
-  const medianPosition = positionBetween(medianPopulation, rangeLow, rangeHigh);
-  const rangeSummary = `${barangay.name} sits at ${Math.round(
-    barangayPosition,
-  )}% of the span between the smallest barangay, ${smallestBarangay.name} (${formatPopulation(
-    rangeLow,
-  )}), and the largest, ${largestBarangay.name} (${formatPopulation(
-    rangeHigh,
-  )}). The municipal median is ${formatPopulation(medianPopulation)}.`;
-
-  const officials = officialsBySlug.get(slug);
-  const hasOfficialRoster = Boolean(officials?.punongBarangay || officials?.members.length);
-
-  const boundary = polygonByPsgc.get(barangay.psgcCode);
-  const unmappedEntry = osmLocationRecord.data.unmapped.find(
-    (entry) => entry.barangay === barangay.name,
-  );
-  const mapsPointUrl = boundary
-    ? `https://www.google.com/maps/search/?api=1&query=${boundary.geoCenter[1]},${boundary.geoCenter[0]}`
-    : null;
-  const mapsNameUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `Barangay ${barangay.name}, Maddela, Quirino, Philippines`,
-  )}`;
+  const here = spots.filter((spot) => spot.slug === slug);
+  const outline = places.find((entry) => entry.slug === slug)!;
+  const frame = satelliteFrame(slug);
+  const [left, top, right, bottom] = frame;
+  const [lng, lat] = outline.geo;
+  const children = Math.round((ages.under15 / ages.total) * 10);
 
   return (
     <>
       <PageHeader
-        title={`Barangay ${barangay.name}`}
-        description={`Statistical profile for Barangay ${barangay.name}, Municipality of Maddela.`}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Barangays", href: "/barangays" }, { label: barangay.name }]}
+        title={`Barangay ${name}`}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Barangays", href: "/barangays" }, { label: name }]}
       />
-      <section className="section brgy-prof">
-        <div className="container">
-          <Reveal>
-            <div className="brgy-prof-hero">
-              <p className="brgy-prof-kicker">
-                <span className={`brgy-prof-class brgy-prof-class--${barangay.classification.toLowerCase()}`}>
-                  {barangay.classification}
-                </span>
-                <span className="brgy-prof-kicker-sep" aria-hidden="true">, </span>
-                Municipality of Maddela
-              </p>
-              <p className="brgy-prof-population">
-                {barangay.population.toLocaleString("en-PH")}
-                <span className="brgy-prof-population-unit"> residents</span>
-              </p>
-              <p className="brgy-prof-pop-note">
-                As of{" "}
-                <time dateTime={barangayRecord.data.populationReferenceDate}>
-                  {formatLongDate(barangayRecord.data.populationReferenceDate)}
-                </time>
-                , reviewed PSA census count
-              </p>
-              {facts && <p className="brgy-prof-facts">{facts}</p>}
+
+      <section className="section section--lead">
+        <div className="container brgy-hero">
+          <figure className="photo sat-crop">
+            <div>
+              <img src={`/assets/images/satellite/barangay-${slug}.webp`} alt={`Barangay ${name} seen from space, with its boundary drawn in white`} width={1080} height={720} />
+              <svg viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={outline.d} vectorEffect="non-scaling-stroke" /></svg>
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <figure className="brgy-prof-range">
-              <div className="brgy-prof-range-track" role="img" aria-label={rangeSummary}>
-                <span
-                  className="brgy-prof-range-fill"
-                  style={{ width: `${barangayPosition}%` }}
-                  aria-hidden="true"
-                />
-                <span
-                  className="brgy-prof-range-median"
-                  style={{ left: `${medianPosition}%` }}
-                  aria-hidden="true"
-                />
-                <span
-                  className="brgy-prof-range-dot"
-                  style={{ left: `${barangayPosition}%` }}
-                  aria-hidden="true"
-                />
-              </div>
-              <figcaption className="brgy-prof-range-key">
-                <span>
-                  Smallest, {smallestBarangay.name} {formatPopulation(rangeLow)}
-                </span>
-                <span className="brgy-prof-range-key-median">
-                  Municipal median {formatPopulation(medianPopulation)}
-                </span>
-                <span>
-                  Largest, {largestBarangay.name} {formatPopulation(rangeHigh)}
-                </span>
-              </figcaption>
-            </figure>
-          </Reveal>
-
-          <Reveal delay={0.08}>
-            <section className="brgy-prof-section" aria-labelledby="brgy-prof-location">
-              <h2 className="brgy-section-heading" id="brgy-prof-location">
-                Location
-              </h2>
-              {boundary ? (
-                <div className="brgy-prof-location-card">
-                  <MaddelaAtlas variant="mini" highlight={barangay.name} />
-                  <div className="brgy-prof-location-actions">
-                    <p className="brgy-prof-location-note" lang="en">
-                      Position within Maddela from OCHA COD-AB administrative
-                      boundaries; the stylized map is not an official survey boundary.
-                    </p>
-                    <a className="btn btn-primary" href={mapsPointUrl ?? "#"} target="_blank" rel="noreferrer">
-                      Open in Google Maps <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                    </a>
-                    <p className="brgy-prof-location-note" lang="en">
-                      {maddelaBoundariesRecord.data.attribution}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="brgy-prof-location-card brgy-prof-location-card--pending">
-                  <div className="brgy-prof-location-actions">
-                    <p className="brgy-prof-location-note" lang="en">
-                      No verified location for this barangay yet
-                      {unmappedEntry ? ` — ${unmappedEntry.note.toLowerCase()}` : ""}. Rather than guess a
-                      coordinate, it stays unmapped until a source passes verification.
-                    </p>
-                    <a className="btn btn-secondary" href={mapsNameUrl} target="_blank" rel="noreferrer">
-                      Search the name on Google Maps <i className="bi bi-box-arrow-up-right" aria-hidden="true"></i>
-                    </a>
-                  </div>
-                </div>
-              )}
-            </section>
-          </Reveal>
-
-          <section className="brgy-prof-section" aria-labelledby="brgy-prof-officials">
-            <h2 className="brgy-section-heading" id="brgy-prof-officials">
-              Barangay officials
-            </h2>
-            <p className="brgy-prof-section-link">
-              <Link href="/government/barangay-officials">
-                Browse the municipal officials directory <i className="bi bi-arrow-right" aria-hidden="true" />
-              </Link>
-            </p>
-            {officials && hasOfficialRoster ? (
-              <BarangayOrganigram officials={officials} />
-            ) : (
-              <Reveal>
-              <div className="brgy-prof-org">
-                <article className="brgy-prof-seat-card brgy-prof-seat-card--pb">
-                  <span className="brgy-prof-seat-box brgy-prof-seat-box--lg" aria-hidden="true" />
-                  <h3 className="brgy-prof-seat-role">Punong Barangay</h3>
-                </article>
-                <div className="brgy-prof-council">
-                  <h3 className="brgy-prof-group-label">Sangguniang Barangay members</h3>
-                  <ul className="brgy-prof-seat-grid" aria-label={`${KAGAWAD_SEATS} Sangguniang Barangay member seats`}>
-                    {Array.from({ length: KAGAWAD_SEATS }, (_, index) => (
-                      <li key={`seat-${index + 1}`} className="brgy-prof-seat-cell">
-                        <span className="brgy-prof-seat-box" aria-hidden="true" />
-                        <span className="brgy-prof-seat-num">{`0${index + 1}`}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              </Reveal>
-            )}
-            {officials && hasOfficialRoster ? (
-              <>
-                <p className="brgy-prof-awaiting">
-                  Listing reproduced from the DILG Barangay Officials Profiling System (Region 2 masterlist export,
-                  August 2026), reviewed <time dateTime={officialsRecord.lastVerified}>{formatLongDate(officialsRecord.lastVerified)}</time>.
-                  Names are as listed at source and term ordinals appear where the source states them; seats not
-                  listed at source are omitted rather than shown as vacant. The system does not date its entries;
-                  this listing is re-checked monthly.
-                </p>
-                <RecordMeta record={officialsRecord} />
-              </>
-            ) : (
-              <p className="brgy-prof-awaiting">
-                Officials are published once the list passes verification, expected from the DILG municipal office.
-              </p>
-            )}
-          </section>
-
-          <div className="brgy-prof-duo">
-            <section className="brgy-prof-section brgy-prof-section--tight" aria-labelledby="brgy-prof-projects">
-              <h2 className="brgy-section-heading" id="brgy-prof-projects">
-                Projects &amp; notices
-              </h2>
-              {/* Project records will be mapped here by barangay once verified. */}
-              <div className="brgy-prof-empty">
-                <i className="bi bi-kanban" aria-hidden="true" />
-                <p>No verified projects recorded for this barangay yet.</p>
-              </div>
-            </section>
-
-            <section className="brgy-prof-section brgy-prof-section--tight" aria-labelledby="brgy-prof-contact">
-              <h2 className="brgy-section-heading" id="brgy-prof-contact">
-                Contact
-              </h2>
-              {/* Verified contact details will be mapped here by barangay once confirmed. */}
-              <div className="brgy-prof-empty">
-                <i className="bi bi-envelope" aria-hidden="true" />
-                <p>No verified contact details published for this barangay yet.</p>
-              </div>
-            </section>
+            <figcaption>
+              November 17, 2026. {SATELLITE_CREDIT}. The line is a simplified boundary, not a survey.{" "}
+              <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
+            </figcaption>
+          </figure>
+          <div>
+            <h2 className="sr-only">People</h2>
+            <WhereMap links label={`${name} on the map of Maddela`} spots={[{ slug, text: name }]} />
+            {here.length > 0 && <p className="brgy-visit"><Link className="text-link" href="/visit">Places to see here: {here.map((spot) => spot.name).join(" and ")}</Link></p>}
+            <p className="brgy-pop">{format(population)}</p>
+            <p>people in {format(homes.households)} homes, 2024</p>
+            <p className="brgy-rank">{rank === 1 ? "The largest" : rank === ranked.length ? "The smallest" : `Number ${rank} in size`} of {ranked.length} barangays</p>
+            <DotStrip
+              values={ranked.map((entry) => entry.population)}
+              current={population}
+              format={format}
+              label={`${name} among the ${ranked.length} barangays, which run from ${format(ranked[ranked.length - 1].population)} to ${format(ranked[0].population)} people.`}
+            />
           </div>
+        </div>
+      </section>
 
-          <p className="table-note">Urban/rural basis: {barangayRecord.data.urbanRuralBasis}.</p>
-          <RecordMeta record={barangayRecord} />
+      <section className="section section--wash">
+        <div className="container figs">
+          <Figure title={growthTitle(name, population - past[0], ((population - past[0]) / past[0]) * 100)}>
+            <Trend
+              compact
+              label={`Population: ${historyRecord.data.referenceDates.map((date, index) => `${date.slice(0, 4)}, ${format(past[index])}`).join("; ")}`}
+              points={historyRecord.data.referenceDates.map((date, index) => ({ x: Number(date.slice(0, 4)), y: past[index], label: date.slice(0, 4), text: format(past[index]), strong: true }))}
+            />
+          </Figure>
+          <Figure title={`Picture 10 neighbours: about ${children} are children`} note="From the 2020 census.">
+            <TenPeople
+              label={`Ages in 2020: ${format(ages.under15)} under 15, ${format(ages.age15to64)} aged 15 to 64, ${format(ages.age65plus)} aged 65 and older.`}
+              groups={[
+                { shape: "child", label: "under 15", value: ages.under15, tone: "forest" },
+                { shape: "person", label: "aged 15 to 64", value: ages.age15to64, tone: "river" },
+                { shape: "elder", label: "aged 65 and older", value: ages.age65plus, tone: "coral" },
+              ]}
+            />
+          </Figure>
+          <Figure wide title={`${Math.round(land[0].value)}% of ${name} is ${LAND_WORDS[land[0].label] ?? land[0].label}`} note={`Land in 2021, read from satellite images. ${land[0].label.startsWith("trees") ? "Fruit trees and other orchards count as trees." : ""}`}>
+            <LandMap
+              src={`/assets/images/satellite/land-${slug}.webp`}
+              frame={frame}
+              view={outline.frame}
+              outline={outline.d}
+              parts={land}
+              label={`Land cover in 2021: ${land.map((part) => `${part.label}, ${part.value.toFixed(1)} percent`).join("; ")}`}
+            />
+            <p className="fine">© ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0, recoloured.</p>
+          </Figure>
+          <RecordMetaGroup records={[
+            { label: "population", record: barangayRecord },
+            { label: "past population", record: historyRecord },
+            { label: "homes", record: householdRecord },
+            { label: "ages in 2020", record: ageRecord },
+            { label: "land in 2021", record: landRecord },
+            { label: "land map", record: landMapRecord },
+            { label: "boundaries", record: boundariesRecord },
+            { label: "satellite image", record: satelliteRecord },
+          ]} />
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <h2>{works.length ? `${works.length} public ${works.length === 1 ? "work" : "works"} here` : "No public works found here"}</h2>
+            <Link className="text-link" href="/projects">See the whole map <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          {works.length ? (
+            <ul className={seen ? "built built--seen" : "built"}>
+              {works.slice(0, 6).map((work) => (
+                <li key={work.code}>
+                  {photoByCode[work.code] && <img src={photoByCode[work.code].file} alt={photoByCode[work.code].alt} loading="lazy" />}
+                  <strong>{work.amount ? shortPeso(work.amount) : "Cost not published"}</strong>
+                  <h3>{work.title}</h3>
+                  <p>{work.year}, {work.status.toLowerCase()}</p>
+                </li>
+              ))}
+            </ul>
+          ) : <p>The project records we checked name no work in {name}. Some may be missing there.</p>}
+          {works.length > 6 && (
+            <details className="disclose disclose--inline fig-more">
+              <summary>See the other {works.length - 6}</summary>
+              <ul className="works disclose-body">
+                {works.slice(6).map((work) => (
+                  <li key={work.code}>
+                    <div className="works-head"><h3>{work.title}</h3><span>{work.amount ? shortPeso(work.amount) : "Cost not published"}</span></div>
+                    <p>{work.year}, {work.status.toLowerCase()}</p>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+          {seen > 0 && <p className="fine">Photos by DPWH and the municipality, published with the project records and cropped to remove camera stamps.</p>}
+          <RecordMetaGroup records={[...municipalRecords.map((record, index) => ({ label: `town projects ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord }]} />
+        </div>
+      </section>
+
+      <section className="section section--wash">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>Who leads {name}</h2>
+              <p>Elected in October 2023. A 2026 law moved the next barangay election to November 13, 2028.</p>
+            </div>
+            <Link className="text-link" href="/government/barangay-officials">Search all officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          <BarangayPeople officials={officials} />
+          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, August 2026", record: officialsRecord }]} />
         </div>
       </section>
     </>

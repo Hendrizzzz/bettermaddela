@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!--
-  BetterMaddela identity mark - "The Ridge Mon" (owner-selected from the
-  /logo-lab decision round, 2026-08). Original vector work for this project.
-  THESIS: a geometric M whose strokes are the Sierra Madre ridgeline, set in
-  a ring that echoes the civic-seal genre without copying it. Harvest gold
-  on warm charcoal ink; independent project - never an official seal.
-  OWN-WORLD: ink #221D14, harvest gold #F5B301, paper #FFFCF4.
--->
+<!-- BetterMaddela tab icon: the boatman and the river boat, redrawn for small sizes.
+     Independent project mark, not an official seal. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="29.5" fill="none" stroke="#221d14" stroke-width="4.5"/>
-  <path d="M17 44 L17 21 L25 21 L32 31 L39 21 L47 21 L47 44 L40 44 L40 32.5 L34.5 40 L29.5 40 L24 32.5 L24 44 Z"
-        fill="#f5b301" stroke="#221d14" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M15 0H49Q64 0 64 15V49Q64 64 49 64H15Q0 64 0 49V15Q0 0 15 0Z" fill="#0b7285"/>
+  <path d="M36 5L17 58" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M14 44C14 44 15.1 35.3 16 30C16.8 25.1 16 23.1 18 20C20 16.9 21.9 15.6 25 16C28.1 16.4 30.7 18.5 32 22C33.3 25.5 30.8 27.1 31 32C31.2 36.9 33 44 33 44C33 44 14 44 14 44Z" fill="#ffffff"/>
+  <path d="M27 21L34 22" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="25.5" cy="11.4" r="4.8" fill="#ffffff"/>
+  <path d="M20 10.4C20 10.4 19.8 7.6 21 6.4C22.2 5.2 23.5 4.8 25.5 4.8C27.5 4.8 28.8 5.6 30 6.4C31 7.1 31 8.6 31 8.6C31 8.6 35 9.5 36 10.2C36.6 10.6 35.6 11.6 35.6 11.6C35.6 11.6 31.5 11.1 28 10.8C24.5 10.5 20 10.4 20 10.4Z" fill="#e4572e"/>
+  <path d="M5 40C5 40 17.4 42.1 26 42C34.6 41.9 36.5 42.4 44 39.5C51.5 36.6 60 29 60 29C60 29 58.9 37.9 56 43C53.1 48.1 47 52 47 52C47 52 10 52 10 52C10 52 5 40 5 40Z" fill="#e4572e"/>
+  <path d="M12 58H52" fill="none" stroke="#4fc3d9" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

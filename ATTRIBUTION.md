@@ -14,10 +14,9 @@ history.
 - Upstream baseline: `c9490e83efc712b33c12e3f5ba6d8208f403991a`
 - Software license: MIT License
 - Non-code content license: Creative Commons Attribution 4.0 International (CC BY 4.0)
-- Modifications: the project was renamed and re-scoped for Maddela while preserving
-  the upstream blue visual system, responsive page compositions, navigation, cards,
-  and footer. The two BetterMaddela logo SVGs are modified versions of the upstream
-  BetterAurora logo artwork with the municipal name changed. Aurora-specific civic
+- Modifications: the project was renamed and re-scoped for Maddela. In December 2026
+  its visual system, page layouts, styles, and logo were replaced with original
+  BetterMaddela work; the logo no longer uses upstream artwork. Aurora-specific civic
   claims, links, integrations, and operational assumptions were removed or replaced
   with reviewed Maddela records. The Git history records detailed code changes.
 
@@ -42,8 +41,11 @@ non-code asset must have a documented source, rights holder, license or permissi
 required attribution, and modification status. Material without a demonstrable reuse
 basis must be removed before release.
 
-The public interface requests the Inter stylesheet from Google Fonts and Bootstrap
-Icons from jsDelivr. Those providers and assets remain subject to their own terms.
+The public interface serves the Bricolage Grotesque and Onest fonts from this site,
+both under the SIL Open Font License 1.1, and requests Bootstrap Icons from jsDelivr
+under the MIT License. Each photo, food picture, and satellite image has its creator,
+source, license, and changes recorded in the attribution text file beside it in
+`public/assets/images/`.
 
 Maddela research submissions are evidence candidates, not automatically licensed
 project content. Publication and preservation of source material must follow

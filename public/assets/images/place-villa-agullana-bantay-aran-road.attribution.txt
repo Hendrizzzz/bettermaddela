@@ -1,0 +1,8 @@
+Road to Bantay Aran, Villa Agullana
+Project: 25BK0007
+Credit: Photograph published by the Department of Public Works and Highways on its InfraTrack service.
+Source: https://apps2.dpwh.gov.ph/proxy_infratrack/proxy.ashx?https://services1.arcgis.com/IwZZTMxZCmAmFYvF/arcgis/rest/services/service_30b3f0ce54a9483fac9774a40be43d3b/FeatureServer/0/87670/attachments/202267
+Rights: Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.
+Changes: Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed.
+Original SHA-256: c7fdc3ba7791aa968e5db3e92e2d1bd508bdf26473beaad227fe865cd5f84348
+Retrieved: 2026-12-22

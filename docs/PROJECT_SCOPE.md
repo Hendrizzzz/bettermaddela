@@ -50,7 +50,7 @@ Owner-approved product direction lives in
 user is a visual learner who glances; every surface leads with one dominant visual
 (big numbers, charts, timelines, org charts, maps) with full detail one click away.
 Motion is GSAP-only and reduced-motion-safe; the closed-token palette stays (no
-shadcn/Tailwind); maps use the Google Maps embed with a privacy disclosure; weather
+shadcn/Tailwind); maps are drawn from files served by this site; weather
 is resident utility and must not outrank the transparency spine.
 
 Round 1 surfaces: location story, government-structure org chart, history timeline

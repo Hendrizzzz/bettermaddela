@@ -1,40 +1,65 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { records } from "@/data/civic";
+import { TIMELINE_COPY } from "@/lib/legal-timeline";
 
 export const metadata: Metadata = {
-  title: "Legislative",
-  description: "Source-reviewed national legal history that shaped Maddela, and the honest status of the local ordinance and resolution archive.",
+  title: "Ordinances",
+  description: "National laws that shaped Maddela, and what we still need to publish local ordinances.",
 };
+
+const laws = records
+  .filter((record) => record.type === "legal-instrument")
+  .map((record) => {
+    const data = record.data as { date?: string; approved?: string };
+    const date = data.date ?? data.approved ?? record.effectiveFrom ?? "";
+    return { id: record.id, name: record.label, year: date.slice(0, 4), copy: TIMELINE_COPY[record.id] };
+  })
+  .sort((a, b) => a.year.localeCompare(b.year));
 
 export default function LegislativePage() {
   return (
     <>
       <PageHeader
-        title="Legislative"
-        description="National legal instruments documented in Maddela's history, and the status of Maddela's local legislative archive."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Legislative" }]}
+        title="Ordinances"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Ordinances" }]}
       />
 
-      <section className="leg-info">
+      <section className="section section--lead">
         <div className="container">
-          <div className="leg-info-content">
-            <div className="leg-info-header">
-              <span className="leg-info-tag"><i className="bi bi-book-fill" aria-hidden="true" /> Legal history</span>
-              <h2>National laws that shaped Maddela</h2>
-              <p>Read the source-reviewed national legal instruments separately from unavailable local ordinances and resolutions.</p>
-            </div>
-            <div className="leg-info-cards">
-              <Link href="/legal-history" className="leg-info-card">
-                <h3>Historical and legal timeline</h3>
-                <p>Executive orders and national laws are presented with their dates, exact scope, and source links.</p>
-              </Link>
-              <div className="leg-info-card">
-                <h3>Local archive unavailable</h3>
-                <p>Complete official Maddela ordinance and resolution documents have not passed publication review. No number, title, summary, or legal status is inferred.</p>
-              </div>
-            </div>
+          <div className="note">
+            <h2>No local ordinances published yet</h2>
+            <p>
+              We have not found a complete official copy of any Maddela ordinance or resolution. <Link href="/contact">Ask the municipal office</Link> for a copy.
+            </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--wash">
+        <div className="container">
+          <div className="section-head">
+            <h2>National laws about Maddela</h2>
+            <Link className="text-link" href="/legal-history">
+              Read the full story <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Link>
+          </div>
+          <ul className="rows">
+            {laws.map((law) => (
+              <li className="row" key={law.id}>
+                <Link className="news-row" href={`/sources#record-${law.id}`}>
+                  <span className="law-year">{law.year}</span>
+                  <div>
+                    <h3>{law.copy?.label ?? law.name}</h3>
+                    <p>{law.copy?.sentence}</p>
+                    <p className="fine">{law.name}</p>
+                  </div>
+                  <i className="bi bi-arrow-right" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </>

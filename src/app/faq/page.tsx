@@ -1,41 +1,77 @@
-import Link from "next/link";
 import type { Metadata } from "next";
+import Link from "next/link";
+import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
 
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
-  description: "Answers about BetterMaddela, its independent status, and its civic-information coverage.",
+  description: "Who runs BetterMaddela, where its facts come from, and what this site can and cannot do.",
 };
+
+const topics: { title: string; items: { question: string; answer: ReactNode }[] }[] = [
+  {
+    title: "About BetterMaddela",
+    items: [
+      {
+        question: "Is BetterMaddela an official government website?",
+        answer: <>No. It is an independent, volunteer-maintained civic-information project and is not owned, operated, endorsed, or approved by the Municipal Government of Maddela.</>,
+      },
+      {
+        question: "Why are some sections unavailable?",
+        answer: <>We publish a fact only after we find its source and check that it is recent. If sources are missing or disagree, we leave it out.</>,
+      },
+      {
+        question: "Where can I check the evidence?",
+        answer: <>Every chart and list links to its source. All of them are on the <Link href="/sources">Sources page</Link>.</>,
+      },
+      {
+        question: "Why do most officials have no photo?",
+        answer: <>We need to be sure who is shown and that we may use the picture. So far only the mayor’s oath-taking photo passes both checks. Anyone shown can ask us to add or remove a photo on the <Link href="/contact#corrections">Contact page</Link>.</>,
+      },
+    ],
+  },
+  {
+    title: "Using the site",
+    items: [
+      {
+        question: "Can I apply for a permit or make a payment here?",
+        answer: <>No. This site only gives information. It cannot take applications, payments, appointments or complaints.</>,
+      },
+      {
+        question: "What should I do with time-sensitive information?",
+        answer: <>Look at the date beside its source, then confirm with the government office before you rely on it.</>,
+      },
+      {
+        question: "Why are local emergency numbers missing?",
+        answer: <>The national lines, 911 and the Red Cross on 143, are on the <Link href="/contact">Contact page</Link>. Numbers for Maddela&apos;s own police, fire and disaster offices need direct, recent confirmation first, so they are left out until then. In an emergency, call 911.</>,
+      },
+      {
+        question: "How do I report an error?",
+        answer: <>Open a public issue through the <Link href="/contact#corrections">Contact page</Link>. Do not include private records, credentials, health information, or emergency requests.</>,
+      },
+    ],
+  },
+];
 
 export default function FAQPage() {
   return (
     <>
-      <PageHeader
-        title="Frequently Asked Questions"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]}
-      />
-      <section className="section">
+      <PageHeader title="Questions and answers" breadcrumbs={[{ label: "Home", href: "/" }, { label: "FAQ" }]} />
+      <section className="section section--lead">
         <div className="container">
-          <div className="faq-container">
-            <div className="faq-category">
-              <div className="faq-category-header"><h2>About BetterMaddela</h2></div>
+          {topics.map((topic) => (
+            <div className="faq" key={topic.title}>
+              <h2>{topic.title}</h2>
               <div className="faq-list">
-                <details className="faq-accordion"><summary>Is BetterMaddela an official government website?</summary><div className="faq-answer"><p>No. It is an independent, volunteer-maintained civic-information project and is not owned, operated, endorsed, or approved by the Municipal Government of Maddela.</p></div></details>
-                <details className="faq-accordion"><summary>Why are some sections unavailable?</summary><div className="faq-answer"><p>Changing civic facts are published only after their evidence passes the project&apos;s source, verification, freshness, and risk checks. Missing or conflicting information stays unavailable.</p></div></details>
-                <details className="faq-accordion"><summary>Where can I check the evidence?</summary><div className="faq-answer"><p>Published records link to their evidence and review details on the <Link href="/sources">Sources page</Link>.</p></div></details>
-                <details className="faq-accordion"><summary>Why are there no official portraits?</summary><div className="faq-answer"><p>Public visibility does not establish permission to reuse a photograph. BetterMaddela uses text and neutral icons until an image has a documented reuse basis.</p></div></details>
+                {topic.items.map((item) => (
+                  <details className="faq-accordion disclose" key={item.question}>
+                    <summary>{item.question}</summary>
+                    <p className="faq-answer">{item.answer}</p>
+                  </details>
+                ))}
               </div>
             </div>
-            <div className="faq-category">
-              <div className="faq-category-header"><h2>Using the site</h2></div>
-              <div className="faq-list">
-                <details className="faq-accordion"><summary>Can I apply for a permit or make a payment here?</summary><div className="faq-answer"><p>No. BetterMaddela is an information layer and does not process government transactions, payments, appointments, or complaints.</p></div></details>
-                <details className="faq-accordion"><summary>What should I do with time-sensitive information?</summary><div className="faq-answer"><p>Check the record&apos;s verification date and confirm time-sensitive information with the responsible government office before relying on it.</p></div></details>
-                <details className="faq-accordion"><summary>Why are emergency numbers not listed?</summary><div className="faq-answer"><p>Emergency and health contacts require direct, recent confirmation and an authorized low-impact test before publication. No number is shown until that safety gate passes. In an emergency, use an established emergency channel available to you.</p></div></details>
-                <details className="faq-accordion"><summary>How do I report an error?</summary><div className="faq-answer"><p>Open a public issue through the <Link href="/contact">Contact &amp; Corrections page</Link>. Do not include private records, credentials, health information, or emergency requests.</p></div></details>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
     </>

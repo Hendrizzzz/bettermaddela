@@ -12,12 +12,14 @@ The site is live and actively maintained at
 
 ## What you'll find
 
-- **Civic facts** — municipal identity and postal information; population, household,
-  poverty, and barangay statistics; and verified contacts.
-- **History and leadership** — reviewed legal history and dated leadership and
-  office-head observations.
-- **Transparency** — selected agency updates, procurement records, and transparency
-  documents; a scoped community profile; and licensed media and maps.
+- **Your barangay** — all 32 barangays on real satellite maps, with people, officials,
+  public works, and budget lines for each one.
+- **Money** — where the municipality's money comes from and goes, and what the national
+  budget set aside for Maddela from 2020 to 2026.
+- **Services and officials** — which hall handles what, verified contacts, and the
+  elected officials of the municipality and barangays.
+- **Statistics, history, and places** — population, poverty, prices, storms, how the
+  town and its borders came to be, and places to see.
 
 Every published record is checked against cited sources before publication, and
 missing datasets are shown as unavailable — never guessed or filled with placeholders.

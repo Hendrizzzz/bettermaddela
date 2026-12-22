@@ -4,5 +4,6 @@ Description: Completion photograph of DPWH contract 25BK0001, component P0093739
 Date: March 11, 2026 (attachment file name Geotagged_Photo1-20260311-125241.jpg; InfraTrack submission date 20260311)
 Author: Department of Public Works and Highways
 License: Work of the Government of the Philippines; no copyright subsists under Sec. 176.1, Republic Act 8293
-SHA-256: 04708b78f38e9550dc019f66c0c46b43be1800b1f89e29dc18a0c2ad784e318f
-Served unmodified by BetterMaddela. No endorsement by the Department of Public Works and Highways is implied.
+Original SHA-256: 04708b78f38e9550dc019f66c0c46b43be1800b1f89e29dc18a0c2ad784e318f
+Served SHA-256: 14070c7a28b78a64e644fe3ec351c788201ee571182cc34b3b1fe51de8da4f72
+Changes: Cropped to remove the camera stamp. Nothing else was changed. No endorsement by the Department of Public Works and Highways is implied.

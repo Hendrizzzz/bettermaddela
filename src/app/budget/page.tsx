@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
-import { RecordMeta } from "@/components/RecordMeta";
-import { getRecord, records, type CivicRecord } from "@/data/civic";
+import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
+import { BudgetCoins } from "@/components/viz/BudgetCoins";
+import { Trend } from "@/components/viz/charts";
+import { Figure } from "@/components/viz/Figure";
+import { Blocks, MoneyRiver, type Stream } from "@/components/viz/scenes";
+import { getRecord, getSource, records, type CivicRecord } from "@/data/civic";
+import { places } from "@/lib/barangays";
+import { enactedBudget, enactedLines, nextBudget, nextLines } from "@/lib/national-budget";
+import { photo } from "@/lib/photos";
+import { plainDashes } from "@/lib/plain-text";
+import { outOf } from "@/lib/share";
 
 interface ProcurementData {
   items: {
@@ -26,66 +35,89 @@ interface ProcurementData {
 const procurementRecord = getRecord<ProcurementData>("maddela-procurement-register");
 
 export const metadata: Metadata = {
-  title: "Budget and Financial Transparency",
-  description: "Source-linked Maddela financial-disclosure documents and a non-exhaustive reviewed procurement register.",
+  title: "Budget",
+  description: "Where Maddela\u2019s money comes from and where it goes, drawn from the town\u2019s own yearly statements.",
 };
 
 const disclosureRecords = records
-  .filter((record): record is CivicRecord<Record<string, unknown>> => record.type === "transparency-document")
+  .filter((record): record is CivicRecord<Record<string, unknown>> => record.type === "transparency-document" && record.id !== enactedBudget.id && record.id !== nextBudget.id)
   .sort((a, b) => a.label.localeCompare(b.label));
+
+type Disclosure = CivicRecord<Record<string, unknown>>;
+
+// Groups follow the reviewed record ids; anything unmatched still renders.
+const GROUPS: { title: string; test: RegExp }[] = [
+  { title: "Yearly money statements", test: /-fdp-(abr|sre)-/ },
+  { title: "Procurement plans", test: /-fdp-app-/ },
+  { title: "Rice assistance, 2026", test: /-rice-2026-/ },
+];
+
+const groupedDisclosures = [
+  ...GROUPS.map(({ title, test }) => ({
+    title,
+    records: disclosureRecords.filter((record) => test.test(record.id)).reverse(),
+  })),
+  {
+    title: "Grants to Maddela",
+    records: disclosureRecords.filter((record) => !GROUPS.some(({ test }) => test.test(record.id))),
+  },
+].filter((group) => group.records.length > 0);
 
 const MONEY_KEY =
   /(amount|cost|balance|receipt|expenditure|income|allotment|appropriation|resources|assets|amortization|paid|released|undrawn|arrears|interest|principal|outlay|fund)/i;
-const SKIP_KEYS = new Set(["limitations", "currencyUnit"]);
+const NOT_MONEY = new Set(["interestRate", "termYears", "bytes"]);
+const SKIP_KEYS = new Set([
+  "limitations", "currencyUnit", "currency", "file", "sha256", "bytes", "servedUnmodified",
+  "postingPeriod", "reportingPeriod", "asOfDatePrinted",
+]);
+const ACRONYMS: Record<string, string> = {
+  lgu: "LGU", ndsc: "NDSC", bc: "BC", ldrrmf: "LDRRMF", fdpp: "FDPP", blgf: "BLGF", mctc: "MCTC", sre: "SRE", bac: "BAC", grt: "GRT",
+};
 
 function humanizeKey(key: string) {
-  return key
+  const words = key
     .replace(/([A-Z])/g, " $1")
-    .replace(/^\w/, (c) => c.toUpperCase())
-    .replace(/\bLgu\b/, "LGU")
-    .replace(/\bNdsc Bc\b/, "NDSC/BC")
-    .replace(/\bLdrrmf\b/, "LDRRMF")
-    .replace(/\bFdpp\b/g, "FDPP")
-    .replace(/\bBlgf\b/, "BLGF")
-    .replace(/\bMctc\b/, "MCTC")
-    .replace(/\bSre\b/, "SRE")
-    .trim();
+    .toLowerCase()
+    .trim()
+    .split(" ")
+    .map((word) => ACRONYMS[word] ?? word)
+    .join(" ");
+  return words.charAt(0).toUpperCase() + words.slice(1);
 }
 
-function formatMoney(value: number) {
-  return new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency: "PHP",
-    maximumFractionDigits: 2,
-  }).format(value);
+function formatMoney(value: number, currency = "PHP") {
+  return new Intl.NumberFormat("en-PH", { style: "currency", currency, maximumFractionDigits: 2 }).format(value);
 }
 
-function DataValue({ value }: { value: unknown }) {
-  if (typeof value === "string") return <>{value}</>;
-  if (typeof value === "number") return <>{formatMoney(value)}</>;
-  if (Array.isArray(value)) {
-    if (value.every((item) => typeof item === "object" && item !== null && "name" in item && "role" in item)) {
-      return <>{value.map((item) => `${item.name} (${item.role})`).join("; ")}</>;
-    }
-    return (
-      <ul className="disclosure-list">
-        {value.map((item, index) => (
-          <li key={index}>
-            {"office" in item && "headOfOffice" in item && "amount" in item
-                ? <>{item.office}, {item.headOfOffice}: <strong>{formatMoney(item.amount)}</strong></>
-              : null}
-            {"project" in item && "estimatedCost" in item
-              ? <>{item.project}: <strong>{formatMoney(item.estimatedCost)}</strong></>
-              : null}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-  return <>{String(value)}</>;
+function formatMillions(value: number) {
+  return `₱${new Intl.NumberFormat("en-PH", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(value / 1_000_000)}M`;
 }
 
-function isLineItemArray(value: unknown): boolean {
+function formatDate(value: string) {
+  return new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" })
+    .format(new Date(`${value}T00:00:00+08:00`));
+}
+
+function plainPeriod(value: string) {
+  return value
+    .replace(/CALENDAR YEAR/g, "calendar year")
+    .replace(/QUARTER (\d) CY (\d{4})/g, "quarter $1 of $2")
+    .replace(/QUARTER/g, "quarter")
+    .replace(/^\d\w+ Qtr\.\s*/, "");
+}
+
+function periodLine(data: Record<string, unknown>) {
+  const parts: string[] = [];
+  if (typeof data.reportingPeriod === "string") parts.push(`Covers ${plainPeriod(data.reportingPeriod)}`);
+  else if (typeof data.asOfDatePrinted === "string") parts.push(`As of ${plainPeriod(data.asOfDatePrinted)}`);
+  else if (typeof data.postingPeriod === "string") parts.push(`Posted in ${plainPeriod(data.postingPeriod)}`);
+  else if (typeof data.documentDate === "string") parts.push(`Dated ${formatDate(data.documentDate)}`);
+  return parts.join("");
+}
+
+type LineItem = Record<string, unknown>;
+
+function isLineItemArray(value: unknown): value is LineItem[] {
   return (
     Array.isArray(value) &&
     value.length > 0 &&
@@ -99,40 +131,53 @@ function isLineItemArray(value: unknown): boolean {
   );
 }
 
-type LineItem = Record<string, unknown>;
+function DataValue({ name, value }: { name: string; value: unknown }) {
+  if (name === "interestRate" && typeof value === "number") {
+    return <>{new Intl.NumberFormat("en-PH", { style: "percent", maximumFractionDigits: 2 }).format(value)}</>;
+  }
+  if (name === "termYears") return <>{String(value)} years</>;
+  if (typeof value === "number") return <>{formatMoney(value)}</>;
+  if (typeof value === "string") {
+    return <>{/^\d{4}-\d{2}-\d{2}$/.test(value) ? formatDate(value) : plainDashes(value)}</>;
+  }
+  if (Array.isArray(value)) {
+    return (
+      <>
+        {value
+          .map((item) =>
+            typeof item === "object" && item !== null && "name" in item && "role" in item
+              ? `${item.name} (${item.role})`
+              : String(item),
+          )
+          .join("; ")}
+      </>
+    );
+  }
+  return <>{String(value)}</>;
+}
 
 function LineItemBars({ items }: { items: LineItem[] }) {
   const values = items.map((item) =>
     typeof item.amount === "number" ? item.amount : (item.estimatedCost as number),
   );
   const max = Math.max(...values);
-
   return (
-    <div className="disclosure-bars">
-      <p className="infra-detail-label">Line items, share of this document&apos;s listed items (computed)</p>
-      <ul className="disclosure-bar-list">
-        {items.map((item, index) => {
-          const name =
-            typeof item.office === "string" && typeof item.headOfOffice === "string"
-              ? `${item.office}, ${item.headOfOffice}`
-              : String(item.project);
-          return (
-            <li className="disclosure-bar-item" key={index}>
-              <span className="disclosure-bar-head">
-                <span className="disclosure-bar-name">{name}</span>
-                <span className="disclosure-bar-amount">{formatMoney(values[index])}</span>
-              </span>
-              <span className="disclosure-bar-track">
-                <span
-                  className="disclosure-bar-fill"
-                  style={{ width: `${max > 0 ? (values[index] / max) * 100 : 0}%` }}
-                />
-              </span>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+    <ul className="bars">
+      {items.map((item, index) => (
+        <li key={index}>
+          <span className="bars-head">
+            <span>
+              {typeof item.office === "string" ? item.office : String(item.project)}
+              {typeof item.headOfOffice === "string" && <span className="bars-note">{item.headOfOffice}</span>}
+            </span>
+            <span>{formatMoney(values[index])}</span>
+          </span>
+          <span className="bars-track" aria-hidden="true">
+            <span className="bars-fill" style={{ width: `${max > 0 ? (values[index] / max) * 100 : 0}%` }} />
+          </span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -143,162 +188,276 @@ const HEADLINE_KEY = "amountApproved";
 
 function getHeadline(data: Record<string, unknown>) {
   const moneyEntries = Object.entries(data).filter(
-    ([key, value]) => typeof value === "number" && MONEY_KEY.test(key),
+    ([key, value]) => typeof value === "number" && MONEY_KEY.test(key) && !NOT_MONEY.has(key),
   );
-  const preferred = moneyEntries.find(([key]) => key === HEADLINE_KEY);
-  if (preferred) return { key: preferred[0], value: preferred[1] as number };
-  if (moneyEntries.length === 1) return { key: moneyEntries[0][0], value: moneyEntries[0][1] as number };
-  return null;
+  const preferred =
+    moneyEntries.find(([key]) => key === HEADLINE_KEY) ?? (moneyEntries.length === 1 ? moneyEntries[0] : undefined);
+  return preferred ? { key: preferred[0], value: preferred[1] as number } : null;
 }
 
-function DisclosureEntry({ record }: { record: CivicRecord<Record<string, unknown>> }) {
-  const periodLine = [
-    record.data.postingPeriod,
-    record.data.reportingPeriod,
-    record.data.asOfDatePrinted,
-  ].filter((value): value is string => typeof value === "string");
-
+function DisclosureEntry({ record }: { record: Disclosure }) {
   const entries = Object.entries(record.data);
-  const barArrays = entries.filter(([, value]) => isLineItemArray(value));
-  const scalarRows = entries.filter(
-    ([key, value]) => !SKIP_KEYS.has(key) && !isLineItemArray(value),
-  );
+  const barArrays = entries.flatMap(([key, value]) => (isLineItemArray(value) ? [{ key, value }] : []));
+  const scalarRows = entries.filter(([key, value]) => !SKIP_KEYS.has(key) && !isLineItemArray(value));
   const headline = getHeadline(record.data);
+  const { file, limitations } = record.data;
 
   return (
-    <article className="infra-project-v5" id={`disclosure-${record.id}`}>
-      <details className="disclosure-card">
-        <summary className="infra-project-main disclosure-summary">
-          <div className="disclosure-summary-title">
-            <div className="infra-project-tags">
-              {periodLine.map((period) => (
-                <span className="infra-tag-category" key={period}><i className="bi bi-calendar3" aria-hidden="true" /><span>{period}</span></span>
-              ))}
-            </div>
-            <h3>{record.label}</h3>
-          </div>
-          {headline ? (
-            <span className="disclosure-headline">
-              <span className="infra-detail-label">{humanizeKey(headline.key)}</span>
-              <span className="disclosure-headline-value">{formatMoney(headline.value)}</span>
-            </span>
-          ) : (
-            <span className="disclosure-toggle">
-              <i className="bi bi-chevron-right disclosure-chevron" aria-hidden="true" />
-              <span>View figures</span>
+    <details className="row ledger disclose" id={`disclosure-${record.id}`}>
+      <summary>
+        <span className="ledger-head">
+          <span>
+            <h4 className="ledger-title">{plainDashes(record.label)}</h4>
+            <span className="fine">{periodLine(record.data)}</span>
+          </span>
+          {headline && (
+            <span className="amount">
+              {formatMoney(headline.value)}
+              <span className="amount-label">{headline.key === "amount" ? "Amount" : humanizeKey(headline.key)}</span>
             </span>
           )}
-        </summary>
-        <div className="infra-project-details">
-          {barArrays.map(([key, value]) => (
+        </span>
+      </summary>
+      <div className="disclose-body">
+        {barArrays.map(({ key, value }) => (
+          <div key={key}>
+            {barArrays.length > 1 && <h5 className="bars-title">{humanizeKey(key)}</h5>}
+            <LineItemBars items={value} />
+          </div>
+        ))}
+        <dl className="facts">
+          {scalarRows.map(([key, value]) => (
             <div key={key}>
-              <p className="infra-detail-label">{humanizeKey(key)}</p>
-              <LineItemBars items={value as LineItem[]} />
+              <dt>{humanizeKey(key)}</dt>
+              <dd><DataValue name={key} value={value} /></dd>
             </div>
           ))}
-          <dl className="disclosure-details">
-            {scalarRows.map(([key, value]) => (
-              <div className="infra-detail-row" key={key}>
-                <dt className="infra-detail-label">{humanizeKey(key)}</dt>
-                <dd className="infra-detail-value"><DataValue value={value} /></dd>
-              </div>
-            ))}
-          </dl>
-          {"limitations" in record.data && typeof record.data.limitations === "string" && (
-            <p className="table-note">{record.data.limitations}</p>
-          )}
-        </div>
-      </details>
-      <RecordMeta record={record} />
-    </article>
+        </dl>
+        {typeof file === "string" && (
+          <p>
+            <a className="text-link" href={file} target="_blank" rel="noopener noreferrer">
+              Open the document (PDF) <i className="bi bi-arrow-up-right" aria-hidden="true" />
+            </a>
+          </p>
+        )}
+        {typeof limitations === "string" && <p className="fine">{limitations}</p>}
+        <RecordMeta record={record} />
+      </div>
+    </details>
   );
 }
 
-function formatAmount(amount: number, currency: string) {
-  return new Intl.NumberFormat("en-PH", {
-    style: "currency",
-    currency,
-    maximumFractionDigits: 2,
-  }).format(amount);
+interface YearStatement {
+  localSourcesActual: number;
+  nationalTaxAllotmentActual: number;
+  totalCurrentOperatingIncomeActual: number;
+  totalCurrentOperatingExpendituresActual: number;
+  capitalInvestmentExpendituresActual: number;
+  loanAmortizationPaymentActual: number;
+  continuingAppropriationDeducted: number;
+  cashBalanceBeginning: number;
+  cashBalanceEnd: number;
 }
 
+const year2025 = getRecord<YearStatement & { externalSourcesActual: number; acquisitionOfLoansActualGeneralFund: number }>("maddela-fdp-sre-cy2025");
+const year2024 = getRecord<YearStatement>("maddela-fdp-sre-cy2024");
+const shares = getRecord<{ series: { year: number; amount: number }[] }>("maddela-ira-share-history");
+const plan2026 = getRecord<{
+  items: { office: string; amount: number }[];
+  infrastructureProjects: { project: string; estimatedCost: number }[];
+}>("maddela-fdp-app-fy2026");
+const census = getRecord<{ population: number }>("population-2024-popcen");
+
+// Display names for the longest lines of the 2026 plan. Anything else keeps its printed name.
+const PLAN_NAMES: Record<string, { label: string; icon: string; photo?: string }> = {
+  "Concreting of Barangay Road/FTMR (Agricultural Production Area)": { label: "Paving barangay and farm roads", icon: "bi-signpost-2", photo: "subaybayan-photo-3236" },
+  "Opening of Barangay Road/FTMR (Agricultural Production Area)": { label: "Opening new barangay and farm roads", icon: "bi-sign-turn-right", photo: "subaybayan-photo-39986" },
+  "Construction/Improvement of Drainage System: Construction of Drainage Canal Along A. Bonifacio St.": { label: "Drainage canal, A. Bonifacio St.", icon: "bi-water", photo: "subaybayan-photo-35124" },
+  "Office of the MSWDO": { label: "Social welfare office", icon: "bi-people" },
+  "Office of the Mayor": { label: "Mayor\u2019s office", icon: "bi-building" },
+  "Office of the Mun. Agriculturist": { label: "Agriculture office", icon: "bi-flower1" },
+  "Office of the MENRO": { label: "Environment office", icon: "bi-tree" },
+  "Office of the MDRRMO": { label: "Disaster readiness office", icon: "bi-shield-check" },
+};
+
+// Where each year's lines are printed, opening at the first page that names Maddela.
+const MEGABYTES: Record<string, string> = { "dbm-gaa-2024-dpwh-projects": "400 MB", "dbm-gaa-2021-dpwh-projects": "70 MB", "dbm-gaa-2020-dpwh-projects": "69 MB" };
+const budgetDocuments = [...enactedBudget.data.items, ...nextBudget.data.items].reduce<Record<number, { href: string; size: string }[]>>((found, { year, document, page }) => {
+  const source = getSource(document);
+  found[year] ??= [];
+  if (!found[year].some(({ href }) => href.startsWith(source.url!))) {
+    found[year].push({ href: `${source.url}#page=${page}`, size: `${source.title.replace(/^.*?, /, "")} (PDF${MEGABYTES[document] ? `, ${MEGABYTES[document]}` : ""})` });
+  }
+  return found;
+}, {});
+const setAside = enactedLines.reduce((sum, { amount }) => sum + amount, 0);
+
 export default function BudgetPage() {
+  const now = year2025.data;
+  const income = now.totalCurrentOperatingIncomeActual;
+  const outside = Math.round((now.externalSourcesActual / income) * 100);
+  const otherOutside = now.externalSourcesActual - now.nationalTaxAllotmentActual;
+
+  // Every peso the town had in 2025, and every place it went. Both sides add up to the same total.
+  const into: Stream[] = [
+    { value: now.nationalTaxAllotmentActual, tone: "river", label: "National tax share", lines: ["National", "tax share"] },
+    { value: otherOutside, tone: "sky", label: "Grants and other help", lines: ["Grants and", "other help"] },
+    { value: now.localSourcesActual, tone: "forest", label: "Raised in Maddela", lines: ["Raised in", "Maddela"] },
+    { value: now.acquisitionOfLoansActualGeneralFund, tone: "coral", label: "Borrowed", lines: ["Borrowed"] },
+    { value: now.cashBalanceBeginning, tone: "tint", label: "Left from 2024", lines: ["Left from", "2024"] },
+  ];
+  const out: Stream[] = [
+    { value: now.totalCurrentOperatingExpendituresActual, tone: "river", label: "Running the town", lines: ["Running", "the town"] },
+    { value: now.capitalInvestmentExpendituresActual, tone: "forest", label: "Building, equipment", lines: ["Building,", "equipment"] },
+    { value: now.loanAmortizationPaymentActual, tone: "coral", label: "Paying loans", lines: ["Paying loans"] },
+    { value: now.continuingAppropriationDeducted, tone: "sky", label: "Set aside for earlier plans", lines: ["Set aside for", "earlier plans"] },
+    { value: now.cashBalanceEnd, tone: "tint", label: "Still in the bank", lines: ["Still in", "the bank"] },
+  ];
+  const outShares = outOf(out.map((stream) => stream.value));
+  const total = into.reduce((sum, stream) => sum + stream.value, 0);
+  const listed = (streams: Stream[]) => outOf(streams.map((stream) => stream.value)).map((amount, index) => `${amount} pesos, ${streams[index].label.toLowerCase()}`).join("; ");
+
+  const national = [
+    ...shares.data.series.map(({ year, amount }) => ({ x: year, y: amount, label: String(year), text: `₱${Math.round(amount / 1e6)}M`})),
+    { x: 2024, y: year2024.data.nationalTaxAllotmentActual, label: "2024", gap: true, text: `₱${Math.round(year2024.data.nationalTaxAllotmentActual / 1e6)}M`},
+    { x: 2025, y: now.nationalTaxAllotmentActual, label: "2025", text: `₱${Math.round(now.nationalTaxAllotmentActual / 1e6)}M`},
+  ];
+
+  const plan = [
+    ...plan2026.data.infrastructureProjects.map(({ project, estimatedCost }) => ({ name: project, amount: estimatedCost, build: true })),
+    ...plan2026.data.items.map(({ office, amount }) => ({ name: office, amount, build: false })),
+  ].sort((a, b) => b.amount - a.amount).slice(0, 6);
+
   return (
     <>
-      <PageHeader
-        title="Budget & Financial Transparency"
-        description="Source-linked procurement records are shown by document and stage; unlike amounts are never combined."
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Budget & Transparency" }]}
-      />
+      <PageHeader title="Where the money goes" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Budget" }]} />
 
-      <section className="sre-section-v2">
-        <div className="container">
-          <div className="sre-header-v2">
-            <div className="sre-title-group">
-              <h2>Municipal budget documents</h2>
-              <p>LGU-prepared financial disclosures from the DILG Full Disclosure Policy Portal.</p>
-            </div>
-          </div>
-          <div className="coverage-panel">
-            <div><h2>What is still not shown</h2></div>
-            <p>No figure on this page is presented as the enacted annual budget, and the broken FY 2025/FY 2026 Annual Budget Report source files stay unpublished. All published figures are unaudited, LGU-prepared disclosures.</p>
-          </div>
+      <section className="section section--lead">
+        <div className="container figs">
+          <Figure
+            wide
+            sources={<RecordMeta record={year2025} />}
+            title={<>For every ₱100 the town had, ₱{outShares[0]} ran the town and <span className="text-forest">₱{outShares[1]} built things</span></>}
+            note={<>The town had ₱{Math.round(total / 1e6)} million to use in 2025, counting loans and money left from 2024. Of what it earned that year, ₱{outside} of every ₱100 came from outside Maddela. Reported by the municipality, not yet audited.</>}
+            moreLabel="See the exact amounts"
+            more={
+              <div className="cols-two">
+                {([["Money in", into], ["Where it went", out]] as const).map(([title, streams]) => (
+                  <table key={title}>
+                    <thead><tr><th scope="col">{title}</th><th scope="col" className="numeric">2025</th></tr></thead>
+                    <tbody>{streams.map((stream) => <tr key={stream.label}><th scope="row">{stream.label}</th><td className="numeric">{formatMillions(stream.value)}</td></tr>)}</tbody>
+                  </table>
+                ))}
+              </div>
+            }
+          >
+            <MoneyRiver into={into} out={out} label={`Out of every 100 pesos. Money in: ${listed(into)}. Where it went: ${listed(out)}.`} />
+          </Figure>
         </div>
       </section>
 
-      {disclosureRecords.length > 0 && (
-        <section className="infra-section-v5" aria-labelledby="disclosure-heading">
-          <div className="container">
-            <div className="infra-header-v5">
-              <h2 id="disclosure-heading">Reviewed FDPP disclosures</h2>
-              <p>Record-level DILG Full Disclosure Policy Portal entries; amounts keep full printed precision and every entry links to its source.</p>
-            </div>
+      <section className="section section--wash">
+        <div className="container figs">
+          <Figure
+            wide
+            sources={<RecordMeta record={plan2026} />}
+            title="Roads top the town’s 2026 shopping list"
+            note="The six largest lines in the 2026 buying plan. A bigger block costs more. A plan is a ceiling, not money already spent. The photos show finished town projects of the same kind."
+          >
+            <Blocks
+              label={`Largest lines in the 2026 buying plan: ${plan.map(({ name, amount }) => `${PLAN_NAMES[name]?.label ?? name}, ${formatMillions(amount)}`).join("; ")}`}
+              blocks={plan.map(({ name, amount, build }) => ({
+                key: name,
+                label: PLAN_NAMES[name]?.label ?? name,
+                icon: PLAN_NAMES[name]?.icon ?? "bi-box",
+                value: amount,
+                text: formatMillions(amount),
+                tone: build ? "river" : "forest",
+                photo: PLAN_NAMES[name]?.photo && photo(PLAN_NAMES[name].photo!).file,
+              }))}
+            />
+          </Figure>
 
-            {disclosureRecords.map((record) => (
-              <DisclosureEntry key={record.id} record={record} />
-            ))}
-          </div>
-        </section>
-      )}
+          <Figure
+            wide
+            sources={<RecordMetaGroup records={[{ label: "national shares", record: shares }, { label: "2024", record: year2024 }, { label: "2025", record: year2025 }]} />}
+            title={`The national share grew from ₱${Math.round(national[0].y / 1e6)} million to ₱${Math.round(now.nationalTaxAllotmentActual / 1e6)} million`}
+            note="The gap is years we have no record for. 2008 to 2014 are shares announced by the budget department; 2024 and 2025 are amounts the town reported receiving. Prices also rose in this time."
+          >
+            <Trend points={national} label={`National tax share by year: ${national.map(({ label, text }) => `${label}, ${text}`).join("; ")}`} />
+          </Figure>
+        </div>
+      </section>
 
-      <section className="infra-section-v5">
+      <section className="section" id="national">
+        <div className="container figs">
+          <Figure
+            wide
+            sources={<RecordMetaGroup records={[{ label: "2020 to 2026 budgets", record: enactedBudget }, { label: "2027 draft", record: nextBudget }]} />}
+            title={<>The national budget set aside <span className="text-forest">₱{(setAside / 1e9).toFixed(1)} billion</span> for Maddela since {enactedLines[0].year}</>}
+            note="This money is on top of the town’s own budget. Set aside does not mean spent or built. Repairs on long national roads that only carry Maddela’s name are left out, because the spot may be in another town."
+          >
+            <BudgetCoins lines={enactedLines} next={nextLines} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />
+            <p className="fine">Lines found with the <a href="https://budget.bettergov.ph" target="_blank" rel="noreferrer">People’s Budget</a> data by the People’s Budget Coalition and BetterGov.PH (CC BY 4.0), then checked one by one against the printed budget.</p>
+          </Figure>
+        </div>
+      </section>
+
+      <section className="section section--wash" aria-labelledby="disclosure-heading">
         <div className="container">
-          <div className="infra-header-v5">
-            <h2>Reviewed procurement register</h2>
-            <p>Non-exhaustive, record-level entries. A published award or contract does not establish delivery or project completion.</p>
+          <div className="section-head">
+            <h2 id="disclosure-heading">See the documents</h2>
           </div>
-
-          {procurementRecord.data.items.map((item) => (
-            <article className="infra-project-v5" key={item.id}>
-              <div className="infra-project-main">
-                <div className="infra-project-tags">
-                  <span className="infra-tag-year">{item.publishedAt.slice(0, 4)}</span>
-                  <span className="infra-tag-category"><i className="bi bi-file-earmark-check" aria-hidden="true" /><span>{item.stage}</span></span>
-                </div>
-                <h3>{item.title}</h3>
-                <p className="infra-location"><i className="bi bi-building" aria-hidden="true" /><span>{item.procuringEntity}</span></p>
+          <p className="note">
+            The national disclosure site that hosts these files was offline when we checked on December 22, 2026. We removed four
+            records we could not recheck, including the market loan and the annual budget.
+          </p>
+          {groupedDisclosures.map((group) => (
+            <details className="row disclose ledger-fold" key={group.title}>
+              <summary><h3>{group.title}</h3><span className="fine">{group.records.length} {group.records.length === 1 ? "file" : "files"}</span></summary>
+              <div className="rows">
+                {group.records.map((record) => <DisclosureEntry key={record.id} record={record} />)}
               </div>
-              <div className="infra-project-details">
-                <div className="infra-detail-row">
-                  <div className="infra-detail-col"><span className="infra-detail-label">Reference</span><span className="infra-detail-value">{item.referenceNumber}</span></div>
-                  <div className="infra-detail-col"><span className="infra-detail-label">Published</span><span className="infra-detail-value"><time dateTime={item.publishedAt}>{item.publishedAt}</time></span></div>
-                  <div className="infra-detail-col infra-detail-cost"><span className="infra-detail-label">{item.amountLabel}</span><span className="infra-detail-value">{formatAmount(item.amount, item.currency)}</span></div>
-                  {item.quantity && <div className="infra-detail-col"><span className="infra-detail-label">Quantity</span><span className="infra-detail-value">{item.quantity}</span></div>}
-                  {item.closingDate && <div className="infra-detail-col"><span className="infra-detail-label">Closing date</span><span className="infra-detail-value"><time dateTime={item.closingDate}>{item.closingDate}</time></span></div>}
-                  <div className="infra-detail-col"><span className="infra-detail-label">Stage as of</span><span className="infra-detail-value"><time dateTime={item.stageAsOf}>{item.stageAsOf}</time></span></div>
-                </div>
-                <p className="table-note">{item.limitations}</p>
-              </div>
-              <div className="infra-project-footer">
-                <span className="infra-source"><i className="bi bi-info-circle" aria-hidden="true" /><span>Record-level source</span></span>
-                <a className="infra-link" href={item.canonicalUrl} target="_blank" rel="noopener noreferrer">
-                  <i className="bi bi-arrow-up-right" aria-hidden="true" /><span>View source</span>
-                </a>
-              </div>
-            </article>
+            </details>
           ))}
-          <RecordMeta record={procurementRecord} />
-          <p className="table-note">{procurementRecord.data.limitations}</p>
+          <details className="row disclose ledger-fold">
+            <summary><h3>Selected purchases</h3><span className="fine">{procurementRecord.data.items.length} notices</span></summary>
+            <div className="rows">
+              {procurementRecord.data.items.map((item) => (
+                <details className="row ledger disclose" key={item.id}>
+                  <summary>
+                    <span className="ledger-head">
+                      <span>
+                        <h4 className="ledger-title">{item.title}</h4>
+                        <span className="fine">{item.stage}, {formatDate(item.stageAsOf)}</span>
+                      </span>
+                      <span className="amount">
+                        {formatMoney(item.amount, item.currency)}
+                        <span className="amount-label">{item.amountLabel}</span>
+                      </span>
+                    </span>
+                  </summary>
+                  <div className="disclose-body">
+                    <dl className="facts">
+                      <div><dt>Buyer</dt><dd>{item.procuringEntity}</dd></div>
+                      <div><dt>Reference</dt><dd>{item.referenceNumber}</dd></div>
+                      <div><dt>Published</dt><dd><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></dd></div>
+                      {item.closingDate && <div><dt>Closed</dt><dd><time dateTime={item.closingDate}>{formatDate(item.closingDate)}</time></dd></div>}
+                      {item.quantity && <div><dt>Quantity</dt><dd>{item.quantity}</dd></div>}
+                    </dl>
+                    <p className="fine">{item.limitations}</p>
+                    <p>
+                      <a className="text-link" href={item.canonicalUrl} target="_blank" rel="noopener noreferrer">
+                        Open the notice <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                      </a>
+                    </p>
+                  </div>
+                </details>
+              ))}
+            </div>
+            <p className="record-meta">{procurementRecord.data.limitations}</p>
+            <RecordMeta record={procurementRecord} />
+          </details>
         </div>
       </section>
     </>

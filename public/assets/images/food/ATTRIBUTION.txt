@@ -1,0 +1,38 @@
+Food pictures used to draw what a sum of money buys
+
+rice.webp: white rice
+Creator: ImageParty
+Licence: CC0, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://commons.wikimedia.org/wiki/File:White_rice_on_a_brown_table.jpg
+Changes: Cropped to a square and resized.
+Original SHA-256: f19573c84a779a20b8bd6c6a02f938a2fe635a50273a774cfb86001723cd01a9
+
+pork.webp: diced pork shoulder
+Creator: Ryan Snyder
+Licence: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+Source: https://commons.wikimedia.org/wiki/File:Diced_Pork_Shoulder_(13152872373).jpg
+Changes: Cropped to a square and resized.
+Original SHA-256: be8b1e9a0ce023eae053de6987edc2268abff622e827fe86854ed300615bf542
+
+chicken.webp: dressed native chicken on a plate, Indonesia
+Creator: Sakurai Midori
+Licence: CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+Source: https://commons.wikimedia.org/wiki/File:Ayam_kampung_free_range_chicken_meat_Indonesia.JPG
+Changes: Cropped to a square and resized.
+Original SHA-256: ca32e0c3a2cb8682e297a398aaa2b88717a111745f944dff6d7b59ff54a473ea
+
+tilapia.webp: tilapia at Bulakan public market, Bulacan
+Creator: Judgefloro
+Licence: CC0, https://creativecommons.org/publicdomain/zero/1.0/
+Source: https://commons.wikimedia.org/wiki/File:09828jfBulakan,_Bulacan_Public_Market_Foodsfvf_15.jpg
+Changes: Cropped to a square and resized.
+Original SHA-256: dd929419eeb09c33020d0d88bd27564b92d910e271c922c5937edb3b25899bac
+
+egg.webp: one brown egg
+Creator: NIAID
+Licence: CC BY 2.0, https://creativecommons.org/licenses/by/2.0/
+Source: https://commons.wikimedia.org/wiki/File:An_Egg_(32970626574).jpg
+Changes: Cut out from its background and resized.
+Original SHA-256: 4849507b3625daad67354dbe432ca54b054da320d346370a67daa42bc13c6c5c
+
+Retrieved: 2026-12-22

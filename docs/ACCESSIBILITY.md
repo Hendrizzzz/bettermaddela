@@ -21,7 +21,7 @@ prints each finding when a check fails.
 - axe-core via `@axe-core/playwright` 4.13 (WCAG-oriented rules, color contrast included)
 - `playwright-core` 1.62 driving Chrome (headless, `channel: "chrome"`)
 - Static export served locally from `out/` by the check scripts
-- Review date: 2026-08-30, against the change that introduced this record
+- Latest review date: 2026-12-22, against round 9 (new logo and the mayor's photo)
 
 ## Coverage
 
@@ -33,16 +33,16 @@ more for every shared layout and interaction:
 
 | Route | Layout / interaction represented |
 | --- | --- |
-| `/` | Home: hero, search form, glance stats, locator and atlas maps, weather, timeline, news |
+| `/` | Home: search and satellite map hero, services, three figures, photos, officials, news, weather |
 | `/services` | Services index |
 | `/services/certificates` | Service category layout (all 10 categories share it) |
-| `/government` | Government structure chart (GSAP reveal) |
-| `/government/officials` | Officials directory with filters |
-| `/government/barangays/dipintin` | Barangay detail layout (all 32 share it) |
-| `/barangays` | Barangay summary page with page-header decor |
+| `/government` | Mayor, vice mayor and council, with vote charts |
+| `/government/officials` | Council votes and name checks |
+| `/government/barangays/dipintin` | Barangay detail layout with locator and land maps (all 32 share it) |
+| `/barangays` | Satellite map, picker and question map |
 | `/statistics`, `/population` | Glance-first numeric and chart layouts |
-| `/budget`, `/projects` | Transparency spine and projects board |
-| `/legislative`, `/news`, `/legal-history` | Feed and GSAP timeline layouts |
+| `/budget`, `/projects` | Money charts and coin piles; public works map with filters |
+| `/legislative`, `/news`, `/legal-history`, `/visit` | Feed layouts; border history on a map |
 | `/contact`, `/sources` | Contact/corrections and source directory |
 | `/faq` | Accordion layout |
 | `/privacy`, `/accessibility` | Policy page layout (shared by `/terms`, `/security`) |
@@ -55,9 +55,8 @@ Checks run on each representative route:
 - **Heading structure**: exactly one `h1` per page, no skipped heading levels, no empty
   headings.
 - **Accessible names**: every `img` has an `alt`; inline SVGs are `aria-hidden`,
-  presented, or labelled. Leaflet's internal SVG rendering layer is exempt: it is a
-  drawing canvas inside a map region that carries its own `role` and `aria-label`.
-- **Scripted keyboard traversal** (646 stops recorded): the skip link is the first tab
+  presented, or labelled. Charts carry one text label that states their numbers.
+- **Scripted keyboard traversal** (709 stops recorded): the skip link is the first tab
   stop on every route and jumps to `#main-content`; every focusable element reached by
   `Tab` has a visible focus indicator (outline, box shadow, or underline via computed
   styles); focus cycles normally to the end of each page.
@@ -79,6 +78,27 @@ Checks run on each representative route:
   desktop width. Replaced with the `--color-text-light` token (about 5.9:1). All checks
   now pass: 20 representative routes, 3 widths each, 646 keyboard stops, mobile menu,
   search form, reflow, reduced motion.
+- 2026-12-22: re-run after the round 5 redesign (new header, search dialog, home map,
+  row layouts, folded lists). Both commands pass: 66 routes in the axe scan, 20
+  representative routes at 3 widths, 734 keyboard stops. The review was automated; no
+  person tested it with a screen reader or on a physical phone.
+- 2026-12-22: re-run after the round 6 redesign (charts, satellite maps, new colors).
+  One defect found and fixed: the home population chart was exposed as an image with no
+  name; the headline states the same number, so the chart is now hidden from assistive
+  technology. Both commands pass: 66 routes, 20 representative routes at 3 widths, 654
+  keyboard stops. Again automated only.
+- 2026-12-22: re-run after round 7 (story slides, the 100 people, food picker, light bill
+  slider, project time-lapse). The first run found 20px of sideways overflow on /projects
+  at 320px; it was fixed. Both commands then pass: 66 routes, 20 representative routes at
+  3 widths, 682 keyboard stops. Automated only: no screen reader and no physical phone.
+- 2026-12-22: re-run after round 8 (real maps and photos). The first run found the barangay
+  locator map exposed as one image while holding links (nested-interactive, 32 routes); its
+  name is now plain hidden text and the links stay pointer shortcuts to pages the picker
+  also opens. Both commands then pass: 66 routes, 20 representative routes at 3 widths, 708
+  keyboard stops. Automated only: no screen reader and no physical phone.
+- 2026-12-22: re-run after round 9 (river boat logo, compact menu below 1248px, mayor's
+  photo). Both commands pass: 66 routes, 20 representative routes at 3 widths, 709 keyboard
+  stops. Automated only: no screen reader and no physical phone.
 
 ## Justified exceptions and limitations
 
@@ -90,10 +110,7 @@ Checks run on each representative route:
   indicator exists (outline, shadow, or underline), not that a human judges it salient
   in every context. The closed token palette keeps indicator styles centralized in
   `public/assets/css`.
-- **`/service-details/[slug]` has no generated routes yet**: no verified service-detail
-  records exist, so that layout is unreviewed by construction. Review it when the first
-  record publishes (data gate: `docs/data/DATA_CONTRACT.md`).
-- **Dynamic third-party embeds** (Google Maps iframe, Open-Meteo data) are reviewed via
+- **Dynamic third-party embeds** (Open-Meteo weather data) are reviewed via
   their containers and disclosures; their internal DOM is outside this repository's
   control.
 - **Translation completeness is out of scope.** The EN/FIL toggle switches shipped

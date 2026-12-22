@@ -16,11 +16,11 @@ export default function SecurityPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Security" }]}
       />
 
-      <section className="legal-content">
+      <section className="section">
         <div className="container">
           <div className="legal-wrapper">
             <aside className="legal-toc">
-              <h2><span>Contents</span></h2>
+              <h2>On this page</h2>
               <nav aria-label="Security sections">
                 <a href="#reporting">Report a Vulnerability</a>
                 <a href="#what-to-include">What to Include</a>
@@ -33,9 +33,9 @@ export default function SecurityPage() {
             <article className="legal-article">
               <section id="reporting" className="legal-section">
                 <h2>Report a Vulnerability</h2>
-                <div className="legal-highlight"><i className="bi bi-shield-lock" aria-hidden="true" /><p>BetterMaddela is an independent, open-source civic-information project. Please disclose suspected vulnerabilities privately, not in a public issue, discussion, pull request, or chat.</p></div>
+                <p className="legal-highlight">BetterMaddela is an independent, open-source civic-information project. Please disclose suspected vulnerabilities privately, not in a public issue, discussion, pull request, or chat.</p>
                 <p>
-                  Use <a href="https://github.com/Hendrizzzz/bettermaddela/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private vulnerability reporting <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></a>. If that form is unavailable, open a public issue asking the maintainer to enable a private reporting channel, and include no vulnerability details in that issue.
+                  Use <a href="https://github.com/Hendrizzzz/bettermaddela/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private vulnerability reporting</a>. If that form is unavailable, open a public issue asking the maintainer to enable a private reporting channel, and include no vulnerability details in that issue.
                 </p>
               </section>
 

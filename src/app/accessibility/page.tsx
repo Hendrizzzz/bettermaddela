@@ -7,71 +7,57 @@ export const metadata: Metadata = {
     "BetterMaddela's accessibility commitment, current verification approach, and issue-reporting path.",
 };
 
+const features = [
+  ["Keyboard use", "A skip link, labelled navigation and visible focus support keyboard use."],
+  ["Clear structure", "Headings, landmarks, lists, links and tables communicate page structure."],
+  ["Readable text", "Body text is 16 pixels or more, and pages reflow when you zoom."],
+  ["Larger text", "Choose \u201cLarger text\u201d at the top of the page or in the menu. Your browser remembers it."],
+  ["Visible focus", "Interactive controls keep a visible focus indicator."],
+  ["Small screens", "Shared layouts and data tables adapt for smaller screens."],
+  ["Reduced motion", "Motion preferences are respected wherever animation is present."],
+] as const;
+
 export default function AccessibilityPage() {
   return (
     <>
       <PageHeader
-        title="Accessibility Statement"
+        title="Accessibility"
+        description="The project target is WCAG 2.2 Level AA. Accessibility is part of the release gate, not an optional extra."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Accessibility" }]}
       />
 
       <section className="section">
         <div className="container">
-          <div className="a11y-container">
-            <div className="a11y-badge-section">
-              <div className="a11y-conformance-badge">
-                <i className="bi bi-bullseye" aria-hidden="true" />
-                <div>
-                  <span className="a11y-badge-label">WCAG 2.2 Level AA</span>
-                  <span className="a11y-badge-text">Project target</span>
-                </div>
-              </div>
-            </div>
+          <div className="section-head"><h2>What the site supports</h2></div>
+          <div className="themes">
+            {features.map(([title, text]) => (
+              <div key={title}><h3>{title}</h3><p>{text}</p></div>
+            ))}
+          </div>
+        </div>
+      </section>
 
-            <div className="a11y-section">
-              <h2>Our Commitment</h2>
-              <p>BetterMaddela aims to make reviewed civic information usable by people with diverse access needs. Accessibility is part of the release gate, not an optional enhancement.</p>
-            </div>
+      <section className="section section--wash">
+        <div className="container faq">
+          <h2>How it is checked</h2>
+          <p className="lead-text">
+            Automated checks are part of the release gate, but automation cannot prove complete accessibility.
+            Representative pages also need keyboard, zoom, reflow, screen-reader structure, contrast and
+            reduced-motion review before release.
+          </p>
+        </div>
+      </section>
 
-            <div className="a11y-section">
-              <h2>Interface Features</h2>
-              <div className="a11y-features-grid">
-                <div className="a11y-feature"><i className="bi bi-keyboard" aria-hidden="true" /><h3>Keyboard Navigation</h3><p>A skip link, labelled navigation, and visible keyboard focus support keyboard use.</p></div>
-                <div className="a11y-feature"><i className="bi bi-diagram-3" aria-hidden="true" /><h3>Semantic Structure</h3><p>Headings, landmarks, lists, links, and tables communicate page structure.</p></div>
-                <div className="a11y-feature"><i className="bi bi-type" aria-hidden="true" /><h3>Readable Content</h3><p>Plain language and responsive typography support reading and zoom.</p></div>
-                <div className="a11y-feature"><i className="bi bi-palette" aria-hidden="true" /><h3>Visible Focus</h3><p>Interactive controls retain a visible focus indicator.</p></div>
-                <div className="a11y-feature"><i className="bi bi-phone" aria-hidden="true" /><h3>Responsive Layout</h3><p>Shared layouts and data tables adapt for smaller screens.</p></div>
-                <div className="a11y-feature"><i className="bi bi-hourglass-split" aria-hidden="true" /><h3>Reduced Motion</h3><p>Motion preferences are respected where animation is present.</p></div>
-              </div>
+      <section className="section">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>Something not working for you?</h2>
+              <p>Report it in the public issue tracker. Do not include private personal information.</p>
             </div>
-
-            <div className="a11y-section">
-              <h2>Current Verification</h2>
-              <p>Automated checks are part of the release gate, but automation cannot prove complete accessibility. Representative pages also require keyboard, zoom, reflow, screen-reader-oriented structure, contrast, and reduced-motion review before release.</p>
-            </div>
-
-            <div className="a11y-section">
-              <h2>Report a Problem</h2>
-              <p>Use the public issue tracker for accessibility problems. Do not include private personal information.</p>
-              <div className="a11y-contact-grid">
-                <a href="https://github.com/Hendrizzzz/bettermaddela/issues" className="a11y-contact-item" target="_blank" rel="noopener noreferrer">
-                  <i className="bi bi-github" aria-hidden="true" />
-                  <span>Open the issue tracker <i className="bi bi-box-arrow-up-right" aria-hidden="true" /></span>
-                </a>
-              </div>
-            </div>
-
-            <div className="a11y-section">
-              <h2>Technology</h2>
-              <div className="a11y-tech-tags" role="group" aria-label="Interface technologies">
-                <span className="a11y-tag">HTML5</span><span className="a11y-tag">CSS3</span><span className="a11y-tag">React</span><span className="a11y-tag">TypeScript</span><span className="a11y-tag">ARIA</span>
-              </div>
-            </div>
-
-            <div className="a11y-promise">
-              <i className="bi bi-heart-fill" aria-hidden="true" />
-              <p>BetterMaddela will continue improving accessibility as the site and its verified information grow.</p>
-            </div>
+            <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues" target="_blank" rel="noopener noreferrer">
+              Report a problem <i className="bi bi-arrow-up-right" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </section>

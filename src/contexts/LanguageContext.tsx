@@ -4,25 +4,27 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 
 const translations = {
   en: {
-    "nav-home": "Home", "nav-services": "Services", "nav-government": "Government",
-    "nav-statistics": "Statistics", "nav-legislative": "Legislative",
-    "nav-transparency": "Transparency", "nav-projects": "Projects", "nav-contact": "Contact",
+    "nav-services": "Services", "nav-government": "Government", "nav-barangays": "Barangays",
+    "nav-statistics": "Statistics", "nav-legislative": "Ordinances",
+    "nav-budget": "Budget", "nav-projects": "Projects", "nav-contact": "Contact",
     "dropdown-certificates": "Certificates", "dropdown-business": "Business",
     "dropdown-tax-payments": "Tax Payments", "dropdown-social-services": "Social Services",
     "dropdown-health": "Health", "dropdown-agriculture": "Agriculture",
     "dropdown-infrastructure": "Infrastructure", "dropdown-education": "Education",
     "dropdown-public-safety": "Public Safety", "dropdown-environment": "Environment",
-    "info-bar-label": "Project and Philippine time information",
+    "info-bar-label": "Project status and emergency lines",
+    "call-emergency": "Emergency", "call-red-cross": "Red Cross",
     "info-independent": "Independent project, not official",
     "skip-link": "Skip to main content",
     "a11y-open-nav": "Open navigation", "a11y-close-nav": "Close navigation",
-    "a11y-main-nav": "Main navigation",
-    "lang-to-en": "Switch to English", "lang-to-fil": "Switch to Filipino",
-    "record-verified": "Checked", "record-review-by": "Review by",
+    "a11y-main-nav": "Main navigation", "a11y-open-search": "Search the site",
+    "text-larger": "Larger text", "lang-to-en": "Switch to English", "lang-to-fil": "Switch to Filipino",
     "record-view-sources": "View sources",
     "record-group-label": "Sources:",
     "footer-tagline": "Independent, volunteer-maintained civic information for Maddela, Quirino.",
-    "footer-quick-links": "Quick Links", "footer-resources": "Resources",
+    "footer-explore": "Explore", "footer-news": "News and updates", "footer-officials": "Barangay officials",
+    "footer-visit": "Places to see", "footer-history": "History of Maddela", "footer-population": "Population",
+    "footer-quick-links": "About this site", "footer-resources": "Resources",
     "footer-sources": "Sources and verification", "footer-privacy": "Privacy Policy",
     "footer-accessibility": "Accessibility", "footer-sitemap": "Sitemap",
     "footer-terms": "Terms of Use", "footer-faq": "Frequently Asked Questions",
@@ -34,25 +36,27 @@ const translations = {
     "footer-disclaimer": "Independent community project, not an official government website.",
   },
   fil: {
-    "nav-home": "Home", "nav-services": "Serbisyo", "nav-government": "Pamahalaan",
-    "nav-statistics": "Estadistika", "nav-legislative": "Lehislatura",
-    "nav-transparency": "Transparency", "nav-projects": "Proyekto", "nav-contact": "Ugnayan",
+    "nav-services": "Serbisyo", "nav-government": "Pamahalaan", "nav-barangays": "Barangay",
+    "nav-statistics": "Estadistika", "nav-legislative": "Ordinansa",
+    "nav-budget": "Badyet", "nav-projects": "Proyekto", "nav-contact": "Ugnayan",
     "dropdown-certificates": "Mga Sertipiko", "dropdown-business": "Negosyo",
     "dropdown-tax-payments": "Pagbabayad ng Buwis", "dropdown-social-services": "Serbisyong Panlipunan",
     "dropdown-health": "Kalusugan", "dropdown-agriculture": "Agrikultura",
     "dropdown-infrastructure": "Imprastraktura", "dropdown-education": "Edukasyon",
     "dropdown-public-safety": "Kaligtasang Pampubliko", "dropdown-environment": "Kapaligiran",
-    "info-bar-label": "Impormasyon tungkol sa proyekto at oras sa Pilipinas",
+    "info-bar-label": "Katayuan ng proyekto at mga linyang pang-emergency",
+    "call-emergency": "Emergency", "call-red-cross": "Red Cross",
     "info-independent": "Malayang proyekto, hindi opisyal",
     "skip-link": "Laktawan sa pangunahing nilalaman",
     "a11y-open-nav": "Buksan ang nabigasyon", "a11y-close-nav": "Isara ang nabigasyon",
-    "a11y-main-nav": "Pangunahing nabigasyon",
-    "lang-to-en": "Lumipat sa Ingles", "lang-to-fil": "Lumipat sa Filipino",
-    "record-verified": "Nasuri", "record-review-by": "Susuriin sa",
+    "a11y-main-nav": "Pangunahing nabigasyon", "a11y-open-search": "Maghanap sa site",
+    "text-larger": "Mas malaking letra", "lang-to-en": "Lumipat sa Ingles", "lang-to-fil": "Lumipat sa Filipino",
     "record-view-sources": "Tingnan ang mga sanggunian",
     "record-group-label": "Mga sanggunian:",
     "footer-tagline": "Malaya at boluntaryong pinananatiling impormasyong sibiko para sa Maddela, Quirino.",
-    "footer-quick-links": "Mga Mabilisang Link", "footer-resources": "Mga Mapagkukunan",
+    "footer-explore": "Tuklasin", "footer-news": "Mga balita at update", "footer-officials": "Mga opisyal ng barangay",
+    "footer-visit": "Mga pasyalan", "footer-history": "Kasaysayan ng Maddela", "footer-population": "Populasyon",
+    "footer-quick-links": "Tungkol sa site", "footer-resources": "Mga Mapagkukunan",
     "footer-sources": "Mga sanggunian at beripikasyon", "footer-privacy": "Patakaran sa Privacy",
     "footer-accessibility": "Aksesibilidad", "footer-sitemap": "Mapa ng Site",
     "footer-terms": "Mga Tuntunin ng Paggamit", "footer-faq": "Mga Madalas Itanong",
@@ -71,6 +75,8 @@ type TranslationKey = keyof typeof translations.en;
 interface LanguageContextValue {
   language: Language;
   setLanguage: (language: Language) => void;
+  largeText: boolean;
+  setLargeText: (large: boolean) => void;
   t: (key: TranslationKey) => string;
 }
 
@@ -78,28 +84,43 @@ const LanguageContext = createContext<LanguageContextValue | undefined>(undefine
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
+  const [largeText, setLargeTextState] = useState(false);
 
   useEffect(() => {
     const savedLanguage = window.localStorage.getItem("bettermaddela_language");
     if (savedLanguage === "en" || savedLanguage === "fil") {
       setLanguageState(savedLanguage);
     }
+    setLargeTextState(window.localStorage.getItem("bettermaddela_text") === "large");
   }, []);
 
   useEffect(() => {
     document.documentElement.lang = language;
   }, [language]);
 
+  // The choice lives on <html> so every rem on the site grows with it.
+  useEffect(() => {
+    document.documentElement.classList.toggle("text-large", largeText);
+  }, [largeText]);
+
   const setLanguage = (nextLanguage: Language) => {
     setLanguageState(nextLanguage);
     window.localStorage.setItem("bettermaddela_language", nextLanguage);
   };
 
+  const setLargeText = (large: boolean) => {
+    setLargeTextState(large);
+    if (large) window.localStorage.setItem("bettermaddela_text", "large");
+    else window.localStorage.removeItem("bettermaddela_text");
+  };
+
   const value = useMemo<LanguageContextValue>(() => ({
     language,
     setLanguage,
+    largeText,
+    setLargeText,
     t: (key) => translations[language][key] ?? translations.en[key],
-  }), [language]);
+  }), [language, largeText]);
 
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
