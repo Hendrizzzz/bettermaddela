@@ -11,16 +11,18 @@ export const metadata: Metadata = {
   description: "Where every fact on BetterMaddela comes from, when we checked it, and what it cannot tell you.",
 };
 
+const SERVICE = /postal-code|philhealth|aics|national-id|nbi-clearance|psa-certificates|social-pension|cash-gifts|crop-insurance|school-calendar|minimum-wage|tax-due-dates|office-duties/;
+
 // Topics in the order people ask about them. A record goes to the first test it passes.
 const TOPICS: { title: string; test: (record: CivicRecord) => boolean }[] = [
-  { title: "Officials and elections", test: ({ id, type }) => type === "official-snapshot" || type === "office-observation" || /election|voter-turnout/.test(id) },
+  { title: "Officials and elections", test: ({ id, type }) => type === "official-snapshot" || (type === "office-observation" && !SERVICE.test(id)) || /election|voter-turnout/.test(id) },
   { title: "Money", test: ({ id, type }) => type === "transparency-document" || /procurement-register|ira-share/.test(id) },
   { title: "Projects", test: ({ type }) => type === "procurement-register" },
   { title: "Prices, power and farming", test: ({ id }) => /food-prices|residential-rate|crop-production/.test(id) },
-  { title: "Storms, weather and land", test: ({ id, type }) => type === "weather-config" || /storm|climate|land-cover-2021|boundaries/.test(id) },
-  { title: "People and homes", test: ({ type }) => /^statistic|^barangay-dataset|^data-quality/.test(type) },
-  { title: "Offices and contacts", test: ({ id, type }) => type === "contact" || /postal-code|philhealth/.test(id) },
-  { title: "History and laws", test: ({ id, type }) => /^legal-|^history-/.test(type) || /border-history|municipality-identity/.test(id) },
+  { title: "Storms, weather and land", test: ({ id, type }) => type === "weather-config" || (/storm|climate|land-cover-2021|boundaries/.test(id) && type !== "contact") },
+  { title: "People and homes", test: ({ id, type }) => (/^statistic|^barangay-dataset|^data-quality/.test(type) && !SERVICE.test(id)) || /agta-community/.test(id) },
+  { title: "Services and offices", test: ({ id, type }) => type === "contact" || SERVICE.test(id) },
+  { title: "History and laws", test: ({ id, type }) => /^legal-|^legislative-|^history-/.test(type) || /border-history|municipality-identity/.test(id) },
   { title: "Photos and maps", test: ({ type }) => type === "media-item" },
   { title: "News and places", test: () => true },
 ];
