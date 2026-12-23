@@ -4,7 +4,7 @@
     {
       "id": "municipality-identity",
       "type": "municipal-identity",
-      "label": "Municipality identity and PSGC classification",
+      "label": "Maddela in PSA’s list of towns",
       "data": {
         "officialName": "Municipality of Maddela",
         "psgcName": "Maddela",
@@ -13,7 +13,8 @@
         "region": "Region II (Cagayan Valley)",
         "psgcCode": "0205704000",
         "correspondenceCode": "025704000",
-        "incomeClass": "1st"
+        "incomeClass": "1st",
+        "limitations": "These are PSA’s codes and class for the town."
       },
       "sourceIds": [
         "psa-psgc-maddela",
@@ -49,6 +50,10 @@
         "incomeClass": [
           "psa-psgc-maddela",
           "psa-psgc-2026q2-xlsx"
+        ],
+        "limitations": [
+          "psa-psgc-maddela",
+          "psa-psgc-2026q2-xlsx"
         ]
       },
       "status": "verified",
@@ -64,12 +69,13 @@
     {
       "id": "maddela-postal-code-current",
       "type": "municipal-identity",
-      "label": "PHLPost ZIP code for Maddela",
+      "label": "ZIP code of Maddela",
       "data": {
         "municipality": "Maddela",
         "province": "Quirino",
         "region": "Region 2 (Cagayan Valley)",
-        "zipCode": "3404"
+        "zipCode": "3404",
+        "limitations": "A ZIP code does not give the address of the municipal hall."
       },
       "sourceIds": [
         "phlpost-zip-code-locator"
@@ -85,6 +91,9 @@
           "phlpost-zip-code-locator"
         ],
         "zipCode": [
+          "phlpost-zip-code-locator"
+        ],
+        "limitations": [
           "phlpost-zip-code-locator"
         ]
       },
@@ -106,7 +115,8 @@
         "exactTitle": "REORGANIZING THE MUNICIPALITIES AND MUNICIPAL DISTRICTS IN THE PROVINCE OF NUEVA VIZCAYA INTO TEN MUNICIPALITIES, DEFINING THEIR BOUNDARIES, AND ABOLISHING THE MUNICIPAL DISTRICTS",
         "date": "1950-11-11",
         "relevantProvision": "The opening paragraph names Maddela among ten reorganized municipalities; item 9 defines its historical boundary and states an area of 225,972 hectares, more or less.",
-        "effectivity": "The reorganization and abolition shall take effect immediately."
+        "effectivity": "The reorganization and abolition shall take effect immediately.",
+        "limitations": "It sets the borders of 1950. It does not give a founding date or today’s land area."
       },
       "sourceIds": [
         "lawphil-eo-368-1950"
@@ -125,6 +135,9 @@
           "lawphil-eo-368-1950"
         ],
         "effectivity": [
+          "lawphil-eo-368-1950"
+        ],
+        "limitations": [
           "lawphil-eo-368-1950"
         ]
       },
@@ -147,7 +160,8 @@
         "exactTitle": "An Act Creating the Subprovince of Quirino in the Province of Nueva Vizcaya",
         "approved": "1966-06-18",
         "relevantProvision": "Section 1 includes Diffun, Saguday, Aglipay, and Maddela in the Subprovince of Quirino.",
-        "effectivity": "Section 7 states effect upon approval."
+        "effectivity": "Section 7 states effect upon approval.",
+        "limitations": "It creates the subprovince. It does not say when Maddela was founded."
       },
       "sourceIds": [
         "lawphil-ra-4734-1966"
@@ -166,6 +180,9 @@
           "lawphil-ra-4734-1966"
         ],
         "effectivity": [
+          "lawphil-ra-4734-1966"
+        ],
+        "limitations": [
           "lawphil-ra-4734-1966"
         ]
       },
@@ -189,7 +206,8 @@
         "approved": "1969-06-21",
         "relevantProvision": "The amended Section 1 lists Diffun, Saguday, Aglipay, Maddela, and Cabarroguis as municipalities of Quirino Subprovince.",
         "conditionalProvision": "Section 3 submits specified administrative changes to a plebiscite.",
-        "effectivity": "Section 6 states effect upon approval."
+        "effectivity": "Section 6 states effect upon approval.",
+        "limitations": "Some of its changes depended on a local vote. It does not give the result."
       },
       "sourceIds": [
         "lawphil-ra-5554-1969"
@@ -211,6 +229,9 @@
           "lawphil-ra-5554-1969"
         ],
         "effectivity": [
+          "lawphil-ra-5554-1969"
+        ],
+        "limitations": [
           "lawphil-ra-5554-1969"
         ]
       },
@@ -234,7 +255,8 @@
         "approved": "1971-09-10",
         "relevantProvision": "Section 1 provides for separation and constitution as the Province of Quirino.",
         "conditionalProvision": "Section 11 states that corporate existence follows a favorable plebiscite.",
-        "effectivity": "Section 13 states effect upon approval."
+        "effectivity": "Section 13 states effect upon approval.",
+        "limitations": "The law depended on a local vote. It does not give the result."
       },
       "sourceIds": [
         "lawphil-ra-6394-1971"
@@ -256,6 +278,9 @@
           "lawphil-ra-6394-1971"
         ],
         "effectivity": [
+          "lawphil-ra-6394-1971"
+        ],
+        "limitations": [
           "lawphil-ra-6394-1971"
         ]
       },
@@ -294,7 +319,8 @@
         ],
         "statedAction": "The listed barangays, then within Maddela, are separated and constituted into the Municipality of Nagtipunan.",
         "conditionalProvision": "Section 3 requires ratification by a majority of votes cast in the proposed municipality.",
-        "effectivity": "Section 5 states effect upon approval."
+        "effectivity": "Section 5 states effect upon approval.",
+        "limitations": "The law depended on a local vote. It does not give the result. We do not use its land figure for the size of Maddela today."
       },
       "sourceIds": [
         "lawphil-bp-345-1983"
@@ -320,6 +346,9 @@
         ],
         "effectivity": [
           "lawphil-bp-345-1983"
+        ],
+        "limitations": [
+          "lawphil-bp-345-1983"
         ]
       },
       "status": "verified",
@@ -341,7 +370,8 @@
         "exactTitle": "An Act Providing for the Establishment, Operation and Maintenance of a Ten-Bed Municipal Hospital in the Municipality of Maddela, Province of Quirino, and Providing Funds Therefor",
         "approved": "1983-06-24",
         "relevantProvision": "Section 1 provides for a ten-bed hospital known as the Maddela Municipal Hospital.",
-        "effectivity": "Section 4 states effect upon approval."
+        "effectivity": "Section 4 states effect upon approval.",
+        "limitations": "An old law. It does not say what the hospital is called or offers today."
       },
       "sourceIds": [
         "lawphil-bp-533-1983"
@@ -360,6 +390,9 @@
           "lawphil-bp-533-1983"
         ],
         "effectivity": [
+          "lawphil-bp-533-1983"
+        ],
+        "limitations": [
           "lawphil-bp-533-1983"
         ]
       },
@@ -382,7 +415,8 @@
         "exactTitle": "AN ACT INCREASING THE BED CAPACITY OF THE MADDELA MEDICARE COMMUNITY HOSPITAL IN THE MUNICIPALITY OF MADDELA, PROVINCE OF QUIRINO, FROM TEN (10) TO TWENTY-FIVE (25) BEDS, AND APPROPRIATING FUNDS THEREFOR",
         "approved": "1992-03-19",
         "relevantProvision": "Section 1 increases the stated bed capacity from 10 to 25.",
-        "effectivity": "Section 3 states effect upon approval."
+        "effectivity": "Section 3 states effect upon approval.",
+        "limitations": "An old law. It does not say how many beds or services the hospital has today."
       },
       "sourceIds": [
         "lawphil-ra-7239-1992"
@@ -402,6 +436,9 @@
         ],
         "effectivity": [
           "lawphil-ra-7239-1992"
+        ],
+        "limitations": [
+          "lawphil-ra-7239-1992"
         ]
       },
       "status": "verified",
@@ -417,11 +454,12 @@
     {
       "id": "population-2024-popcen",
       "type": "statistic",
-      "label": "2024 Census of Population count",
+      "label": "People of Maddela, 2024 census",
       "data": {
         "population": 41867,
         "census": "2024 Census of Population (2024 POPCEN)",
-        "referenceDate": "2024-07-01"
+        "referenceDate": "2024-07-01",
+        "limitations": "A count for July 1, 2024, not today’s number."
       },
       "sourceIds": [
         "psa-psgc-maddela",
@@ -439,6 +477,10 @@
         "referenceDate": [
           "psa-psgc-maddela",
           "psa-psgc-2026q2-xlsx"
+        ],
+        "limitations": [
+          "psa-psgc-maddela",
+          "psa-psgc-2026q2-xlsx"
         ]
       },
       "status": "verified",
@@ -454,7 +496,7 @@
     {
       "id": "population-history-2000-2024",
       "type": "statistic-series",
-      "label": "Census population history, 2000–2024",
+      "label": "People of Maddela, 2000 to 2024",
       "data": {
         "series": [
           {
@@ -477,13 +519,17 @@
             "referenceDate": "2024-07-01",
             "population": 41867
           }
-        ]
+        ],
+        "limitations": "Each number is the count on one census day, not today’s number."
       },
       "sourceIds": [
         "psa-popcen-quirino-2024"
       ],
       "claimSources": {
         "series": [
+          "psa-popcen-quirino-2024"
+        ],
+        "limitations": [
           "psa-popcen-quirino-2024"
         ]
       },
@@ -501,7 +547,7 @@
     {
       "id": "population-growth-rates",
       "type": "statistic-series",
-      "label": "Annual population growth rates",
+      "label": "How fast the population grew each year",
       "data": {
         "measure": "Annual population growth rate (percent)",
         "series": [
@@ -525,7 +571,8 @@
             "period": "2020-2024",
             "percent": 0.54
           }
-        ]
+        ],
+        "limitations": "The rates are as PSA printed them. They are percentages, not numbers of people."
       },
       "sourceIds": [
         "psa-popcen-quirino-2024"
@@ -535,6 +582,9 @@
           "psa-popcen-quirino-2024"
         ],
         "series": [
+          "psa-popcen-quirino-2024"
+        ],
+        "limitations": [
           "psa-popcen-quirino-2024"
         ]
       },
@@ -552,7 +602,7 @@
     {
       "id": "barangay-dataset-2026q2",
       "type": "barangay-dataset",
-      "label": "Complete PSGC barangay list with 2024 populations",
+      "label": "The 32 barangays and their people, 2024",
       "data": {
         "barangayCount": 32,
         "psgcPublicationDate": "2026-06-30",
@@ -784,7 +834,8 @@
             "classification": "Rural",
             "population": 1023
           }
-        ]
+        ],
+        "limitations": "Names and codes are as PSA lists them. People were counted in 2024."
       },
       "sourceIds": [
         "psa-psgc-maddela",
@@ -811,6 +862,10 @@
         "barangays": [
           "psa-psgc-maddela",
           "psa-psgc-2026q2-xlsx"
+        ],
+        "limitations": [
+          "psa-psgc-maddela",
+          "psa-psgc-2026q2-xlsx"
         ]
       },
       "status": "verified",
@@ -826,12 +881,13 @@
     {
       "id": "barangay-population-reconciliation",
       "type": "data-quality-reconciliation",
-      "label": "Barangay count and population reconciliation",
+      "label": "Do the barangays add up to the town?",
       "data": {
         "barangayRows": 32,
         "barangayPopulationSum": 41867,
         "municipalPopulation": 41867,
-        "difference": 0
+        "difference": 0,
+        "limitations": "This is only our check that the 32 barangays add up to the town."
       },
       "sourceIds": [
         "psa-psgc-maddela",
@@ -851,6 +907,10 @@
         ],
         "difference": [
           "psa-psgc-2026q2-xlsx"
+        ],
+        "limitations": [
+          "psa-psgc-maddela",
+          "psa-psgc-2026q2-xlsx"
         ]
       },
       "status": "verified",
@@ -866,7 +926,7 @@
     {
       "id": "maddela-history-profile",
       "type": "history-profile",
-      "label": "A sourced public history of Maddela",
+      "label": "History of Maddela",
       "data": {
         "overview": "Maddela's civic story begins before the modern municipality, in a landscape shaped by Indigenous communities, river valleys, forests and later migration. A local compilation records settlement and road-building stories from 1919 and the 1920s; these are presented as local tradition, while laws and institutional sources anchor the documented milestones that followed.",
         "sections": [
@@ -925,7 +985,8 @@
             "text": "Maddela is a first-income-class municipality of 32 barangays with an official 2024 population of 41,867. Public institutions and sources connect its present identity with agriculture, Quirino State University's Maddela campus, the protected landscape and destinations such as Governor's Rapids and Maddela Waterfalls. These are source-scoped descriptions, not promotional rankings."
           }
         ],
-        "publicationNote": "Local tradition and documented legal fact are intentionally distinguished. No single unsupported founding or renaming date, current land area, visitor schedule or tourism safety claim is inferred."
+        "publicationNote": "Local tradition and documented legal fact are intentionally distinguished. No single unsupported founding or renaming date, current land area, visitor schedule or tourism safety claim is inferred.",
+        "limitations": "The part before 1950 is local memory. Its source gives no records for every name and date."
       },
       "sourceIds": [
         "local-history-maddela-2013",
@@ -1003,6 +1064,21 @@
           "lawphil-ra-10230-2012",
           "lawphil-proc-548-2004",
           "quirino-tourism-maddela"
+        ],
+        "limitations": [
+          "local-history-maddela-2013",
+          "lawphil-eo-368-1950",
+          "lawphil-ra-4734-1966",
+          "lawphil-ra-5554-1969",
+          "lawphil-ra-6394-1971",
+          "lawphil-bp-345-1983",
+          "lawphil-ra-8943-2000",
+          "lawphil-proc-548-2004",
+          "lawphil-proc-779-2005",
+          "lawphil-ra-10230-2012",
+          "psa-psgc-maddela",
+          "psa-popcen-quirino-2024",
+          "quirino-tourism-maddela"
         ]
       },
       "status": "verified",
@@ -1017,7 +1093,7 @@
     {
       "id": "maddela-news-feed",
       "type": "news-feed",
-      "label": "Curated government and agency updates about Maddela",
+      "label": "News about Maddela",
       "data": {
         "items": [
           {
@@ -1091,7 +1167,7 @@
             "title": "Groundwater sensor installed near the Municipal Hall"
           }
         ],
-        "limitations": "This is a selected feed, not a complete list of municipal announcements. \"title\" is a plain title written by BetterMaddela; \"headline\" is the publisher’s own or a close description of it. Article images are not reused."
+        "limitations": "We pick the stories and write the headlines. This is not every announcement about Maddela."
       },
       "sourceIds": [
         "dmmmsu-qsu-sericulture-2026",
@@ -1142,14 +1218,14 @@
       "nextReviewOn": "2027-01-22",
       "updateCadence": "monthly",
       "owner": "BetterMaddela news and currentness editor",
-      "notes": "Six items reopened and read on 2026-12-22. Four older items (PSA, DMW, PIA) were dropped because their pages could not be opened again.",
+      "notes": "Six items reopened and read on 2026-12-22. Four older items (PSA, DMW, PIA) were dropped because their pages could not be opened again. Earlier limitations text: This is a selected feed, not a complete list of municipal announcements. \"title\" is a plain title written by BetterMaddela; \"headline\" is the publisher’s own or a close description of it. Article images are not reused.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T11:48:23+08:00"
     },
     {
       "id": "maddela-procurement-register",
       "type": "procurement-register",
-      "label": "Selected Maddela procurement records",
+      "label": "Selected purchases for Maddela",
       "data": {
         "items": [
           {
@@ -1199,7 +1275,7 @@
             "limitations": "Procuring entity is BFAR-RO2, a national government bureau; the record names Maddela only as the stated area of delivery (Region II (Cagayan Valley) | Quirino | Maddela), not as procuring entity. Status chips as published: Closed with closing date passed, and Expired with no Notice of Award uploaded; no NOA or contract is uploaded, so award, delivery, acceptance and payment are not established. Delivery Period shows unitless '10' exactly as published and is not interpreted."
           }
         ],
-        "limitations": "Selected public records only; this is not a complete procurement inventory, Annual Procurement Plan or BAC archive. Award and contract execution are not completion claims."
+        "limitations": "A few public notices, not every purchase. An award or a contract does not prove that the goods arrived."
       },
       "sourceIds": [
         "philgeps-11406198",
@@ -1245,12 +1321,12 @@
       "nextReviewOn": "2027-03-22",
       "updateCadence": "per-document",
       "owner": "BetterMaddela transparency and procurement reviewer",
-      "notes": "The erroneous alternate rice record of 120 sacks and PHP 100,800 is not imported. Item ffeDIS-2026-07-761 was accepted by the repository maintainer on 2026-08-25 after live field-checking of the FFEDIS page; it is included with its delivery-area-only scope labeled because it evidences a national-bureau procurement delivering to Maddela."
+      "notes": "The erroneous alternate rice record of 120 sacks and PHP 100,800 is not imported. Item ffeDIS-2026-07-761 was accepted by the repository maintainer on 2026-08-25 after live field-checking of the FFEDIS page; it is included with its delivery-area-only scope labeled because it evidences a national-bureau procurement delivering to Maddela. Earlier limitations text: Selected public records only; this is not a complete procurement inventory, Annual Procurement Plan or BAC archive. Award and contract execution are not completion claims."
     },
     {
       "id": "maddela-community-profile",
       "type": "community-profile",
-      "label": "Source-scoped community profile",
+      "label": "Places to see, river food and the festival",
       "data": {
         "summary": "Places, food and the yearly festival, as described by the Provincial Government of Quirino.",
         "themes": [
@@ -1291,7 +1367,7 @@
             "limitations": "No current operating, access or safety information was established."
           }
         ],
-        "limitations": "No unsupported superlatives, production totals, employment figures, business counts, visitor schedules, fees, safety claims or image rights are included."
+        "limitations": "The province’s page shows no date. Other pages say the festival is in July, so ask the town first. Fees, hours and safety are not confirmed."
       },
       "sourceIds": [
         "quirino-tourism-maddela",
@@ -1340,14 +1416,14 @@
       "nextReviewOn": "2027-03-22",
       "updateCadence": "quarterly",
       "owner": "BetterMaddela community-profile data steward",
-      "notes": "Provincial tourism page reopened and read on 2026-12-22; it shows no date. Secondary pages give July dates for the festival, so confirm the date with the municipality. The Quirino State University entry was dropped because its page could not be opened.",
+      "notes": "Provincial tourism page reopened and read on 2026-12-22; it shows no date. Secondary pages give July dates for the festival, so confirm the date with the municipality. The Quirino State University entry was dropped because its page could not be opened. Earlier limitations text: No unsupported superlatives, production totals, employment figures, business counts, visitor schedules, fees, safety claims or image rights are included.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T11:48:23+08:00"
     },
     {
       "id": "maddela-weather-config",
       "type": "weather-config",
-      "label": "Live weather and map configuration",
+      "label": "Weather forecast on the home page",
       "data": {
         "pagasaStation": {
           "siteId": "5076",
@@ -1374,7 +1450,8 @@
         "map": {
           "searchUrl": "https://www.openstreetmap.org/search?query=Maddela%2C%20Quirino%2C%20Philippines",
           "attribution": "© OpenStreetMap contributors"
-        }
+        },
+        "limitations": "The forecast comes from a computer model by Open-Meteo. It is not a PAGASA forecast."
       },
       "sourceIds": [
         "pagasa-aws",
@@ -1397,6 +1474,13 @@
         ],
         "map": [
           "osm-copyright"
+        ],
+        "limitations": [
+          "pagasa-aws",
+          "openmeteo-docs",
+          "openmeteo-terms",
+          "openmeteo-geocoding-maddela-2026",
+          "osm-copyright"
         ]
       },
       "status": "verified",
@@ -1411,14 +1495,15 @@
     {
       "id": "maddela-households-2024",
       "type": "statistic",
-      "label": "2024 household and institutional population profile",
+      "label": "Homes and households, 2024 census",
       "data": {
         "totalPopulation": 41867,
         "householdPopulation": 41802,
         "numberOfHouseholds": 10414,
         "institutionalPopulation": 65,
         "referenceDate": "2024-07-01",
-        "census": "2024 Census of Population (2024 POPCEN)"
+        "census": "2024 Census of Population (2024 POPCEN)",
+        "limitations": "Counted in 2024. The number of people living in institutions is our own subtraction."
       },
       "sourceIds": [
         "psa-popcen-2024-region2-tables"
@@ -1441,6 +1526,9 @@
         ],
         "census": [
           "psa-popcen-2024-region2-tables"
+        ],
+        "limitations": [
+          "psa-popcen-2024-region2-tables"
         ]
       },
       "status": "verified",
@@ -1456,7 +1544,7 @@
     {
       "id": "maddela-poverty-estimates",
       "type": "statistic-series",
-      "label": "Municipal small-area poverty estimates",
+      "label": "How many people are poor",
       "data": {
         "measure": "Poverty incidence among population (percent)",
         "method": "Philippine Statistics Authority small-area estimate",
@@ -1482,7 +1570,8 @@
           "confidenceLevelPercent": 90,
           "lowerBoundPercent": 5.519399975,
           "upperBoundPercent": 8.463904025
-        }
+        },
+        "limitations": "These are estimates from a model, not a count. The change between years may be too small to be sure of."
       },
       "sourceIds": [
         "psa-sae-2023-table"
@@ -1498,6 +1587,9 @@
           "psa-sae-2023-table"
         ],
         "latest": [
+          "psa-sae-2023-table"
+        ],
+        "limitations": [
           "psa-sae-2023-table"
         ]
       },
@@ -1688,7 +1780,7 @@
             "amount": 1317000
           }
         ],
-        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
+        "limitations": "A buying plan, not contracts signed or money spent. The sheet prints no total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2024-xlsx",
@@ -1893,7 +1985,7 @@
             "amount": 1422000
           }
         ],
-        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
+        "limitations": "A buying plan, not contracts signed or money spent. The sheet prints no total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2025-xlsx",
@@ -2147,7 +2239,7 @@
             "estimatedCost": 1000000
           }
         ],
-        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
+        "limitations": "A buying plan, not contracts signed or money spent. The sheet prints no total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2026-xlsx",
@@ -2222,7 +2314,7 @@
         "continuingAppropriationDeducted": 17453331.48,
         "cashBalanceBeginning": 52970825.39,
         "cashBalanceEnd": 47025102.82,
-        "limitations": "Prepared by the town and counted in cash. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
+        "limitations": "Written by the town. It counts cash received and paid out. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-sre-q4cy2024-xlsx",
@@ -2311,7 +2403,8 @@
           "fdpp-sre-q4cy2024-xlsx"
         ],
         "limitations": [
-          "fdpp-sre-q4cy2024-xlsx"
+          "fdpp-sre-q4cy2024-xlsx",
+          "fdpp-maddela-report-index"
         ]
       },
       "status": "verified",
@@ -2358,7 +2451,7 @@
         "continuingAppropriationDeducted": 12965663.51,
         "cashBalanceBeginning": 47025102.82,
         "cashBalanceEnd": 124675213.81,
-        "limitations": "Prepared by the town and counted in cash. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
+        "limitations": "Written by the town. It counts cash received and paid out. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-sre-q4cy2025-xlsx",
@@ -2450,7 +2543,8 @@
           "fdpp-sre-q4cy2025-xlsx"
         ],
         "limitations": [
-          "fdpp-sre-q4cy2025-xlsx"
+          "fdpp-sre-q4cy2025-xlsx",
+          "fdpp-maddela-report-index"
         ]
       },
       "status": "verified",
@@ -2467,7 +2561,7 @@
     {
       "id": "maddela-officials-2025-term",
       "type": "official-snapshot",
-      "label": "Municipal officials elected May 2025 (term beginning June 30, 2025)",
+      "label": "Town officials elected in May 2025",
       "data": {
         "leaders": [
           {
@@ -2541,7 +2635,7 @@
             "evidenceContext": "Elected councilor (top 8 of the 2025 race), 10,741 votes, listed as Ind. Name reproduced as listed on the Comelec Media Server tallies (surnames first)."
           }
         ],
-        "limitations": "Vote figures come from Comelec Media Server tallies republished by Rappler (100% of precincts reporting as of May 15, 2025), partial and unofficial; no COMELEC certificate of canvass for Maddela was accessed. Full names are given only where a 2025 ballot name matches COMELEC's certified 2022 candidate list for Maddela; the other names stay as listed. This record shows who won in May 2025, not who sits today. Seats that come with another office are not listed."
+        "limitations": "Votes are unofficial counts from Comelec servers, published by Rappler with all precincts in. We have not seen the signed Comelec certificate for Maddela. This shows who had the most votes in May 2025. We have not seen official papers for any change since then, or for the seats that are not elected by the whole town."
       },
       "sourceIds": [
         "rappler-maddela-2025-results",
@@ -2603,7 +2697,7 @@
     {
       "id": "maddela-lgu-office-contacts-2023",
       "type": "contact",
-      "label": "Municipal office contact (confirmed in a June 2026 procurement notice)",
+      "label": "Email of the mayor’s office",
       "data": {
         "scope": "Municipality of Maddela offices",
         "offices": [
@@ -2612,7 +2706,7 @@
             "details": "Email mmo_lgu_maddela@yahoo.com; Poblacion Norte, Maddela, Quirino"
           }
         ],
-        "limitations": "Reduced to the details that appear in a 2026 government publication. The landline, the BPLO and website email addresses, and the MEEMDO mobile numbers come only from a 2023 archive and could not be re-verified."
+        "limitations": "The email comes from a June 2026 notice. Older phone numbers are left out because we could not confirm them."
       },
       "sourceIds": [
         "ffedis-1913-maddela-email"
@@ -2633,7 +2727,7 @@
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "UPDATE of an existing record, existing id kept. Removes entries whose only evidence is the 2023 archive. The reviewer may restore them after opening the municipal website's current contact page in a browser.",
+      "notes": "UPDATE of an existing record, existing id kept. Removes entries whose only evidence is the 2023 archive. The reviewer may restore them after opening the municipal website's current contact page in a browser. Earlier limitations text: Reduced to the details that appear in a 2026 government publication. The landline, the BPLO and website email addresses, and the MEEMDO mobile numbers come only from a 2023 archive and could not be re-verified.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T11:25:39+08:00"
     },
@@ -2674,7 +2768,7 @@
             "Disaster"
           ]
         },
-        "limitations": "Maddela-specific emergency lines (PNP Maddela, BFP Maddela, LDRRMO Maddela) and the provincial PDRRMO Rescue 910 lines are deliberately not republished anywhere on this site pending direct confirmation and test calls. In an emergency, call 911."
+        "limitations": "Numbers of Maddela’s own police, fire and rescue teams, and of the province’s rescue team, are left out until their offices confirm them. In an emergency, call 911."
       },
       "sourceIds": [
         "dilg-unified-911-launch-2025",
@@ -2716,14 +2810,14 @@
       "updateCadence": "monthly",
       "nextReviewOn": "2027-01-21",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "Both numbers were seen again on official pages on December 23, 2026. No call was placed. The free, all day and language facts are what DILG announced for 911.",
+      "notes": "Both numbers were seen again on official pages on December 23, 2026. No call was placed. The free, all day and language facts are what DILG announced for 911. Publication rests on the owner’s decision of August 29, 2026. Local emergency lines stay out until their offices confirm them.",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "quirino-provincial-contacts-2026",
       "type": "contact",
-      "label": "Provincial Government of Quirino contact directory (live pages, retrieved 2026-12-23)",
+      "label": "Contacts of the Province of Quirino",
       "data": {
         "scope": "Provincial Government of Quirino offices",
         "retrievedOn": "2026-12-23",
@@ -2749,7 +2843,7 @@
             "details": "Capitol Hills, San Marcos, Cabarroguis, Quirino 3400"
           }
         ],
-        "limitations": "Two provincial email addresses are published by the province on different pages (pgo.quirino@gmail.com and pgoquirino@gmail.com); both are reproduced, never merged."
+        "limitations": "The province prints two different email addresses, so we show both."
       },
       "sourceIds": [
         "quirino-province-directory-2026",
@@ -2785,7 +2879,7 @@
     {
       "id": "national-agency-contacts-2026",
       "type": "contact",
-      "label": "National agencies serving Quirino: published contact lines (retrieved 2026-12-23)",
+      "label": "Contacts of DSWD and the Red Cross",
       "data": {
         "scope": "National agencies with a published Quirino or Cagayan Valley presence",
         "retrievedOn": "2026-12-23",
@@ -2851,7 +2945,7 @@
     {
       "id": "subaybayan-maddela-cy2025-municipal-works",
       "type": "procurement-register",
-      "label": "Local projects in Maddela listed by DILG, 2025 (23 projects)",
+      "label": "Local projects of 2025",
       "data": {
         "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2025",
         "category": "Local government projects (LIME-20 list, local development fund)",
@@ -3320,7 +3414,7 @@
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank on LIME-25 items 000-3 to 000-9. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
+        "limitations": "Status is what local government reported to DILG, not the result of an audit. Amounts are money committed, not contract prices. Map points come from the project photos, not from a survey. DILG does not say which office is in charge. We name it only where a billboard photo or a form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
@@ -3498,7 +3592,7 @@
     {
       "id": "maddela-barangay-officials-2026-dilg-bops",
       "type": "official-snapshot",
-      "label": "Barangay and SK officials of all 32 barangays, from the DILG list of December 23, 2026",
+      "label": "Barangay officials of all 32 barangays",
       "sourceIds": [
         "dilg-bops-barangay-officials-2026",
         "dilg-bops-region2-masterlist-2026-08",
@@ -11097,7 +11191,7 @@
             "telephone": null
           }
         ],
-        "limitations": "Names are reproduced verbatim in the source's uppercase styling; mid-term appointments or replacements may not be reflected. DILG does not say what each telephone number is for (13 numbers across 66 entries). Only the one in Diduyon is the same for almost everyone listed, so only that one is shown as the barangay office. Email addresses are published for 23 of 630 officials; all other contact values are absent at source (N/A, NONE, or blank markers) and are shown as not published. The source publishes no photographs of officials. DILG lists one person in Divisoria Norte both as kagawad and as SK chairperson; both entries are kept here as listed."
+        "limitations": "Names are as DILG lists them. We checked them again on December 23, 2026, but later changes may be missing. DILG lists some phone numbers under one official, so a number may reach that person and not the barangay hall. It lists one person in Divisoria Norte both as kagawad and as youth chairperson."
       },
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:30:00+08:00"
@@ -11105,7 +11199,7 @@
     {
       "id": "maddela-aerial-photo-2012-commons",
       "type": "media-item",
-      "label": "Licensed aerial photograph of Maddela (2012) from Wikimedia Commons",
+      "label": "Photo: Maddela from an airplane, 2012",
       "data": {
         "file": "/assets/images/maddela-quirino-aerial-2012.jpg",
         "sha256": "ec3d75e867b2f2a2b666fbcfd91fc714e343b24e3fbfd9c1e14dd559861b25b1",
@@ -11118,7 +11212,8 @@
         "authorUrl": "https://commons.wikimedia.org/wiki/User:P199",
         "sourcePage": "https://commons.wikimedia.org/wiki/File:Maddela_Quirino.JPG",
         "capturedAt": "2012-04",
-        "modified": false
+        "modified": false,
+        "limitations": "Taken in April 2012. It does not show the town today."
       },
       "sourceIds": [
         "commons-maddela-quirino-aerial",
@@ -11172,12 +11267,16 @@
         "modified": [
           "commons-maddela-quirino-aerial",
           "commons-maddela-quirino-aerial-filepage"
+        ],
+        "limitations": [
+          "commons-maddela-quirino-aerial",
+          "commons-maddela-quirino-aerial-filepage"
         ]
       },
       "status": "verified",
       "lastVerified": "2026-08-29",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T10:30:00+08:00",
+      "acceptedBy": "owner-approval-2026-08-29",
+      "acceptedAt": "2026-08-29T05:01:30+08:00",
       "nextReviewOn": "2027-08-29",
       "updateCadence": "annually",
       "owner": "BetterMaddela barangay and statistics data steward",
@@ -11187,7 +11286,7 @@
     {
       "id": "maddela-barangay-boundaries-codab-2026-08",
       "type": "place",
-      "label": "Municipal and barangay boundary polygons for Maddela from OCHA COD-AB (all 32 barangays)",
+      "label": "Borders of Maddela and its barangays",
       "sourceIds": [
         "ocha-codab-phl-admin-boundaries-2026-08"
       ],
@@ -11201,7 +11300,8 @@
         "datasetVersion": "v03",
         "validOn": "2025-02-13",
         "municipalityAreaSqkm": 770.62,
-        "barangayAreaSumSqkm": 770.6
+        "barangayAreaSumSqkm": 770.6,
+        "limitations": "Simplified lines for a map. They are not a land survey or a legal boundary."
       },
       "claimSources": {
         "attribution": [
@@ -11233,6 +11333,9 @@
         ],
         "barangayAreaSumSqkm": [
           "ocha-codab-phl-admin-boundaries-2026-08"
+        ],
+        "limitations": [
+          "ocha-codab-phl-admin-boundaries-2026-08"
         ]
       },
       "status": "verified",
@@ -11248,7 +11351,7 @@
     {
       "id": "dpwh-photo-governors-rapids-2026-03",
       "type": "media-item",
-      "label": "DPWH photograph on file — access road leading to Governor's Rapids, component P00937393LZ-CW1 (2026-03-11)",
+      "label": "Photo: Road to Governor’s Rapids, Divisoria Sur",
       "data": {
         "file": "/assets/images/dpwh-governors-rapids-road-2026-03.jpg",
         "sha256": "14070c7a28b78a64e644fe3ec351c788201ee571182cc34b3b1fe51de8da4f72",
@@ -11262,7 +11365,8 @@
         "capturedAt": "2026-03-11",
         "modified": true,
         "originalSha256": "04708b78f38e9550dc019f66c0c46b43be1800b1f89e29dc18a0c2ad784e318f",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "Taken on March 11, 2026. It does not show the place today. The photographer is not named."
       },
       "sourceIds": [
         "dpwh-arcgis-25bk0001-cw1-completion-photo-1",
@@ -11309,6 +11413,10 @@
         ],
         "changes": [
           "dpwh-arcgis-25bk0001-cw1-completion-photo-1"
+        ],
+        "limitations": [
+          "dpwh-arcgis-25bk0001-cw1-completion-photo-1",
+          "dpwh-transparency-api-25bk0001-images"
         ]
       },
       "status": "verified",
@@ -11336,7 +11444,8 @@
         "subject": "Supply & Delivery of Rice for Assistance to Indigent Families — Food Assistance / Rice Distribution Project (13,044 bags of 10 kg at PHP 460 per bag)",
         "amount": 6000240,
         "currency": "PHP",
-        "servedUnmodified": true
+        "servedUnmodified": true,
+        "limitations": "An exact copy of the file on a Department of Agriculture website. It shows what was asked for. It does not show that the rice was given out."
       },
       "sourceIds": [
         "ffedis-2026-06-832-purchase-request",
@@ -11377,6 +11486,10 @@
         ],
         "servedUnmodified": [
           "ffedis-2026-06-832-purchase-request"
+        ],
+        "limitations": [
+          "ffedis-2026-06-832-purchase-request",
+          "da-ffedis-2026-06-832"
         ]
       },
       "status": "verified",
@@ -11403,7 +11516,8 @@
         "subject": "Notice of Award for the Supply & Delivery of Rice for Assistance to Indigent Families, addressed to the Maddela Auto Savings Multi-Purpose Cooperative, Poblacion Norte",
         "amount": 6000240,
         "currency": "PHP",
-        "servedUnmodified": true
+        "servedUnmodified": true,
+        "limitations": "An exact copy of the file on a Department of Agriculture website. It shows who won the award. It does not show that the rice was given out."
       },
       "sourceIds": [
         "ffedis-2026-06-832-notice-of-award",
@@ -11441,6 +11555,10 @@
         ],
         "servedUnmodified": [
           "ffedis-2026-06-832-notice-of-award"
+        ],
+        "limitations": [
+          "ffedis-2026-06-832-notice-of-award",
+          "da-ffedis-2026-06-832"
         ]
       },
       "status": "verified",
@@ -11468,7 +11586,8 @@
         "subject": "Contract agreement between the Municipality of Maddela and the Maddela Auto Savings Multi-Purpose Cooperative for the Supply & Delivery of Rice for Assistance to Indigent Families",
         "amount": 6000240,
         "currency": "PHP",
-        "servedUnmodified": true
+        "servedUnmodified": true,
+        "limitations": "An exact copy of the file on a Department of Agriculture website. It shows what was agreed. It does not show that the rice was given out."
       },
       "sourceIds": [
         "ffedis-2026-06-832-contract",
@@ -11509,6 +11628,10 @@
         ],
         "servedUnmodified": [
           "ffedis-2026-06-832-contract"
+        ],
+        "limitations": [
+          "ffedis-2026-06-832-contract",
+          "da-ffedis-2026-06-832"
         ]
       },
       "status": "verified",
@@ -11578,7 +11701,8 @@
             "equalShare": 19269829,
             "total": 145691437
           }
-        ]
+        ],
+        "limitations": "Shares announced by the budget department, not money received. We found nothing for 2011 to 2013. The papers for 2010 and 2014 do not say they are final. The amounts are not adjusted for rising prices."
       },
       "sourceIds": [
         "dbm-ira-region2-cy2008",
@@ -11615,6 +11739,12 @@
           "dbm-ira-region2-cy2008",
           "dbm-ira-region2-cy2010",
           "dbm-ira-region2-cy2014"
+        ],
+        "limitations": [
+          "dbm-ira-region2-cy2008",
+          "dbm-ira-region2-cy2009",
+          "dbm-ira-region2-cy2010",
+          "dbm-ira-region2-cy2014"
         ]
       },
       "status": "verified",
@@ -11638,7 +11768,8 @@
         "fiscalYear": 2020,
         "amount": 23123018,
         "basis": "Equivalent to the one-month FY 2020 Internal Revenue Allotment share",
-        "stage": "Allocation listed in the circular; release and spending not shown"
+        "stage": "Allocation listed in the circular; release and spending not shown",
+        "limitations": "Given once, in 2020. It is separate from the yearly national share. The paper does not show the money being released or spent."
       },
       "sourceIds": [
         "dbm-lbc-125-2020"
@@ -11661,6 +11792,9 @@
         ],
         "stage": [
           "dbm-lbc-125-2020"
+        ],
+        "limitations": [
+          "dbm-lbc-125-2020"
         ]
       },
       "status": "verified",
@@ -11682,7 +11816,8 @@
         "currencyUnit": "PHP",
         "program": "Financial Assistance for Typhoon-Stricken LGUs (Typhoon Ulysses)",
         "amount": 690137,
-        "stage": "Share listed in the DBM annex; spending not shown"
+        "stage": "Share listed in the DBM annex; spending not shown",
+        "limitations": "Given once, after Typhoon Ulysses. The paper prints no date and does not show how the money was spent."
       },
       "sourceIds": [
         "dbm-ulysses-lgu-shares-annex-b"
@@ -11698,6 +11833,9 @@
           "dbm-ulysses-lgu-shares-annex-b"
         ],
         "stage": [
+          "dbm-ulysses-lgu-shares-annex-b"
+        ],
+        "limitations": [
           "dbm-ulysses-lgu-shares-annex-b"
         ]
       },
@@ -11724,7 +11862,8 @@
           "Villa Agullana"
         ],
         "amountPerBarangay": 2500000,
-        "stage": "Allocation; release, project and completion not shown"
+        "stage": "Allocation; release, project and completion not shown",
+        "limitations": "Money set aside for the barangays it names. This does not prove that the money was released or the work was finished."
       },
       "sourceIds": [
         "dbm-gaa-2025-sbdp-list",
@@ -11752,6 +11891,10 @@
         "stage": [
           "dbm-gaa-2025-sbdp-list",
           "dbm-lbc-162-2025"
+        ],
+        "limitations": [
+          "dbm-gaa-2025-sbdp-list",
+          "dbm-lbc-162-2025"
         ]
       },
       "status": "verified",
@@ -11768,7 +11911,7 @@
     {
       "id": "subaybayan-maddela-cy2026-municipal-works",
       "type": "procurement-register",
-      "label": "Local projects in Maddela listed by DILG, 2026 (20 projects)",
+      "label": "Local projects of 2026",
       "data": {
         "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2026",
         "category": "Local government projects (LIME-20 list, local development fund)",
@@ -12147,7 +12290,7 @@
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank at the source. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
+        "limitations": "Status is what local government reported to DILG, not the result of an audit. Amounts are money committed, not contract prices. Map points come from the project photos, not from a survey. DILG does not say which office is in charge. We name it only where a billboard photo or a form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
@@ -12285,7 +12428,7 @@
     {
       "id": "subaybayan-maddela-fy2022-fy2024-municipal-works",
       "type": "procurement-register",
-      "label": "Local projects in Maddela listed by DILG, 2022 to 2024 (20 projects)",
+      "label": "Local projects of 2022 to 2024",
       "data": {
         "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2022 to 2024",
         "category": "Local government projects (LIME-20 list, local development fund)",
@@ -12633,7 +12776,7 @@
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. FY 2022 and FY 2023 have only two encoded records each; that may be an encoding gap. Codes RLIP-24-...-000-17 and -18 are listed under Funding Year 2023 at the source. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
+        "limitations": "Status is what local government reported to DILG, not the result of an audit. Amounts are money committed, not contract prices. Map points come from the project photos, not from a survey. Only two projects each are listed for 2022 and 2023, so some may be missing. DILG does not say which office is in charge. We name it only where a billboard photo or a form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
@@ -12781,7 +12924,7 @@
     {
       "id": "dpwh-maddela-contract-map-2016-2025",
       "type": "procurement-register",
-      "label": "DPWH contracts in Maddela, 2016 to 2025 (303 contracts)",
+      "label": "DPWH projects in Maddela, 2016 to 2025",
       "data": {
         "projectName": "DPWH contracts located in Maddela, Quirino, infrastructure years 2016-2025",
         "category": "National infrastructure (DPWH)",
@@ -16863,7 +17006,7 @@
           }
         ],
         "canonicalUrl": "https://huggingface.co/datasets/bettergovph/dpwh-transparency-data",
-        "limitations": "This is a republished copy of DPWH data. DPWH marks every map point as not verified, and most statuses are from late November 2025. The amounts are DPWH's budget figures, not contract prices or money paid. Contractor names, approved budgets and awards are left out here; the source file has them. We file a work under the barangay its title names, and use DPWH's map point only when the title names none. We read \"Villa Norte\" and \"Villa Sur\" as Villa Hermosa Norte and Villa Hermosa Sur, because DILG lists projects with those names there."
+        "limitations": "A copy by BetterGov.ph of DPWH data from about November 2025. We could not read this list from DPWH itself in December 2026. Eleven projects have a newer status, read in August 2026. Amounts are budget figures from the DPWH site, not what was awarded or paid. DPWH says its map points are not verified. We file a project under the barangay its title names. We read “Villa Norte” and “Villa Sur” as Villa Hermosa Norte and Villa Hermosa Sur, because DILG lists projects with those names there."
       },
       "sourceIds": [
         "bettergov-dpwh-transparency-dataset-2026-01",
@@ -16936,7 +17079,7 @@
     {
       "id": "maddela-election-results-2025",
       "type": "statistic",
-      "label": "May 12, 2025 local election in Maddela: votes per candidate and turnout",
+      "label": "Votes and turnout in Maddela, May 2025",
       "data": {
         "electionDate": "2025-05-12",
         "registeredVoters": 26037,
@@ -17049,7 +17192,7 @@
             "won": false
           }
         ],
-        "limitations": "Candidate votes are partial, unofficial Comelec Media Server tallies republished by Rappler, with 100% of precincts reporting as of May 15, 2025, 2:41 PM. Percentages are shares of all registered voters, not of votes cast. Turnout, precinct and voter counts are official COMELEC statistics. Winners are the first-ranked candidates for the seats open: one mayor, one vice mayor and eight councilors."
+        "limitations": "Votes are unofficial counts from Comelec servers, published by Rappler with all precincts in. Turnout and voter numbers are official. Percentages are shares of all registered voters, not of votes cast."
       },
       "sourceIds": [
         "rappler-maddela-2025-results",
@@ -17102,14 +17245,14 @@
       "owner": "BetterMaddela governance data steward",
       "effectiveFrom": "2025-05-12",
       "effectiveTo": "2025-05-12",
-      "notes": "New record. The 'won' flag is derived from rank and the statutory seat count, not from a proclamation.",
+      "notes": "New record. The 'won' flag is derived from rank and the statutory seat count, not from a proclamation. Earlier limitations text: Candidate votes are partial, unofficial Comelec Media Server tallies republished by Rappler, with 100% of precincts reporting as of May 15, 2025, 2:41 PM. Percentages are shares of all registered voters, not of votes cast. Turnout, precinct and voter counts are official COMELEC statistics. Winners are the first-ranked candidates for the seats open: one mayor, one vice mayor and eight councilors.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T11:25:39+08:00"
     },
     {
       "id": "maddela-voter-turnout-2013-2025",
       "type": "statistic-series",
-      "label": "Voter turnout in Maddela, 2013, 2019, 2022 and 2025 elections",
+      "label": "How many voters voted, 2013 to 2025",
       "data": {
         "series": [
           {
@@ -17153,7 +17296,7 @@
           "turnoutMalePercent": 81.59,
           "turnoutFemalePercent": 78.7
         },
-        "limitations": "The May 2016 turnout for Maddela was not found and is left out, so the gap must stay visible on a chart. National and local elections only; no barangay-election turnout was found."
+        "limitations": "We did not find the turnout for 2016. Barangay elections are not included."
       },
       "sourceIds": [
         "comelec-turnout-2013-citymun",
@@ -17200,7 +17343,7 @@
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "2013-05-13",
       "effectiveTo": "2025-05-12",
-      "notes": "New record. Every percentage is the figure COMELEC printed and agrees with voters divided by registered voters.",
+      "notes": "New record. Every percentage is the figure COMELEC printed and agrees with voters divided by registered voters. Earlier limitations text: The May 2016 turnout for Maddela was not found and is left out, so the gap must stay visible on a chart. National and local elections only; no barangay-election turnout was found.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T11:25:39+08:00"
     },
@@ -17459,7 +17602,7 @@
     {
       "id": "national-voter-registration-2026-2027",
       "type": "contact",
-      "label": "Voter registration for the May 2028 elections (national schedule)",
+      "label": "Voter registration for the May 2028 elections",
       "data": {
         "scope": "Nationwide COMELEC voter registration for the May 2028 National and Local Elections",
         "registrationStart": "2026-11-10",
@@ -17514,7 +17657,7 @@
           ],
           "nextHearingCountsFrom": "2027-01-05"
         },
-        "limitations": "An application is not a completed registration until the Election Registration Board approves it. Dates shown are for Offices of the Election Officer and satellite sites; Register Anywhere sites close earlier in each 2027 period. The email comes from a 2024 COMELEC document, and no office address was found. Comelec did not say if offices are open on December 29, 2026 or which day they open again in January."
+        "limitations": "Applying is not yet being registered: a board must approve it. The dates are for Comelec offices and satellite sites. Register Anywhere sites close earlier. The email is from a 2024 Comelec paper, and we found no office address. Comelec did not say if offices are open on December 29, 2026, or which day they open again in January."
       },
       "sourceIds": [
         "pna-voter-registration-2026-11-09",
@@ -17627,7 +17770,7 @@
     {
       "id": "quirelco-residential-rate-2022-2026",
       "type": "statistic-series",
-      "label": "QUIRELCO residential electricity rate by month",
+      "label": "Electricity rate for homes, by month",
       "data": {
         "geography": "QUIRELCO franchise area, which includes Maddela",
         "unit": "Philippine pesos per kilowatt-hour",
@@ -17891,7 +18034,8 @@
             "residentialTotal": 12.5077,
             "generationCharge": 5.5694
           }
-        ]
+        ],
+        "limitations": "Months with no rate sheet are left empty. The fixed monthly meter charge is not included."
       },
       "sourceIds": [
         "quirelco-energy-rates",
@@ -17920,6 +18064,11 @@
           "quirelco-unbundled-rates-2026-11",
           "quirelco-unbundled-rates-2026-12",
           "quirelco-generation-charge-2026-12"
+        ],
+        "limitations": [
+          "quirelco-energy-rates",
+          "quirelco-generation-charge",
+          "quirelco-unbundled-rates-2026-11"
         ]
       },
       "status": "verified",
@@ -17936,7 +18085,7 @@
     {
       "id": "quirino-retail-food-prices-2018-2026",
       "type": "statistic-series",
-      "label": "Retail food prices in Quirino province",
+      "label": "Food prices in Quirino",
       "data": {
         "geography": "Quirino province, not Maddela market prices",
         "unit": "Philippine pesos",
@@ -18141,7 +18290,8 @@
             "mediumEggPiece": 9.06,
             "tilapiaKg": 185
           }
-        ]
+        ],
+        "limitations": "Average prices for the whole province, not for Maddela’s market."
       },
       "sourceIds": [
         "psa-openstat-retail-cereals",
@@ -18173,6 +18323,12 @@
           "psa-openstat-retail-livestock",
           "psa-openstat-retail-poultry",
           "psa-openstat-retail-fish"
+        ],
+        "limitations": [
+          "psa-openstat-retail-cereals",
+          "psa-openstat-retail-livestock",
+          "psa-openstat-retail-poultry",
+          "psa-openstat-retail-fish"
         ]
       },
       "status": "verified",
@@ -18189,7 +18345,7 @@
     {
       "id": "quirino-crop-production-2010-2025",
       "type": "statistic-series",
-      "label": "Rice, corn and banana production in Quirino province, 2010 to 2025",
+      "label": "Rice, corn and banana harvests in Quirino",
       "data": {
         "geography": "Quirino province, not Maddela alone",
         "productionUnit": "metric tons",
@@ -18340,7 +18496,8 @@
             "palayTons": 63027.02,
             "cornTons": 63074.6
           }
-        ]
+        ],
+        "limitations": "Harvests of the whole province. We found no numbers for Maddela alone."
       },
       "sourceIds": [
         "psa-openstat-palay-corn-production",
@@ -18367,6 +18524,11 @@
         ],
         "firstSemester": [
           "psa-openstat-palay-corn-production"
+        ],
+        "limitations": [
+          "psa-openstat-palay-corn-production",
+          "psa-openstat-palay-corn-area",
+          "psa-openstat-fruit-production"
         ]
       },
       "status": "verified",
@@ -18383,7 +18545,7 @@
     {
       "id": "subaybayan-photo-3232",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — CONCRETING OF SANG-AYDI DISIMUNGAL ROAD PHASE II (RLIP-25-02-57-04-000-12)",
+      "label": "Photo: Sang-Aydi Disimungal road, Villa Gracia",
       "data": {
         "file": "/assets/images/works-sang-aydi-road.jpg",
         "sha256": "8cef697e9cfdc27ab3d19c2be199116c479e1893505f6d17114ffef6becb821f",
@@ -18397,7 +18559,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-12",
         "originalSha256": "2b4cf4744ec5349d0e42321b0761966aa06afe867ba38f85f460a9c781ef19fa",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. DILG shows no money committed for this project. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3232",
@@ -18455,6 +18618,10 @@
         "changes": [
           "subaybayan-photo-file-3232",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3232",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18469,7 +18636,7 @@
     {
       "id": "subaybayan-photo-3204",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — CONCRETING OF VILLA SUR - BALLIGUI ROAD (RLIP-25-02-57-04-000-2)",
+      "label": "Photo: Villa Sur to Balligui road",
       "data": {
         "file": "/assets/images/works-villa-sur-balligui-road.jpg",
         "sha256": "f06782acb299f4ac3b18bcaddc15f41be4de8dd20be8417c266e13df21b2940f",
@@ -18483,7 +18650,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-2",
         "originalSha256": "8150796631257117374a73564bc6f86f7ec721260f4e9c0b5086abcb3e89ce3e",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3204",
@@ -18541,6 +18709,10 @@
         "changes": [
           "subaybayan-photo-file-3204",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3204",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18555,7 +18727,7 @@
     {
       "id": "subaybayan-photo-3219",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — CONCRETING OF FARM TO MARKET ROAD, PUROK 7 BALLIGUI PHASE IV (RLIP-25-02-57-04-000-7)",
+      "label": "Photo: Purok 7 road, Balligui",
       "data": {
         "file": "/assets/images/works-balligui-purok-7-road.jpg",
         "sha256": "33d939d4adffc501b4c21a6b325ef0f2ce89ef6f6ebe7236eae2e914bf93d951",
@@ -18569,7 +18741,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-7",
         "originalSha256": "25f297209f33ceb0be33480208e555bdd87291d632bdf0691fe57969146f0957",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3219",
@@ -18627,6 +18800,10 @@
         "changes": [
           "subaybayan-photo-file-3219",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3219",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18641,7 +18818,7 @@
     {
       "id": "subaybayan-photo-3225",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — OPENING OF FARM TO MARKET ROAD STA. MARIA TO BALLIGUI PHASE II (RLIP-25-02-57-04-000-8)",
+      "label": "Photo: Santa Maria to Balligui road",
       "data": {
         "file": "/assets/images/works-santa-maria-balligui-road.jpg",
         "sha256": "31c3081e4a30bb82fe5da995c85ba35869c4438bb7aba5e2871058fd4f86191f",
@@ -18655,7 +18832,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-8",
         "originalSha256": "eb46d6d9fcc7a058bb885bd0045ca549baff80ba424a1a9ab25134d5bc221e2e",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3225",
@@ -18713,6 +18891,10 @@
         "changes": [
           "subaybayan-photo-file-3225",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3225",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18727,7 +18909,7 @@
     {
       "id": "subaybayan-photo-3228",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — OPENING OF CABUA-AN TO MUYUDAN ROAD PHASE II (RLIP-25-02-57-04-000-10)",
+      "label": "Photo: Cabua-an to Muyudan road, Manglad",
       "data": {
         "file": "/assets/images/works-cabua-an-muyudan-road.jpg",
         "sha256": "5be6c79295fbc55fe99e60e62fbe0179aa0aecaf366582b3e1820b4e42b10a28",
@@ -18741,7 +18923,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-10",
         "originalSha256": "e10e55103ef48ca03c459f77a563a97ebcc12a4ace3693c6e371963fdf66e02b",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3228",
@@ -18799,6 +18982,10 @@
         "changes": [
           "subaybayan-photo-file-3228",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3228",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18813,7 +19000,7 @@
     {
       "id": "subaybayan-photo-3236",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — CONCRETING OF CSAP ROAD (RLIP-25-02-57-04-000-14)",
+      "label": "Photo: CSAP road, Divisoria Sur",
       "data": {
         "file": "/assets/images/works-csap-road.jpg",
         "sha256": "9d57de7435b98850e1451d10b5512a2ea70fd26ddf0846cac5068eec19eddab0",
@@ -18827,7 +19014,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-14",
         "originalSha256": "a811147327829d05b5f05705768f7516b31a98dd4aac83f0699783ed1436be9d",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3236",
@@ -18885,6 +19073,10 @@
         "changes": [
           "subaybayan-photo-file-3236",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3236",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18899,7 +19091,7 @@
     {
       "id": "subaybayan-photo-16704",
       "type": "media-item",
-      "label": "SubayBAYAN photograph — CONSTRUCTION OF ONE STOREY TWO CLASSROOM BUILDING (LIME-25-02-57-04-000-2)",
+      "label": "Photo: Two-classroom building, Poblacion Norte",
       "data": {
         "file": "/assets/images/works-two-classroom-building.jpg",
         "sha256": "13a42d9733189a3f24a1cdb5dd11cfefddb5218f715479d4d024f1f11cba70cc",
@@ -18915,7 +19107,8 @@
         "originalSha256": "824b0f9a95c58ef56d73be8d373a4dfc9ece4a7307cb1f1d406105ffaba4998d",
         "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
         "smallFile": "/assets/images/works-two-classroom-building-small.jpg",
-        "smallSha256": "a4d707c1203f2426c49e93e38db6c00cc85f80f75b7717f0c41c79c8e6f89c9c"
+        "smallSha256": "a4d707c1203f2426c49e93e38db6c00cc85f80f75b7717f0c41c79c8e6f89c9c",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-16704",
@@ -18981,6 +19174,10 @@
         "smallSha256": [
           "subaybayan-photo-file-16704",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-16704",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -18995,7 +19192,7 @@
     {
       "id": "maddela-storm-impacts-2020-2025",
       "type": "statistic-series",
-      "label": "Reported storm impacts in Maddela, six DSWD DROMIC event reports, 2020 to 2025",
+      "label": "Storm reports for Maddela, 2020 to 2025",
       "data": {
         "geography": "Municipality of Maddela, Quirino",
         "currencyUnit": "PHP",
@@ -19078,7 +19275,8 @@
             "assistancePhp": 7149627.4
           }
         ],
-        "coverage": "Selected events only, not a complete storm history. A missing field means the report prints no Maddela value or the value is withheld."
+        "coverage": "Selected events only, not a complete storm history. A missing field means the report prints no Maddela value or the value is withheld.",
+        "limitations": "Selected storms only. Do not add them together, because the same family can be counted in more than one. For Nika, Ofel and Pepito the report counts more people than live in the town, so that number is left out. For Ulysses the report gives no single total."
       },
       "sourceIds": [
         "dromic-ulysses-terminal-2021",
@@ -19120,6 +19318,14 @@
           "dromic-mirasol-nando-opong-report-76",
           "dromic-paolo-report-17",
           "dromic-uwan-report-92"
+        ],
+        "limitations": [
+          "dromic-ulysses-terminal-2021",
+          "dromic-kristine-leon-report-101",
+          "dromic-nika-ofel-pepito-report-55",
+          "dromic-mirasol-nando-opong-report-76",
+          "dromic-paolo-report-17",
+          "dromic-uwan-report-92"
         ]
       },
       "status": "verified",
@@ -19134,7 +19340,7 @@
     {
       "id": "maddela-land-cover-2021",
       "type": "statistic-series",
-      "label": "Land cover shares in Maddela from ESA WorldCover 2021",
+      "label": "What covers the land, 2021",
       "data": {
         "referenceYear": 2021,
         "unit": "percent of municipal area",
@@ -19528,7 +19734,8 @@
         ],
         "mapAccuracyPct": 76.7,
         "attribution": "© ESA WorldCover project 2021 / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium",
-        "license": "CC BY 4.0"
+        "license": "CC BY 4.0",
+        "limitations": "Our own count from a map that ESA made from satellite pictures of 2021. Trees include orchards, so this is not the size of the forest. The borders are not a survey."
       },
       "sourceIds": [
         "esa-worldcover-2021-v200",
@@ -19559,6 +19766,10 @@
         ],
         "license": [
           "esa-worldcover-2021-v200"
+        ],
+        "limitations": [
+          "esa-worldcover-2021-v200",
+          "ocha-codab-phl-admin-boundaries-2026-08"
         ]
       },
       "status": "verified",
@@ -19573,7 +19784,7 @@
     {
       "id": "maddela-satellite-image-2026-11-17",
       "type": "media-item",
-      "label": "Sentinel-2 satellite image of Maddela, 17 November 2026",
+      "label": "Satellite picture of Maddela, November 2026",
       "data": {
         "files": [
           {
@@ -19793,7 +20004,8 @@
         "capturedAt": "2026-11-17",
         "sceneId": "S2B_51QUU_20261117_0_L2A",
         "modified": true,
-        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown."
+        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown.",
+        "limitations": "Taken on one day, November 17, 2026. Things smaller than about 10 meters do not show."
       },
       "sourceIds": [
         "sentinel2-s2b-51quu-20261117",
@@ -19828,6 +20040,10 @@
         "changes": [
           "sentinel2-s2b-51quu-20261117",
           "sentinel-data-legal-notice"
+        ],
+        "limitations": [
+          "sentinel2-s2b-51quu-20261117",
+          "sentinel-data-legal-notice"
         ]
       },
       "status": "verified",
@@ -19842,7 +20058,7 @@
     {
       "id": "maddela-climate-context-1991-2020",
       "type": "statistic-series",
-      "label": "Monthly climate near Maddela, 1991 to 2020",
+      "label": "Usual rain and heat by month",
       "data": {
         "months": [
           "Jan",
@@ -20070,7 +20286,8 @@
               24.7
             ]
           }
-        ]
+        ],
+        "limitations": "A computer model of the area, not a rain gauge in town. We found no published PAGASA averages for a station in Quirino."
       },
       "sourceIds": [
         "openmeteo-era5-maddela-1991-2020",
@@ -20094,6 +20311,11 @@
         "pagasaStations": [
           "pagasa-normals-1991-2020-tuguegarao",
           "pagasa-normals-1991-2020-casiguran"
+        ],
+        "limitations": [
+          "openmeteo-era5-maddela-1991-2020",
+          "pagasa-normals-1991-2020-tuguegarao",
+          "pagasa-normals-1991-2020-casiguran"
         ]
       },
       "status": "verified",
@@ -20108,7 +20330,7 @@
     {
       "id": "maddela-age-sex-2020",
       "type": "statistic-series",
-      "label": "Population by age group and sex, 2020 census, with 2015 for comparison",
+      "label": "Ages of the people, 2020 census",
       "data": {
         "referenceDate": "2020-05-01",
         "total": 40943,
@@ -20306,7 +20528,8 @@
               "female": 217
             }
           ]
-        }
+        },
+        "limitations": "Counted in 2020. We added up PSA’s numbers for each age. For 2024 we found ages only for the whole province."
       },
       "sourceIds": [
         "hdx-psa-cph2020-single-age-barangay",
@@ -20336,6 +20559,10 @@
         ],
         "comparison2015": [
           "hdx-psa-popcen2015-single-age-barangay"
+        ],
+        "limitations": [
+          "hdx-psa-cph2020-single-age-barangay",
+          "hdx-psa-popcen2015-single-age-barangay"
         ]
       },
       "status": "verified",
@@ -20352,7 +20579,7 @@
     {
       "id": "barangay-population-2015-2024",
       "type": "statistic-series",
-      "label": "Barangay population in the 2015, 2020 and 2024 censuses",
+      "label": "People of each barangay, 2015, 2020 and 2024",
       "data": {
         "referenceDates": [
           "2015-08-01",
@@ -20653,7 +20880,8 @@
               1023
             ]
           }
-        ]
+        ],
+        "limitations": "Counted in 2015, 2020 and 2024. Any percentage of change is our own calculation."
       },
       "sourceIds": [
         "hdx-psa-popcen2015-single-age-barangay",
@@ -20675,6 +20903,11 @@
           "hdx-psa-popcen2015-single-age-barangay",
           "hdx-psa-cph2020-single-age-barangay",
           "openstat-popcen2024-barangay-households"
+        ],
+        "limitations": [
+          "hdx-psa-popcen2015-single-age-barangay",
+          "hdx-psa-cph2020-single-age-barangay",
+          "openstat-popcen2024-barangay-households"
         ]
       },
       "status": "verified",
@@ -20691,7 +20924,7 @@
     {
       "id": "barangay-households-2024",
       "type": "statistic-series",
-      "label": "Barangay households, 2024 census",
+      "label": "Homes in each barangay, 2024",
       "data": {
         "referenceDate": "2024-07-01",
         "householdPopulationTotal": 41802,
@@ -20889,7 +21122,8 @@
             "householdPopulation": 1023,
             "households": 244
           }
-        ]
+        ],
+        "limitations": "Counted in 2024. The average size of a household is our own calculation."
       },
       "sourceIds": [
         "openstat-popcen2024-barangay-households"
@@ -20906,6 +21140,9 @@
         ],
         "barangays": [
           "openstat-popcen2024-barangay-households"
+        ],
+        "limitations": [
+          "openstat-popcen2024-barangay-households"
         ]
       },
       "status": "verified",
@@ -20921,7 +21158,7 @@
     {
       "id": "barangay-age-structure-2020",
       "type": "statistic-series",
-      "label": "Barangay age structure, 2020 census",
+      "label": "Ages in each barangay, 2020",
       "data": {
         "referenceDate": "2020-05-01",
         "barangays": [
@@ -21309,7 +21546,8 @@
             "age60plus": 76,
             "age5to17": 296
           }
-        ]
+        ],
+        "limitations": "Counted in 2020. We added up PSA’s numbers for each age. Some age groups overlap, so do not add them all."
       },
       "sourceIds": [
         "hdx-psa-cph2020-single-age-barangay"
@@ -21319,6 +21557,9 @@
           "hdx-psa-cph2020-single-age-barangay"
         ],
         "barangays": [
+          "hdx-psa-cph2020-single-age-barangay"
+        ],
+        "limitations": [
           "hdx-psa-cph2020-single-age-barangay"
         ]
       },
@@ -21335,7 +21576,7 @@
     {
       "id": "maddela-drinking-water-2015-2020",
       "type": "statistic-series",
-      "label": "Main source of drinking water, 2015 and 2020 censuses",
+      "label": "Where drinking water comes from",
       "data": {
         "census2015": {
           "referenceDate": "2015-08-01",
@@ -21456,7 +21697,8 @@
               "households": 0
             }
           ]
-        }
+        },
+        "limitations": "The lists of water sources in 2015 and 2020 are not the same, so compare them with care. The 2020 answers add up to one less than the printed total."
       },
       "sourceIds": [
         "hdx-psa-popcen2015-drinking-water",
@@ -21467,6 +21709,10 @@
           "hdx-psa-popcen2015-drinking-water"
         ],
         "census2020": [
+          "hdx-psa-cph2020-drinking-water"
+        ],
+        "limitations": [
+          "hdx-psa-popcen2015-drinking-water",
           "hdx-psa-cph2020-drinking-water"
         ]
       },
@@ -21484,7 +21730,7 @@
     {
       "id": "maddela-housing-materials-2015-2020",
       "type": "statistic-series",
-      "label": "Wall and roof materials of occupied housing units, 2015 and 2020 censuses",
+      "label": "What walls and roofs are made of",
       "data": {
         "walls2015": {
           "referenceDate": "2015-08-01",
@@ -21673,7 +21919,8 @@
               "units": 0
             }
           ]
-        }
+        },
+        "limitations": "This counts houses that people live in, not families. The roof lists of 2015 and 2020 differ a little."
       },
       "sourceIds": [
         "hdx-psa-popcen2015-walls-roof",
@@ -21691,6 +21938,10 @@
         ],
         "roofs2020": [
           "hdx-psa-cph2020-walls-roof"
+        ],
+        "limitations": [
+          "hdx-psa-popcen2015-walls-roof",
+          "hdx-psa-cph2020-walls-roof"
         ]
       },
       "status": "verified",
@@ -21707,7 +21958,7 @@
     {
       "id": "maddela-vital-statistics-2023-2024",
       "type": "statistic-series",
-      "label": "Registered births, deaths and marriages, 2023 and 2024",
+      "label": "Births, deaths and weddings, 2023 and 2024",
       "data": {
         "birthsByMothersResidence": [
           {
@@ -21784,7 +22035,8 @@
               9
             ]
           }
-        ]
+        ],
+        "limitations": "Two years do not make a trend. Weddings are counted where they were held, and we found no number for 2024. Deaths of infants and mothers are left out because the numbers are very small."
       },
       "sourceIds": [
         "openstat-live-births-2023",
@@ -21810,6 +22062,13 @@
         "marriagesByPlaceOfOccurrence": [
           "openstat-marriages-2023",
           "openstat-marriages-2024"
+        ],
+        "limitations": [
+          "openstat-live-births-2023",
+          "openstat-live-births-2024",
+          "openstat-deaths-2023",
+          "openstat-deaths-2024",
+          "openstat-marriages-2023"
         ]
       },
       "status": "verified",
@@ -21826,7 +22085,7 @@
     {
       "id": "dpwh-photo-villa-hermosa-sur-road-fields-2026-08",
       "type": "media-item",
-      "label": "DPWH photograph, Barangay Villa Hermosa Sur, component P00938229LZ-CW1 (2026-08-28)",
+      "label": "Photo: Fields and mountains, Villa Hermosa Sur",
       "data": {
         "file": "/assets/images/dpwh-fields-villa-hermosa-sur.jpg",
         "sha256": "079661f2acc394b6b0c9088ecf8fbb8fa41800ab8cc23bda901f9a6560e1b800",
@@ -21841,7 +22100,8 @@
         "modified": true,
         "projectCode": "25BK0044",
         "originalSha256": "ded717146cba44d410d62e790628942a74ef005fc784a2592b5f1784c69efb56",
-        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed.",
+        "limitations": "Taken on August 28, 2026. It does not show the place today. The photographer is not named. We found the barangay from the photo’s map point."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-97014-224527",
@@ -21891,6 +22151,10 @@
         ],
         "changes": [
           "dpwh-infratrack-photo-97014-224527"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-97014-224527",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -21906,7 +22170,7 @@
     {
       "id": "dpwh-photo-villa-hermosa-norte-dike-2026-04",
       "type": "media-item",
-      "label": "DPWH photograph, Barangay Villa Hermosa Norte, component P00923242LZ-CW1 (2026-04-22)",
+      "label": "Photo: Flood dike beside the Cagayan River, Villa Hermosa Norte",
       "data": {
         "file": "/assets/images/dpwh-dike-villa-hermosa-norte.jpg",
         "sha256": "ad9db0e299e2294e6129c0e82887e33d535872dae1c7cb8f52850d788a42b599",
@@ -21921,7 +22185,8 @@
         "modified": true,
         "projectCode": "25BK0084",
         "originalSha256": "bbede739d22f61fc5135c9a64f17463692f6e2a3a12bffa80a0403f6963f0b59",
-        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed.",
+        "limitations": "Taken on April 22, 2026. It does not show the place today. The photographer is not named. We found the barangay from the photo’s map point. DPWH calls this the Villa Sur Section, but the point is in Villa Hermosa Norte."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-79006-181119",
@@ -21971,6 +22236,10 @@
         ],
         "changes": [
           "dpwh-infratrack-photo-79006-181119"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-79006-181119",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -21986,7 +22255,7 @@
     {
       "id": "dpwh-photo-san-pedro-dike-2-2026-10",
       "type": "media-item",
-      "label": "DPWH photograph, Barangay San Pedro, component P00923123LZ-CW1 (2026-10-01)",
+      "label": "Photo: Flood dike beside green fields, San Pedro",
       "data": {
         "file": "/assets/images/dpwh-dike-san-pedro.jpg",
         "sha256": "e0171b4dda3c4741897af4dcb6722e25af8e7863fa6a5486c65316166218e590",
@@ -22001,7 +22270,8 @@
         "modified": true,
         "projectCode": "25BK0092",
         "originalSha256": "10d8207cccbc73851ca2a8cda0e3b2e2d026f60e6ef85788afaa3c1f6f9776df",
-        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed.",
+        "limitations": "Taken on October 1, 2026. It does not show the place today. The photographer is not named. We found the barangay from the photo’s map point."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-100774-233510",
@@ -22051,6 +22321,10 @@
         ],
         "changes": [
           "dpwh-infratrack-photo-100774-233510"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-100774-233510",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -22066,7 +22340,7 @@
     {
       "id": "dpwh-photo-kimmalugong-road-1-2026-07",
       "type": "media-item",
-      "label": "DPWH photograph, Barangay Jose Ancheta, component P00937839LZ-CW1 (2026-07-14)",
+      "label": "Photo: Finished road to Kimmalugong Falls, Jose Ancheta",
       "data": {
         "file": "/assets/images/dpwh-kimmalugong-road.jpg",
         "sha256": "dfd6465be5fecec2798ec2b089dfddf71fdca908bf2ac42e428e6bdc99e03529",
@@ -22081,7 +22355,8 @@
         "modified": true,
         "projectCode": "25BK0004",
         "originalSha256": "7e97ed2b98005a9be0dc15ecdb65a72038aaa0af6ebaeb93fa34a4cf168326e3",
-        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed.",
+        "limitations": "Taken on July 14, 2026. It does not show the place today. The photographer is not named. We found the barangay from the photo’s map point."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-90960-210155",
@@ -22131,6 +22406,10 @@
         ],
         "changes": [
           "dpwh-infratrack-photo-90960-210155"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-90960-210155",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -22146,7 +22425,7 @@
     {
       "id": "dpwh-photo-diduyon-corn-drying-2025-11",
       "type": "media-item",
-      "label": "DPWH photograph, Barangay Diduyon, component P00937838LZ-CW1 (2025-11-12)",
+      "label": "Photo: Corn drying on the road, Diduyon",
       "data": {
         "file": "/assets/images/dpwh-corn-drying-diduyon.jpg",
         "sha256": "432ca3f238e12b38802e6d145e7a4eb12855eb7837deb80e817e152d1536188f",
@@ -22161,7 +22440,8 @@
         "modified": true,
         "projectCode": "25BK0006",
         "originalSha256": "9f259d73639de4f60cd02e2051cb57f910223a8909e21862ae6797818a6c567d",
-        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp. Nothing else was changed.",
+        "limitations": "Taken on November 12, 2025. It does not show the place today. The photographer is not named. We found the barangay from the photo’s map point."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-47919-103209",
@@ -22211,6 +22491,10 @@
         ],
         "changes": [
           "dpwh-infratrack-photo-47919-103209"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-47919-103209",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -22232,7 +22516,8 @@
         "exactTitle": "An Act Separating the Maddela Agro-Industrial National High School - Nagtipunan Annex in the Municipality of Nagtipunan, Province of Quirino from the Maddela Agro-Industrial National High School and Converting the Same into an Independent National High School to be Known as the Nagtipunan National High School, and Appropriating Funds Therefor",
         "approved": "2000-08-22",
         "relevantProvision": "Section 1 separates the Nagtipunan Annex from the Maddela Agro-Industrial National High School and makes it the independent Nagtipunan National High School.",
-        "effectivity": "Section 7 states effect upon approval."
+        "effectivity": "Section 7 states effect upon approval.",
+        "limitations": "It shows that the school had a Nagtipunan annex. It gives no founding date for the Maddela school."
       },
       "sourceIds": [
         "lawphil-ra-8943-2000"
@@ -22251,6 +22536,9 @@
           "lawphil-ra-8943-2000"
         ],
         "effectivity": [
+          "lawphil-ra-8943-2000"
+        ],
+        "limitations": [
           "lawphil-ra-8943-2000"
         ]
       },
@@ -22273,7 +22561,8 @@
         "exactTitle": "AN ACT CONVERTING THE QUIRINO STATE COLLEGE (QSC) IN THE MUNICIPALITY OF DIFFUN, PROVINCE OF QUIRINO INTO A STATE UNIVERSITY TO BE KNOWN AS THE QUIRINO STATE UNIVERSITY (QSU), INTEGRATING THEREWITH THE QUIRINO POLYTECHNIC COLLEGE (QPC) IN THE MUNICIPALITY OF CABARROGUIS AND THE MADDELA INSTITUTE OF TECHNOLOGY (MIT) IN THE MUNICIPALITY OF MADDELA, ALL LOCATED IN THE PROVINCE OF QUIRINO AND APPROPRIATING FUNDS THEREFOR",
         "approved": "2012-10-19",
         "relevantProvision": "Section 1 converts Quirino State College into Quirino State University and integrates the Maddela Institute of Technology in Maddela.",
-        "effectivity": "Section 27 states effect 15 days after publication in two newspapers. The publication date was not checked."
+        "effectivity": "Section 27 states effect 15 days after publication in two newspapers. The publication date was not checked.",
+        "limitations": "We have not confirmed the date the law took effect."
       },
       "sourceIds": [
         "lawphil-ra-10230-2012"
@@ -22292,6 +22581,9 @@
           "lawphil-ra-10230-2012"
         ],
         "effectivity": [
+          "lawphil-ra-10230-2012"
+        ],
+        "limitations": [
           "lawphil-ra-10230-2012"
         ]
       },
@@ -22313,7 +22605,8 @@
         "exactTitle": "EXCLUDING CERTAIN AREAS COVERED BY EXISTING MINING TENEMENTS FROM THE QUIRINO PROTECTED LANDSCAPE PROCLAIMED UNDER PROCLAMATION NO. 548, DATED FEBRUARY 9, 2004",
         "approved": "2005-02-03",
         "relevantProvision": "Excludes areas under valid and existing mining tenements from the Quirino Protected Landscape and amends its boundaries. The amended landscape contains 164,364.4606 hectares, more or less, subject to ground survey and delineation.",
-        "effectivity": "No effectivity date was read in the text; only the signing date is recorded."
+        "effectivity": "No effectivity date was read in the text; only the signing date is recorded.",
+        "limitations": "The page prints two dates, February 3 and February 6, 2005. We use February 3, from the signing line. The area it gives is for the whole landscape, not for Maddela."
       },
       "sourceIds": [
         "lawphil-proc-779-2005"
@@ -22333,6 +22626,9 @@
         ],
         "effectivity": [
           "lawphil-proc-779-2005"
+        ],
+        "limitations": [
+          "lawphil-proc-779-2005"
         ]
       },
       "status": "verified",
@@ -22348,7 +22644,7 @@
     {
       "id": "maddela-storm-tracks-within-50km",
       "type": "statistic-series",
-      "label": "Storm centres that passed within 50 km of Maddela, 1951-2026 (BetterMaddela calculation from NOAA data)",
+      "label": "Storms that passed within 50 km, 1951 to 2026",
       "data": {
         "method": "BetterMaddela calculation, not a NOAA or PAGASA count. Straight lines were drawn between consecutive NOAA best-track points, and the shortest distance to 16.34 N, 121.68 E was taken.",
         "referencePoint": {
@@ -22853,7 +23149,7 @@
             ]
           }
         ],
-        "limitations": "Dates are in UTC and mark the track point just before the closest approach. Local names are shown for 20 storms since 2006, where a PAGASA or PSA document gives one; the PSA names were matched by date. All other names are international names. Weak systems are included. Older positions are less certain. A close track does not prove damage in Maddela, and distant storms can also cause damage.",
+        "limitations": "Our own calculation from NOAA data. Dates are in world time. Older positions are less certain. Where we found no local name, we use the international one. A close storm does not prove damage, and a distant one can still do harm.",
         "mapArtifact": "src/data/atlas/storms.json"
       },
       "sourceIds": [
@@ -22929,14 +23225,14 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "1951-01-01",
-      "notes": "Derived figure. Label it as a BetterMaddela calculation wherever it is shown. Recomputed separately on 2026-12-22 from the same NOAA file; the 50 km count and every decade matched. The 100 km count depended on the distance method and was dropped.",
+      "notes": "Derived figure. Label it as a BetterMaddela calculation wherever it is shown. Recomputed separately on 2026-12-22 from the same NOAA file; the 50 km count and every decade matched. The 100 km count depended on the distance method and was dropped. Earlier limitations text: Dates are in UTC and mark the track point just before the closest approach. Local names are shown for 20 storms since 2006, where a PAGASA or PSA document gives one; the PSA names were matched by date. All other names are international names. Weak systems are included. Older positions are less certain. A close track does not prove damage in Maddela, and distant storms can also cause damage.",
       "acceptedBy": "bettermaddela-review-2026-12-23-b",
       "acceptedAt": "2026-12-23T09:30:00+08:00"
     },
     {
       "id": "dpwh-photo-villa-agullana-bantay-aran-road-2026-06",
       "type": "media-item",
-      "label": "DPWH photograph, Road to Bantay Aran, Villa Agullana (2026-06-22)",
+      "label": "Photo: Road to Bantay Aran, Villa Agullana",
       "data": {
         "file": "/assets/images/place-villa-agullana-bantay-aran-road.jpg",
         "sha256": "1f5d16f821d635bcd7bcdd4d6a8cf81cced7a8d88d349388f5fb5a0e1b24811b",
@@ -22951,7 +23247,8 @@
         "modified": true,
         "projectCode": "25BK0007",
         "originalSha256": "c7fdc3ba7791aa968e5db3e92e2d1bd508bdf26473beaad227fe865cd5f84348",
-        "changes": "Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed.",
+        "limitations": "Taken on June 22, 2026. It does not show the place today. The photographer is not named."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-87670-202267",
@@ -23013,6 +23310,10 @@
         "changes": [
           "dpwh-infratrack-photo-87670-202267",
           "dpwh-infratrack-maddela-photo-records-2026-12"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-87670-202267",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -23028,7 +23329,7 @@
     {
       "id": "subaybayan-photo-27482",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved street, Dumabato Sur (LIME-25-02-57-04-000-3)",
+      "label": "Photo: Paved street, Dumabato Sur",
       "data": {
         "file": "/assets/images/place-dumabato-sur-street.jpg",
         "sha256": "bd5ac8ddcbc0875bad5169f76fcadbbad9af23a7fd5df61c5e22c68cbdeb138e",
@@ -23042,7 +23343,8 @@
         "modified": true,
         "projectCode": "LIME-25-02-57-04-000-3",
         "originalSha256": "92f993054636f3fff14b7080125403ea9bb2165074e52979f80db6a8c31a1780",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-27482",
@@ -23102,6 +23404,10 @@
         "changes": [
           "subaybayan-photo-file-27482",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-27482",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -23117,7 +23423,7 @@
     {
       "id": "subaybayan-photo-27485",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Pedlisan (LIME-25-02-57-04-000-4)",
+      "label": "Photo: Paved farm road, Pedlisan",
       "data": {
         "file": "/assets/images/place-pedlisan-road.jpg",
         "sha256": "34c642cac963fbf75231ccb7f3f95e07dac168b62da6508adcd1aa24d0abe909",
@@ -23131,7 +23437,8 @@
         "modified": true,
         "projectCode": "LIME-25-02-57-04-000-4",
         "originalSha256": "4c688ecd71a48e51b16cc22e613e294180b87fdb34ed38d53071ecfd9ab0289e",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-27485",
@@ -23191,6 +23498,10 @@
         "changes": [
           "subaybayan-photo-file-27485",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-27485",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -23206,7 +23517,7 @@
     {
       "id": "subaybayan-photo-27486",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Santo Tomas (LIME-25-02-57-04-000-5)",
+      "label": "Photo: Paved farm road, Santo Tomas",
       "data": {
         "file": "/assets/images/place-santo-tomas-road.jpg",
         "sha256": "6c7593da993d54c57cb67d51ffaf99ecab557e130d0727ff9e767adc9ec46b75",
@@ -23220,7 +23531,8 @@
         "modified": true,
         "projectCode": "LIME-25-02-57-04-000-5",
         "originalSha256": "ef511c02a61421f73d004469be025fee51d82354a5f431e9fa912ca0141f9700",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-27486",
@@ -23280,6 +23592,10 @@
         "changes": [
           "subaybayan-photo-file-27486",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-27486",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -23295,7 +23611,7 @@
     {
       "id": "subaybayan-photo-27564",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Roofed court, Poblacion Sur (LIME-25-02-57-04-000-6)",
+      "label": "Photo: Roofed court, Poblacion Sur",
       "data": {
         "file": "/assets/images/place-poblacion-sur-gym.jpg",
         "sha256": "980c4a6f916ed0879eada9de4f4fa2f4338f75b12f9ab0407f075032d978b9b1",
@@ -23309,7 +23625,8 @@
         "modified": true,
         "projectCode": "LIME-25-02-57-04-000-6",
         "originalSha256": "9536075afb071b6175be9c7dcb2ed77e408e91bad615451c360a4610c9fe459a",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-27564",
@@ -23369,6 +23686,10 @@
         "changes": [
           "subaybayan-photo-file-27564",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-27564",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -23384,7 +23705,7 @@
     {
       "id": "subaybayan-photo-3218",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Dumabato Norte (RLIP-25-02-57-04-000-6)",
+      "label": "Photo: Paved farm road, Dumabato Norte",
       "data": {
         "file": "/assets/images/place-dumabato-norte-road.jpg",
         "sha256": "24e1131c5a1091ee67b825c6721d409f947b6ec4f2df18a44b3e793ed1e6eece",
@@ -23398,7 +23719,8 @@
         "modified": true,
         "projectCode": "RLIP-25-02-57-04-000-6",
         "originalSha256": "ae44625fcd00549b01e1339849bcbd7699b7a1c6477ba10cf31105247ba56ded",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-3218",
@@ -23456,6 +23778,10 @@
         "changes": [
           "subaybayan-photo-file-3218",
           "subaybayan-lime-cy2025-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-3218",
+          "subaybayan-lime-cy2025-details"
         ]
       },
       "status": "verified",
@@ -23471,7 +23797,7 @@
     {
       "id": "subaybayan-photo-35115",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Panay road, Santo Niño (LIME-26-02-57-04-000-7)",
+      "label": "Photo: Panay road, Santo Niño",
       "data": {
         "file": "/assets/images/place-santo-nino-panay-road.jpg",
         "sha256": "022705f92f40950e807443794dd79bc84ec20c2d873f4c5c7265299b0561548a",
@@ -23485,7 +23811,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-7",
         "originalSha256": "ea892d60241b692c98db673328230773635e6846f5022ac28f86cfadfbfd7549",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35115",
@@ -23543,6 +23870,10 @@
         "changes": [
           "subaybayan-photo-file-35115",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35115",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23558,7 +23889,7 @@
     {
       "id": "subaybayan-photo-34920",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Dipintin (LIME-26-02-57-04-000-1)",
+      "label": "Photo: Paved farm road, Dipintin",
       "data": {
         "file": "/assets/images/place-dipintin-road.jpg",
         "sha256": "46620f0ecb74f811c199f28080a47b6e78c6dbb1b02fbea137421da1b7b3b37d",
@@ -23572,7 +23903,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-1",
         "originalSha256": "30b681fc5e28d9c6ba960fbea30ca076788e4e773aab7e61c4f45eac6574b194",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-34920",
@@ -23630,6 +23962,10 @@
         "changes": [
           "subaybayan-photo-file-34920",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-34920",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23645,7 +23981,7 @@
     {
       "id": "subaybayan-photo-34923",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Cofcaville (LIME-26-02-57-04-000-2)",
+      "label": "Photo: Paved farm road, Cofcaville",
       "data": {
         "file": "/assets/images/place-cofcaville-road.jpg",
         "sha256": "6941458fa38b249024d03777944c4ef63c40fc1920fc55c51a1d8e0010a44170",
@@ -23659,7 +23995,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-2",
         "originalSha256": "cb29977e14c45316ea14c6bcbbc4ec560463e4e7f7c5def39ad005352480aced",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-34923",
@@ -23717,6 +24054,10 @@
         "changes": [
           "subaybayan-photo-file-34923",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-34923",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23732,7 +24073,7 @@
     {
       "id": "subaybayan-photo-34928",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Villa Jose V Ylanan (LIME-26-02-57-04-000-4)",
+      "label": "Photo: Paved farm road, Villa Jose V Ylanan",
       "data": {
         "file": "/assets/images/place-villa-jose-v-ylanan-road.jpg",
         "sha256": "e9522aa5f4ccfd13dbaf06bf3568cf886c983fb8f3f2b69926b451dbb1ce104e",
@@ -23746,7 +24087,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-4",
         "originalSha256": "ee4ccf78a31b0d2aa7fbbf5dd50e309314b5e0b43b313e34f4d233c5d7313836",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-34928",
@@ -23804,6 +24146,10 @@
         "changes": [
           "subaybayan-photo-file-34928",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-34928",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23819,7 +24165,7 @@
     {
       "id": "subaybayan-photo-35114",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Cabua-an (LIME-26-02-57-04-000-6)",
+      "label": "Photo: Paved farm road, Cabua-an",
       "data": {
         "file": "/assets/images/place-cabua-an-road.jpg",
         "sha256": "ae43fb01cc0cbee191d2691e6eb6a4282afb014ee4f596deb76ac814515ee4d5",
@@ -23833,7 +24179,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-6",
         "originalSha256": "a65444af129a8d5c43924f8eb00ecc6828f9cd6271237901bd543f9550badfb9",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35114",
@@ -23891,6 +24238,10 @@
         "changes": [
           "subaybayan-photo-file-35114",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35114",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23906,7 +24257,7 @@
     {
       "id": "subaybayan-photo-35259",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, San Martin (LIME-26-02-57-04-000-11)",
+      "label": "Photo: Paved farm road, San Martin",
       "data": {
         "file": "/assets/images/place-san-martin-road.jpg",
         "sha256": "add4f72e2f2c0a241d406f3b4d82829b79f123212478ef957075424051593805",
@@ -23920,7 +24271,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-11",
         "originalSha256": "bdfb48f1629a08b10ce345e502860d01fcecea68caea8d787cbc84bdf46bcf6e",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35259",
@@ -23978,6 +24330,10 @@
         "changes": [
           "subaybayan-photo-file-35259",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35259",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -23993,7 +24349,7 @@
     {
       "id": "subaybayan-photo-39946",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Gonzalo Street, Lusod (LIME-26-02-57-04-000-14)",
+      "label": "Photo: Gonzalo Street, Lusod",
       "data": {
         "file": "/assets/images/place-lusod-gonzalo-street.jpg",
         "sha256": "e958b8033eade47d0561c778ec9f979a0e5f0721fc56610e1537db2f2f156835",
@@ -24007,7 +24363,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-14",
         "originalSha256": "03fe75d737102cd4e8f71dd86b60dd4427a493d2d96bf43afe6dab79dc439f8b",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-39946",
@@ -24065,6 +24422,10 @@
         "changes": [
           "subaybayan-photo-file-39946",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-39946",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24080,7 +24441,7 @@
     {
       "id": "subaybayan-photo-34927",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Paved farm road, Abbag (LIME-26-02-57-04-000-3)",
+      "label": "Photo: Paved farm road, Abbag",
       "data": {
         "file": "/assets/images/place-abbag-road.jpg",
         "sha256": "1838cf1b828acb1de3c5a35d83609f0ead1c13a1a86209882891793030a20170",
@@ -24094,7 +24455,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-3",
         "originalSha256": "afc32776dc32428dfbcf486a9a16d0274aaf1b3e01527bd7a37639265e4d45aa",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-34927",
@@ -24152,6 +24514,10 @@
         "changes": [
           "subaybayan-photo-file-34927",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-34927",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24167,7 +24533,7 @@
     {
       "id": "dpwh-photo-san-salvador-road-2026-09",
       "type": "media-item",
-      "label": "DPWH photograph, Road from Divisoria Sur to San Salvador (2026-09-30)",
+      "label": "Photo: Road from Divisoria Sur to San Salvador",
       "data": {
         "file": "/assets/images/place-san-salvador-road.jpg",
         "sha256": "1fb264d71dc463936a56d7eb0d7e8c0239e6d0b66254bcff17e429fbc8b851e8",
@@ -24182,7 +24548,8 @@
         "modified": true,
         "projectCode": "25BK0058",
         "originalSha256": "93a8a9a4185adf33ee07708751d3f4628e0d8db77a5adaef2bcee397c3ac32a1",
-        "changes": "Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the agency logo and camera stamp, and resized. Nothing else was changed.",
+        "limitations": "Taken on September 30, 2026. It does not show the place today. The photographer is not named."
       },
       "sourceIds": [
         "dpwh-infratrack-photo-100362-232482",
@@ -24244,6 +24611,10 @@
         "changes": [
           "dpwh-infratrack-photo-100362-232482",
           "dpwh-infratrack-maddela-photo-records-2026-12"
+        ],
+        "limitations": [
+          "dpwh-infratrack-photo-100362-232482",
+          "dpwh-infratrack-maddela-photo-records-2026-12"
         ]
       },
       "status": "verified",
@@ -24259,7 +24630,7 @@
     {
       "id": "subaybayan-photo-35117",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Padua Street, Dipintin (LIME-26-02-57-04-000-8)",
+      "label": "Photo: Padua Street, Dipintin",
       "data": {
         "file": "/assets/images/place-dipintin-padua-street.jpg",
         "sha256": "55db7f550dcc52ab53d727969311fa61c3222037b62b13b5ae59b9bb076692dc",
@@ -24273,7 +24644,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-8",
         "originalSha256": "b9d9d5d5a42eddd0a2e20d26543fac46b7d700b96938fb56118235434dbaff4c",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35117",
@@ -24331,6 +24703,10 @@
         "changes": [
           "subaybayan-photo-file-35117",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35117",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24346,7 +24722,7 @@
     {
       "id": "subaybayan-photo-35124",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Drainage canal, Bonifacio Street (LIME-26-02-57-04-000-9)",
+      "label": "Photo: Drainage canal, Bonifacio Street",
       "data": {
         "file": "/assets/images/place-poblacion-sur-drainage.jpg",
         "sha256": "371f8205e0f6e245f3269c04488d7563c62b8ff74d8f38c472d45937aba15c16",
@@ -24360,7 +24736,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-9",
         "originalSha256": "b41a93563a78344b7a844eb7288e32c57ef27f53b199565b6385a3a0c6c46c60",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35124",
@@ -24418,6 +24795,10 @@
         "changes": [
           "subaybayan-photo-file-35124",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35124",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24433,7 +24814,7 @@
     {
       "id": "subaybayan-photo-35258",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Purok 7 road, Balligui (LIME-26-02-57-04-000-10)",
+      "label": "Photo: Purok 7 road, Balligui",
       "data": {
         "file": "/assets/images/place-balligui-purok-7-road-2026.jpg",
         "sha256": "b378a2a12e3f2811827e700b751e58f4c647913173b6025154e2e4634f88734b",
@@ -24447,7 +24828,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-10",
         "originalSha256": "56e788c82e3e7f42089715341c5644dc420fd1cd3a682533a96f74d841543121",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35258",
@@ -24505,6 +24887,10 @@
         "changes": [
           "subaybayan-photo-file-35258",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35258",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24520,7 +24906,7 @@
     {
       "id": "subaybayan-photo-35260",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Water tank, Pedlisan (LIME-26-02-57-04-000-12)",
+      "label": "Photo: Water tank, Pedlisan",
       "data": {
         "file": "/assets/images/place-pedlisan-water-tank.jpg",
         "sha256": "88136bc1619c16bdce2966bc59249e413580b5cdbd5dc84d9bb6ea7c51646dff",
@@ -24534,7 +24920,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-12",
         "originalSha256": "0f664daaf801dac98f32c101f5c6bcdd9a33e681c7552b016a60ca2fd171b580",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35260",
@@ -24592,6 +24979,10 @@
         "changes": [
           "subaybayan-photo-file-35260",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35260",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24607,7 +24998,7 @@
     {
       "id": "subaybayan-photo-35261",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Villa Hermosa Sur to Balligui road (LIME-26-02-57-04-000-13)",
+      "label": "Photo: Villa Hermosa Sur to Balligui road",
       "data": {
         "file": "/assets/images/place-villa-hermosa-sur-balligui-road-2026.jpg",
         "sha256": "1b07a1faa92fa755236a458c0b4fc0ee4f08b900dd52cf20c3889bd55d151b2d",
@@ -24621,7 +25012,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-13",
         "originalSha256": "d81a40b48edce3050b45cb602e13a516ed82c59740dcbcb17033b4735175abe3",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-35261",
@@ -24679,6 +25071,10 @@
         "changes": [
           "subaybayan-photo-file-35261",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-35261",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24694,7 +25090,7 @@
     {
       "id": "subaybayan-photo-39986",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, New farm road, Santo Niño (LIME-26-02-57-04-000-17)",
+      "label": "Photo: New farm road, Santo Niño",
       "data": {
         "file": "/assets/images/place-santo-nino-new-road.jpg",
         "sha256": "2a920b3b2b1299c4a6ca5584345e988b583247669831ce36dbdecdc7b3f9f88d",
@@ -24708,7 +25104,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-17",
         "originalSha256": "835231b05d2091ceca9b3092a482f78bffe0df9acf98a46eefcdf9457aaca950",
-        "changes": "Cropped to remove the camera stamp. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-39986",
@@ -24766,6 +25163,10 @@
         "changes": [
           "subaybayan-photo-file-39986",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-39986",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24781,7 +25182,7 @@
     {
       "id": "subaybayan-photo-42046",
       "type": "media-item",
-      "label": "SubayBAYAN photograph, Street light, Divisoria Sur (LIME-26-02-57-04-000-19)",
+      "label": "Photo: Street light, Divisoria Sur",
       "data": {
         "file": "/assets/images/place-divisoria-sur-street-light.jpg",
         "sha256": "687b5484370749cd8a771445cad238d9de8d646bd52c84b064d1daeee206a54b",
@@ -24795,7 +25196,8 @@
         "modified": true,
         "projectCode": "LIME-26-02-57-04-000-19",
         "originalSha256": "3b0c5404ca239eb219a30abb2908a0120ff1ebfd152f023743f9410c02dfe2f3",
-        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed."
+        "changes": "Cropped to remove the camera stamp, and resized. Nothing else was changed.",
+        "limitations": "It shows the work on the day of the photo, not today. The project and barangay are as DILG lists them. The DILG site says its content is in the public domain, but also says all rights are reserved, so ask before you reuse it."
       },
       "sourceIds": [
         "subaybayan-photo-file-42046",
@@ -24855,6 +25257,10 @@
         "changes": [
           "subaybayan-photo-file-42046",
           "subaybayan-lime-cy2026-details"
+        ],
+        "limitations": [
+          "subaybayan-photo-file-42046",
+          "subaybayan-lime-cy2026-details"
         ]
       },
       "status": "verified",
@@ -24870,7 +25276,7 @@
     {
       "id": "food-photos-commons-2026-12",
       "type": "media-item",
-      "label": "Food photographs from Wikimedia Commons",
+      "label": "Photos of food",
       "data": {
         "files": [
           {
@@ -24980,7 +25386,7 @@
     {
       "id": "nueva-vizcaya-quirino-satellite-2021-2026",
       "type": "media-item",
-      "label": "Cloud-free satellite picture of Nueva Vizcaya and Quirino",
+      "label": "Satellite picture of Nueva Vizcaya and Quirino",
       "data": {
         "files": [
           {
@@ -24994,7 +25400,8 @@
         "license": "Copernicus Sentinel data terms (free, full and open)",
         "licenseUrl": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
         "modified": true,
-        "changes": "Many scenes were joined and the clearest pixels kept, so no cloud covers the land. Colours were brightened and the sea was smoothed."
+        "changes": "Many scenes were joined and the clearest pixels kept, so no cloud covers the land. Colours were brightened and the sea was smoothed.",
+        "limitations": "It shows the land in recent years, not in 1950 to 1983."
       },
       "sourceIds": [
         "sentinel2-l2a-earth-search-2021-2026",
@@ -25024,6 +25431,10 @@
         "changes": [
           "sentinel2-l2a-earth-search-2021-2026",
           "sentinel-data-legal-notice"
+        ],
+        "limitations": [
+          "sentinel2-l2a-earth-search-2021-2026",
+          "sentinel-data-legal-notice"
         ]
       },
       "status": "verified",
@@ -25039,7 +25450,7 @@
     {
       "id": "maddela-border-history-map",
       "type": "place",
-      "label": "Borders of Maddela, Quirino and Nueva Vizcaya used on the History map",
+      "label": "Old and present borders on the history map",
       "data": {
         "attribution": "Administrative boundaries: UN OCHA Philippines COD-AB, CC BY-IGO 3.0",
         "license": "CC BY-IGO 3.0",
@@ -25048,7 +25459,7 @@
         "method1950": "The 13 bearings and distances in item 9 of Executive Order No. 368 were drawn in order. They close to within 427 metres over a 231 kilometre outline, and that gap was spread along the line. The order gives no coordinates, so the shape was placed where it best covers today's Maddela and Nagtipunan; it covers 97 percent of them. Its area comes to 225,377 hectares, against 225,972 in the order.",
         "methodToday": "The 1966, 1971 and 1983 pictures use today's borders. For 1966 and 1971, today's Maddela and Nagtipunan were joined.",
         "statedArea1950Ha": 225972,
-        "limitations": "The order says its bearings were prepared by scale and protractor, so the 1950 line is approximate. Nothing here is a survey or a legal boundary."
+        "limitations": "The order says its lines were measured by scale and protractor, so the 1950 border is approximate. Nothing here is a survey or a legal boundary."
       },
       "sourceIds": [
         "lawphil-eo-368-1950",
@@ -25089,14 +25500,14 @@
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela legal-source reviewer",
       "effectiveFrom": "2026-12-22",
-      "notes": "BetterMaddela drawing. The 1971 and 1983 laws each depended on a local vote.",
+      "notes": "BetterMaddela drawing. The 1971 and 1983 laws each depended on a local vote. Earlier limitations text: The order says its bearings were prepared by scale and protractor, so the 1950 line is approximate. Nothing here is a survey or a legal boundary.",
       "acceptedBy": "bettermaddela-review-2026-12-22-a",
       "acceptedAt": "2026-12-22T19:17:07+08:00"
     },
     {
       "id": "maddela-land-cover-maps-2021",
       "type": "media-item",
-      "label": "Land cover maps of Maddela and its barangays, 2021",
+      "label": "Maps of what covers the land, 2021",
       "data": {
         "files": [
           {
@@ -25302,7 +25713,8 @@
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modified": true,
-        "changes": "Recoloured, grouped into five kinds of land, reprojected to the map used on this site, and edges smoothed for display."
+        "changes": "Recoloured, grouped into five kinds of land, reprojected to the map used on this site, and edges smoothed for display.",
+        "limitations": "Pictures only. The percentages come from the land cover numbers."
       },
       "sourceIds": [
         "esa-worldcover-2021-v200"
@@ -25325,6 +25737,9 @@
         ],
         "changes": [
           "esa-worldcover-2021-v200"
+        ],
+        "limitations": [
+          "esa-worldcover-2021-v200"
         ]
       },
       "status": "verified",
@@ -25340,7 +25755,7 @@
     {
       "id": "maddela-mayor-oath-photo-2020",
       "type": "media-item",
-      "label": "Municipality of Maddela photograph, mayor takes the oath (2020-09-11)",
+      "label": "Photo: The mayor takes the oath, 2020",
       "data": {
         "file": "/assets/images/mayor-oath-2020-09-11.jpg",
         "sha256": "3bf89b0269d5e17e205b6b33cef4e4cb2139b1d557797ff6fbfb74331f3d3990",
@@ -25354,7 +25769,8 @@
         "capturedAt": "2020-09-11",
         "modified": true,
         "originalSha256": "6bdfcd5d73aa6f2c2fde1ddade3e2c666561d5ef4298f7ef9d1a0ea098aca68d",
-        "changes": "Cropped to the mayor and the judge. This removed two other people, the seal, the caption and the web address. Nothing else was changed."
+        "changes": "Cropped to the mayor and the judge. This removed two other people, the seal, the caption and the web address. Nothing else was changed.",
+        "limitations": "It shows the oath in 2020. The photographer is not named. The person shown can ask us to take it down."
       },
       "sourceIds": [
         "lgu-maddela-mayor-oath-photo-2020",
@@ -25423,6 +25839,11 @@
           "inquirer-maddela-mayor-oath-2020"
         ],
         "changes": [
+          "lgu-maddela-mayor-oath-photo-2020",
+          "lgu-maddela-mayor-oath-page-2020",
+          "inquirer-maddela-mayor-oath-2020"
+        ],
+        "limitations": [
           "lgu-maddela-mayor-oath-photo-2020",
           "lgu-maddela-mayor-oath-page-2020",
           "inquirer-maddela-mayor-oath-2020"
@@ -25499,7 +25920,7 @@
             "href": "/services/agriculture"
           }
         ],
-        "limitations": "This says which office holds each duty in law. It does not confirm staff, fees, requirements, hours or how Maddela runs each counter. The social welfare and agriculture offices are optional for a municipality under the law; both appear as offices in Maddela's 2026 procurement plan.",
+        "limitations": "This says which office has each duty by law. It does not confirm staff, fees, requirements, hours or how Maddela runs each counter. The social welfare and agriculture offices are optional for a town by law. Both are in Maddela’s 2026 buying plan.",
         "barangayCouncil": {
           "presides": "Punong barangay",
           "members": "Seven elected council members and the youth council chairperson",
@@ -25541,7 +25962,7 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela services steward",
       "effectiveFrom": "1992-01-01",
-      "notes": "Task wording is ours, written from the cited sections. Barangay protection orders are left out until safety content is confirmed directly.",
+      "notes": "Task wording is ours, written from the cited sections. Barangay protection orders are left out until safety content is confirmed directly. Earlier limitations text: This says which office holds each duty in law. It does not confirm staff, fees, requirements, hours or how Maddela runs each counter. The social welfare and agriculture offices are optional for a municipality under the law; both appear as offices in Maddela's 2026 procurement plan.",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
@@ -27571,7 +27992,7 @@
             "page": 304
           }
         ],
-        "limitations": "Amounts set aside by law, not money released, contracted or spent. Only lines that print the town’s name are here, so a project listed under a province or a national program may be missing. Lines that carry Maddela only in the name of a long national road are left out, as are three lines for Barangay Don Tomas Maddela in Bayombong, Nueva Vizcaya. The road from Divisoria Sur to Dungo is shared with Aglipay. Never add these to contracts or to the town’s own budget."
+        "limitations": "Money set aside by law, not released or spent. Only lines that print the town’s name are here, so some projects may be missing. We left out long national roads that only carry the name, and three lines for a barangay called Don Tomas Maddela in Nueva Vizcaya. The road from Divisoria Sur to Dungo is shared with Aglipay."
       },
       "sourceIds": [
         "dbm-gaa-2020-dpwh-projects",
@@ -27638,7 +28059,7 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela budget and transparency data steward",
       "effectiveFrom": "2020-01-01",
-      "notes": "Short titles and kinds are ours; the printed title is kept with each line. Villa Norte and Villa Sur are not names on the official barangay list, so those lines carry no barangay.",
+      "notes": "Short titles and kinds are ours; the printed title is kept with each line. Villa Norte and Villa Sur are not names on the official barangay list, so those lines carry no barangay. Earlier limitations text: Amounts set aside by law, not money released, contracted or spent. Only lines that print the town’s name are here, so a project listed under a province or a national program may be missing. Lines that carry Maddela only in the name of a long national road are left out, as are three lines for Barangay Don Tomas Maddela in Bayombong, Nueva Vizcaya. The road from Divisoria Sur to Dungo is shared with Aglipay. Never add these to contracts or to the town’s own budget.",
       "acceptedBy": "bettermaddela-review-2026-12-23-a",
       "acceptedAt": "2026-12-23T01:15:00+08:00"
     },
@@ -27684,7 +28105,7 @@
             "page": 31
           }
         ],
-        "limitations": "A draft, and not yet a law on December 16, 2026. The amounts are the same in the President’s, House and Senate versions, and the bicameral panel’s decisions were read from People’s Budget as of December 16, 2026. The final law may differ. Only the three lines the panel had already approved are shown; school operating funds and national bridges were still pending."
+        "limitations": "A draft, not yet a law when we read it on December 16, 2026. The final law may differ. It shows only the three lines that the panel of both houses had approved by then."
       },
       "sourceIds": [
         "nep-2027-farm-roads",
@@ -27718,7 +28139,7 @@
       "updateCadence": "monthly",
       "owner": "BetterMaddela budget and transparency data steward",
       "effectiveFrom": "2026-12-16",
-      "notes": "The versions are compared, never added. Replace with the signed law once it is printed.",
+      "notes": "The versions are compared, never added. Replace with the signed law once it is printed. Earlier limitations text: A draft, not a law. The amounts are the same in the President’s, House and Senate versions, and the bicameral panel’s decisions were read from People’s Budget as of December 16, 2026. The final law may differ. Only the three lines the panel had already approved are shown; school operating funds and national bridges were still pending.",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T11:00:00+08:00"
     },
@@ -31150,7 +31571,8 @@
         "exactTitle": "An Act Converting the Maddela High School in the Municipality of Maddela, Province of Quirino, into an Agro-Industrial National High School to be Known as the Maddela Agro-Industrial National High School",
         "approved": "1983-06-10",
         "relevantProvision": "Section 1 converts the Maddela High School into the Maddela Agro-Industrial National High School.",
-        "effectivity": "Section 4 states effect upon approval."
+        "effectivity": "Section 4 states effect upon approval.",
+        "limitations": "An old law. It names the school but gives no founding date."
       },
       "sourceIds": [
         "lawphil-bp-509-1983"

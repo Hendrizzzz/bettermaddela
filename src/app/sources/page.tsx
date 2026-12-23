@@ -1,24 +1,53 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { SourcesList, type SourceListRecord } from "@/components/SourcesList";
-import { records, sources, sourcesFor } from "@/data/civic";
+import { records, sources, sourcesFor, type CivicRecord } from "@/data/civic";
 import withheld from "../../../research/2026-12-withheld-records.json";
 import { plainDashes } from "@/lib/plain-text";
 
 export const metadata: Metadata = {
   title: "Sources and Verification",
-  description: "Every record on BetterMaddela with its source and the date we checked it.",
+  description: "Where every fact on BetterMaddela comes from, when we checked it, and what it cannot tell you.",
 };
 
-const list: SourceListRecord[] = records.map((record) => ({
-  id: record.id,
-  label: plainDashes(record.label),
-  reported: record.status === "reported",
-  checked: record.lastVerified,
-  reviewBy: record.nextReviewOn,
-  notes: record.notes && plainDashes(record.notes),
-  sources: sourcesFor(record).map(({ id, title, publisher, verifiedAt, url }) => ({ id, title, publisher, verifiedAt, url })),
-}));
+// Topics in the order people ask about them. A record goes to the first test it passes.
+const TOPICS: { title: string; test: (record: CivicRecord) => boolean }[] = [
+  { title: "Officials and elections", test: ({ id, type }) => type === "official-snapshot" || type === "office-observation" || /election|voter-turnout/.test(id) },
+  { title: "Money", test: ({ id, type }) => type === "transparency-document" || /procurement-register|ira-share/.test(id) },
+  { title: "Projects", test: ({ type }) => type === "procurement-register" },
+  { title: "Prices, power and farming", test: ({ id }) => /food-prices|residential-rate|crop-production/.test(id) },
+  { title: "Storms, weather and land", test: ({ id, type }) => type === "weather-config" || /storm|climate|land-cover-2021|boundaries/.test(id) },
+  { title: "People and homes", test: ({ type }) => /^statistic|^barangay-dataset|^data-quality/.test(type) },
+  { title: "Offices and contacts", test: ({ id, type }) => type === "contact" || /postal-code|philhealth/.test(id) },
+  { title: "History and laws", test: ({ id, type }) => /^legal-|^history-/.test(type) || /border-history|municipality-identity/.test(id) },
+  { title: "Photos and maps", test: ({ type }) => type === "media-item" },
+  { title: "News and places", test: () => true },
+];
+
+const publisherName = (value: string) => value.split(/;| \(| - /)[0];
+
+function fromLine(publishers: string[]) {
+  const names = [...new Set(publishers.map(publisherName))];
+  return names.length > 2 ? `${names[0]} and ${names.length - 1} others` : names.join(" and ");
+}
+
+const list: SourceListRecord[] = records.map((record) => {
+  const from = sourcesFor(record);
+  const limit = (record.data as { limitations?: string }).limitations;
+  return {
+    id: record.id,
+    label: plainDashes(record.label),
+    topic: TOPICS.find(({ test }) => test(record))!.title,
+    reported: record.status === "reported",
+    checked: record.lastVerified,
+    reviewBy: record.nextReviewOn,
+    limit: limit && plainDashes(limit),
+    from: fromLine(from.map(({ publisher }) => publisher)),
+    sources: from.map(({ id, title, publisher, verifiedAt, url }) => ({ id, title, publisher, verifiedAt, url })),
+  };
+});
+const topics = TOPICS.map(({ title }) => title).filter((title) => list.some(({ topic }) => topic === title));
 
 export default function SourcesPage() {
   return (
@@ -35,15 +64,18 @@ export default function SourcesPage() {
             <p><strong>{sources.length}</strong> documents and datasets behind them</p>
             <p><strong>{withheld.records.length}</strong> records taken down in December 2026 because they were outdated, unconfirmed or not needed</p>
           </div>
-          <h2 className="sr-only">Published records</h2>
-          <SourcesList records={list} />
+          <SourcesList records={list} topics={topics} />
           <div className="note">
-            <h3>Not published yet</h3>
+            <h2>Not published yet</h2>
             <p>
-              We are still looking for proof of these: official papers naming the full council, a current municipal phone
-              list, local emergency numbers, service fees and steps, local ordinances and the approved municipal budget.
+              We are still looking for official papers naming the full council, a current municipal phone list, local
+              emergency numbers, service fees and steps, ordinances after July 2020 and the approved municipal budget.
             </p>
           </div>
+          <p className="sources-raw">
+            Something wrong? <Link href="/faq#wrong">See how to tell us</Link>. Want the raw data?{" "}
+            <a href="https://github.com/Hendrizzzz/bettermaddela/tree/main/src/data/civic" target="_blank" rel="noopener noreferrer">Get the files on GitHub</a>.
+          </p>
           <div className="credits">
             <h2>Maps and pictures</h2>
             <ul className="source-links">
@@ -53,7 +85,8 @@ export default function SourcesPage() {
               <li>Storm paths: NOAA IBTrACS</li>
               <li>Logo: drawn by BetterMaddela. The letters are Bricolage Grotesque, © 2022 The Bricolage Grotesque Project Authors, <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer">SIL Open Font License</a></li>
               <li>Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
-              <li>Project photos: Department of Public Works and Highways, and the Municipality of Maddela through DILG SubayBAYAN</li>
+              <li>Project photos: Department of Public Works and Highways, and local governments through DILG SubayBAYAN</li>
+              <li>Icons: Bootstrap Icons, © The Bootstrap Authors, <a href="https://github.com/twbs/icons/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
               <li>Food photos: Wikimedia Commons contributors, credited under the <a href="/statistics">food price picture</a></li>
             </ul>
           </div>

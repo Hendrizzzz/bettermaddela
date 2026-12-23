@@ -41,7 +41,8 @@ The storage format may change, but each publishable record must preserve these s
 | `owner` | Required. Maintainer role responsible for the next review; a personal email is not required. |
 | `effectiveFrom` | Required when the source defines a term, reporting period, or start date. |
 | `effectiveTo` | Required when known; otherwise omit rather than inventing an end date. |
-| `notes` | Optional. Concise limits, conflict resolution, or interpretation needed to prevent misuse. |
+| `data.limitations` | Required. What the record cannot prove, in one to a few short sentences a resident can read. The Sources page shows it, so it holds every doubt a reader needs and no internal wording. |
+| `notes` | Optional. For maintainers: conflict resolution, method, and open checks. The Sources page never shows it. |
 
 Dates use `YYYY-MM-DD`. Timestamps use ISO 8601 with an explicit offset. Currency, units, reporting periods, legal numbers, and names must never be silently normalized in a way that changes their meaning.
 

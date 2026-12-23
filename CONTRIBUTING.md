@@ -61,6 +61,21 @@ Prefer authoritative public sources. Search snippets, social posts, AI output, a
 
 Do not submit private personal information. Public officeholder information must still be relevant, sourced, and limited to the civic purpose. Images, logos, maps, and documents require documented reuse permission or a compatible license; include attribution where required.
 
+### People and corrections
+
+A person named on the site may ask for a correction or removal.
+
+- Private details, such as a personal phone number, an address, or a photo, come down first and are checked after.
+- Facts about a public office, such as who won an election, stay up while they are checked against the source. Correct or remove them if they are wrong.
+
+Keep private details out of issues, commits, and pull requests.
+
+### Equal treatment and elections
+
+- Officials who hold the same office get the same treatment: the same facts, the same order rule, and the same kind of photo when a usable one exists.
+- From the first day of filing of candidacy until election day, add no new pictures of officials or candidates and no praise or criticism of them. Corrections, removals, sourced election results, and voter dates may still be published.
+- This applies to national, local, and barangay elections.
+
 ## Engineering expectations
 
 - Preserve the independent-project disclaimer and BetterAurora attribution.
@@ -81,3 +96,11 @@ build, and automated accessibility checks. Never report a check as passing unles
 ran successfully on your current tree.
 
 By contributing, you agree that your work may be distributed under the repository's license and that you have the right to submit it.
+
+## If this project stops
+
+An old copy that looks current can mislead people. If nobody can maintain the site:
+
+1. Say on every page that the site is closed, and give the date of the last check.
+2. Do not delete the hosting project or free its address. A stranger could take an address that residents trust.
+3. Offer it for adoption in the BetterLGU directory and in an issue here. Hand over the hosting, not only the code.

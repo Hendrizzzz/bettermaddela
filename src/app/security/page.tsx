@@ -63,7 +63,7 @@ export default function SecurityPage() {
 
               <section id="not-a-channel" className="legal-section">
                 <h2>Not a Transaction Channel</h2>
-                <p>BetterMaddela must never be used to submit government transactions, credentials, payments, or sensitive personal information. Public factual corrections that do not expose a vulnerability belong in the normal <Link href="/contact">issue tracker route</Link>.</p>
+                <p>BetterMaddela must never be used to submit government transactions, credentials, payments, or sensitive personal information. A wrong fact or name is not a security problem. <Link href="/faq#wrong">See how to tell us</Link>.</p>
               </section>
             </article>
           </div>
