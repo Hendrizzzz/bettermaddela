@@ -100,7 +100,7 @@ export default function GovernmentPage() {
             {[
               ["/government/barangay-officials", "Barangay officials", `Search ${format(barangayOfficialsRecord.data.officials.length)} names`],
               ["/barangays", "Barangay map", "Open any of the 32 barangays"],
-              ["/contact", "Contact", "Phone numbers and offices"],
+              ["/contact#municipal", "Contact", "Email and hotlines"],
             ].map(([href, title, note]) => (
               <Link className="door" href={href} key={href}>
                 <h3>{title} <i className="bi bi-arrow-right" aria-hidden="true" /></h3>

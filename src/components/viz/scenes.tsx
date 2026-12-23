@@ -59,7 +59,7 @@ export function MoneyRiver({ into, out, label }: { into: Stream[]; out: Stream[]
   return <div role="img" aria-label={label}>{draw("phone")}{draw("wide")}</div>;
 }
 
-/** Ten neighbours, with children, grown-ups and elders each in their own shape. */
+/** Ten neighbors, with children, grown-ups and elders each in their own shape. */
 export function TenPeople({ groups, label }: { groups: { shape: "child" | "person" | "elder"; label: string; value: number; tone: Tone }[]; label: string }) {
   const counts = outOf(groups.map((group) => group.value), 10);
   const people = groups.flatMap((group, index) => Array.from({ length: counts[index] }, () => group));

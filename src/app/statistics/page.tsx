@@ -22,7 +22,7 @@ const food = getRecord<{ files: { name: string; shows: string; creator: string; 
 
 export const metadata: Metadata = {
   title: "Statistics",
-  description: "Maddela in pictures: 100 neighbours, what ₱500 buys, the light bill, storms, births and the land.",
+  description: "Maddela in pictures: 100 neighbors, what ₱500 buys, the light bill, storms, births and the land.",
 };
 
 const format = (value: number) => value.toLocaleString("en-PH");
@@ -109,7 +109,7 @@ export default function StatisticsPage() {
 
       <section className="section section--lead" id="people">
         <div className="container">
-          <h2 className="sr-only">One hundred neighbours</h2>
+          <h2 className="sr-only">One hundred neighbors</h2>
           <div className="scene"><Hundred questions={questions} /></div>
           <details className="disclose disclose--inline fig-more">
             <summary>See every answer as a list</summary>

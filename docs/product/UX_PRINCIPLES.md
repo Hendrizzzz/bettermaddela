@@ -231,6 +231,29 @@ names, and a better picture of who leads a barangay.
    measure. If its color or position means nothing, take it out or say so. One kind of work
    keeps one color family on every page: roads blue, buildings green.
 
+## Round 12: solid from every side (2026-12-23)
+
+Fourteen independent reviews checked features, facts, code, residents' needs, watchdogs,
+freshness, upkeep and blind spots. These rules came out of the fixes.
+
+1. **A service page answers in order.** Who to see first, then what to bring and pay, then
+   the map, then one line on what is not known. National office steps count when the town's
+   own steps are not confirmed.
+2. **A number that can change carries its month or year in the same sentence.** Never "now".
+3. **An unfinished work always shows its percent and date.** 100 percent is not called
+   complete until the source says so. A project names its office only where a billboard or
+   form does.
+4. **Say "none named", not ₱0,** when a source does not name a place. Never print a person's
+   name beside a peso total. A plan is titled as a limit, not as spending.
+5. **Old facts say so.** Overdue facts stay on the page with the day we last checked them;
+   ended facts change their words by date (`Until`).
+6. **Sources sit in topics that open.** A record link opens its topic and record, and lands
+   below the header. Internal notes are never shown.
+7. **Three stylesheets, plus icons and paper.** `icons.css` is made by `bun run icons`;
+   `print.css` holds only print rules.
+8. **Anyone named here can find out how to ask for a change** from the footer, the contact
+   page and the privacy page.
+
 ## Technology decisions (owner-approved 2026-08-26)
 
 - **Motion: GSAP only.** The repo already ships GSAP + the `Reveal` component. All
@@ -264,7 +287,7 @@ These surfaces are designed but blocked on evidence collection (tracked via the
 data contract; research lives in `research/`):
 
 - Barangay captains and barangay officials (per-barangay profile enrichment)
-- Sangguniang Bayan ordinances and resolutions corpus
+- Sangguniang Bayan ordinances after July 2020, and resolutions of any year
 - Infrastructure/projects dataset beyond procurement items
 - Municipal contact directory and emergency contacts (highest evidence bar)
 - Complete Sangguniang Bayan roster

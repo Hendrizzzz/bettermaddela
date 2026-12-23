@@ -54,7 +54,7 @@ export default function VisitPage() {
             <p>The map lights the whole barangay, not the exact spot.</p>
             <div className="visit-care">
               <i className="bi bi-exclamation-triangle" aria-hidden="true" />
-              <p><strong>Ask before you travel.</strong> Fees, opening hours and river safety are not confirmed. <Link href="/contact">See who to call</Link></p>
+              <p><strong>Ask before you travel.</strong> Fees, opening hours and river safety are not confirmed. <Link href="/contact#province">See who to call</Link></p>
             </div>
           </div>
         </div>

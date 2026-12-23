@@ -47,7 +47,7 @@ export const serviceCopy = {
     social: {
       danger: "In danger? Free call", dswd: "DSWD office in Quirino", jumps: { seniors: "Seniors", pwd: "PWD", cash: "Cash help", insurance: "PhilHealth and SSS" },
       go: "Go to the social welfare office", for: "For families, children, seniors and persons with disability.",
-      seniors: "Money for seniors", monthly: "a month from DSWD, if you are:", gift: "for your birthday at", ask: "Ask the social welfare office or the senior citizens office (OSCA).",
+      seniors: "Money for seniors", monthly: "a month from DSWD, if all of these are true:", gift: "for your birthday at", ask: "Ask the social welfare office or the senior citizens office (OSCA).",
       monthBring: "Bring for the monthly money", giftBring: "Bring for the birthday gift",
       pwd: "Persons with disability", pwdFor: "Ask the social welfare office about the PWD ID and benefits. The steps and papers are not confirmed yet.",
       cash: "Cash help from DSWD", cashFor: "The office is in Cabarroguis. A social worker decides who gets help and how much.", takes: "Allow",
@@ -131,7 +131,7 @@ export const serviceCopy = {
     social: {
       danger: "Nasa panganib? Libreng tawag", dswd: "Opisina ng DSWD sa Quirino", jumps: { seniors: "Senior", pwd: "PWD", cash: "Tulong na pera", insurance: "PhilHealth at SSS" },
       go: "Pumunta sa social welfare office", for: "Para sa pamilya, bata, senior at may kapansanan.",
-      seniors: "Pera para sa senior", monthly: "bawat buwan mula sa DSWD, kung ikaw ay:", gift: "sa kaarawan mo sa edad na", ask: "Magtanong sa social welfare office o sa opisina ng senior citizens (OSCA).",
+      seniors: "Pera para sa senior", monthly: "bawat buwan mula sa DSWD, kung totoo ang lahat ng ito:", gift: "sa kaarawan mo sa edad na", ask: "Magtanong sa social welfare office o sa opisina ng senior citizens (OSCA).",
       monthBring: "Dalhin para sa buwanang pera", giftBring: "Dalhin para sa regalo sa kaarawan",
       pwd: "May kapansanan", pwdFor: "Magtanong sa social welfare office tungkol sa PWD ID at mga benepisyo. Hindi pa tiyak ang mga hakbang at papeles.",
       cash: "Tulong na pera mula sa DSWD", cashFor: "Nasa Cabarroguis ang opisina. Social worker ang nagpapasya kung sino ang tutulungan at kung magkano.", takes: "Maglaan ng",

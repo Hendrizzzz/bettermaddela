@@ -65,7 +65,7 @@ export default function LegislativePage() {
       <section className="section section--lead">
         <div className="container">
           <p className="ord-limit">
-            The town&apos;s public list ends in July 2020. <Link href="/contact">Ask the municipal hall</Link> which rules are still in force.
+            The town&apos;s public list ends in July 2020. <Link href="/contact#municipal">Ask the municipal hall</Link> which rules are still in force.
           </p>
           <div className="ord-top">
             <section className="night">
