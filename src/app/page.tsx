@@ -1,5 +1,6 @@
 import { HomeView } from "@/components/home/HomeView";
 import type { WeatherConfigData } from "@/components/LiveWeather";
+import { reviewDates } from "@/components/RecordMeta";
 import { getRecord } from "@/data/civic";
 import { atlas } from "@/lib/atlas";
 import { mapBarangays } from "@/lib/barangays";
@@ -61,7 +62,7 @@ export default function HomePage() {
           { id: "maddela-climate-context-1991-2020", label: { en: "rain", fil: "ulan" } },
           { id: "maddela-age-sex-2020", label: { en: "ages", fil: "edad" } },
           { id: "maddela-satellite-image-2026-11-17", label: { en: "satellite image", fil: "larawan mula sa satellite" } },
-        ],
+        ].map((entry) => ({ ...entry, ...reviewDates(getRecord(entry.id)) })),
       }}
     />
   );

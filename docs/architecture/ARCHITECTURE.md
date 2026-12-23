@@ -45,8 +45,7 @@ boundary. Only a successful verified build output should reach hosting. The gene
 boundary.
 
 The browser executes the exported application. Fonts (Bricolage
-Grotesque and Onest) are served from this site. The interface requests the Bootstrap
-Icons stylesheet from jsDelivr. The
+Grotesque and Onest) and the icons in use are served from this site. The
 homepage requests a public model forecast from Open-Meteo. These are third-party
 network boundaries and receive ordinary request metadata. Maps are satellite images and
 SVG outlines served from this site. No third-party script is loaded into BetterMaddela's own document,

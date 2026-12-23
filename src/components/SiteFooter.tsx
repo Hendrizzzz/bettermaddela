@@ -1,12 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/Logo";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { SITE_URL } from "@/lib/site";
 
 export function SiteFooter() {
   const { language, t } = useLanguage();
-  const currentYear = new Date().getFullYear();
+  const pathname = usePathname();
 
   return (
     <footer className="site-footer" lang={language === "fil" ? "fil" : "en"}>
@@ -57,8 +59,9 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <strong>{t("footer-disclaimer")}</strong>
+          <span className="print-only">{SITE_URL.replace("https://", "")}{pathname}</span>
           <span>{t("footer-cost-label")}: ₱0</span>
-          <span>© {currentYear} BetterMaddela, MIT and CC BY 4.0</span>
+          <span>© BetterMaddela, MIT and CC BY 4.0</span>
         </div>
       </div>
     </footer>

@@ -27,7 +27,7 @@ export interface HomeData {
   barangayOfficialCount: number;
   news: { id: string; title: string; publisher: string; publishedAt: string; canonicalUrl: string }[];
   weather: WeatherConfigData;
-  records: { id: string; label: { en: string; fil: string } }[];
+  records: { id: string; label: { en: string; fil: string }; checked: string; reviewBy: string }[];
 }
 
 const services = [
@@ -246,7 +246,7 @@ export function HomeView({ data }: { data: HomeData }) {
       <section className="section">
         <div className="container">
           <StoryDeck stories={stories} copy={copy.deck} />
-          <RecordLinks records={data.records.map(({ id, label }) => ({ id, label: label[language] }))} />
+          <RecordLinks records={data.records.map((record) => ({ ...record, label: record.label[language] }))} />
         </div>
       </section>
 

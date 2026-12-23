@@ -51,6 +51,15 @@ for (const file of readdirSync(cssDir)) {
   }
 }
 
+// Icons come from a small font that holds only the ones in use, so a new one must be added to it.
+const icons = readFileSync(join(cssDir, "icons.css"), "utf8");
+for (const file of readdirSync("src", { recursive: true })) {
+  if (!/\.tsx?$/.test(file)) continue;
+  for (const [name] of readFileSync(join("src", file), "utf8").matchAll(/\bbi-[a-z0-9-]+/g)) {
+    if (!icons.includes(`.${name}::before`)) errors.push(`${file}: ${name} is not in icons.css`);
+  }
+}
+
 if (errors.length > 0) {
   console.error(`Design-token check failed (${errors.length} findings):`);
   for (const error of errors) console.error(`- ${error}`);
