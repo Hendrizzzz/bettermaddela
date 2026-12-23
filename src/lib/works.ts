@@ -7,9 +7,13 @@ export interface Work {
   code: string;
   title: string;
   kind: WorkKind;
-  builder: "town" | "dpwh";
+  /** The office that runs the project. Null when the DILG list does not show it. */
+  office: "municipality" | "province" | "dpwh" | null;
   year: number;
   status: string;
+  /** How far an unfinished work was, and when that was reported. */
+  progress: { percent: number; asOf: string } | null;
+  /** A DPWH budget figure, or the money committed for a local project. Neither is a contract price. */
   amount: number | null;
   /** Slug of the barangay, when the source or its map point gives one. */
   barangay: string | null;
@@ -29,7 +33,12 @@ interface RawItem {
   pointBarangay?: string;
   infraType?: string;
   projectType?: string;
+  implementer?: "municipality" | "province";
+  progress?: number;
+  physicalPercent?: number;
   laterStatus?: string;
+  laterProgress?: number;
+  laterStatusAsOf?: string;
   lat?: number;
   lng?: number;
   url?: string;
@@ -51,6 +60,44 @@ function findBarangay(raw?: string) {
   return barangaySlugs.find((entry) => entry.slug === slug)
     ?? barangaySlugs.find((entry) => entry.slug.startsWith(slug) || slug.startsWith(entry.slug))
     ?? null;
+}
+
+const plainPlace = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+  .replace(/\s*[-\u2013]\s*/g, "-").replace(/\s+/g, " ")
+  .replace(/\bsto\.? ?(?=[nt])/g, "santo ").replace(/\bsta\.? ?(?=m)/g, "santa ").replace(/\bpob\.? /g, "poblacion ")
+  .replace(/hermoza/g, "hermosa").replace(/\bnortre\b/g, "norte").replace(/aguillana/g, "agullana").replace(/villa garcia/g, "villa gracia").replace(/cabuaan/g, "cabua-an")
+  .replace(/villa ylanan/g, "villa jose v ylanan")
+  // Other titles in the same lists place the hospital in Diduyon and the high school in Poblacion Norte.
+  .replace(/maddela district hospital/g, "diduyon").replace(/maddela (?:chs|comprehensive high school)/g, "poblacion norte");
+const PLACES = barangaySlugs.map(({ name, slug }) => ({ slug, name: plainPlace(name) }));
+
+/** Long roads, bridges and river walls that carry a barangay's name but may be in another one. */
+const NOT_A_PLACE = [
+  /echague.{0,3}jones.{0,3}mad\w+ (?:road|rd)/g,
+  /dumabato(?: norte)?[- ]balligui (?:road|rd)/g,
+  /jct\.? victoria.*?(?:road|rd)\b/g,
+  /\(jct\.? [^)]*\)/g,
+  /nrj.{0,3}villa sur.*?disimungal (?:road|rd)/g,
+  // DPWH puts the bridges called Diduyon in three other barangays.
+  /diduyon (?:bridge|br\b)/g,
+  /villa (?:norte|sur)[- ]*(?:panang )?sect(?:ion)?\b/g,
+];
+
+/**
+ * Slugs of the barangays a project title names. DILG lists its "Villa Norte"
+ * and "Villa Sur" projects under Villa Hermosa Norte and Villa Hermosa Sur.
+ */
+export function barangaysNamed(title: string) {
+  const text = NOT_A_PLACE.reduce((rest, pattern) => rest.replace(pattern, " "), plainPlace(title)).replace(/villa (norte|sur)\b/g, "villa hermosa $1");
+  return PLACES.filter(({ name }) => new RegExp(`(?<![a-z])${name}(?![a-z])`).test(text)).map(({ slug }) => slug);
+}
+
+/** DILG lists a barangay. For the rest, the title decides, and DPWH's unverified map point only helps when the title cannot. */
+function placeOf(item: RawItem) {
+  if (item.barangay) return findBarangay(item.barangay);
+  const named = barangaysNamed(item.title), point = findBarangay(item.pointBarangay);
+  if (named.length === 1) return barangaySlugs.find(({ slug }) => slug === named[0])!;
+  return point && (named.length === 0 || named.includes(point.slug)) ? point : null;
 }
 
 // Same projection the atlas outlines were drawn with.
@@ -101,7 +148,7 @@ function kindOf(item: RawItem): WorkKind {
   if (item.infraType === "Flood Control and Drainage" || item.infraType === "Water Provision and Storage") return "water";
   const title = plainTitle(item.title).toLowerCase();
   if (/water system|drainage|canal/.test(title)) return "water";
-  if (/building|slaughter house|gymnasium|classroom|\bhall\b|\bcenter\b/.test(title)) return "building";
+  if (/building|slaughter house|gymnasium|classroom|\bhall\b|\bcenter\b|street light|slope protection/.test(title)) return "building";
   if (/\broads?\b|\bstreet\b|\bst\./.test(title)) return "road";
   return item.infraType === "Buildings and Facilities" ? "building" : "road";
 }
@@ -114,15 +161,21 @@ function plainStatus(raw: string) {
   return "Being bid out";
 }
 
-const toWork = (builder: Work["builder"]) => (item: RawItem): Work => {
-  const place = findBarangay(item.barangay ?? item.pointBarangay);
+const month = (date: string, day: boolean) => new Intl.DateTimeFormat("en-PH", { day: day ? "numeric" : undefined, month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${date}T00:00:00+08:00`));
+
+const toWork = (record: { data: WorksRecordData }, national: boolean) => (item: RawItem): Work => {
+  const place = placeOf(item);
+  const status = plainStatus(item.laterStatus ?? item.status);
+  const later = item.laterStatusAsOf;
   return {
     code: item.code,
     title: plainTitle(item.title),
     kind: kindOf(item),
-    builder,
+    office: national ? "dpwh" : item.implementer ?? null,
     year: Number(item.year),
-    status: plainStatus(item.laterStatus ?? item.status),
+    status,
+    // The DPWH copy is dated only by month; the rest by the day we read it.
+    progress: status === "Completed" ? null : { percent: item.laterProgress ?? item.progress ?? item.physicalPercent ?? 0, asOf: later ? month(later, true) : month(record.data.stageAsOf, !national) },
     amount: item.amount || null,
     barangay: place?.slug ?? null,
     barangayName: place?.name ?? null,
@@ -131,16 +184,24 @@ const toWork = (builder: Work["builder"]) => (item: RawItem): Work => {
   };
 };
 
-export const townWorks = municipalRecords.flatMap((record) => record.data.items.map(toWork("town")));
-export const dpwhWorks = dpwhRecord.data.items.map(toWork("dpwh"));
-export const allWorks = [...townWorks, ...dpwhWorks].sort((a, b) => b.year - a.year || (b.amount ?? 0) - (a.amount ?? 0));
+/** Projects of the municipality or the province, from DILG. */
+export const localWorks = municipalRecords.flatMap((record) => record.data.items.map(toWork(record, false)));
+export const dpwhWorks = dpwhRecord.data.items.map(toWork(dpwhRecord, true));
+export const allWorks = [...localWorks, ...dpwhWorks].sort((a, b) => b.year - a.year || (b.amount ?? 0) - (a.amount ?? 0));
 
 export const KIND_LABEL: Record<WorkKind, string> = {
   road: "Roads",
-  building: "Buildings",
+  building: "Buildings and facilities",
   water: "Water, drainage and flood control",
   bridge: "Bridges",
 };
+
+/** "Completed", or how far it was and when. A work at 100 percent is not complete until its office says so. */
+export function statusLine({ status, progress }: Pick<Work, "status" | "progress">) {
+  if (!progress) return status;
+  const done = status !== "Ongoing" ? status : progress.percent >= 100 ? "100% done, not yet marked complete" : `Ongoing, ${Math.floor(progress.percent)}% done`;
+  return `${done}, ${progress.asOf}`;
+}
 
 /** ₱4,995,136 becomes ₱5.0 million; small sums stay exact to the thousand. */
 export function shortPeso(value: number) {

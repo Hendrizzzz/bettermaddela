@@ -262,6 +262,8 @@
 .works-card { border-top: 3px solid var(--color-text); padding-top: 16px; }
 .works-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: 16px; }
 .works-card h3 { margin: 4px 0 14px; font-size: var(--text-lead); }
+.works-card .fine + h3 { margin-top: 12px; }
+.works-card .facts a { text-decoration: underline; text-decoration-color: var(--color-accent); text-underline-offset: 4px; }
 .works-amount { font-family: var(--font-display); font-size: var(--text-figure); font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .works-card .facts { grid-template-columns: 1fr; }
 .works-card .facts > div { display: flex; justify-content: space-between; gap: 16px; padding: 9px 0; }
@@ -319,6 +321,7 @@
 .built li { border-top: 3px solid var(--color-accent); padding-top: 14px; }
 .built img { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 14px; border-radius: var(--radius); object-fit: cover; }
 .built + .fine { margin-top: 24px; }
+.built-ask { margin-top: 16px; }
 .built--seen li { border-top: 0; padding-top: 0; }
 .built strong { font-family: var(--font-display); font-size: var(--text-large); letter-spacing: -0.02em; }
 .built h3 { margin: 6px 0; font-family: var(--font-main); font-size: var(--text-body); font-weight: 600; line-height: 1.35; letter-spacing: 0; }

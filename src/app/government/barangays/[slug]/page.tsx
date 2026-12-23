@@ -13,9 +13,10 @@ import { getRecord } from "@/data/civic";
 import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
 import { ageRecord, historyRecord, householdRecord, pick, places } from "@/lib/barangays";
 import { photoByCode } from "@/lib/photos";
+import { outOf } from "@/lib/share";
 import { slugify } from "@/lib/slugify";
 import { spots } from "@/lib/visit";
-import { allWorks, dpwhRecord, municipalRecords, shortPeso } from "@/lib/works";
+import { allWorks, dpwhRecord, municipalRecords, shortPeso, statusLine } from "@/lib/works";
 
 type Row = { psgcCode: string };
 const barangayRecord = getRecord<{ barangays: (Row & { name: string; classification: string; population: number })[] }>("barangay-dataset-2026q2");
@@ -75,7 +76,9 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
   const frame = satelliteFrame(slug);
   const [left, top, right, bottom] = frame;
   const [lng, lat] = outline.geo;
+  // The picture draws the same number of children as its headline.
   const children = Math.round((ages.under15 / ages.total) * 10);
+  const [adults, elders] = outOf([ages.age15to64, ages.age65plus], 10 - children);
 
   return (
     <>
@@ -114,6 +117,20 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
       </section>
 
       <section className="section section--wash">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>Who leads {name}</h2>
+              <p>The captain, kagawad and SK members were elected in October 2023. A 2026 law moved the next election to November 13, 2028.</p>
+            </div>
+            <Link className="text-link" href="/government/barangay-officials">Search all officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          <BarangayPeople officials={officials} />
+          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, December 2026", record: officialsRecord }, { label: "who sits in a barangay council", record: officeDuties }]} />
+        </div>
+      </section>
+
+      <section className="section">
         <div className="container figs">
           <Figure title={growthTitle(name, population - past[0], ((population - past[0]) / past[0]) * 100)}>
             <Trend
@@ -126,9 +143,9 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
             <TenPeople
               label={`Ages in 2020: ${format(ages.under15)} under 15, ${format(ages.age15to64)} aged 15 to 64, ${format(ages.age65plus)} aged 65 and older.`}
               groups={[
-                { shape: "child", label: "under 15", value: ages.under15, tone: "forest" },
-                { shape: "person", label: "aged 15 to 64", value: ages.age15to64, tone: "river" },
-                { shape: "elder", label: "aged 65 and older", value: ages.age65plus, tone: "coral" },
+                { shape: "child", label: "under 15", value: children, tone: "forest" },
+                { shape: "person", label: "aged 15 to 64", value: adults, tone: "river" },
+                { shape: "elder", label: "aged 65 and older", value: elders, tone: "coral" },
               ]}
             />
           </Figure>
@@ -156,10 +173,10 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <section className="section">
+      <section className="section section--wash">
         <div className="container">
           <div className="section-head">
-            <h2>{works.length ? `${works.length} public ${works.length === 1 ? "work" : "works"} here` : "No public works found here"}</h2>
+            <h2>{works.length ? `${works.length} public ${works.length === 1 ? "work" : "works"} on record` : "No public works on record"}</h2>
             <Link className="text-link" href="/projects">See the whole map <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           {works.length ? (
@@ -167,9 +184,9 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
               {works.slice(0, 6).map((work) => (
                 <li key={work.code}>
                   {photoByCode[work.code] && <img src={photoByCode[work.code].file} alt={photoByCode[work.code].alt} loading="lazy" />}
-                  <strong>{work.amount ? shortPeso(work.amount) : "Cost not published"}</strong>
+                  <strong>{work.amount ? shortPeso(work.amount) : "No amount listed"}</strong>
                   <h3>{work.title}</h3>
-                  <p>{work.year}, {work.status.toLowerCase()}</p>
+                  <p>Funding year {work.year}. {statusLine(work)}</p>
                 </li>
               ))}
             </ul>
@@ -180,29 +197,16 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
               <ul className="works disclose-body">
                 {works.slice(6).map((work) => (
                   <li key={work.code}>
-                    <div className="works-head"><h3>{work.title}</h3><span>{work.amount ? shortPeso(work.amount) : "Cost not published"}</span></div>
-                    <p>{work.year}, {work.status.toLowerCase()}</p>
+                    <div className="works-head"><h3>{work.title}</h3><span>{work.amount ? shortPeso(work.amount) : "No amount listed"}</span></div>
+                    <p>Funding year {work.year}. {statusLine(work)}</p>
                   </li>
                 ))}
               </ul>
             </details>
           )}
-          {seen > 0 && <p className="fine">Photos by DPWH and the municipality, published with the project records and cropped to remove camera stamps.</p>}
-          <RecordMetaGroup records={[...municipalRecords.map((record, index) => ({ label: `town projects ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord }]} />
-        </div>
-      </section>
-
-      <section className="section section--wash">
-        <div className="container">
-          <div className="section-head">
-            <div>
-              <h2>Who leads {name}</h2>
-              <p>Elected in October 2023. A 2026 law moved the next barangay election to November 13, 2028.</p>
-            </div>
-            <Link className="text-link" href="/government/barangay-officials">Search all officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-          </div>
-          <BarangayPeople officials={officials} />
-          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, August 2026", record: officialsRecord }, { label: "who sits in a barangay council", record: officeDuties }]} />
+          {works.length > 0 && <p className="fine">DPWH amounts are budgets. For local projects, they are the money committed.{seen > 0 && " Photos from DPWH and DILG project records, cropped to remove camera stamps."}</p>}
+          <p className="built-ask">You can ask about this at your barangay assembly, held at least twice a year.</p>
+          <RecordMetaGroup records={[...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord }, { label: "barangay assembly", record: officeDuties }]} />
         </div>
       </section>
     </>

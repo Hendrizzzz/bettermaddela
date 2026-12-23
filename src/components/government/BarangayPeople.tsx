@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { plainName } from "@/lib/names";
 
 export interface ListedOfficial {
@@ -14,6 +15,16 @@ interface Listed { person: ListedOfficial; role: string; youthLead?: boolean }
 const byName = (a: ListedOfficial, b: ListedOfficial) => plainName(a.name).localeCompare(plainName(b.name), "en-PH");
 const term = (person: ListedOfficial) => person.termOrdinal && `${person.termOrdinal} term`;
 const words = (...parts: (string | null)[]) => parts.filter(Boolean).join(", ");
+
+/**
+ * The number of the barangay office: the only one DILG lists there, and the
+ * same for most of the officials. Any other number may be somebody's own.
+ */
+export function officeNumber(officials: ListedOfficial[]) {
+  const listed = officials.flatMap((entry) => entry.telephone ?? []);
+  return new Set(listed).size === 1 && listed.length > officials.length / 2 ? listed[0] : null;
+}
+const callable = (number: string) => `tel:${number.replace(/^0/, "+63")}`;
 
 function Names({ title, listed }: { title: string; listed: Listed[] }) {
   if (listed.length === 0) return null;
@@ -39,14 +50,34 @@ export function BarangayPeople({ officials, place, contacts = "office" }: { offi
   const staff = (position: string, role: string) => of(position).map((person) => ({ person, role }));
   const [captain] = of("Punong Barangay");
   const youthLead = of("SK Chairperson").map((person) => ({ person, role: words("Youth chairperson", term(person)), youthLead: true }));
-  const phones = [...new Set(officials.map((entry) => entry.telephone).filter(Boolean))] as string[];
+  const council = of("Sangguniang Barangay Member");
+  // DILG lists one youth chairperson as a kagawad too. He is one person, so he is shown once.
+  const twice = (person: ListedOfficial) => council.some((entry) => entry.name === person.name);
+  const office = officeNumber(officials);
   const reachable = contacts === "all"
-    ? officials.filter((entry) => entry.email || (entry.telephone && phones.length > 1))
+    ? officials.filter((entry) => entry.email || (entry.telephone && !office))
     : officials.filter((entry) => entry.position === "Punong Barangay" && entry.email);
   const lead = captain && (
     <div>
       <p className="leader-name">{plainName(captain.name)}</p>
       <p>{words("Punong barangay (captain)", term(captain))}</p>
+    </div>
+  );
+  const reach = (
+    <div className="leader-reach">
+      {(office || reachable.length > 0) && (
+        <ul className="leader-contacts">
+          {office && <li>Barangay office <a href={callable(office)}>{office}</a></li>}
+          {reachable.map((entry) => (
+            <li key={`${entry.position}-${entry.name}`}>
+              {plainName(entry.name)}{" "}
+              {entry.email && <a href={`mailto:${entry.email}`}>{entry.email}</a>}{" "}
+              {contacts === "all" && !office && entry.telephone && <a href={callable(entry.telephone)}>{entry.telephone}</a>}
+            </li>
+          ))}
+        </ul>
+      )}
+      {contacts === "office" && !office && <p>No office number is published for this barangay. Ask at the barangay hall, or <Link href="/contact">see who else to call</Link>.</p>}
     </div>
   );
   return (
@@ -57,28 +88,22 @@ export function BarangayPeople({ officials, place, contacts = "office" }: { offi
           {lead}
         </figure>
       ) : lead}
+      {contacts === "office" && reach}
       <div className="leader-lists">
         <Names
           title="Barangay council"
-          listed={[...of("Sangguniang Barangay Member").map((person) => ({ person, role: words("Kagawad", term(person)) })), ...youthLead, ...staff("Barangay Secretary", "Secretary"), ...staff("Barangay Treasurer", "Treasurer")]}
+          listed={[
+            ...council.filter((person) => !youthLead.some((entry) => entry.person.name === person.name)).map((person) => ({ person, role: words("Kagawad", term(person)) })),
+            ...youthLead.map((entry) => (twice(entry.person) ? { ...entry, role: "Youth chairperson, also listed as kagawad" } : entry)),
+            ...staff("Barangay Secretary", "Secretary"), ...staff("Barangay Treasurer", "Treasurer")]}
         />
         <Names
           title="Youth council (SK)"
           listed={[...youthLead, ...of("SK Member").map((person) => ({ person, role: words("Member", term(person)) })), ...staff("SK Secretary", "Secretary"), ...staff("SK Treasurer", "Treasurer")]}
         />
       </div>
-      {(phones.length === 1 || reachable.length > 0) && (
-        <ul className="leader-contacts">
-          {phones.length === 1 && <li>Barangay office <a href={`tel:${phones[0]}`}>{phones[0]}</a></li>}
-          {reachable.map((entry) => (
-            <li key={`${entry.position}-${entry.name}`}>
-              {plainName(entry.name)}{" "}
-              {entry.email && <a href={`mailto:${entry.email}`}>{entry.email}</a>}{" "}
-              {contacts === "all" && phones.length > 1 && entry.telephone && <a href={`tel:${entry.telephone}`}>{entry.telephone}</a>}
-            </li>
-          ))}
-        </ul>
-      )}
+      {council.length === 6 && <p className="fine">DILG lists six of the seven kagawad.</p>}
+      {contacts === "all" && reach}
     </div>
   );
 }
