@@ -5,6 +5,25 @@
 - Scope: BLGF receipts and spending by year, DBM national shares and transfers, disclosure-portal updates, COA audits, awards
 - Not done: phone or email confirmation; any change to production data
 
+## Update, December 23, 2026
+
+- **COA accounts are now published** as `maddela-coa-accounts-2014-2025`, so finding 7 below is closed. coa.gov.ph still
+  answers 403, so the figures were read from the copy kept by BetterGov.PH
+  (https://huggingface.co/datasets/bettergovph/coa-audits, CC0). Each file's hash and PDF page are in `sources.json`.
+  Opinions: Qualified every year from 2014 to 2024, Unmodified for 2025. No one has compared the copy with COA's own file.
+- **The total assets in the town's 2024 and 2025 statements were taken down.** They differ from COA (875.4 against 909.0
+  million, and 1,305.9 against 1,064.7 million). The cause is not known.
+- **Debt and loans.** What the town owes rose from 105.4 million (2023) to 473.0 million (2025). Its own statements show
+  151,636,000 borrowed in 2024 and 148,364,000 in 2025, less 13.2 million repaid. That is most of the rise, not all.
+- **Wikidata's 2023 and 2024 revenue is not COA's figure** (388.5 and 413.5 million in the reports). Keep it out.
+- **The disclosure portal is still gone.** The Internet Archive has 40 of its download links, none of them our five files,
+  and a web search found no other copy. The five records now say so.
+- **2027 budget:** the panel's report was signed on December 23 (Inquirer). No report of ratification or signing was found.
+- **Later work: PhilGEPS.** BetterGov.PH's copy of the official exports
+  (https://huggingface.co/datasets/bettergovph/philgeps-v2) ends on September 30, 2025. It has 951 notices and 433 award
+  references for the municipality from 2013, and notices from 31 of 32 barangays under their own name. A notice or award does
+  not prove that anything was built, and some winners are private persons. Awards in 2026 are still missing.
+
 ## Findings first
 
 1. **Our live "FY 2024" annual budget record (`maddela-fdp-abr-fy2024`) appears to be one year off.** Its

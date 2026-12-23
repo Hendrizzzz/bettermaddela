@@ -537,6 +537,27 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   .works-play { min-height: 48px; padding: 0 16px 0 12px; }
 }
 
+/* What the town owns, with what it owes at the foot of each bar */
+.books { --tall: 330px; }
+.books .key { margin-bottom: 24px; }
+.books ol { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 12px; }
+.books li { position: relative; display: flex; flex-direction: column; justify-content: flex-end; text-align: center; font-variant-numeric: tabular-nums; }
+.books-owns { color: var(--color-accent); font-weight: 600; }
+.books-bar { display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--tall) * var(--owns)); margin-top: 4px; border-radius: var(--radius-sm) var(--radius-sm) 0 0; background: var(--color-accent); overflow: hidden; }
+.books-bar i { height: calc(var(--tall) * var(--owes)); background: var(--color-coral); }
+.books-owes { position: absolute; right: 0; bottom: calc(36px + var(--tall) * var(--owes)); left: 0; color: var(--color-white); font-weight: 600; }
+.books-year { height: 32px; padding-top: 6px; line-height: 26px; }
+@media (max-width: 820px) {
+  .books ol { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .books li { display: grid; grid-template-columns: 44px minmax(0, 1fr) 62px 48px; gap: 0 8px; align-items: center; padding: 7px 0; text-align: right; }
+  .books li > * { grid-row: 1; }
+  .books-year { grid-column: 1; height: auto; padding: 0; text-align: left; }
+  .books-bar { grid-column: 2; flex-direction: row; justify-content: flex-start; width: calc(100% * var(--owns)); height: 20px; margin: 0; border-radius: 0 4px 4px 0; }
+  .books-bar i { width: calc(100% * var(--owes) / var(--owns)); height: 100%; }
+  .books-owns { grid-column: 3; }
+  .books-owes { grid-column: 4; position: static; color: var(--color-coral-text); }
+}
+
 /* National budget: one coin for every 5 million pesos */
 .budget .field { max-width: 360px; }
 .piles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; margin: 28px 0 20px; border-bottom: 1px solid var(--color-line); }
@@ -547,12 +568,13 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
 .pile-coins { display: flex; flex-wrap: wrap-reverse; align-content: flex-start; align-self: end; gap: 3px; width: 107px; }
 .pile-year { font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; line-height: 1.1; }
 .pile[aria-pressed="true"] .pile-year { text-decoration: underline; text-decoration-color: var(--color-coral); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.pile-sum small { display: block; font-size: var(--text-meta); font-weight: 400; line-height: 1.25; }
 .pile-year small { display: block; margin-top: 4px; color: var(--color-text-light); font-family: var(--font-main); font-size: var(--text-meta); font-weight: 400; }
 .coin { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--color-line); }
 .coin--road { background: var(--color-accent); }
 /* Roads are blue and buildings green, as on the projects map. */
 .coin--flood { background: var(--color-text); }
-.coin--water { background: var(--color-tint); }
+.coin--water { background: var(--color-sky); box-shadow: inset 0 0 0 2px var(--color-accent); }
 .coin--building { background: var(--color-forest); }
 .is-draft .coin:not([class*="--"]) { opacity: 0.6; }
 .is-draft [class*="--"] { background: none; border: 3px solid var(--color-accent); }
@@ -577,7 +599,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   .pile > * { grid-row: 1; }
   .pile-year { grid-column: 1; justify-self: start; font-size: var(--text-lead); }
   .pile-coins { grid-column: 2; align-self: center; justify-self: stretch; flex-wrap: wrap; width: auto; }
-  .pile-sum { grid-column: 3; align-self: center; justify-self: end; }
+  .pile-sum { grid-column: 3; align-self: center; justify-self: end; text-align: right; }
   .coin { width: 11px; height: 11px; }
   .is-draft [class*="--"] { border-width: 2px; }
   .budget-lines { grid-template-columns: minmax(0, 1fr); }

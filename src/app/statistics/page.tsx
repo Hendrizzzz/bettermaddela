@@ -12,7 +12,7 @@ import { Tally } from "@/components/viz/scenes";
 import { YearSky } from "@/components/viz/YearSky";
 import { getRecord } from "@/data/civic";
 import { atlas, SATELLITE_CREDIT } from "@/lib/atlas";
-import { ageGroups, ageShares, foodMonths, goods, lateStorms, lifeRecords, monthYear, rainMonths, rateBefore, rateNow, unitsOf } from "@/lib/life";
+import { ageGroups, ageShares, foodMonths, goods, lateStorms, lifeRecords, monthYear, rainMonths, rateBefore, rateGap, rateNow, unitsOf } from "@/lib/life";
 import { outOf } from "@/lib/share";
 import { passingStorms, stormMap } from "@/lib/storms";
 
@@ -55,32 +55,37 @@ function hundredQuestions(): HundredQuestion[] {
   return [
     {
       key: "age", ask: "How old are we?", shape: "person",
-      answer: `${ageShares[0]} are children`,
+      when: "2020",
+      answer: `In 2020, ${ageShares[0]} were children`,
       note: "Everyone counted in the 2020 census.",
       groups: ageGroups(["under 15", "aged 15 to 64", "65 and older"]),
     },
     {
       key: "poor", ask: "How many are poor?", shape: "person",
-      answer: `About ${poor} live in poverty`,
-      note: `A PSA estimate for ${poverty.latest.year}. The true number is probably between ${poverty.latest.lowerBoundPercent.toFixed(1)} and ${poverty.latest.upperBoundPercent.toFixed(1)}. It was ${poverty.series[0].estimatePercent.toFixed(1)} in ${poverty.series[0].year}.`,
+      when: String(poverty.latest.year),
+      answer: `In ${poverty.latest.year}, about ${poor} lived in poverty`,
+      note: `A PSA estimate. The true number is probably between ${poverty.latest.lowerBoundPercent.toFixed(1)} and ${poverty.latest.upperBoundPercent.toFixed(1)}. It was ${poverty.series[0].estimatePercent.toFixed(1)} in ${poverty.series[0].year}.`,
       groups: [{ key: "poor", label: "live in poverty", count: poor, tone: "coral" }, { key: "rest", label: "do not", count: 100 - poor, tone: "white" }],
     },
     {
       key: "uwan", ask: "Who fled Uwan?", shape: "person",
-      answer: `${fled} had to leave home`,
-      note: `Super Typhoon Uwan, November 2025. DSWD counted ${format(uwan.displacedPersons!)} people, set here against the 2024 census.`,
+      when: "2025",
+      answer: `In November 2025, ${fled} had to leave home`,
+      note: `Because of Super Typhoon Uwan. DSWD counted ${format(uwan.displacedPersons!)} people, set here against the 2024 census.`,
       groups: [{ key: "fled", label: "had to leave home", count: fled, tone: "coral" }, { key: "rest", label: "did not", count: 100 - fled, tone: "white" }],
     },
     {
       key: "water", ask: "Where is water from?", shape: "home",
-      answer: `${waterShares[1]} of 100 homes buy their drinking water`,
-      note: "Main source of drinking water, 2020 census.",
+      when: "2020",
+      answer: `In 2020, ${waterShares[1]} of 100 homes bought their drinking water`,
+      note: "Main source of drinking water, from the census.",
       groups: WATER.map((entry, index) => ({ key: entry.label, label: entry.label, count: waterShares[index], tone: entry.tone })),
     },
     {
       key: "walls", ask: "What are homes made of?", shape: "home",
-      answer: `${now[0]} of 100 homes have concrete walls`,
-      note: `Occupied homes, 2020 census. It was ${walls("walls2015")[0]} in 2015.`,
+      when: "2020",
+      answer: `In 2020, ${now[0]} of 100 homes had concrete walls`,
+      note: `Occupied homes, from the census. It was ${walls("walls2015")[0]} in 2015.`,
       groups: [
         { key: "concrete", label: "concrete", count: now[0], tone: "white" }, { key: "half", label: "half concrete, half wood", count: now[1], tone: "sky" },
         { key: "wood", label: "wood", count: now[2], tone: "coral" }, { key: "other", label: "other", count: now[3], tone: "mint" },
@@ -95,7 +100,7 @@ export default function StatisticsPage() {
   const { storms, tracks, vital, land } = lifeRecords;
   const cover = land.data.sharePct;
   const parts = landParts(cover);
-  const births = vital.data.birthsByMothersResidence.at(-1)!, deaths = vital.data.deathsByResidence.at(-1)!, weddings = vital.data.marriagesByPlaceOfOccurrence;
+  const births = vital.data.birthsByMothersResidence.at(-1)!, deaths = vital.data.deathsByResidence.at(-1)!, weddings = vital.data.marriagesByPlaceOfOccurrence.at(-1)!;
   const perWeek = (total: number, year: number) => Math.round(total / ((year % 4 ? 365 : 366) / 7));
 
   return (
@@ -110,7 +115,7 @@ export default function StatisticsPage() {
             <summary>See every answer as a list</summary>
             <ul className="answers disclose-body">
               {questions.map((question) => (
-                <li key={question.key}><strong>{question.ask}</strong> {question.groups.map((group) => `${group.count} ${group.label}`).join(", ")}.</li>
+                <li key={question.key}><strong>{question.ask}</strong> In {question.when}, out of 100: {question.groups.map((group) => `${group.count} ${group.label}`).join(", ")}.</li>
               ))}
             </ul>
           </details>
@@ -140,7 +145,7 @@ export default function StatisticsPage() {
         <div className="container lights">
           <div>
             <h2>How much higher is your light bill?</h2>
-            <p className="fig-note">Quirelco&rsquo;s rate for homes was ₱{rateBefore.residentialTotal.toFixed(2)} a kilowatt-hour in {monthYear(rateBefore.month)} and ₱{rateNow.residentialTotal.toFixed(2)} in {monthYear(rateNow.month)}. It moves every month, and a real bill can carry other charges.</p>
+            <p className="fig-note">Quirelco&rsquo;s rate for homes was ₱{rateBefore.residentialTotal.toFixed(2)} a kilowatt-hour in {monthYear(rateBefore.month)} and ₱{rateNow.residentialTotal.toFixed(2)} in {monthYear(rateNow.month)}. {rateGap && `We found no rate for ${monthYear(rateGap)}. `}It moves every month, and a real bill can carry other charges.</p>
             <RecordMetaGroup records={[{ label: "electricity rate", record: lifeRecords.power }]} />
           </div>
           <PowerBill now={rateNow.residentialTotal} before={rateBefore.residentialTotal} nowLabel={monthYear(rateNow.month)} beforeLabel={monthYear(rateBefore.month)} />
@@ -163,12 +168,12 @@ export default function StatisticsPage() {
               months={months.map((month, index) => ({ short: month, long: new Intl.DateTimeFormat("en-PH", { month: "long" }).format(new Date(2026, index, 15)) }))}
               label={`Map of Luzon with the paths of ${tracks.data.countWithin50Km} storms that passed within 50 km of Maddela since 1951. Nearly all come from the sea in the east.`}
             />
-            <h3 className="scene-sub">The rain comes with them</h3>
+            <h3 className="scene-sub">July to October bring the most rain</h3>
             <YearSky
               months={months}
               rain={rainMonths}
               label={`Rain by month. ${months.map((month, index) => `${month}: ${Math.round(rainMonths[index])} millimeters`).join("; ")}.`}
-              copy={{ rain: "Longer blue bars mean more rain", now: "Now" }}
+              copy={{ rain: "Longer blue bars mean more rain. December is wet too, with few storms.", now: "Now" }}
             />
           </div>
           <details className="disclose disclose--inline fig-more">
@@ -195,15 +200,15 @@ export default function StatisticsPage() {
       <section className="section section--wash" id="week">
         <div className="container">
           <div className="section-head">
-            <h2>One ordinary week in Maddela</h2>
+            <h2>One ordinary week in {births.year}</h2>
             <Link className="text-link" href="/population">See how the town grew <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           <Tally
             label="In an average week"
             rows={[
-              { count: perWeek(births.total, births.year), text: "babies are born", icon: "bi-balloon-fill", tone: "river" },
-              { count: perWeek(weddings.total, weddings.year), text: "couples marry", icon: "bi-heart-fill", tone: "coral" },
-              { count: perWeek(deaths.total, deaths.year), text: "people die", icon: "bi-flower1", tone: "forest" },
+              { count: perWeek(births.total, births.year), text: "babies were born", icon: "bi-balloon-fill", tone: "river" },
+              { count: perWeek(weddings.total, weddings.year), text: "couples married", icon: "bi-heart-fill", tone: "coral" },
+              { count: perWeek(deaths.total, deaths.year), text: "people died", icon: "bi-flower1", tone: "forest" },
             ]}
           />
           <p className="fig-note">Averages from {births.total} births and {deaths.total} deaths of residents in {births.year}, and {weddings.total} weddings held here in {weddings.year}.</p>

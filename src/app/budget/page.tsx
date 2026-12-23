@@ -4,6 +4,7 @@ import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
 import { BudgetCoins } from "@/components/viz/BudgetCoins";
 import { Trend } from "@/components/viz/charts";
 import { Figure } from "@/components/viz/Figure";
+import { TownBooks } from "@/components/viz/TownBooks";
 import { Blocks, MoneyRiver, type Stream } from "@/components/viz/scenes";
 import { getRecord, getSource, records, type CivicRecord } from "@/data/civic";
 import { places } from "@/lib/barangays";
@@ -39,8 +40,12 @@ export const metadata: Metadata = {
   description: "Where Maddela\u2019s money comes from and where it goes, drawn from the town\u2019s own yearly statements.",
 };
 
+const audited = getRecord<{ series: { year: number; assets: number; liabilities: number; revenue: number; expenses: number; opinion: string }[] }>("maddela-coa-accounts-2014-2025");
+
+// These have their own picture on this page.
+const DRAWN = new Set([enactedBudget.id, nextBudget.id, audited.id]);
 const disclosureRecords = records
-  .filter((record): record is CivicRecord<Record<string, unknown>> => record.type === "transparency-document" && record.id !== enactedBudget.id && record.id !== nextBudget.id)
+  .filter((record): record is CivicRecord<Record<string, unknown>> => record.type === "transparency-document" && !DRAWN.has(record.id))
   .sort((a, b) => a.label.localeCompare(b.label));
 
 type Disclosure = CivicRecord<Record<string, unknown>>;
@@ -48,7 +53,7 @@ type Disclosure = CivicRecord<Record<string, unknown>>;
 // Groups follow the reviewed record ids; anything unmatched still renders.
 const GROUPS: { title: string; test: RegExp }[] = [
   { title: "Yearly money statements", test: /-fdp-(abr|sre)-/ },
-  { title: "Procurement plans", test: /-fdp-app-/ },
+  { title: "What each office planned to buy", test: /-fdp-app-/ },
   { title: "Rice assistance, 2026", test: /-rice-2026-/ },
 ];
 
@@ -69,6 +74,8 @@ const NOT_MONEY = new Set(["interestRate", "termYears", "bytes"]);
 const SKIP_KEYS = new Set([
   "limitations", "currencyUnit", "currency", "file", "sha256", "bytes", "servedUnmodified",
   "postingPeriod", "reportingPeriod", "asOfDatePrinted",
+  // Staff who prepared or signed a plan. A name beside a peso amount reads like money that person got.
+  "preparedBy", "bacSignatories",
 ]);
 const ACRONYMS: Record<string, string> = {
   lgu: "LGU", ndsc: "NDSC", bc: "BC", ldrrmf: "LDRRMF", fdpp: "FDPP", blgf: "BLGF", mctc: "MCTC", sre: "SRE", bac: "BAC", grt: "GRT",
@@ -125,7 +132,7 @@ function isLineItemArray(value: unknown): value is LineItem[] {
       (item) =>
         typeof item === "object" &&
         item !== null &&
-        (("office" in item && "headOfOffice" in item && typeof item.amount === "number") ||
+        (("office" in item && typeof item.amount === "number") ||
           ("project" in item && typeof item.estimatedCost === "number")),
     )
   );
@@ -135,6 +142,7 @@ function DataValue({ name, value }: { name: string; value: unknown }) {
   if (name === "interestRate" && typeof value === "number") {
     return <>{new Intl.NumberFormat("en-PH", { style: "percent", maximumFractionDigits: 2 }).format(value)}</>;
   }
+  if (name === "fiscalYear") return <>{String(value)}</>;
   if (name === "termYears") return <>{String(value)} years</>;
   if (typeof value === "number") return <>{formatMoney(value)}</>;
   if (typeof value === "string") {
@@ -166,10 +174,7 @@ function LineItemBars({ items }: { items: LineItem[] }) {
       {items.map((item, index) => (
         <li key={index}>
           <span className="bars-head">
-            <span>
-              {typeof item.office === "string" ? item.office : String(item.project)}
-              {typeof item.headOfOffice === "string" && <span className="bars-note">{item.headOfOffice}</span>}
-            </span>
+            <span>{typeof item.office === "string" ? item.office : String(item.project)}</span>
             <span>{formatMoney(values[index])}</span>
           </span>
           <span className="bars-track" aria-hidden="true">
@@ -180,6 +185,11 @@ function LineItemBars({ items }: { items: LineItem[] }) {
     </ul>
   );
 }
+
+const LIST_TITLES: Record<string, string> = {
+  items: "The most each office planned to spend on purchases",
+  infrastructureProjects: "The most the town planned to spend on building",
+};
 
 // At most one headline figure per record: an explicit primary key when present,
 // otherwise only when exactly one printed peso field exists. Never summed or
@@ -221,7 +231,7 @@ function DisclosureEntry({ record }: { record: Disclosure }) {
       <div className="disclose-body">
         {barArrays.map(({ key, value }) => (
           <div key={key}>
-            {barArrays.length > 1 && <h5 className="bars-title">{humanizeKey(key)}</h5>}
+            <h5 className="bars-title">{LIST_TITLES[key] ?? humanizeKey(key)}</h5>
             <LineItemBars items={value} />
           </div>
         ))}
@@ -260,7 +270,7 @@ interface YearStatement {
 }
 
 const year2025 = getRecord<YearStatement & { externalSourcesActual: number; acquisitionOfLoansActualGeneralFund: number }>("maddela-fdp-sre-cy2025");
-const year2024 = getRecord<YearStatement>("maddela-fdp-sre-cy2024");
+const year2024 = getRecord<YearStatement & { acquisitionOfLoansActual: number }>("maddela-fdp-sre-cy2024");
 const shares = getRecord<{ series: { year: number; amount: number }[] }>("maddela-ira-share-history");
 const plan2026 = getRecord<{
   items: { office: string; amount: number }[];
@@ -273,11 +283,11 @@ const PLAN_NAMES: Record<string, { label: string; icon: string; photo?: string }
   "Concreting of Barangay Road/FTMR (Agricultural Production Area)": { label: "Paving barangay and farm roads", icon: "bi-signpost-2", photo: "subaybayan-photo-3236" },
   "Opening of Barangay Road/FTMR (Agricultural Production Area)": { label: "Opening new barangay and farm roads", icon: "bi-sign-turn-right", photo: "subaybayan-photo-39986" },
   "Construction/Improvement of Drainage System: Construction of Drainage Canal Along A. Bonifacio St.": { label: "Drainage canal, A. Bonifacio St.", icon: "bi-water", photo: "subaybayan-photo-35124" },
-  "Office of the MSWDO": { label: "Social welfare office", icon: "bi-people" },
-  "Office of the Mayor": { label: "Mayor\u2019s office", icon: "bi-building" },
-  "Office of the Mun. Agriculturist": { label: "Agriculture office", icon: "bi-flower1" },
-  "Office of the MENRO": { label: "Environment office", icon: "bi-tree" },
-  "Office of the MDRRMO": { label: "Disaster readiness office", icon: "bi-shield-check" },
+  "Office of the MSWDO": { label: "Social welfare purchases", icon: "bi-people" },
+  "Office of the Mayor": { label: "Mayor\u2019s office purchases", icon: "bi-building" },
+  "Office of the Mun. Agriculturist": { label: "Agriculture purchases", icon: "bi-flower1" },
+  "Office of the MENRO": { label: "Environment purchases", icon: "bi-tree" },
+  "Office of the MDRRMO": { label: "Disaster readiness purchases", icon: "bi-shield-check" },
 };
 
 // Where each year's lines are printed, opening at the first page that names Maddela.
@@ -291,6 +301,11 @@ const budgetDocuments = [...enactedBudget.data.items, ...nextBudget.data.items].
   return found;
 }, {});
 const setAside = enactedLines.reduce((sum, { amount }) => sum + amount, 0);
+
+const books = audited.data.series.map((entry) => ({ year: entry.year, owns: entry.assets * 1000, owes: entry.liabilities * 1000 }));
+const audit = audited.data.series[audited.data.series.length - 1];
+const beforeLoans = audited.data.series.find(({ year }) => year === 2023)!;
+const inMillions = (thousands: number) => `₱${Math.round(thousands / 1000).toLocaleString("en-PH")}`;
 
 export default function BudgetPage() {
   const now = year2025.data;
@@ -338,7 +353,7 @@ export default function BudgetPage() {
             wide
             sources={<RecordMeta record={year2025} />}
             title={<>For every ₱100 the town had, ₱{outShares[0]} ran the town and <span className="text-forest">₱{outShares[1]} built things</span></>}
-            note={<>The town had ₱{Math.round(total / 1e6)} million to use in 2025, counting loans and money left from 2024. Of what it earned that year, ₱{outside} of every ₱100 came from outside Maddela. Reported by the municipality, not yet audited.</>}
+            note={<>The town had ₱{Math.round(total / 1e6)} million to use in 2025, counting loans and money left from 2024. Of what it earned that year, ₱{outside} of every ₱100 came from outside Maddela. All the money mixes in the middle. The town reported these amounts itself.</>}
             moreLabel="See the exact amounts"
             more={
               <div className="cols-two">
@@ -386,6 +401,28 @@ export default function BudgetPage() {
           >
             <Trend points={national} label={`National tax share by year: ${national.map(({ label, text }) => `${label}, ${text}`).join("; ")}`} />
           </Figure>
+
+          <Figure
+            wide
+            id="books"
+            sources={<RecordMetaGroup records={[{ label: "audit reports", record: audited }, { label: "2024 loan", record: year2024 }, { label: "2025 loan", record: year2025 }]} />}
+            title={<>At the end of {audit.year} the town owned {inMillions(audit.assets)} million and <span className="text-coral">owed {inMillions(audit.liabilities)} million</span></>}
+            note={<>At the end of {beforeLoans.year} it owed {inMillions(beforeLoans.liabilities)} million. The town then reported borrowing {inMillions((year2024.data.acquisitionOfLoansActual + now.acquisitionOfLoansActualGeneralFund) / 1000)} million in 2024 and 2025. Auditors found the {audit.year} accounts fairly stated. From {audited.data.series[0].year} to {audit.year - 1} they had reservations every year. A clean opinion is not proof that nothing was wasted.</>}
+            moreLabel="See income and spending by year"
+            more={
+              <>
+                <table>
+                  <thead><tr><th scope="col">Year</th><th scope="col" className="numeric">Income</th><th scope="col" className="numeric">Spending</th></tr></thead>
+                  <tbody>{[...audited.data.series].reverse().map((entry) => (
+                    <tr key={entry.year}><th scope="row">{entry.year}</th><td className="numeric">{inMillions(entry.revenue)}M</td><td className="numeric">{inMillions(entry.expenses)}M</td></tr>
+                  ))}</tbody>
+                </table>
+                <p className="fine">Audit reports count income when it is earned, not when it is paid. So these differ from the ₱100 picture above.</p>
+              </>
+            }
+          >
+            <TownBooks years={books} />
+          </Figure>
         </div>
       </section>
 
@@ -409,8 +446,8 @@ export default function BudgetPage() {
             <h2 id="disclosure-heading">See the documents</h2>
           </div>
           <p className="note">
-            The national disclosure site that hosts these files was offline when we checked on December 22, 2026. We removed four
-            records we could not recheck, including the market loan and the annual budget.
+            The money statements and buying plans came from the national disclosure site, which was offline on December 23, 2026.
+            We read them on August 23, 2026. We removed four records we could not check again, including the market loan and the annual budget.
           </p>
           {groupedDisclosures.map((group) => (
             <details className="row disclose ledger-fold" key={group.title}>
