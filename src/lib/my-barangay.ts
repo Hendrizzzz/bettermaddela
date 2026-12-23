@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { readStored, writeStored } from "@/lib/storage";
 
 const KEY = "bettermaddela_barangay";
 
@@ -11,7 +12,7 @@ export function useMyBarangay(known: readonly string[]) {
   const all = known.join();
 
   useEffect(() => {
-    const kept = window.localStorage.getItem(KEY);
+    const kept = readStored(KEY);
     if (kept && all.split(",").includes(kept)) {
       setSlug(kept);
       setSaved(true);
@@ -21,8 +22,7 @@ export function useMyBarangay(known: readonly string[]) {
   const choose = useCallback((next: string) => {
     setSlug(next);
     setSaved(next !== "");
-    if (next) window.localStorage.setItem(KEY, next);
-    else window.localStorage.removeItem(KEY);
+    writeStored(KEY, next || null);
   }, []);
 
   return { slug, saved, choose };

@@ -256,7 +256,7 @@ freshness, upkeep and blind spots. These rules came out of the fixes.
 
 ## Technology decisions (owner-approved 2026-08-26)
 
-- **Motion: GSAP only.** The repo already ships GSAP + the `Reveal` component. All
+- **Motion: GSAP only.** The repo already ships GSAP. All
   new motion uses GSAP and CSS, honors `prefers-reduced-motion`, and adds no new
   animation dependencies.
 - **No shadcn/ui / Tailwind.** Adopting them would discard the closed-token CSS

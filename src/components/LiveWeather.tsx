@@ -318,6 +318,7 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
   if (status === "loading") {
     return (
       <div className="weather-loading" role="status" aria-label={text.loading} aria-busy="true">
+        <noscript><p>The weather needs JavaScript, which is off in this browser.</p></noscript>
         <div className="weather-current">
           <div className="skeleton-circle" aria-hidden="true" />
           <div className="weather-current-info" aria-hidden="true">

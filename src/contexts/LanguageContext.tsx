@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import { readStored, writeStored } from "@/lib/storage";
 
 const translations = {
   en: {
@@ -27,7 +28,7 @@ const translations = {
     "footer-quick-links": "About this site", "footer-resources": "Resources",
     "footer-sources": "Sources and verification", "footer-privacy": "Privacy Policy",
     "footer-accessibility": "Accessibility", "footer-sitemap": "Sitemap",
-    "footer-terms": "Terms of Use", "footer-faq": "Frequently Asked Questions",
+    "footer-terms": "Terms of Use", "footer-faq": "Frequently Asked Questions", "footer-wrong": "Something wrong?",
     "footer-security": "Security",
     "footer-open-data": "Open Data Philippines",
     "footer-foi": "Freedom of Information", "footer-cost-label": "Cost to the people of Maddela",
@@ -59,7 +60,7 @@ const translations = {
     "footer-quick-links": "Tungkol sa site", "footer-resources": "Mga Mapagkukunan",
     "footer-sources": "Mga sanggunian at beripikasyon", "footer-privacy": "Patakaran sa Privacy",
     "footer-accessibility": "Aksesibilidad", "footer-sitemap": "Mapa ng Site",
-    "footer-terms": "Mga Tuntunin ng Paggamit", "footer-faq": "Mga Madalas Itanong",
+    "footer-terms": "Mga Tuntunin ng Paggamit", "footer-faq": "Mga Madalas Itanong", "footer-wrong": "May mali ba?",
     "footer-security": "Seguridad",
     "footer-open-data": "Open Data Philippines",
     "footer-foi": "Kalayaan sa Impormasyon", "footer-cost-label": "Gastos sa mga tao ng Maddela",
@@ -87,11 +88,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const [largeText, setLargeTextState] = useState(false);
 
   useEffect(() => {
-    const savedLanguage = window.localStorage.getItem("bettermaddela_language");
+    const savedLanguage = readStored("bettermaddela_language");
     if (savedLanguage === "en" || savedLanguage === "fil") {
       setLanguageState(savedLanguage);
     }
-    setLargeTextState(window.localStorage.getItem("bettermaddela_text") === "large");
+    setLargeTextState(readStored("bettermaddela_text") === "large");
   }, []);
 
   useEffect(() => {
@@ -105,13 +106,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   const setLanguage = (nextLanguage: Language) => {
     setLanguageState(nextLanguage);
-    window.localStorage.setItem("bettermaddela_language", nextLanguage);
+    writeStored("bettermaddela_language", nextLanguage);
   };
 
   const setLargeText = (large: boolean) => {
     setLargeTextState(large);
-    if (large) window.localStorage.setItem("bettermaddela_text", "large");
-    else window.localStorage.removeItem("bettermaddela_text");
+    writeStored("bettermaddela_text", large ? "large" : null);
   };
 
   const value = useMemo<LanguageContextValue>(() => ({

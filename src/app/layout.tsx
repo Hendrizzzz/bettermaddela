@@ -58,7 +58,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <SkipLink />
           <TopBar lines={emergencyLines} />
           <SiteHeader searchIndex={searchIndex} />
-          <main id="main-content" tabIndex={-1}>{children}</main>
+          {/* Pages are written in English. A translated part sets lang={language} from useLanguage(). */}
+          <main id="main-content" lang="en" tabIndex={-1}>{children}</main>
           <SiteFooter />
         </LanguageProvider>
       </body>

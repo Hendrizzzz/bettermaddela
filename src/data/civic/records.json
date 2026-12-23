@@ -19981,9 +19981,9 @@
           },
           {
             "name": "/assets/images/satellite/maddela.webp",
-            "sha256": "145e53465559838f5f2e9fdcabd4934b6559ea3bdfe87a89a3574da1be7a6b8d",
+            "sha256": "0a458553cfa7ab87cfb11fecd4a32136d99ae7efd7abc9e99c4769d5011a4225",
             "dimensions": "1920x1116",
-            "bytes": 450080
+            "bytes": 162938
           },
           {
             "name": "/assets/images/satellite/town.webp",
@@ -19993,9 +19993,21 @@
           },
           {
             "name": "/assets/images/satellite/maddela-small.webp",
-            "sha256": "cbb536f48f270d4600e06504cd234c8041e9e29b412b9c9e7d98cea911107419",
+            "sha256": "6d4575dcfb64d5c4dbbfa705dfec0222035279674f8d5f884f950e94598da09d",
             "dimensions": "800x465",
-            "bytes": 61860
+            "bytes": 20890
+          },
+          {
+            "name": "/assets/images/satellite/maddela-town.webp",
+            "sha256": "f2c7bc8d4453c87bcc6ab3318b0fd6c1ef6c84cf72c4ed37ce6af346bbf1a9cd",
+            "dimensions": "510x360",
+            "bytes": 46720
+          },
+          {
+            "name": "/assets/images/satellite/town-small.webp",
+            "sha256": "f33a862456ff5ea43cc8eca2b623cb9fe0c7d7c7628f55c258dcaaa0594e9f98",
+            "dimensions": "1080x608",
+            "bytes": 81090
           }
         ],
         "credit": "Contains modified Copernicus Sentinel data 2026",
@@ -20004,7 +20016,7 @@
         "capturedAt": "2026-11-17",
         "sceneId": "S2B_51QUU_20261117_0_L2A",
         "modified": true,
-        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown.",
+        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown. The area outside Maddela is painted one flat colour in the whole-municipality files, which keeps them small.",
         "limitations": "Taken on one day, November 17, 2026. Things smaller than about 10 meters do not show."
       },
       "sourceIds": [
@@ -20052,8 +20064,8 @@
       "updateCadence": "manual",
       "owner": "BetterMaddela place and hazards reviewer",
       "notes": "True colour from bands 4, 3 and 2 at 10 m. One picture covers the municipality, one covers the town and the San Pedro Bridge, and one frames each barangay.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:35:42+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:07:04+08:00"
     },
     {
       "id": "maddela-climate-context-1991-2020",
@@ -25704,16 +25716,16 @@
           },
           {
             "name": "/assets/images/satellite/land.webp",
-            "sha256": "1022ef68ee7d9aeac82ff89b75cbe3519863f6df00e19c5ff7b00c437dc7e17c",
+            "sha256": "9fdbd155888b82bedf5612533647c808840102f7629ec6ab9d0803f1d84cb9fb",
             "dimensions": "1920x1116",
-            "bytes": 245960
+            "bytes": 109102
           }
         ],
         "credit": "© ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium",
         "license": "CC BY 4.0",
         "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
         "modified": true,
-        "changes": "Recoloured, grouped into five kinds of land, reprojected to the map used on this site, and edges smoothed for display.",
+        "changes": "Recoloured, grouped into five kinds of land, reprojected to the map used on this site, and edges smoothed for display. The area outside Maddela is painted one flat colour in the whole-municipality files, which keeps them small.",
         "limitations": "Pictures only. The percentages come from the land cover numbers."
       },
       "sourceIds": [
@@ -25749,8 +25761,8 @@
       "owner": "BetterMaddela barangay and statistics data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Pictures only. Shares come from the land cover record, which counts the unsmoothed pixels.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:07:04+08:00"
     },
     {
       "id": "maddela-mayor-oath-photo-2020",

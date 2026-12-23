@@ -158,6 +158,11 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           <button type="button" className="icon-btn" aria-label={t("a11y-open-search")} aria-haspopup="dialog" onClick={() => setSearchOpen(true)}>
             <i className="bi bi-search" aria-hidden="true" />
           </button>
+          {/* Without scripts these controls do nothing, so a plain link takes their place. */}
+          <noscript>
+            <style>{".mobile-menu-toggle, .header-actions .icon-btn, .reading, .search, .sat > .field, .weather-loading > div { display: none !important; }"}</style>
+            <a className="text-link" href="/sitemap">All pages</a>
+          </noscript>
         </div>
       </div>
 

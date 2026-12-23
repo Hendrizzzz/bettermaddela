@@ -107,6 +107,7 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
   const finished = shown.filter((entry) => entry.status === "Completed").length;
   return (
     <div className="works-map">
+      <link rel="preload" as="image" href="/assets/images/satellite/maddela.webp" fetchPriority="high" />
       <div className="filters" role="group" aria-label="Show one kind of work">
         <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>All {works.length}</button>
         {KINDS.map((entry) => (

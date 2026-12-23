@@ -3,7 +3,7 @@
 ## Status
 
 This document describes the application that exists now, not a planned platform.
-BetterMaddela is a pre-release static civic-information site. The upstream interface
+BetterMaddela is a live static civic-information site. The upstream interface
 and route compositions are intentionally preserved, while inherited municipal facts,
 branding, links, integrations, caches, and unsupported assets are removed or replaced
 with reviewed Maddela data and honest unavailable states.
@@ -69,8 +69,17 @@ content is accurate or that release checks passed; the accessibility release rec
 lives in `docs/ACCESSIBILITY.md` and the publication gates in `docs/data/DATA_CONTRACT.md`.
 
 Vercel's Next.js framework defaults, the existing `package.json` build script, and
-`next.config.mjs` are sufficient; no `vercel.json` override or application environment
-variable is currently required. Deployment credentials remain outside the repository.
+`next.config.mjs` build the site; no application environment variable is required.
+`vercel.json` only adds response headers: a content security policy, privacy and safety
+headers, and cache times for fonts and pictures. A new outside address, such as another
+weather provider, must be added to that policy or browsers will block it. The policy
+allows inline scripts because a static Next.js export writes its page data that way.
+Files under `/assets/images` keep their names when they change, so a browser may show
+the old one for a day.
+
+`browserslist` in `package.json` sets the oldest browsers the scripts are built for.
+Without it, Next.js writes code that stops every script on iOS 15 and on Chrome older
+than 94. Deployment credentials remain outside the repository.
 Server-side platform behavior must be verified against the actual deployment rather
 than inferred from a local build.
 

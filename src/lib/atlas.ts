@@ -26,6 +26,9 @@ export const atlas = {
   }),
 };
 
+/** Map units covered by maddela-town.webp, a small crop for close maps around the town. */
+export const TOWN_CROP = { left: 130, top: 160, width: 170, height: 120 };
+
 /** Map units each barangay's satellite picture covers: left, top, right, bottom. */
 export const satelliteFrame = (slug: string) => (satellite.frames as unknown as Record<string, [number, number, number, number]>)[slug];
 export const SATELLITE_CREDIT = "Contains modified Copernicus Sentinel data 2026";
