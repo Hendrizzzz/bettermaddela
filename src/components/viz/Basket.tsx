@@ -42,7 +42,7 @@ export function Basket({ goods, money, when }: { goods: Good[]; money: number; w
           <button type="button" key={entry.key} aria-pressed={index === current} onClick={() => setCurrent(index)}>{entry.label}</button>
         ))}
       </div>
-      <h3 aria-live="polite">{gap === 0 ? `₱${money} buys as many ${name} as a year ago` : `₱${money} buys ${gap} ${now < before ? "fewer" : "more"} ${name} than a year ago`}</h3>
+      <h3 aria-live="polite">{gap === 0 ? `In ${when.now}, ₱${money} bought as many ${name} as a year before` : `In ${when.now}, ₱${money} bought ${gap} ${now < before ? "fewer" : "more"} ${name} than a year before`}</h3>
       <div className="shelves">
         <Shelf amount={before} photo={good.photo} unit={good.unit} when={when.before} faded={Math.max(now, before)} />
         <Shelf amount={now} photo={good.photo} unit={good.unit} when={when.now} faded={Math.max(now, before)} />

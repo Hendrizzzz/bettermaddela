@@ -4,7 +4,7 @@ import { useState } from "react";
 
 const peso = (value: number) => `₱${Math.round(value).toLocaleString("en-PH")}`;
 
-/** Put in the kilowatt-hours from a bill and see it at this year's rate and last year's. */
+/** Put in the kilowatt-hours from a bill and see it at the newest rate and one from about a year before. */
 export function PowerBill({ now, before, nowLabel, beforeLabel }: { now: number; before: number; nowLabel: string; beforeLabel: string }) {
   const [used, setUsed] = useState(100);
   const most = 300 * Math.max(now, before);

@@ -17,7 +17,7 @@ export const lifeRecords = {
   climate: getRecord<{ months: string[]; modelEstimate: { rainfallMm: number[] } }>("maddela-climate-context-1991-2020"),
   storms: getRecord<{ events: { event: string; month: string; displacedFamilies?: number; affectedFamilies?: number; displacedPersons?: number }[] }>("maddela-storm-impacts-2020-2025"),
   tracks: getRecord<{ countWithin50Km: number; storms: { date: string }[] }>("maddela-storm-tracks-within-50km"),
-  vital: getRecord<{ birthsByMothersResidence: { year: number; total: number }[]; deathsByResidence: { year: number; total: number }[]; marriagesByPlaceOfOccurrence: { year: number; total: number } }>("maddela-vital-statistics-2023-2024"),
+  vital: getRecord<{ birthsByMothersResidence: { year: number; total: number }[]; deathsByResidence: { year: number; total: number }[]; marriagesByPlaceOfOccurrence: { year: number; total: number }[] }>("maddela-vital-statistics-2023-2024"),
 };
 
 export const unitsOf = (rows: Category[], test: RegExp) =>
@@ -48,7 +48,9 @@ export const goods: Good[] = ([
 
 export const rates = lifeRecords.power.data.series.flatMap(({ month, residentialTotal }) => (residentialTotal === null ? [] : [{ month, residentialTotal }]));
 export const rateNow = rates[rates.length - 1];
-export const rateBefore = rates.find((entry) => entry.month === lastYear(rateNow.month))!;
+/** The newest rate that is at least a year old. A month without a published sheet is skipped. */
+export const rateBefore = rates.findLast((entry) => entry.month <= lastYear(rateNow.month))!;
+export const rateGap = rateBefore.month === lastYear(rateNow.month) ? null : lastYear(rateNow.month);
 
 export const stormMonths = lifeRecords.climate.data.months.map((_, index) =>
   lifeRecords.tracks.data.storms.filter((storm) => Number(storm.date.slice(5, 7)) === index + 1).length);

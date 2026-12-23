@@ -8,6 +8,8 @@ export interface HundredQuestion {
   key: string;
   ask: string;
   answer: string;
+  /** The year of the count, for the plain list. */
+  when: string;
   note: string;
   shape: Shape;
   groups: CrowdGroup[];

@@ -1685,7 +1685,7 @@
             "amount": 1317000
           }
         ],
-        "limitations": "Planning ceilings per office as printed on the LGU's Form 4b summary; they are not awards, contracts, obligations or expenditures. No grand-total row exists in the sheet. Some source-row labels contain typographical artifacts preserved as printed."
+        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2024-xlsx",
@@ -1716,14 +1716,14 @@
       },
       "status": "verified",
       "lastVerified": "2026-08-23",
-      "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
-      "acceptedAt": "2026-08-23T09:29:17+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00",
       "updateCadence": "per-document",
       "nextReviewOn": "2027-08-23",
       "owner": "BetterMaddela budget and finance reviewer",
       "effectiveFrom": "2024-01-01",
       "effectiveTo": "2024-12-31",
-      "notes": "Complete set of fully-resolved Form 4b office rows (the research handoff quoted a subset). Plan-stage estimates only; coordinate with the separate procurement register to avoid conflating plans with awards."
+      "notes": "The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026. A buying plan sets limits. It is not a list of contracts or spending."
     },
     {
       "id": "maddela-fdp-app-fy2025",
@@ -1890,7 +1890,7 @@
             "amount": 1422000
           }
         ],
-        "limitations": "Plan-stage ceilings only; name spelling 'Goerge O. Colebra' reproduced exactly as printed. No grand-total row exists in the sheet."
+        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2025-xlsx",
@@ -1921,14 +1921,14 @@
       },
       "status": "verified",
       "lastVerified": "2026-08-23",
-      "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
-      "acceptedAt": "2026-08-23T09:29:17+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00",
       "updateCadence": "per-document",
       "nextReviewOn": "2027-08-23",
       "owner": "BetterMaddela budget and finance reviewer",
       "effectiveFrom": "2025-01-01",
       "effectiveTo": "2025-12-31",
-      "notes": "Complete resolved Form 4b office set. Planning ceilings, never awards or spending."
+      "notes": "The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026. A buying plan sets limits. It is not a list of contracts or spending."
     },
     {
       "id": "maddela-fdp-app-fy2026",
@@ -2144,7 +2144,7 @@
             "estimatedCost": 1000000
           }
         ],
-        "limitations": "APP entries are planned procurements; announcement or appropriation does not prove award, completion or spending. Source-row label artifacts (e.g., 'Office the Vice Mayor', 'Municipa Engineer') preserved as printed. No grand-total row exists."
+        "limitations": "A plan of what each office may buy, with the most it may cost. It does not show what was bought or spent. The file gives no grand total. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-app-fy2026-xlsx",
@@ -2178,14 +2178,14 @@
       },
       "status": "verified",
       "lastVerified": "2026-08-23",
-      "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
-      "acceptedAt": "2026-08-23T09:29:17+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00",
       "updateCadence": "per-document",
       "nextReviewOn": "2027-08-23",
       "owner": "BetterMaddela budget and finance reviewer",
       "effectiveFrom": "2026-01-01",
       "effectiveTo": "2026-12-31",
-      "notes": "Named infrastructure lines are plan-stage estimated costs from the LGU's own APP summary, not awarded contracts."
+      "notes": "The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026. A buying plan sets limits. It is not a list of contracts or spending. The road, drainage and building lines are the town’s own estimates."
     },
     {
       "id": "maddela-fdp-sre-cy2024",
@@ -2219,7 +2219,7 @@
         "continuingAppropriationDeducted": 17453331.48,
         "cashBalanceBeginning": 52970825.39,
         "cashBalanceEnd": 47025102.82,
-        "totalAssetsNetOfAccumulatedDepreciation": 875418367.77
+        "limitations": "Prepared by the town and counted in cash. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-sre-q4cy2024-xlsx",
@@ -2307,20 +2307,20 @@
         "cashBalanceEnd": [
           "fdpp-sre-q4cy2024-xlsx"
         ],
-        "totalAssetsNetOfAccumulatedDepreciation": [
+        "limitations": [
           "fdpp-sre-q4cy2024-xlsx"
         ]
       },
       "status": "verified",
       "lastVerified": "2026-08-23",
-      "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
-      "acceptedAt": "2026-08-23T09:29:17+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00",
       "updateCadence": "per-document",
       "nextReviewOn": "2027-08-23",
       "owner": "BetterMaddela budget and finance reviewer",
       "effectiveFrom": "2024-01-01",
       "effectiveTo": "2024-12-31",
-      "notes": "Cash-basis LGU-prepared statement, not an audited COA figure. Income, expenditure, borrowing proceeds (PHP 151,636,000.00 received vs PHP 300,000,000.00 budgeted - never merge) and principal payments are separate claims. Ending cash ties to the CY2025 statement's beginning balance."
+      "notes": "The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026. The town prepared this statement itself, and it counts cash. It also prints total assets of ₱875,418,367.77. We left that out because the Commission on Audit reports ₱909.0 million for the same date. The town borrowed ₱151.6 million of the ₱300 million it had planned to borrow. The cash left at the end is what 2025 started with."
     },
     {
       "id": "maddela-fdp-sre-cy2025",
@@ -2355,7 +2355,7 @@
         "continuingAppropriationDeducted": 12965663.51,
         "cashBalanceBeginning": 47025102.82,
         "cashBalanceEnd": 124675213.81,
-        "totalAssetsNetOfAccumulatedDepreciation": 1305921911.74
+        "limitations": "Prepared by the town and counted in cash. The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026."
       },
       "sourceIds": [
         "fdpp-sre-q4cy2025-xlsx",
@@ -2446,20 +2446,20 @@
         "cashBalanceEnd": [
           "fdpp-sre-q4cy2025-xlsx"
         ],
-        "totalAssetsNetOfAccumulatedDepreciation": [
+        "limitations": [
           "fdpp-sre-q4cy2025-xlsx"
         ]
       },
       "status": "verified",
       "lastVerified": "2026-08-23",
-      "acceptedBy": "bettermaddela-review-2026-08-23-budget-a",
-      "acceptedAt": "2026-08-23T09:29:17+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00",
       "updateCadence": "per-document",
       "nextReviewOn": "2027-08-23",
       "owner": "BetterMaddela budget and finance reviewer",
       "effectiveFrom": "2025-01-01",
       "effectiveTo": "2025-12-31",
-      "notes": "Cash-basis, unaudited. Beginning balance ties to CY2024 ending balance; ending balance ties to the Q1 CY2026 statement's beginning balance. Keep income, expenditure, borrowing proceeds and principal payments as separate claims."
+      "notes": "The page this came from, fdpp.dilg.gov.ph, was offline on December 23, 2026, and we found no public copy. We read the file on August 23, 2026. The town prepared this statement itself, and it counts cash. It also prints total assets of ₱1,305,921,911.74. We left that out because the Commission on Audit reports ₱1,064.7 million for the same date. The cash at the start is what 2024 ended with, and the cash at the end is what 2026 started with."
     },
     {
       "id": "maddela-officials-2025-term",
@@ -17629,8 +17629,8 @@
         "geography": "QUIRELCO franchise area, which includes Maddela",
         "unit": "Philippine pesos per kilowatt-hour",
         "latest": {
-          "month": "2026-11",
-          "residentialTotal": 12.6718
+          "month": "2026-12",
+          "residentialTotal": 12.5077
         },
         "series": [
           {
@@ -17882,13 +17882,20 @@
             "month": "2026-11",
             "residentialTotal": 12.6718,
             "generationCharge": 5.6763
+          },
+          {
+            "month": "2026-12",
+            "residentialTotal": 12.5077,
+            "generationCharge": 5.5694
           }
         ]
       },
       "sourceIds": [
         "quirelco-energy-rates",
         "quirelco-generation-charge",
-        "quirelco-unbundled-rates-2026-11"
+        "quirelco-unbundled-rates-2026-11",
+        "quirelco-unbundled-rates-2026-12",
+        "quirelco-generation-charge-2026-12"
       ],
       "claimSources": {
         "geography": [
@@ -17902,24 +17909,26 @@
           "quirelco-unbundled-rates-2026-11"
         ],
         "latest": [
-          "quirelco-unbundled-rates-2026-11"
+          "quirelco-unbundled-rates-2026-12"
         ],
         "series": [
           "quirelco-energy-rates",
           "quirelco-generation-charge",
-          "quirelco-unbundled-rates-2026-11"
+          "quirelco-unbundled-rates-2026-11",
+          "quirelco-unbundled-rates-2026-12",
+          "quirelco-generation-charge-2026-12"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
-      "nextReviewOn": "2027-01-21",
+      "lastVerified": "2026-12-23",
+      "nextReviewOn": "2027-01-20",
       "updateCadence": "monthly",
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "2022-10-01",
-      "effectiveTo": "2026-11-30",
-      "notes": "New record. Null means no sheet was available: draw a gap, never a joined line. February and August 2026 totals come from the prior-month line of the following sheet. The January 2023 sheet prints 15.6460 but its printed parts add up to 15.6363. The rate excludes the fixed monthly metering charge per customer. Recheck before release; a new sheet appears monthly.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:40+08:00"
+      "effectiveTo": "2026-12-31",
+      "notes": "Some months have no rate because we found no sheet for them, December 2025 among them. The February and August 2026 totals come from the last-month line of the next sheet. The January 2023 sheet prints 15.6460, but its parts add up to 15.6363. The rate leaves out the fixed monthly metering charge.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00"
     },
     {
       "id": "quirino-retail-food-prices-2018-2026",
@@ -18164,15 +18173,15 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
-      "nextReviewOn": "2027-01-21",
+      "lastVerified": "2026-12-23",
+      "nextReviewOn": "2027-01-12",
       "updateCadence": "monthly",
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "2018-01-01",
       "effectiveTo": "2026-11-30",
       "notes": "New record. PROVINCE level. Not a price guide for the Maddela public market. Do not join annual averages and monthly values into one line.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:40+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00"
     },
     {
       "id": "quirino-crop-production-2010-2025",
@@ -21735,31 +21744,52 @@
             "total": 247
           }
         ],
-        "marriagesByPlaceOfOccurrence": {
-          "year": 2023,
-          "total": 248,
-          "byMonth": [
-            12,
-            39,
-            21,
-            29,
-            23,
-            44,
-            15,
-            16,
-            13,
-            11,
-            11,
-            14
-          ]
-        }
+        "marriagesByPlaceOfOccurrence": [
+          {
+            "year": 2023,
+            "total": 248,
+            "byMonth": [
+              12,
+              39,
+              21,
+              29,
+              23,
+              44,
+              15,
+              16,
+              13,
+              11,
+              11,
+              14
+            ]
+          },
+          {
+            "year": 2024,
+            "total": 170,
+            "byMonth": [
+              9,
+              9,
+              8,
+              16,
+              18,
+              48,
+              14,
+              9,
+              10,
+              13,
+              7,
+              9
+            ]
+          }
+        ]
       },
       "sourceIds": [
         "openstat-live-births-2023",
         "openstat-live-births-2024",
         "openstat-deaths-2023",
         "openstat-deaths-2024",
-        "openstat-marriages-2023"
+        "openstat-marriages-2023",
+        "openstat-marriages-2024"
       ],
       "claimSources": {
         "birthsByMothersResidence": [
@@ -21775,19 +21805,20 @@
           "openstat-deaths-2024"
         ],
         "marriagesByPlaceOfOccurrence": [
-          "openstat-marriages-2023"
+          "openstat-marriages-2023",
+          "openstat-marriages-2024"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
-      "nextReviewOn": "2027-12-22",
+      "lastVerified": "2026-12-23",
+      "nextReviewOn": "2027-07-20",
       "updateCadence": "annually",
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "2023-01-01",
       "effectiveTo": "2024-12-31",
-      "notes": "Use the residence series for people of Maddela; the occurrence series counts events that took place there. Two years do not make a trend. The 2024 marriage query returned no row for Maddela. Infant and maternal deaths are left out because the counts are very small.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:40:21+08:00"
+      "notes": "Births by residence and deaths count people of Maddela. Births by place and marriages count events held in Maddela, whoever the people were. Two years do not make a trend. Infant and maternal deaths are left out because the counts are very small.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00"
     },
     {
       "id": "dpwh-photo-villa-hermosa-sur-road-fields-2026-08",
@@ -27650,7 +27681,7 @@
             "page": 31
           }
         ],
-        "limitations": "A draft, not a law. The amounts are the same in the President’s, House and Senate versions, and the bicameral panel’s decisions were read from People’s Budget as of December 16, 2026. The final law may differ. Only the three lines the panel had already approved are shown; school operating funds and national bridges were still pending."
+        "limitations": "A draft, and not yet a law on December 16, 2026. The amounts are the same in the President’s, House and Senate versions, and the bicameral panel’s decisions were read from People’s Budget as of December 16, 2026. The final law may differ. Only the three lines the panel had already approved are shown; school operating funds and national bridges were still pending."
       },
       "sourceIds": [
         "nep-2027-farm-roads",
@@ -27680,13 +27711,13 @@
       },
       "status": "verified",
       "lastVerified": "2026-12-23",
-      "nextReviewOn": "2027-01-15",
+      "nextReviewOn": "2027-01-08",
       "updateCadence": "monthly",
       "owner": "BetterMaddela budget and transparency data steward",
       "effectiveFrom": "2026-12-16",
       "notes": "The versions are compared, never added. Replace with the signed law once it is printed.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-a",
-      "acceptedAt": "2026-12-23T01:15:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00"
     },
     {
       "id": "dswd-aics-cash-help-2026",
@@ -28527,6 +28558,217 @@
       "effectiveFrom": "2027-01-01",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "maddela-coa-accounts-2014-2025",
+      "type": "transparency-document",
+      "label": "What the town owns and owes, and the auditors’ opinion, 2014 to 2025",
+      "data": {
+        "unit": "thousand Philippine pesos",
+        "series": [
+          {
+            "year": 2014,
+            "assets": 272348,
+            "liabilities": 67215,
+            "revenue": 229107,
+            "expenses": 140963,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2015,
+            "assets": 314086,
+            "liabilities": 132650,
+            "revenue": 227740,
+            "expenses": 203950,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2016,
+            "assets": 340787,
+            "liabilities": 124832,
+            "revenue": 259159,
+            "expenses": 208595,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2017,
+            "assets": 405067,
+            "liabilities": 133841,
+            "revenue": 233676,
+            "expenses": 180100,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2018,
+            "assets": 450658,
+            "liabilities": 145773,
+            "revenue": 310119,
+            "expenses": 259702,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2019,
+            "assets": 503414,
+            "liabilities": 128342,
+            "revenue": 340792,
+            "expenses": 297809,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2020,
+            "assets": 545209,
+            "liabilities": 131872,
+            "revenue": 331361,
+            "expenses": 256767,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2021,
+            "assets": 603663,
+            "liabilities": 128921,
+            "revenue": 332551,
+            "expenses": 272452,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2022,
+            "assets": 722188,
+            "liabilities": 142486,
+            "revenue": 447331,
+            "expenses": 344448,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2023,
+            "assets": 692029,
+            "liabilities": 105365,
+            "revenue": 388470,
+            "expenses": 353493,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2024,
+            "assets": 909000,
+            "liabilities": 272679,
+            "revenue": 413541,
+            "expenses": 412927,
+            "opinion": "Qualified"
+          },
+          {
+            "year": 2025,
+            "assets": 1064657,
+            "liabilities": 472971,
+            "revenue": 483281,
+            "expenses": 420526,
+            "opinion": "Unmodified"
+          }
+        ],
+        "limitations": "Read from a copy of the Commission on Audit reports kept by BetterGov.PH, because the commission’s own site refused our request on December 23, 2026. What the town owns and owes is counted on December 31 of each year. Accounting rules changed in 2015 and 2020, so older years are not fully comparable. In these reports income counts when it is earned and costs when they are owed, so they differ from the town’s own cash statement."
+      },
+      "sourceIds": [
+        "coa-afr-lgu-2014-volume-1",
+        "coa-afr-lgu-2015-volume-1",
+        "coa-afr-lgu-2016-volume-1",
+        "coa-afr-lgu-2017-volume-1",
+        "coa-afr-lgu-2018-volume-1",
+        "coa-afr-lgu-2019-volume-1",
+        "coa-afr-lgu-2020-volume-1",
+        "coa-afr-lgu-2021-volume-1",
+        "coa-afr-lgu-2022-volume-1",
+        "coa-afr-lgu-2023-volume-1",
+        "coa-afr-lgu-2024-volume-1",
+        "coa-afr-lgu-2025-volume-1",
+        "coa-afr-lgu-2014-volume-2",
+        "coa-afr-lgu-2015-volume-2",
+        "coa-afr-lgu-2016-volume-2",
+        "coa-afr-lgu-2017-volume-2",
+        "coa-afr-lgu-2018-volume-2",
+        "coa-afr-lgu-2019-volume-2",
+        "coa-afr-lgu-2020-volume-2",
+        "coa-afr-lgu-2021-volume-2",
+        "coa-afr-lgu-2022-volume-2",
+        "coa-afr-lgu-2023-volume-2",
+        "coa-afr-lgu-2024-volume-2",
+        "coa-afr-lgu-2025-volume-2"
+      ],
+      "claimSources": {
+        "unit": [
+          "coa-afr-lgu-2014-volume-1",
+          "coa-afr-lgu-2015-volume-1",
+          "coa-afr-lgu-2016-volume-1",
+          "coa-afr-lgu-2017-volume-1",
+          "coa-afr-lgu-2018-volume-1",
+          "coa-afr-lgu-2019-volume-1",
+          "coa-afr-lgu-2020-volume-1",
+          "coa-afr-lgu-2021-volume-1",
+          "coa-afr-lgu-2022-volume-1",
+          "coa-afr-lgu-2023-volume-1",
+          "coa-afr-lgu-2024-volume-1",
+          "coa-afr-lgu-2025-volume-1"
+        ],
+        "series": [
+          "coa-afr-lgu-2014-volume-1",
+          "coa-afr-lgu-2015-volume-1",
+          "coa-afr-lgu-2016-volume-1",
+          "coa-afr-lgu-2017-volume-1",
+          "coa-afr-lgu-2018-volume-1",
+          "coa-afr-lgu-2019-volume-1",
+          "coa-afr-lgu-2020-volume-1",
+          "coa-afr-lgu-2021-volume-1",
+          "coa-afr-lgu-2022-volume-1",
+          "coa-afr-lgu-2023-volume-1",
+          "coa-afr-lgu-2024-volume-1",
+          "coa-afr-lgu-2025-volume-1",
+          "coa-afr-lgu-2014-volume-2",
+          "coa-afr-lgu-2015-volume-2",
+          "coa-afr-lgu-2016-volume-2",
+          "coa-afr-lgu-2017-volume-2",
+          "coa-afr-lgu-2018-volume-2",
+          "coa-afr-lgu-2019-volume-2",
+          "coa-afr-lgu-2020-volume-2",
+          "coa-afr-lgu-2021-volume-2",
+          "coa-afr-lgu-2022-volume-2",
+          "coa-afr-lgu-2023-volume-2",
+          "coa-afr-lgu-2024-volume-2",
+          "coa-afr-lgu-2025-volume-2"
+        ],
+        "limitations": [
+          "coa-afr-lgu-2014-volume-1",
+          "coa-afr-lgu-2015-volume-1",
+          "coa-afr-lgu-2016-volume-1",
+          "coa-afr-lgu-2017-volume-1",
+          "coa-afr-lgu-2018-volume-1",
+          "coa-afr-lgu-2019-volume-1",
+          "coa-afr-lgu-2020-volume-1",
+          "coa-afr-lgu-2021-volume-1",
+          "coa-afr-lgu-2022-volume-1",
+          "coa-afr-lgu-2023-volume-1",
+          "coa-afr-lgu-2024-volume-1",
+          "coa-afr-lgu-2025-volume-1",
+          "coa-afr-lgu-2014-volume-2",
+          "coa-afr-lgu-2015-volume-2",
+          "coa-afr-lgu-2016-volume-2",
+          "coa-afr-lgu-2017-volume-2",
+          "coa-afr-lgu-2018-volume-2",
+          "coa-afr-lgu-2019-volume-2",
+          "coa-afr-lgu-2020-volume-2",
+          "coa-afr-lgu-2021-volume-2",
+          "coa-afr-lgu-2022-volume-2",
+          "coa-afr-lgu-2023-volume-2",
+          "coa-afr-lgu-2024-volume-2",
+          "coa-afr-lgu-2025-volume-2"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "nextReviewOn": "2027-10-20",
+      "updateCadence": "annually",
+      "owner": "BetterMaddela budget and finance reviewer",
+      "effectiveFrom": "2014-01-01",
+      "effectiveTo": "2025-12-31",
+      "notes": "“Unmodified” means the auditors found the accounts fairly stated. “Qualified” means they found them fairly stated except for the problems they listed. An opinion is about the accounts. It does not prove that money was well spent or wasted. What the town owes can include money it holds for others.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T11:00:00+08:00"
     }
   ]
 }

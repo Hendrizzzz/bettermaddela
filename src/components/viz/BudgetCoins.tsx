@@ -61,6 +61,8 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
   // The whole town opens on this year. A barangay opens on every year, since most have only a few lines.
   const open = year ?? (place ? null : nextYear - 1);
   const shown = all.filter((line) => here(line) && (open ? line.year === open : line.year < nextYear)).sort((a, b) => (open ? 0 : b.year - a.year) || b.amount - a.amount);
+  // Lines for Maddela that name no barangay, so a small pile is not read as "got nothing".
+  const unnamed = place ? all.filter((line) => !line.places.length && (open ? line.year === open : line.year < nextYear)) : [];
   const where = place ? names[place] : "Maddela";
   const title = !shown.length
     ? `No project names ${where}${open ? ` in ${open}` : ""}`
@@ -92,7 +94,7 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
               aria-label={`${entry}${draft ? ", not final" : ""}: ${ours.length ? `${millions(sum(ours))} million for ${projects(ours.length)}` : "nothing named"}`}
               onClick={() => setYear(open === entry && place ? null : entry)}
             >
-              <span className="pile-sum">{ours.length ? `${millions(sum(ours))}M` : "₱0"}</span>
+              <span className="pile-sum">{ours.length ? `${millions(sum(ours))}M` : <small>none named</small>}</span>
               <span className="pile-coins">
                 {coins.map((kind, index) => <i key={index} className={`coin coin--${kind}`} />)}
                 {Array.from({ length: rest }, (_, index) => <i key={`rest-${index}`} className="coin" />)}
@@ -109,8 +111,9 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
 
       <div className="budget-open" aria-live="polite">
         <h3>{title}</h3>
-        {open === nextYear && <p>The House and Senate panel agreed on these as of December 16, 2026. They are not law yet.</p>}
+        {open === nextYear && <p>The House and Senate panel had agreed on these by December 16, 2026. They were not law yet on that date.</p>}
         {(place === "villa-hermosa-norte" || place === "villa-hermosa-sur") && <p>The budget also has projects in “Villa Norte” and “Villa Sur”. We leave them out here because it does not say which barangay it means.</p>}
+        {unnamed.length > 0 && <p>Another {millions(sum(unnamed))} million for Maddela {open ? `in ${open}` : `from ${years[0]} to ${nextYear - 1}`} names no barangay, so some of it may be here.</p>}
         <Lines lines={shown.slice(0, 6)} names={names} place={place} years={!open} />
         {shown.length > 6 && (
           <details className="disclose disclose--inline" key={`${place}-${open}`}>
