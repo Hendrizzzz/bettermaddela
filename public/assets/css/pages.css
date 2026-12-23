@@ -74,6 +74,29 @@
 .story--river, .story--ink, .story--forest { color: var(--color-white); }
 .story:not(.story--light) .text-link { text-decoration-color: currentColor; }
 .story:not(.story--light) :focus-visible { outline-color: var(--color-white); }
+/* On a computer the slides stay in place and the page's scroll moves them. StoryDeck.tsx uses the same query. */
+@media (min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .deck-room { --slide: min(620px, 100svh - 112px); height: calc(100svh - 72px + var(--slides) * 62vh); }
+  .deck { position: sticky; top: 72px; height: calc(100svh - 72px); align-items: center; }
+  .deck-side, .deck-track { height: var(--slide); }
+  .deck-track { overflow: hidden; scroll-snap-type: none; }
+  .story { min-height: 0; padding-block: clamp(24px, 4.4vh, 40px) clamp(20px, 3.4vh, 32px); }
+  .story-scene { padding-block: clamp(8px, 2vh, 24px); }
+  .deck-asks::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3px; background: var(--color-accent); transform: scaleY(var(--done, 0)); transform-origin: top; }
+  .deck-asks { position: relative; }
+  .deck-asks button[aria-current] { border-color: var(--color-line); }
+  .deck-steps { display: none; }
+  .deck .story .lights-map { height: calc(var(--slide) - 236px); }
+  .deck .story .shelf-row { max-width: calc((var(--slide) - 240px) * 2.15); }
+  .deck .story .sky { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; }
+  .deck .story .sky-key { grid-row: 1; }
+  .deck .story .sky-year { grid-column: 1 / -1; margin-bottom: 0; }
+  .deck .story .sky-storms { gap: 0; padding-bottom: 6px; font-size: var(--text-meta); }
+  .deck .story .sky-year > div { grid-template-rows: 1fr auto clamp(32px, 6.4vh, 84px); }
+  .deck .story .sky-rain { height: clamp(32px, 6.4vh, 84px); }
+}
+/* A finger can swipe, so it needs no arrows. */
+@media (hover: none) { .deck-steps { display: none; } }
 .lights-map { width: 100%; height: clamp(300px, 34vw, 430px); border-radius: var(--radius); }
 .lights-map image { opacity: 0.5; }
 .lights-map > path { fill: none; stroke: var(--color-sky); stroke-opacity: 0.5; stroke-width: 1.5; }
@@ -123,8 +146,24 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .brgy-hero .where { margin-bottom: 28px; }
 .brgy-pop { font-family: var(--font-display); font-size: var(--text-giant); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
 .brgy-pop + p { margin-top: 12px; font-size: var(--text-lead); }
-.member { display: flex; align-items: center; gap: 12px; padding: 9px 0; min-width: 0; }
-.member-body { flex: 1; min-width: 0; line-height: 1.35; font-size: var(--text-body); }
+.found { padding: 9px 0; min-width: 0; line-height: 1.35; }
+.found strong, .found .fine { display: block; }
+
+/* Who runs a barangay: the captain's name, on the real place where the page has not shown it yet */
+.leaders { display: grid; gap: 40px; }
+.leader-name { font-family: var(--font-display); font-size: var(--text-h1); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; overflow-wrap: anywhere; }
+.leader-name + p { margin-top: 10px; font-size: var(--text-lead); }
+.leader-place { position: relative; display: flex; align-items: flex-end; min-height: 340px; margin: 0; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-text); color: var(--color-white); }
+.leader-place img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.leader-place > div { position: relative; width: 100%; padding: 96px 32px 28px; background: linear-gradient(to top, var(--color-text) 20%, transparent); }
+.leader-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 64px; align-items: start; }
+.leader-lists h3 { padding-bottom: 12px; border-bottom: 3px solid var(--color-text); font-size: var(--text-large); }
+.leader-lists li { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 11px 0; border-bottom: 1px solid var(--color-line); }
+.leader-lists strong { font-size: var(--text-lead); line-height: 1.35; overflow-wrap: anywhere; }
+.leader-lists span { flex: none; max-width: 50%; color: var(--color-text-light); text-align: right; }
+.leader-lists .is-both, .leader-lists .is-both span { color: var(--color-forest); }
+.leader-contacts { display: flex; flex-wrap: wrap; gap: 6px 40px; }
+.leader-contacts li { overflow-wrap: anywhere; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--text-meta); overflow-wrap: anywhere; }
 .contact-line a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 
@@ -403,6 +442,9 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .ledger-head { grid-template-columns: minmax(0, 1fr); }
   .ledger-head > .amount { text-align: left; }
   .sos, .entry, .dir-people { grid-template-columns: minmax(0, 1fr); }
+  .leader-lists { grid-template-columns: minmax(0, 1fr); }
+  .leader-place { min-height: 300px; }
+  .leader-place > div { padding: 80px 20px 20px; }
   .sos a { padding: 22px 24px; }
   .works-head { flex-direction: column; }
 }

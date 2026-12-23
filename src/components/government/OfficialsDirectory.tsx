@@ -2,6 +2,7 @@
 
 import { useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
+import { BarangayPeople } from "@/components/government/BarangayPeople";
 import { plainName } from "@/lib/names";
 
 export interface DirectoryEntry {
@@ -32,8 +33,7 @@ const ROLE_FILTERS: { value: RoleFilter; label: string }[] = [
 
 function DirectoryPerson({ entry, telephone }: { entry: DirectoryEntry; telephone: string | null }) {
   return (
-    <li className="member">
-      <span className="member-body">
+    <li className="found">
         <strong>{plainName(entry.name)}</strong>
         <span className="fine">
           {entry.position === "Sangguniang Barangay Member" ? "Council member" : entry.position}
@@ -45,7 +45,6 @@ function DirectoryPerson({ entry, telephone }: { entry: DirectoryEntry; telephon
             {telephone && <a href={`tel:${telephone}`}>{telephone}</a>}
           </span>
         )}
-      </span>
     </li>
   );
 }
@@ -86,6 +85,8 @@ export function OfficialsDirectory({
   }, [groups, query, role, barangay, contactOnly]);
 
   const shownCount = filtered.reduce((sum, group) => sum + group.entries.length, 0);
+  // A search shows the people it found. Without one, a barangay shows its whole council.
+  const searching = query.trim() !== "" || role !== "all" || contactOnly;
   const hasFilters = query.trim() !== "" || role !== "all" || barangay !== "all" || contactOnly;
 
   function clearFilters() {
@@ -159,11 +160,11 @@ export function OfficialsDirectory({
                       <>{plainName(leadBySlug.get(group.slug)!)}<span>Punong Barangay</span></>
                     )}
                   </span>
-                  <span className="fine">{group.entries.length} listed</span>
+                  <span className="fine">{group.entries.length} {searching ? "found" : "listed"}</span>
                 </span>
               </summary>
               <div className="dir-body">
-                <ul className="dir-people">
+                {searching ? <ul className="dir-people">
                   {group.entries.map((entry) => (
                     <DirectoryPerson
                       key={`${entry.position}-${entry.name}`}
@@ -171,9 +172,9 @@ export function OfficialsDirectory({
                       telephone={group.officeLine ? null : entry.telephone}
                     />
                   ))}
-                </ul>
+                </ul> : <BarangayPeople officials={group.entries} place={{ slug: group.slug, name: group.barangay }} contacts="all" />}
                 <p className="fine">
-                  {group.officeLine && (
+                  {searching && group.officeLine && (
                     <>Barangay office line <a href={`tel:${group.officeLine}`}>{group.officeLine}</a>. </>
                   )}
                   <Link href={`/government/barangays/${group.slug}`}>Open the {group.barangay} profile</Link>

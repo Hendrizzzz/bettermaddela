@@ -207,6 +207,30 @@ design, and whether the fonts and sizes were sound. Evidence is in
 7. **Say when a picture is not the place.** The places page captions its road photos as
    roads, and shows the barangay from space when we have no photo we may use.
 
+## Round 11: things that move by themselves (2026-12-23)
+
+The owner asked for slides that follow the page's scroll, storms that pass by with their
+names, and a better picture of who leads a barangay.
+
+1. **Scrolling is enough.** On a computer the home slides hold still while the page
+   scrolls, and scrolling down moves them to the right. The questions beside them still
+   jump to a slide. Phones swipe. Arrow buttons appear only where neither works: short
+   windows with a mouse, and readers who asked for less motion.
+2. **A held slide must fit.** Every slide fits a window 620px high. `StoryDeck.tsx` and
+   `pages.css` share one media query, so change both together.
+3. **A moving picture ends on the answer.** The storm map loads finished, plays once when
+   it comes on screen, and returns to the finished picture. "Pause" and "Show all" are
+   always one tap away. Each storm carries its name and year, and drops into its month.
+4. **Storm names people remember.** From 2006 the name is PAGASA's where a document we
+   hold gives one. Otherwise it is the international name, or "Unnamed". See
+   `research/2026-12-storm-names.md`.
+5. **Do not draw what nobody recorded.** A council drawn as a table with chairs was tried
+   and dropped: the seats were ours, and readers had to work out what each shape meant. A
+   barangay's people are now names, with the captain's on the real place seen from space.
+6. **The test for any mark.** It is a real place or thing, something to count, or a size to
+   measure. If its color or position means nothing, take it out or say so. One kind of work
+   keeps one color family on every page: roads blue, buildings green.
+
 ## Technology decisions (owner-approved 2026-08-26)
 
 - **Motion: GSAP only.** The repo already ships GSAP + the `Reveal` component. All

@@ -22089,25 +22089,42 @@
             "name": "Prapiroon",
             "date": "2006-07-31",
             "closestDistanceKm": 22,
-            "ibtracsId": "2006209N13130"
+            "ibtracsId": "2006209N13130",
+            "localName": "Henry",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Cimaron",
             "date": "2006-10-29",
             "closestDistanceKm": 23,
-            "ibtracsId": "2006298N12143"
+            "ibtracsId": "2006298N12143",
+            "localName": "Paeng",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Chebi",
             "date": "2006-11-10",
             "closestDistanceKm": 37,
-            "ibtracsId": "2006311N16143"
+            "ibtracsId": "2006311N16143",
+            "localName": "Queenie",
+            "localNameSourceIds": [
+              "psa-cpes-2016",
+              "philstar-queenie-2006-11-13"
+            ]
           },
           {
             "name": "Lekima",
             "date": "2007-09-29",
             "closestDistanceKm": 18,
-            "ibtracsId": "2007272N17125"
+            "ibtracsId": "2007272N17125",
+            "localName": "Hanna",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Linfa",
@@ -22119,105 +22136,182 @@
             "name": "Nock-Ten",
             "date": "2011-07-27",
             "closestDistanceKm": 7,
-            "ibtracsId": "2011205N12130"
+            "ibtracsId": "2011205N12130",
+            "localName": "Juaning",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Nesat",
             "date": "2011-09-26",
             "closestDistanceKm": 6,
-            "ibtracsId": "2011266N13139"
+            "ibtracsId": "2011266N13139",
+            "localName": "Pedring",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Nalgae",
             "date": "2011-10-01",
             "closestDistanceKm": 37,
-            "ibtracsId": "2011270N18139"
+            "ibtracsId": "2011270N18139",
+            "localName": "Quiel",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Utor",
             "date": "2013-08-11",
             "closestDistanceKm": 4,
-            "ibtracsId": "2013220N12137"
+            "ibtracsId": "2013220N12137",
+            "localName": "Labuyo",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Koppu",
             "date": "2015-10-17",
             "closestDistanceKm": 38,
-            "ibtracsId": "2015285N14151"
+            "ibtracsId": "2015285N14151",
+            "localName": "Lando",
+            "localNameSourceIds": [
+              "psa-cpes-2016"
+            ]
           },
           {
             "name": "Pakhar",
             "date": "2017-08-25",
             "closestDistanceKm": 12,
-            "ibtracsId": "2017236N15129"
+            "ibtracsId": "2017236N15129",
+            "localName": "Jolina",
+            "localNameSourceIds": [
+              "pagasa-artc-2017"
+            ]
           },
           {
             "name": "Yutu",
             "date": "2018-10-30",
             "closestDistanceKm": 41,
-            "ibtracsId": "2018294N08161"
+            "ibtracsId": "2018294N08161",
+            "localName": "Rosita",
+            "localNameSourceIds": [
+              "pagasa-artc-2018"
+            ]
           },
           {
             "name": "Podul",
             "date": "2019-08-27",
             "closestDistanceKm": 23,
-            "ibtracsId": "2019236N08143"
+            "ibtracsId": "2019236N08143",
+            "localName": "Jenny",
+            "localNameSourceIds": [
+              "pagasa-artc-2019"
+            ]
           },
           {
             "name": "Saudel",
             "date": "2020-10-20",
             "closestDistanceKm": 34,
-            "ibtracsId": "2020291N06141"
+            "ibtracsId": "2020291N06141",
+            "localName": "Pepito",
+            "localNameSourceIds": [
+              "pagasa-artc-2020"
+            ]
           },
           {
             "name": "Yagi",
             "date": "2024-09-02",
             "closestDistanceKm": 48,
-            "ibtracsId": "2024244N09137"
+            "ibtracsId": "2024244N09137",
+            "localName": "Enteng",
+            "localNameSourceIds": [
+              "pagasa-prelim-2024-enteng"
+            ]
           },
           {
             "name": "Toraji",
             "date": "2024-11-11",
             "closestDistanceKm": 27,
-            "ibtracsId": "2024312N14145"
+            "ibtracsId": "2024312N14145",
+            "localName": "Nika",
+            "localNameSourceIds": [
+              "pagasa-prelim-2024-nika"
+            ]
           },
           {
             "name": "Man-Yi",
             "date": "2024-11-17",
             "closestDistanceKm": 42,
-            "ibtracsId": "2024313N10169"
+            "ibtracsId": "2024313N10169",
+            "localName": "Pepito",
+            "localNameSourceIds": [
+              "pagasa-prelim-2024-pepito"
+            ]
           },
           {
             "name": "Kajiki",
             "date": "2025-08-22",
             "closestDistanceKm": 23,
-            "ibtracsId": "2025233N15126"
+            "ibtracsId": "2025233N15126",
+            "localName": "Isang",
+            "localNameSourceIds": [
+              "pagasa-prelim-2025-isang"
+            ]
           },
           {
             "name": "Mitag",
             "date": "2025-09-16",
             "closestDistanceKm": 16,
-            "ibtracsId": "2025259N13125"
+            "ibtracsId": "2025259N13125",
+            "localName": "Mirasol",
+            "localNameSourceIds": [
+              "pagasa-prelim-2025-mirasol"
+            ]
           },
           {
             "name": "Matmo",
             "date": "2025-10-03",
             "closestDistanceKm": 48,
-            "ibtracsId": "2025274N14133"
+            "ibtracsId": "2025274N14133",
+            "localName": "Paolo",
+            "localNameSourceIds": [
+              "pagasa-prelim-2025-paolo"
+            ]
           },
           {
             "name": "Fung-Wong",
             "date": "2025-11-09",
             "closestDistanceKm": 35,
-            "ibtracsId": "2025308N09145"
+            "ibtracsId": "2025308N09145",
+            "localName": "Uwan",
+            "localNameSourceIds": [
+              "pagasa-prelim-2025-uwan"
+            ]
           }
         ],
-        "limitations": "Dates are in UTC and mark the track point just before the closest approach. Names are international names. Weak systems are included. Older positions are less certain. A close track does not prove damage in Maddela, and distant storms can also cause damage.",
+        "limitations": "Dates are in UTC and mark the track point just before the closest approach. Local names are shown for 20 storms since 2006, where a PAGASA or PSA document gives one; the PSA names were matched by date. All other names are international names. Weak systems are included. Older positions are less certain. A close track does not prove damage in Maddela, and distant storms can also cause damage.",
         "mapArtifact": "src/data/atlas/storms.json"
       },
       "sourceIds": [
         "noaa-ibtracs-wp-v04r01",
-        "ocha-codab-phl-geojson-2026-12"
+        "ocha-codab-phl-geojson-2026-12",
+        "psa-cpes-2016",
+        "philstar-queenie-2006-11-13",
+        "pagasa-artc-2017",
+        "pagasa-artc-2018",
+        "pagasa-artc-2019",
+        "pagasa-artc-2020",
+        "pagasa-prelim-2024-enteng",
+        "pagasa-prelim-2024-nika",
+        "pagasa-prelim-2024-pepito",
+        "pagasa-prelim-2025-isang",
+        "pagasa-prelim-2025-mirasol",
+        "pagasa-prelim-2025-paolo",
+        "pagasa-prelim-2025-uwan"
       ],
       "claimSources": {
         "method": [
@@ -22233,10 +22327,36 @@
           "noaa-ibtracs-wp-v04r01"
         ],
         "storms": [
-          "noaa-ibtracs-wp-v04r01"
+          "noaa-ibtracs-wp-v04r01",
+          "psa-cpes-2016",
+          "philstar-queenie-2006-11-13",
+          "pagasa-artc-2017",
+          "pagasa-artc-2018",
+          "pagasa-artc-2019",
+          "pagasa-artc-2020",
+          "pagasa-prelim-2024-enteng",
+          "pagasa-prelim-2024-nika",
+          "pagasa-prelim-2024-pepito",
+          "pagasa-prelim-2025-isang",
+          "pagasa-prelim-2025-mirasol",
+          "pagasa-prelim-2025-paolo",
+          "pagasa-prelim-2025-uwan"
         ],
         "limitations": [
-          "noaa-ibtracs-wp-v04r01"
+          "noaa-ibtracs-wp-v04r01",
+          "psa-cpes-2016",
+          "philstar-queenie-2006-11-13",
+          "pagasa-artc-2017",
+          "pagasa-artc-2018",
+          "pagasa-artc-2019",
+          "pagasa-artc-2020",
+          "pagasa-prelim-2024-enteng",
+          "pagasa-prelim-2024-nika",
+          "pagasa-prelim-2024-pepito",
+          "pagasa-prelim-2025-isang",
+          "pagasa-prelim-2025-mirasol",
+          "pagasa-prelim-2025-paolo",
+          "pagasa-prelim-2025-uwan"
         ],
         "mapArtifact": [
           "noaa-ibtracs-wp-v04r01",
@@ -22244,14 +22364,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "nextReviewOn": "2027-12-22",
       "updateCadence": "annually",
       "owner": "BetterMaddela statistics data steward",
       "effectiveFrom": "1951-01-01",
       "notes": "Derived figure. Label it as a BetterMaddela calculation wherever it is shown. Recomputed separately on 2026-12-22 from the same NOAA file; the 50 km count and every decade matched. The 100 km count depended on the distance method and was dropped.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:52:56+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-b",
+      "acceptedAt": "2026-12-23T09:30:00+08:00"
     },
     {
       "id": "dpwh-photo-villa-agullana-bantay-aran-road-2026-06",
@@ -24809,7 +24929,13 @@
             "href": "/services/agriculture"
           }
         ],
-        "limitations": "This says which office holds each duty in law. It does not confirm staff, fees, requirements, hours or how Maddela runs each counter. The social welfare and agriculture offices are optional for a municipality under the law; both appear as offices in Maddela's 2026 procurement plan."
+        "limitations": "This says which office holds each duty in law. It does not confirm staff, fees, requirements, hours or how Maddela runs each counter. The social welfare and agriculture offices are optional for a municipality under the law; both appear as offices in Maddela's 2026 procurement plan.",
+        "barangayCouncil": {
+          "presides": "Punong barangay",
+          "members": "Seven elected council members and the youth council chairperson",
+          "appointed": "Barangay secretary and barangay treasurer",
+          "section": "Sections 387 and 390"
+        }
       },
       "sourceIds": [
         "lawphil-ra-7160-1991",
@@ -24826,6 +24952,9 @@
         "limitations": [
           "lawphil-ra-7160-1991",
           "fdpp-app-fy2026-xlsx"
+        ],
+        "barangayCouncil": [
+          "lawphil-ra-7160-1991"
         ]
       },
       "status": "verified",
@@ -24835,8 +24964,8 @@
       "owner": "BetterMaddela services steward",
       "effectiveFrom": "1992-01-01",
       "notes": "Task wording is ours, written from the cited sections. Barangay protection orders are left out until safety content is confirmed directly.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-a",
-      "acceptedAt": "2026-12-23T00:50:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-b",
+      "acceptedAt": "2026-12-23T09:30:00+08:00"
     },
     {
       "id": "national-budget-maddela-2020-2026",

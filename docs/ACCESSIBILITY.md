@@ -99,6 +99,20 @@ Checks run on each representative route:
 - 2026-12-22: re-run after round 9 (river boat logo, compact menu below 1248px, mayor's
   photo). Both commands pass: 66 routes, 20 representative routes at 3 widths, 709 keyboard
   stops. Automated only: no screen reader and no physical phone.
+- 2026-12-23: re-run after round 11 (home slides that follow the page's scroll, moving
+  storm map, barangay leaders). Both commands pass: 67 routes, 21
+  representative routes at 3 widths, 801 keyboard stops. Automated only: no screen reader and no
+  physical phone.
+
+### Things that move (round 11)
+
+- The storm map starts by itself, so it can be stopped at any moment with "Pause" or
+  "Show all" (WCAG 2.2.2). It does not start when reduced motion is on, and it waits
+  while it is off screen. The names it shows are also in the text beside the map, which
+  is announced only when the picture is not running.
+- The home slides are a plain list. Moving keyboard focus into a slide brings that slide
+  into view. With reduced motion, a short window or no scripts, the list scrolls sideways
+  and nothing is held in place.
 
 ## Justified exceptions and limitations
 

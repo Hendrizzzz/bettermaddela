@@ -168,18 +168,66 @@
 .spots-list a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 .spots-list strong { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
-/* Storm paths */
-.storms-map { margin-top: 28px; border-radius: var(--radius); overflow: hidden; }
+/* Storms passing by, one after another */
+.storms { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto auto 1fr; gap: 20px 32px; margin-top: 28px; }
+.storms-map { position: relative; align-self: start; border-radius: var(--radius); overflow: hidden; background: var(--color-ink-soft); }
 .storms-map > div { position: relative; }
-.storms-map svg { width: 100%; height: auto; background: var(--color-ink-soft); }
+.storms-map svg { width: 100%; height: auto; }
 .storms-land { fill: var(--color-forest); }
-.storm { fill: none; stroke: var(--color-sky); stroke-width: 1.8; stroke-opacity: 0.6; stroke-linejoin: round; }
+.storm { fill: none; stroke: var(--color-sky); stroke-width: 1.8; stroke-opacity: 0.6; stroke-linejoin: round; stroke-dasharray: 1; }
 .storm.is-late { stroke: var(--color-coral); stroke-opacity: 0.8; }
+.storms:not([data-mode="all"]) .storm { stroke-opacity: 0.32; }
+.storms:not([data-mode="all"]) .storm.is-moving { stroke-width: 3.5; stroke-opacity: 1; }
 .storm.is-named { stroke: var(--color-white); stroke-width: 5; stroke-opacity: 1; }
+.storm.is-picked { stroke-width: 3; stroke-opacity: 1; }
+.storm.is-dim { stroke-opacity: 0.1; }
 .storms-map circle { fill: var(--color-white); stroke: var(--color-text); stroke-width: 4; }
 .storms .map-label { background: var(--color-white); color: var(--color-text); }
 .storms .map-label::after { border-top-color: var(--color-white); }
-.storms .key { margin-top: 14px; color: var(--color-white); }
+.storm-head { position: absolute; z-index: 2; width: 0; height: 0; color: var(--color-sky); }
+.storm-head[hidden] { display: none; }
+.storm-head.is-late { color: var(--color-coral); }
+.storm-head i { position: absolute; width: 1em; height: 1em; margin: -0.5em 0 0 -0.5em; font-size: var(--text-big); line-height: 1; animation: storm-spin 1.6s linear infinite; }
+.storm-head i::before { display: block; vertical-align: top; }
+.storms[data-mode="paused"] .storm-head i { animation-play-state: paused; }
+.storm-head b, .storm-tag { padding: 3px 9px; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-white); font-size: var(--text-body); font-weight: 600; line-height: 1.3; white-space: nowrap; }
+.storm-head b { position: absolute; left: 24px; top: -14px; }
+.storm-head.is-left b { left: auto; right: 24px; }
+.storm-head.is-quiet b { display: none; }
+.storm-tag { position: absolute; left: 60%; top: 87%; }
+@keyframes storm-spin { to { transform: rotate(-360deg); } }
+.storms-side { grid-column: 2; grid-row: 1 / span 3; display: flex; flex-direction: column; gap: 14px; }
+.storms-now { min-height: 98px; }
+.storms-now strong { display: block; font-family: var(--font-display); font-size: var(--text-big); letter-spacing: -0.03em; line-height: 1.1; }
+.storms-now p { margin-top: 6px; }
+.storms-months { display: grid; }
+.storms-months button { display: grid; grid-template-columns: 40px minmax(0, 1fr); align-items: center; min-height: 44px; padding: 0 8px; border-radius: var(--radius-sm); color: var(--color-white); font-size: var(--text-body); text-align: left; }
+.storms-months button:hover { background: var(--color-ink-soft); }
+.storms-months button[aria-pressed="true"] { background: var(--color-white); color: var(--color-text); font-weight: 600; }
+.storms-count { display: flex; flex-wrap: wrap; gap: 2px 3px; color: var(--color-sky); font-size: var(--text-body); line-height: 1; }
+.is-late .storms-count { color: var(--color-coral); }
+[aria-pressed="true"] .storms-count { color: var(--color-accent); }
+.is-late[aria-pressed="true"] .storms-count { color: var(--color-coral-text); }
+.storms-count i { opacity: 0.18; }
+.storms-count .is-here { opacity: 1; }
+.storms:not([data-mode="all"]) .storms-count .is-here { animation: storm-land 420ms var(--ease-out-soft); }
+@keyframes storm-land { from { transform: translateX(-28px) scale(2.2) rotate(180deg); } }
+.storms-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.storms-tools .works-years { flex: 1 1 220px; margin: 0; }
+.storms-all { min-height: 52px; padding: 0 20px; border: 1px solid currentColor; border-radius: var(--radius); font-weight: 600; white-space: nowrap; }
+.storms-all:hover { background: var(--color-ink-soft); }
+.scene-sub { margin-top: 40px; font-size: var(--text-large); }
+.storms-names { max-width: none; }
+@media (max-width: 1024px) {
+  .storms { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .storms-side { grid-column: 1; grid-row: auto; order: 2; }
+  .storms-names { order: 3; }
+}
+/* On a phone the map stays in view while the months scroll under it. */
+@media (max-width: 640px) and (min-height: 700px) {
+  .storms-map { position: sticky; top: 72px; z-index: 3; box-shadow: 0 0 0 8px var(--color-text); }
+}
+@media (prefers-reduced-motion: reduce) { .storm-head i, .storms-count i { animation: none; } }
 
 /* Public works map */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -380,6 +428,7 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
 .story .sky-storms { font-size: var(--text-body); gap: 2px; }
 
 .sky-short { display: none; }
+.sky--rain .sky-year > div { grid-template-rows: auto 120px; }
 
 /* One week */
 .tally { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 48px; }
@@ -471,7 +520,14 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   .tally span { margin-top: 6px; }
   .many { grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
   .map-label { padding: 3px 8px; font-size: var(--text-meta); }
-  .storms-map > div { width: 180%; margin-left: -28%; }
+  .storms { gap: 16px; }
+  .storms-map > div { width: 150%; margin-left: -24%; }
+  .storms-names { margin-top: 4px; }
+  .storm-head i { font-size: var(--text-figure); }
+  .storm-head b { left: 18px; font-size: var(--text-meta); }
+  .storm-head.is-left b { right: 18px; }
+  .storms-all { min-height: 48px; padding: 0 16px; }
+  .sky--rain .sky-year > div { grid-template-rows: auto 84px; }
   .spots-map circle { r: calc(var(--r) * 1.6px); }
   .story .shelf-row span { width: calc((100% - 30px) / 6); max-width: none; }
   .checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
@@ -491,8 +547,9 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
 .pile-year small { display: block; margin-top: 4px; color: var(--color-text-light); font-family: var(--font-main); font-size: var(--text-meta); font-weight: 400; }
 .coin { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--color-line); }
 .coin--road { background: var(--color-accent); }
-.coin--flood { background: var(--color-sky); }
-.coin--water { background: var(--color-mint); }
+/* Roads are blue and buildings green, as on the projects map. */
+.coin--flood { background: var(--color-text); }
+.coin--water { background: var(--color-tint); }
 .coin--building { background: var(--color-forest); }
 .is-draft .coin:not([class*="--"]) { opacity: 0.6; }
 .is-draft [class*="--"] { background: none; border: 3px solid var(--color-accent); }
