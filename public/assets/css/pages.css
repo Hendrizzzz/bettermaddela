@@ -372,7 +372,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .deadline { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; }
 .deadline > i { color: var(--color-primary); font-size: var(--text-giant); line-height: 1; }
 .deadline p { margin-top: 10px; }
-.deadline a, .ask a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.deadline a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 /* Which hall: three doors side by side */
 .halls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .halls > li { padding: 28px; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius); }
@@ -387,15 +387,44 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .halls + .fine { margin-top: 20px; }
 
 .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 20px 0; }
-.cards li { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius); }
-.cards i { color: var(--color-primary); font-size: var(--text-figure); line-height: 1; }
+.cards > li { padding: 22px; border: 1px solid var(--color-line); border-radius: var(--radius); }
+.cards > li > i { color: var(--color-primary); font-size: var(--text-figure); line-height: 1; }
 .cards h3 { margin: 10px 0 4px; font-size: var(--text-lead); }
-.help + *, * + .help { margin-top: 40px; }
-.help > .where { margin-top: 20px; }
-.ask { display: grid; grid-template-columns: 240px minmax(0, 1fr); align-items: center; gap: 20px; padding: 26px 28px; border-radius: var(--radius); background: var(--color-bg-alt); }
-.ask a { overflow-wrap: anywhere; }
-.ask h2 { margin-bottom: 6px; font-size: var(--text-large); }
 .side-nav a i { display: inline-block; width: 26px; color: var(--color-primary); }
+
+/* Service answers: who to see, what to bring and pay, the map, then what is not known */
+.answer > * + *, .answer > .record-meta { margin-top: 36px; }
+.answer h2 { margin-bottom: 6px; font-size: var(--text-large); }
+.answer section > * + * { margin-top: 12px; }
+.answer section > h3 { margin-top: 24px; font-size: var(--text-lead); }
+.answer p a, .answer address a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.answer address { font-style: normal; line-height: 1.75; }
+.answer [id] { scroll-margin-top: 96px; }
+.desks { display: grid; gap: 14px; }
+.desk { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; padding: 22px 24px; border-radius: var(--radius); background: var(--color-bg-alt); }
+.desk > i { color: var(--color-primary); font-size: var(--text-big); line-height: 1; }
+.desk p + p { margin-top: 4px; }
+.ticks { display: grid; gap: 10px; max-width: 62ch; }
+.ticks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; }
+.ticks i { color: var(--color-forest); }
+.price strong { font-family: var(--font-display); font-size: var(--text-figure); letter-spacing: -0.02em; line-height: 1.2; }
+.ticks + .price { padding-top: 10px; }
+.cards p + p, .cards p + .ticks { margin-top: 6px; }
+.cards .btn { margin-top: 16px; }
+.date-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 10px; }
+.date-strip li { padding: 14px 12px; border: 1px solid var(--color-line); border-radius: var(--radius); font-weight: 600; text-align: center; }
+.calendar { border-top: 1px solid var(--color-line); }
+.calendar li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 2px 24px; padding: 16px 0; border-bottom: 1px solid var(--color-line); }
+.calendar h3 { font-size: var(--text-body); }
+.calendar p { grid-column: 2; color: var(--color-text-light); }
+.jumps { display: flex; flex-wrap: wrap; gap: 0 28px; }
+.jumps a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.need { border-bottom: 1px solid var(--color-line); }
+.need > summary { min-height: 52px; font-weight: 600; }
+.answer .need + .need { margin-top: 0; }
+.alarm { display: flex; align-items: center; justify-content: center; min-height: 56px; padding: 12px 20px; border-radius: var(--radius); background: var(--color-text); color: var(--color-white); font-size: var(--text-lead); font-weight: 600; }
+.sos--small a { padding: 18px 22px; }
+.sos--small strong { font-size: var(--text-figure); white-space: nowrap; }
 
 /* Sources */
 .proof { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 48px; margin-bottom: 40px; }
@@ -465,7 +494,6 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .works-head { flex-direction: column; }
 }
 @media (max-width: 480px) {
-  .ask { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .sat-card { gap: 14px; padding: 10px; }
   .sat-card img { height: 210px; }
   .sat-card .btn { padding: 0 12px; font-size: var(--text-body); line-height: 1.25; text-align: center; }
@@ -475,7 +503,11 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .mosaic { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
   .mosaic figure:last-child { grid-column: 1 / -1; }
   .next-page { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 16px; padding-right: 16px; }
-  .news, .cards, .deadline { grid-template-columns: minmax(0, 1fr); }
+  .news, .cards, .deadline, .calendar li { grid-template-columns: minmax(0, 1fr); }
+  .calendar p { grid-column: 1; }
+  .desk { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 18px; }
+  .desk > i { font-size: var(--text-figure); }
+  .answer .btn { width: 100%; }
   .dir-tools, .sitemap { grid-template-columns: minmax(0, 1fr); }
 }
 

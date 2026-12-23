@@ -25880,6 +25880,10 @@
           {
             "task": "Ask about the barangay hall, plaza or court",
             "section": "Section 17(b)(1)(vi)"
+          },
+          {
+            "task": "Ask about garbage collection",
+            "section": "Section 17(b)(1)(iii)"
           }
         ],
         "municipal": [
@@ -25908,9 +25912,21 @@
             "href": "/services/infrastructure"
           },
           {
+            "task": "Town roads and bridges",
+            "office": "Municipal engineer",
+            "section": "Section 477(b)(3)",
+            "href": "/services/infrastructure"
+          },
+          {
             "task": "Help for a family",
             "office": "Social welfare office",
             "section": "Section 483",
+            "href": "/services/social-services"
+          },
+          {
+            "task": "Help for seniors and persons with disability",
+            "office": "Social welfare office",
+            "section": "Section 483(b)(3)(iv)",
             "href": "/services/social-services"
           },
           {
@@ -25931,6 +25947,11 @@
           "meets": "At least twice a year",
           "about": "The barangay council's activities and finances, and problems in the barangay",
           "section": "Section 397(b)"
+        },
+        "crisisHelp": {
+          "task": "Help for victims of abuse and exploitation",
+          "office": "Social welfare office",
+          "section": "Section 483(b)(3)(ii)"
         }
       },
       "sourceIds": [
@@ -25953,6 +25974,9 @@
           "lawphil-ra-7160-1991"
         ],
         "barangayAssembly": [
+          "lawphil-ra-7160-1991"
+        ],
+        "crisisHelp": [
           "lawphil-ra-7160-1991"
         ]
       },

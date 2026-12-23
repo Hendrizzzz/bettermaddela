@@ -1,0 +1,348 @@
+"use client";
+
+import Link from "next/link";
+import type { ReactNode } from "react";
+import PageHeader from "@/components/layout/PageHeader";
+import { DateStrip, Desk, Fact, More, Sources, telHref, Ticks } from "@/components/services/Parts";
+import { Until } from "@/components/Until";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { contactCopy } from "@/lib/contact-copy";
+import { serviceCategories } from "@/lib/service-categories";
+import { longDate, peso, serviceCopy, shortDate, type Language, type ServiceCopy } from "@/lib/service-copy";
+import type { ServiceData } from "@/lib/service-data";
+
+type Slug = keyof ServiceData;
+interface Shared { copy: ServiceCopy; language: Language; map: ReactNode; mayorEmail: string }
+
+/** The one honest line about what is missing, with the only confirmed way to ask from home. */
+function Missing({ children, copy, email }: { children: string; copy: ServiceCopy; email?: string }) {
+  return (
+    <div className="note">
+      <p>{children}</p>
+      {email && <p>{copy.mayorEmail} <a href={`mailto:${email}`}>{email}</a></p>}
+    </div>
+  );
+}
+
+const OFFICIALS = "/government/barangay-officials";
+
+function Certificates({ data, copy, map, mayorEmail }: Shared & { data: ServiceData["certificates"] }) {
+  const t = copy.certificates;
+  return (
+    <>
+      <Desk icon="bi-building" title={t.go}><p>{copy.hall}</p><p>{t.for}</p></Desk>
+      <section>
+        <h2>{t.online}</h2>
+        <ul className="cards">
+          {data.psa.map((shop) => (
+            <li key={shop.id}>
+              <h3>{shop.name}</h3>
+              <p className="price"><strong>{peso(shop.deliveredPesos.birthMarriageDeath)}</strong> {t.delivered}</p>
+              <p><Fact>{shop.deliveryOutsideManila}</Fact></p>
+              {shop.viewOnlinePesos && <p>{t.view(peso(shop.viewOnlinePesos.birthMarriageDeath))}</p>}
+              <p>CENOMAR {peso(shop.deliveredPesos.cenomarCenodeath)}</p>
+              <a className="btn btn-secondary" href={shop.url} target="_blank" rel="noreferrer">{t.order(shop.name)} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
+            </li>
+          ))}
+        </ul>
+        <p className="fine">{t.note}</p>
+      </section>
+      <section id="papers">
+        <h2>{t.others}</h2>
+        <ul className="cards">
+          <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}, <Fact>{data.nbi.hours}</Fact></p><Ticks items={data.nbi.bring} />
+            <a className="btn btn-secondary" href={data.nbi.url} target="_blank" rel="noreferrer">{t.nbiButton} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></li>
+          <li><h3>{t.id}</h3><p>{data.id.place}</p><p><Fact>{data.id.days}</Fact>, <Fact>{data.id.hours}</Fact></p><p>{t.idUnknown}</p></li>
+          <li><h3>{t.barangay}</h3><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></li>
+        </ul>
+      </section>
+      {map}
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+/** The first date that has not passed. */
+function NextDate({ dates: [first, ...rest] }: { dates: string[] }) {
+  const { language } = useLanguage();
+  const text = longDate(first, language);
+  return rest.length > 0 ? <Until date={first} after={<NextDate dates={rest} />}>{text}</Until> : <>{text}</>;
+}
+
+function Business({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["business"] }) {
+  const t = copy.business;
+  return (
+    <>
+      <div className="desks">
+        <Desk icon="bi-house-door" title={t.first}><p>{t.firstFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+        <Desk icon="bi-building" title={t.then}><p>{copy.hall}</p><p>{t.thenFor}</p></Desk>
+      </div>
+      <section>
+        <Until date={data.dates[data.dates.length - 1]} after={<p>{t.over}</p>}>
+          <Until date={data.dates[0]} after={<h2>{t.next} <NextDate dates={data.dates.slice(1)} /></h2>}>
+            <h2>{t.tax} <span className="text-coral">{longDate(data.dates[0], language)}</span></h2>
+          </Until>
+          <p>{t.parts}</p>
+          <DateStrip dates={data.dates} />
+          <p><Fact>{data.mayChange}</Fact>. {t.ask}</p>
+        </Until>
+      </section>
+      {map}
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Taxes({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["tax-payments"] }) {
+  const t = copy.tax;
+  return (
+    <>
+      <Desk icon="bi-cash-coin" title={t.go}><p>{copy.hall}</p></Desk>
+      <Until date={`${data.year}-12-31`} after={<p>{copy.business.over}</p>}>
+        <section>
+          <h2>{t.property} {data.year}</h2>
+          <DateStrip dates={data.propertyTax.dueDates} />
+          <p><Fact>{data.propertyTax.rule}</Fact>. {t.propertyLaw}</p>
+          <p className="fine"><Fact>{data.propertyTax.discount}</Fact></p>
+        </section>
+        <section>
+          <h2>{t.business} {data.year}</h2>
+          <DateStrip dates={data.businessTax.dueDates} />
+          <p>{t.businessRule(shortDate(data.businessTax.dueDates[0], language))}</p>
+          <p className="fine"><Fact>{data.businessTax.mayChange}</Fact>.</p>
+        </section>
+      </Until>
+      {map}
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+      <More links={[{ href: "/budget", title: t.money, note: t.moneyNote }]} />
+    </>
+  );
+}
+
+function Health({ data, copy, language, map }: Shared & { data: ServiceData["health"] }) {
+  const t = copy.health;
+  return (
+    <>
+      <a className="alarm" href="tel:911">{t.danger}</a>
+      <section>
+        <h2>{t.places}</h2>
+        <ul className="cards">
+          {data.places.map((place) => (
+            <li key={place.name}>
+              <i className={`bi ${place.beds ? "bi-hospital" : place.care.includes("Dialysis") ? "bi-droplet" : place.isPublic ? "bi-heart-pulse" : "bi-house-heart"}`} aria-hidden="true" />
+              <h3>{place.name}</h3>
+              <p><strong>{place.care.map((item, index) => <span key={item}>{index > 0 && ", "}<Fact>{item}</Fact></span>)}</strong></p>
+              <p>{place.address}</p>
+              <p className="fine">
+                {place.isPublic ? t.public : t.private}{place.beds && `, ${t.beds(place.beds)}`}.{" "}
+                <Until date={place.until} after={t.ended(data.list.year, longDate(data.list.checkedOn, language))}>{t.until(longDate(place.until, language))}</Until>
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p>{t.note}</p>
+      </section>
+      {map}
+      <p>
+        <Until from={data.freeCheckupsFrom} date="9999-12-31" before={t.checkups(longDate(data.freeCheckupsFrom, language))}>{t.checkupsNow}</Until>
+      </p>
+      <Missing copy={copy}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Social({ data, copy, map }: Shared & { data: ServiceData["social-services"] }) {
+  const t = copy.social;
+  return (
+    <>
+      <div className="sos sos--small">
+        <a href="tel:911"><span>{t.danger}</span><strong>911</strong></a>
+        <a href={telHref(data.cash.where.phone)}><span>{t.dswd}</span><strong>{data.cash.where.phone}</strong></a>
+      </div>
+      <p className="jumps">
+        {Object.entries(t.jumps).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
+      </p>
+      <Desk icon="bi-people" title={t.go}><p>{copy.hall}</p><p>{t.for}</p></Desk>
+      <p>{t.home}</p>
+      <section id="seniors">
+        <h2>{t.seniors}</h2>
+        <p className="price"><strong>{peso(data.pension.pesos)}</strong> {t.monthly}</p>
+        <Ticks items={data.pension.who} />
+        {[...new Set(data.gifts.map(({ pesos }) => pesos))].map((pesos) => (
+          <p className="price" key={pesos}><strong>{peso(pesos)}</strong> {t.gift} {data.gifts.filter((gift) => gift.pesos === pesos).map(({ age }) => age).join(", ")}</p>
+        ))}
+        <p>{t.ask}</p>
+        <details className="disclose need"><summary>{t.monthBring}</summary><div className="disclose-body"><Ticks items={data.pension.bring} /></div></details>
+        <details className="disclose need"><summary>{t.giftBring}</summary><div className="disclose-body"><Ticks items={data.giftBring} /></div></details>
+      </section>
+      <section id="pwd">
+        <h2>{t.pwd}</h2>
+        <p>{t.pwdFor}</p>
+      </section>
+      <section id="cash">
+        <h2>{t.cash}</h2>
+        <p className="price"><strong>{copy.free}</strong> {t.takes} <Fact>{data.cash.time}</Fact></p>
+        <p>{t.cashFor}</p>
+        <address>
+          {data.cash.where.address}<br />
+          <Fact>{data.cash.where.hours}</Fact><br />
+          <a href={telHref(data.cash.where.phone)}>{data.cash.where.phone}</a>, <a href={`mailto:${data.cash.where.email}`}>{data.cash.where.email}</a>
+        </address>
+        <h3>{t.always}</h3>
+        <Ticks items={data.cash.bringAlways} />
+        <h3>{t.pick}</h3>
+        {data.cash.papers.map(({ need, bring }) => (
+          <details className="disclose need" key={need}><summary><Fact>{need}</Fact></summary><div className="disclose-body"><Ticks items={bring} /></div></details>
+        ))}
+        <p className="fine">{t.study}</p>
+      </section>
+      <section id="insurance">
+        <h2>{t.insurance}</h2>
+        <ul className="cards">
+          {data.branches.map((place) => {
+            const [phone, email] = place.details.split("; ");
+            return <li key={place.agency}><h3>{place.agency}</h3><p>{place.address}</p><p><a href={telHref(phone)}>{phone}</a></p><p><a href={`mailto:${email}`}>{email}</a></p></li>;
+          })}
+        </ul>
+        <p className="fine">{t.insuranceNote}</p>
+      </section>
+      {map}
+      <Missing copy={copy}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Education({ data, copy, language }: Shared & { data: ServiceData["education"] }) {
+  const t = copy.education;
+  const last = data.events[data.events.length - 1].end;
+  return (
+    <>
+      <Desk icon="bi-mortarboard" title={t.go}><p>{t.for}</p></Desk>
+      <section>
+        <h2>{t.dates}</h2>
+        <Until date={last} after={<p>{t.over}</p>}>
+          <ul className="calendar">
+            {data.events.map(({ id, name, start, end, who }) => (
+              <Until key={id} date={id === "term-3" ? start : end}>
+                <li>
+                  <strong>{shortDate(start, language)}{id !== "term-3" && ` ${copy.from} ${shortDate(end, language)}`}</strong>
+                  <h3>{id === "term-3" ? t.back : <Fact>{name}</Fact>}</h3>
+                  {who && <p>{who.map((item, index) => <span key={item}>{index > 0 && ", "}<Fact>{item}</Fact></span>)}</p>}
+                </li>
+              </Until>
+            ))}
+          </ul>
+        </Until>
+        <p className="fine">{t.note}</p>
+      </section>
+      <More links={[{ href: "/services/social-services#cash", title: t.help, note: t.helpNote }]} />
+      <Missing copy={copy}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Agriculture({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["agriculture"] }) {
+  const t = copy.agriculture;
+  return (
+    <>
+      <Desk icon="bi-flower1" title={t.go}><p>{copy.hall}</p></Desk>
+      <section>
+        <h2>{t.insurance}</h2>
+        <ul className="ticks">
+          {[t.registry, t.farm(data.small, data.big)].map((rule) => <li key={rule}><i className="bi bi-check-lg" aria-hidden="true" /><span>{rule}</span></li>)}
+        </ul>
+        <p>{t.covers} {data.covers.map((item, index) => <span key={item}>{index > 0 && ", "}<Fact>{item}</Fact></span>)}.</p>
+        <p>{t.ask}</p>
+        <p className="fine"><Until date={data.until} after={t.over}>{t.asOf(longDate(data.asOf, language))}</Until></p>
+      </section>
+      <More links={[{ href: "/statistics#prices", title: t.prices, note: t.pricesNote }, { href: "/statistics#storms", title: t.rain, note: t.rainNote }]} />
+      {map}
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Storms({ data, copy, language }: Shared & { data: ServiceData["public-safety"] }) {
+  const t = copy.storms, contact = contactCopy[language];
+  return (
+    <>
+      <div className="sos">
+        <a href="tel:911"><span>{contact.nine}</span><strong>911</strong></a>
+        <a href="tel:143"><span>{contact.cross}</span><strong>143</strong></a>
+      </div>
+      <p>{contact.free}</p>
+      <section>
+        <h2>{t.warnings}</h2>
+        <More links={[{ href: data.pagasa, title: t.pagasa, note: t.pagasaNote, outside: true }, { href: data.hazard, title: t.hazard, note: t.hazardNote, outside: true }]} />
+      </section>
+      <Desk icon="bi-signpost-split" title={t.centers}><p>{t.centersFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+      <More links={[{ href: "/statistics#storms", title: t.past, note: t.pastNote }]} />
+    </>
+  );
+}
+
+function Roads({ data, copy, map, mayorEmail }: Shared & { data: ServiceData["infrastructure"] }) {
+  const t = copy.roads;
+  return (
+    <>
+      <div className="desks">
+        <Desk icon="bi-house-door" title={t.barangay}><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+        <Desk icon="bi-cone-striped" title={t.town}><p>{t.townFor}</p><p>{copy.hall}</p></Desk>
+        <Desk icon="bi-exclamation-triangle" title={t.power}><p>{t.powerFor}</p><p><a href={telHref(data.phone)}>{data.phone}</a></p></Desk>
+      </div>
+      <More links={[{ href: "/projects", title: t.works, note: t.worksNote }]} />
+      {map}
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+function Waste({ copy, mayorEmail }: Shared) {
+  const t = copy.waste;
+  return (
+    <>
+      <Desk icon="bi-recycle" title={t.go}><p>{t.for}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+      <More links={[{ href: "/statistics#land", title: t.land, note: t.landNote }]} />
+      <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
+    </>
+  );
+}
+
+/** One service, in this order: who to see, what to bring and pay, the map, then what is not known yet. */
+export function ServiceView({ slug, data, map, mayorEmail }: { slug: Slug; data: ServiceData[Slug]; map: ReactNode; mayorEmail: string }) {
+  const { language } = useLanguage();
+  const copy = serviceCopy[language];
+  const shared = { copy, language, map: map && <div className="answer-map">{map}</div>, mayorEmail };
+  const entry = serviceCategories[slug];
+  const pages: { [Key in Slug]: () => ReactNode } = {
+    certificates: () => <Certificates {...shared} data={data as ServiceData["certificates"]} />,
+    business: () => <Business {...shared} data={data as ServiceData["business"]} />,
+    "tax-payments": () => <Taxes {...shared} data={data as ServiceData["tax-payments"]} />,
+    health: () => <Health {...shared} data={data as ServiceData["health"]} />,
+    "social-services": () => <Social {...shared} data={data as ServiceData["social-services"]} />,
+    education: () => <Education {...shared} data={data as ServiceData["education"]} />,
+    agriculture: () => <Agriculture {...shared} data={data as ServiceData["agriculture"]} />,
+    "public-safety": () => <Storms {...shared} data={data as ServiceData["public-safety"]} />,
+    infrastructure: () => <Roads {...shared} data={data as ServiceData["infrastructure"]} />,
+    environment: () => <Waste {...shared} />,
+  };
+  return (
+    <div lang={language}>
+      <PageHeader title={entry.title[language]} breadcrumbs={[{ label: copy.home, href: "/" }, { label: copy.services, href: "/services" }, { label: entry.label[language] }]} />
+      <section className="section section--lead">
+        <div className="container split">
+          <div className="answer">
+            {pages[slug]()}
+            <Sources rows={data.sources} />
+          </div>
+          <nav className="side-nav" aria-labelledby="other-services">
+            <h2 id="other-services">{copy.other}</h2>
+            {Object.entries(serviceCategories).filter(([key]) => key !== slug).map(([key, item]) => (
+              <Link key={key} href={`/services/${key}`}><i className={item.icon} aria-hidden="true" /> {item.title[language]}</Link>
+            ))}
+          </nav>
+        </div>
+      </section>
+    </div>
+  );
+}
