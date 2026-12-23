@@ -7,6 +7,7 @@
 .bi-arrow-right::before { content: "\f138"; }
 .bi-arrow-up-right::before { content: "\f144"; }
 .bi-balloon-fill::before { content: "\f706"; }
+.bi-basket-fill::before { content: "\f17f"; }
 .bi-box::before { content: "\f1c8"; }
 .bi-bricks::before { content: "\f1ca"; }
 .bi-building::before { content: "\f1dd"; }
@@ -27,6 +28,7 @@
 .bi-cloud-sun-fill::before { content: "\f2bd"; }
 .bi-clouds-fill::before { content: "\f2c2"; }
 .bi-cone-striped::before { content: "\f2d2"; }
+.bi-dash::before { content: "\f2ea"; }
 .bi-droplet::before { content: "\f30d"; }
 .bi-droplet-fill::before { content: "\f30b"; }
 .bi-exclamation-triangle::before { content: "\f33b"; }
@@ -41,6 +43,8 @@
 .bi-house-heart::before { content: "\f776"; }
 .bi-hurricane::before { content: "\f427"; }
 .bi-list::before { content: "\f479"; }
+.bi-mic-fill::before { content: "\f48d"; }
+.bi-moon-stars-fill::before { content: "\f495"; }
 .bi-mortarboard::before { content: "\f6fe"; }
 .bi-newspaper::before { content: "\f4a3"; }
 .bi-pause-fill::before { content: "\f4c3"; }
