@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
 import { RecordMeta } from "@/components/RecordMeta";
+import { officeNumber } from "@/components/government/BarangayPeople";
 import {
   OfficialsDirectory,
   type DirectoryEntry,
@@ -65,11 +66,7 @@ const directoryGroups: DirectoryGroup[] = [...barangayRecord.data.barangays].sor
     (official) => official.barangay === barangay.name,
   );
   if (entries.length === 0) return [];
-  const phones = entries
-    .map((entry) => entry.telephone)
-    .filter((value): value is string => Boolean(value));
-  const officeLine =
-    new Set(phones).size === 1 && phones.length > 1 ? phones[0] : null;
+  const officeLine = officeNumber(entries);
   const directoryEntries: DirectoryEntry[] = entries
     .map((entry) => ({
       ...entry,
@@ -94,7 +91,8 @@ const directoryGroups: DirectoryGroup[] = [...barangayRecord.data.barangays].sor
   ];
 });
 
-const officialCount = officialsRecord.data.officials.length;
+// People, not rows: DILG lists one man in two seats.
+const officialCount = new Set(officialsRecord.data.officials.map(({ name, barangay }) => `${name}, ${barangay}`)).size;
 
 // Joined on PSGC: the boundary dataset spells some names differently.
 const miniMapsBySlug: Record<string, ReactNode> = Object.fromEntries(
@@ -115,7 +113,7 @@ export default function BarangayOfficialsPage() {
     <>
       <PageHeader
         title="Barangay officials"
-        description="Elected in October 2023. A 2026 law moved the next barangay election to November 13, 2028."
+        description="Elected in October 2023. Secretaries and treasurers are appointed. A 2026 law moved the next barangay election to November 13, 2028."
         breadcrumbs={[
           { label: "Home", href: "/" },
           { label: "Government", href: "/government" },
@@ -133,8 +131,7 @@ export default function BarangayOfficialsPage() {
           />
           <p className="record-meta">
             Names are as listed in the DILG Barangay Officials Profiling System (Region 2 masterlist,
-            August 2026). Phone numbers are barangay office
-            lines, not personal numbers. Seats missing from the source are left out, not shown as vacant.
+            August 2026). Some phone numbers are shared by several officials, others are listed for one official only. Seats missing from the source are left out, not shown as vacant.
           </p>
           <RecordMeta record={officialsRecord} />
         </div>

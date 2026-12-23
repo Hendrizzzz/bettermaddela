@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useMyBarangay } from "@/lib/my-barangay";
 
@@ -53,6 +53,7 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
   locale?: string;
 }) {
   const [active, setActive] = useState("");
+  const picker = useRef<HTMLSelectElement>(null);
   const { slug: chosen, saved, choose } = useMyBarangay(barangays.map((entry) => entry.slug));
   const find = (slug: string) => barangays.find((entry) => entry.slug === slug) ?? null;
   const place = find(chosen);
@@ -84,7 +85,7 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
       </div>
       <label className="field">
         <span className="sr-only">{copy.pick}</span>
-        <select value={chosen} onChange={(event) => choose(event.target.value)}>
+        <select ref={picker} value={chosen} onChange={(event) => choose(event.target.value)}>
           <option value="">{copy.pick}</option>
           {[...barangays].sort((a, b) => a.name.localeCompare(b.name)).map((entry) => <option key={entry.slug} value={entry.slug}>{entry.name}</option>)}
         </select>
@@ -108,7 +109,7 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
           {place ? <Link className="btn btn-primary" href={`/government/barangays/${place.slug}`}>{fill(copy.open, place.name)}</Link> : <p className="sat-hint">{copy.town}</p>}
         </div>
       </div>
-      {saved && <p className="fine sat-kept">{copy.kept} <button type="button" onClick={() => choose("")}>{copy.forget}</button></p>}
+      {saved && <p className="fine sat-kept">{copy.kept} <button type="button" onClick={() => { picker.current?.focus({ preventScroll: true }); choose(""); }}>{copy.forget}</button></p>}
       <p className="fine">{copy.credit}</p>
     </div>
   );
