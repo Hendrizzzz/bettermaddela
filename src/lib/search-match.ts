@@ -45,7 +45,8 @@ export function search<T>(items: Searchable<T>[], query: string) {
   const every = (hit: (word: string, target: string) => boolean) =>
     items.filter((entry) => words.every((word) => entry.words.some((target) => hit(word, target))));
   // "cabuaan" and "dela cruz" also find names written with a hyphen or a space.
-  const joined = (entry: Searchable<T>) => run.length >= 5 && entry.words.join("").includes(run);
+  // The run must start where a word starts: "asawa" (spouse) is not in "pagasa warning".
+  const joined = (entry: Searchable<T>) => run.length >= 5 && entry.words.some((_, start) => entry.words.slice(start).join("").startsWith(run));
   const exact = every(begins);
   const found = exact.length > 0 ? exact : items.filter(joined);
   if (found.length > 0) return { found, words, exact: true };

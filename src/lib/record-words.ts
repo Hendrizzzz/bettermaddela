@@ -27,8 +27,8 @@ const words: Record<string, string> = {
   "8 a.m. to 5 p.m.": "8 a.m. hanggang 5 p.m.",
   "Monday to Saturday": "Lunes hanggang Sabado",
   "Monday to Friday, 8 a.m. to 5 p.m., no noon break": "Lunes hanggang Biyernes, 8 a.m. hanggang 5 p.m., bukas din sa tanghali",
-  "3 to 8 working days": "3 hanggang 8 araw na may pasok",
-  "6 to 8 working days": "6 hanggang 8 araw na may pasok",
+  "3 to 8 working days": "3 hanggang 8 working days",
+  "6 to 8 working days": "6 hanggang 8 working days",
   "2 hours and 30 minutes": "2 oras at 30 minuto",
   // Taxes
   "Four equal parts, with no interest if paid on time": "Apat na magkakapantay na hulog, walang interes kung bayad sa oras",
@@ -36,7 +36,7 @@ const words: Record<string, string> = {
     "Puwedeng magbawas ang konseho ng hanggang 20% kung maaga kang magbabayad. Hindi pa namin nahanap ang bawas para sa Maddela.",
   "The town council may give more time, up to 6 months": "Puwedeng magbigay ng palugit ang konseho ng bayan, hanggang 6 na buwan",
   // Papers
-  "About ₱25 to ₱30 more to pay online": "Mga ₱25 hanggang ₱30 pa para magbayad online",
+  "About ₱25 to ₱30 more to pay online": "Dagdag na mga ₱25 hanggang ₱30 kung online magbabayad",
   "Reference number or QR code from your online application": "Reference number o QR code mula sa online application mo",
   "2 valid government IDs, original and not expired": "2 valid ID mula sa gobyerno, original at hindi expired",
   // What the PhilHealth packages mean
@@ -45,7 +45,7 @@ const words: Record<string, string> = {
   Medicines: "Gamot",
   "Check-ups": "Check-up",
   "Giving birth": "Panganganak",
-  "Dental care": "Ngipin",
+  "Dental care": "Pagpapagamot ng ngipin",
   Malaria: "Malaria",
   "TB treatment": "Gamutan sa TB",
   "Family planning": "Family planning",

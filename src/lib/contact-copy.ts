@@ -17,7 +17,7 @@ export const contactCopy = {
     title: "Sino ang tatawagan", crumb: "Contact", emergency: "Mga numerong pang-emergency", nine: "Pulis, bumbero, medikal, sakuna", cross: "Philippine Red Cross",
     free: "Libre ang 911, araw at gabi. Puwede kang mag-Ilocano o mag-Tagalog.",
     deaf: "Hindi pa namin tiyak kung tumatanggap ng text ang 911. Kung hindi ka nakakarinig o nakakapagsalita, magpatawag sa taong malapit sa iyo.",
-    local: "Hindi pa tiyak ang direktang numero ng pulis, bumbero at rescue ng Maddela, kaya wala ito rito. Hindi tumatanggap ng tawag sa emergency ang website na ito.",
+    local: "Hindi pa namin nakukumpirma ang direktang numero ng pulis, bumbero at rescue ng Maddela, kaya wala ito rito. Hindi tumatanggap ng tawag sa emergency ang website na ito.",
     town: "Mga opisina ng munisipyo", townNote: "Nasa papel ng gobyerno noong Hunyo 2026 ang email na ito. Wala pa kaming tiyak na numero ng telepono.",
     power: "Kuryente", powerNote: "Para sa brownout at bill. Kung may panganib, tumawag sa 911.",
     province: "Lalawigan ng Quirino", provinceNote: (date: string) => `Mula sa mga pahina ng lalawigan, ${date}.`,
