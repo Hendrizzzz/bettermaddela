@@ -99,6 +99,21 @@ await story("site search opens a barangay, and says so when nothing matches", "/
   await page.getByRole("heading", { level: 1, name: /dipintin/i }).waitFor();
 });
 
+await story("site search sends urgent and everyday words to the right page", "/", {}, async (page) => {
+  const answers = { asawa: "/contact", "sinasaktan ako": "/contact", binubugbog: "/contact", hospital: "/services/health", "history of maddela": "/legal-history", patay: "/services/certificates", lindol: "/services/public-safety", cabuaan: "/government/barangays/cabua-an" };
+  const home = page.url();
+  for (const [words, path] of Object.entries(answers)) {
+    if (page.url() !== home) await page.goto(home);
+    const form = page.getByRole("search").first(), field = form.getByRole("combobox");
+    await field.fill(words);
+    await form.getByRole("option").first().waitFor();
+    await field.press("Enter");
+    await page.waitForURL((url) => url.href !== home);
+    const opened = new URL(page.url()).pathname.replace(/\/$/, "");
+    if (opened !== path) throw new Error(`"${words}" opens ${opened}, not ${path}`);
+  }
+});
+
 await story("ordinance search shows only what matches", "/legislative/", {}, async (page) => {
   const field = page.getByRole("main").getByRole("searchbox");
   const shown = () => page.locator("main details li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));

@@ -34,7 +34,7 @@ export interface HomeData {
 const services = [
   { slug: "certificates", icon: "bi-file-earmark-text", title: { en: "Get a birth or marriage certificate", fil: "Kumuha ng birth o marriage certificate" } },
   { slug: "business", icon: "bi-shop", title: { en: "Open or renew a business", fil: "Magbukas o mag-renew ng negosyo" } },
-  { slug: "tax-payments", icon: "bi-cash-coin", title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at bayarin" } },
+  { slug: "tax-payments", icon: "bi-cash-coin", title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at iba pang buwis" } },
   { slug: "health", icon: "bi-heart-pulse", title: { en: "See a doctor or clinic", fil: "Magpatingin sa doktor o klinika" } },
   { slug: "social-services", icon: "bi-people", title: { en: "Ask for assistance", fil: "Humingi ng tulong" } },
   { slug: "education", icon: "bi-mortarboard", title: { en: "Find school support", fil: "Humanap ng tulong sa pag-aaral" } },
@@ -102,7 +102,7 @@ const homeCopy = {
       credit: <>Ang Maddela noong Nobyembre 17, 2026. <span lang="en">Contains modified Copernicus Sentinel data 2026.</span></>,
     },
     services: "Ano ang kailangan mong gawin?",
-    servicesNote: "Hindi pa tiyak ang bayad at papeles sa munisipyo. Magtanong muna sa opisina.",
+    servicesNote: "Hindi pa namin nakukumpirma ang bayad at papeles sa munisipyo. Magtanong muna sa opisina.",
     deck: { title: "Madalas itanong", previous: "Nakaraang larawan", next: "Susunod na larawan", list: "Pumili ng tanong" },
     money: {
       ask: "Saan galing ang pera ng bayan?", title: (share: number) => `Sa bawat ₱100 na kinita ng bayan noong 2025, ₱${share} ay galing sa labas`,
@@ -114,7 +114,7 @@ const homeCopy = {
       picture: (roads: number, others: number) => `Mapa ng Maddela na may ${roads} natapos na kalsada at ${others} iba pang natapos na proyektong may inilathalang lokasyon`, link: "Panoorin ang bawat taon",
     },
     rice: {
-      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number, now: string, before: string) => `Bawas ng ${gap} kilo ang ₱500 na bigas mula ${before} hanggang ${now}`, unit: "kilo",
+      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number, now: string, before: string) => `Mas kaunti ng ${gap} kilo ang bigas na nabibili ng ₱500 ngayong ${now} kaysa noong ${before}`, unit: "kilo",
       note: "Karaniwang presyo ng regular na bigas sa Quirino", link: "Subukan ang itlog, manok, baboy",
     },
     storms: {
