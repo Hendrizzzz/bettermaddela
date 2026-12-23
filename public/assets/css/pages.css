@@ -164,6 +164,9 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .leader-lists .is-both, .leader-lists .is-both span { color: var(--color-forest); }
 .leader-contacts { display: flex; flex-wrap: wrap; gap: 6px 40px; }
 .leader-contacts li { overflow-wrap: anywhere; }
+.leader-reach { display: grid; gap: 4px; }
+.leader-contacts a { display: inline-flex; align-items: center; min-height: 44px; }
+.leader-reach a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .contact-line { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--text-meta); overflow-wrap: anywhere; }
 .contact-line a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-underline-offset: 3px; }
 

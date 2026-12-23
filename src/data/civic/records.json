@@ -2848,12 +2848,12 @@
     {
       "id": "subaybayan-maddela-cy2025-municipal-works",
       "type": "procurement-register",
-      "label": "DILG SubayBAYAN LIME-20 municipal works, Maddela, CY 2025 (23 records as listed)",
+      "label": "Local projects in Maddela listed by DILG, 2025 (23 projects)",
       "data": {
-        "projectName": "DILG SubayBAYAN LIME-20 municipal works, Maddela, CY 2025",
-        "category": "Municipal infrastructure (LGU Development Fund)",
-        "implementingAgency": "Municipal Government of Maddela (implementing unit, as encoded in DILG SubayBAYAN)",
-        "summary": "23 CY 2025 works, all listed Completed. One, RLIP-25-02-57-04-000-12, changed from Not Yet Started since 2026-08-28 and still shows no obligation.",
+        "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2025",
+        "category": "Local government projects (LIME-20 list, local development fund)",
+        "implementingAgency": "Municipality of Maddela for 16, Province of Quirino for 7",
+        "summary": "23 projects for 2025, all listed Completed. One, RLIP-25-02-57-04-000-12, shows no amount in the portal.",
         "stage": "SubayBAYAN physical status: 23 of 23 works Completed (as listed at source)",
         "stageAsOf": "2026-12-22",
         "amountLabel": "Total obligation (SubayBAYAN)",
@@ -2876,7 +2876,8 @@
             "photoCount": 9,
             "lat": 16.344306,
             "lng": 121.684224,
-            "coordinateSource": "EXIF GPS of 3203_Completed20250930131937.jpg"
+            "coordinateSource": "EXIF GPS of 3203_Completed20250930131937.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-2",
@@ -2896,7 +2897,8 @@
             "lat": 16.3587,
             "lng": 121.6685,
             "coordinateSource": "EXIF GPS of 3204_Completed20250929100231.jpg",
-            "coordinateNote": "Point falls in Dumabato Norte on the site's simplified COD-AB boundary, not the listed barangay"
+            "coordinateNote": "Point falls in Dumabato Norte on the site's simplified COD-AB boundary, not the listed barangay",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-3",
@@ -2915,7 +2917,8 @@
             "photoCount": 8,
             "lat": 16.371501,
             "lng": 121.745496,
-            "coordinateSource": "EXIF GPS of 3206_Completed20251201150208.jpg"
+            "coordinateSource": "EXIF GPS of 3206_Completed20251201150208.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-4",
@@ -2934,7 +2937,8 @@
             "photoCount": 8,
             "lat": 16.299662,
             "lng": 121.735998,
-            "coordinateSource": "EXIF GPS of 3210_Completed20260130111955.jpg"
+            "coordinateSource": "EXIF GPS of 3210_Completed20260130111955.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-5",
@@ -2953,7 +2957,8 @@
             "photoCount": 11,
             "lat": 16.390043,
             "lng": 121.783273,
-            "coordinateSource": "EXIF GPS of 3216_Completed20250930153220.jpg"
+            "coordinateSource": "EXIF GPS of 3216_Completed20250930153220.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-6",
@@ -2972,7 +2977,8 @@
             "photoCount": 13,
             "lat": 16.348059,
             "lng": 121.646343,
-            "coordinateSource": "EXIF GPS of 3218_Completed20250929105314.jpg"
+            "coordinateSource": "EXIF GPS of 3218_Completed20250929105314.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-7",
@@ -2991,7 +2997,8 @@
             "photoCount": 17,
             "lat": 16.3597,
             "lng": 121.5981,
-            "coordinateSource": "EXIF GPS of 3219_Completed20250929134618.jpg"
+            "coordinateSource": "EXIF GPS of 3219_Completed20250929134618.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-8",
@@ -3010,7 +3017,8 @@
             "photoCount": 14,
             "lat": 16.3682,
             "lng": 121.6689,
-            "coordinateSource": "EXIF GPS of 3225_Completed20250929144732.jpg"
+            "coordinateSource": "EXIF GPS of 3225_Completed20250929144732.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-9",
@@ -3029,7 +3037,8 @@
             "photoCount": 9,
             "lat": 16.288976,
             "lng": 121.681719,
-            "coordinateSource": "EXIF GPS of 3226_Completed20250925095408.jpg"
+            "coordinateSource": "EXIF GPS of 3226_Completed20250925095408.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-10",
@@ -3048,7 +3057,8 @@
             "photoCount": 13,
             "lat": 16.3152,
             "lng": 121.7001,
-            "coordinateSource": "EXIF GPS of 3228_Completed20250930093629.jpg"
+            "coordinateSource": "EXIF GPS of 3228_Completed20250930093629.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-11",
@@ -3064,7 +3074,8 @@
             "lastMonthReported": "May (2025)",
             "description": "The proposed project consists of a 945-meter length road opening with a width of 5 meters. To ensure road stability, a 24-linear-meter, 36-inch diameter reinforced concrete pipe (RCP) will be installed, along with 147.2 cu.m of stone masonry slope protection.",
             "url": "https://subaybayan.dilg.gov.ph/lime/3230?source=RBME",
-            "photoCount": 10
+            "photoCount": 10,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-12",
@@ -3082,7 +3093,8 @@
             "lat": 16.252952,
             "lng": 121.76478,
             "coordinateSource": "EXIF GPS of 3232_Completed20260528101001.jpg",
-            "note": "Listed Completed, but the only monthly row (Apr 2026) and the TOTAL row show Php 0.00 obligation and disbursement; amount omitted rather than published as zero"
+            "note": "Listed Completed, but the only monthly row (Apr 2026) and the TOTAL row show Php 0.00 obligation and disbursement; amount omitted rather than published as zero",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-13",
@@ -3101,7 +3113,8 @@
             "photoCount": 9,
             "lat": 16.410555,
             "lng": 121.68332,
-            "coordinateSource": "EXIF GPS of 3234_Completed20260407080746.jpg"
+            "coordinateSource": "EXIF GPS of 3234_Completed20260407080746.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-25-02-57-04-000-14",
@@ -3121,7 +3134,8 @@
             "lat": 16.381536,
             "lng": 121.724818,
             "coordinateSource": "EXIF GPS of 3236_Completed20260210091041.jpg",
-            "note": "Source TOTAL row shows obligation Php 1,494,601.02 and disbursement Php 1,497,601.02"
+            "note": "Source TOTAL row shows obligation Php 1,494,601.02 and disbursement Php 1,497,601.02",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-25-02-57-04-000-1",
@@ -3140,7 +3154,8 @@
             "photoCount": 7,
             "lat": 16.336411,
             "lng": 121.73145,
-            "coordinateSource": "EXIF GPS of 16702_Completed20260210102630.jpg"
+            "coordinateSource": "EXIF GPS of 16702_Completed20260210102630.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-25-02-57-04-000-2",
@@ -3159,7 +3174,8 @@
             "photoCount": 9,
             "lat": 16.342501,
             "lng": 121.687077,
-            "coordinateSource": "EXIF GPS of 16704_Completed20260806102021.jpg"
+            "coordinateSource": "EXIF GPS of 16704_Completed20260806102021.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-25-02-57-04-000-3",
@@ -3178,7 +3194,8 @@
             "photoCount": 6,
             "lat": 16.337896,
             "lng": 121.65808,
-            "coordinateSource": "EXIF GPS of 27482_Completed20260520105054.jpg"
+            "coordinateSource": "EXIF GPS of 27482_Completed20260520105054.jpg",
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-4",
@@ -3197,7 +3214,8 @@
             "photoCount": 6,
             "lat": 16.314707,
             "lng": 121.647999,
-            "coordinateSource": "EXIF GPS of 27485_Completed20260520121352.jpg"
+            "coordinateSource": "EXIF GPS of 27485_Completed20260520121352.jpg",
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-5",
@@ -3216,7 +3234,8 @@
             "photoCount": 5,
             "lat": 16.425425,
             "lng": 121.697857,
-            "coordinateSource": "EXIF GPS of 27486_Completed20260520132527.jpg"
+            "coordinateSource": "EXIF GPS of 27486_Completed20260520132527.jpg",
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-6",
@@ -3236,7 +3255,8 @@
             "lat": 16.337531,
             "lng": 121.680771,
             "coordinateSource": "EXIF GPS of 27564_Completed20260522110610.jpg",
-            "coordinateNote": "Point falls in Lusod on the site's simplified COD-AB boundary, not the listed barangay"
+            "coordinateNote": "Point falls in Lusod on the site's simplified COD-AB boundary, not the listed barangay",
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-7",
@@ -3255,7 +3275,8 @@
             "photoCount": 6,
             "lat": 16.349625,
             "lng": 121.701785,
-            "coordinateSource": "EXIF GPS of 27608_Completed20260522115133.jpg"
+            "coordinateSource": "EXIF GPS of 27608_Completed20260522115133.jpg",
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-8",
@@ -3271,7 +3292,8 @@
             "lastMonthReported": "Sep (2025)",
             "description": "I. EARTHWORKS a. Excavation b.Backfill/ Embankment II. CONCRETE WORKS a. Footing b. Column c. Beam d. Slab on Grade (0.10m thk.) III. REINFORCEMENT STEEL BARS IV. FORMWORKS & SCAFFOLDING V. MASONRY WORKS V. ROOFINGWORKS VII. ELECTRICAL WORKS VIII. DOORS AND WINDOWS IX. CEILING WORKS X. PAINTING WORKS XI. TILE WORKS XIPLUMBING WORKS",
             "url": "https://subaybayan.dilg.gov.ph/lime/27611?source=RBME",
-            "photoCount": 6
+            "photoCount": 6,
+            "implementer": "province"
           },
           {
             "code": "LIME-25-02-57-04-000-9",
@@ -3290,15 +3312,39 @@
             "photoCount": 6,
             "lat": 16.364122,
             "lng": 121.632107,
-            "coordinateSource": "EXIF GPS of 27622_Completed20260522132453.jpg"
+            "coordinateSource": "EXIF GPS of 27622_Completed20260522132453.jpg",
+            "implementer": "province"
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Status and percent are encoded by the LGU in DILG monitoring and are not an independent audit. Amount is the obligation in the page TOTAL row, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank on LIME-25 items 000-3 to 000-9."
+        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank on LIME-25 items 000-3 to 000-9. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
-        "subaybayan-lime-cy2025-details"
+        "subaybayan-lime-cy2025-details",
+        "subaybayan-billboard-3203",
+        "subaybayan-billboard-3204",
+        "subaybayan-billboard-3206",
+        "subaybayan-billboard-3210",
+        "subaybayan-form3-259",
+        "subaybayan-billboard-3218",
+        "subaybayan-billboard-3219",
+        "subaybayan-billboard-3225",
+        "subaybayan-billboard-3226",
+        "subaybayan-billboard-3228",
+        "subaybayan-billboard-3230",
+        "subaybayan-billboard-3232",
+        "subaybayan-billboard-3234",
+        "subaybayan-billboard-3236",
+        "subaybayan-billboard-16702",
+        "subaybayan-billboard-16704",
+        "subaybayan-form3-1420",
+        "subaybayan-billboard-27485",
+        "subaybayan-form3-1426",
+        "subaybayan-form3-1446",
+        "subaybayan-billboard-27608",
+        "subaybayan-billboard-27611",
+        "subaybayan-billboard-27622"
       ],
       "claimSources": {
         "projectName": [
@@ -3311,7 +3357,30 @@
         ],
         "implementingAgency": [
           "subaybayan-lime-maddela-listing",
-          "subaybayan-lime-cy2025-details"
+          "subaybayan-lime-cy2025-details",
+          "subaybayan-billboard-3203",
+          "subaybayan-billboard-3204",
+          "subaybayan-billboard-3206",
+          "subaybayan-billboard-3210",
+          "subaybayan-form3-259",
+          "subaybayan-billboard-3218",
+          "subaybayan-billboard-3219",
+          "subaybayan-billboard-3225",
+          "subaybayan-billboard-3226",
+          "subaybayan-billboard-3228",
+          "subaybayan-billboard-3230",
+          "subaybayan-billboard-3232",
+          "subaybayan-billboard-3234",
+          "subaybayan-billboard-3236",
+          "subaybayan-billboard-16702",
+          "subaybayan-billboard-16704",
+          "subaybayan-form3-1420",
+          "subaybayan-billboard-27485",
+          "subaybayan-form3-1426",
+          "subaybayan-form3-1446",
+          "subaybayan-billboard-27608",
+          "subaybayan-billboard-27611",
+          "subaybayan-billboard-27622"
         ],
         "summary": [
           "subaybayan-lime-maddela-listing",
@@ -3344,21 +3413,89 @@
         "limitations": [
           "subaybayan-lime-maddela-listing",
           "subaybayan-lime-cy2025-details"
+        ],
+        "items.0.implementer": [
+          "subaybayan-billboard-3203"
+        ],
+        "items.1.implementer": [
+          "subaybayan-billboard-3204"
+        ],
+        "items.2.implementer": [
+          "subaybayan-billboard-3206"
+        ],
+        "items.3.implementer": [
+          "subaybayan-billboard-3210"
+        ],
+        "items.4.implementer": [
+          "subaybayan-form3-259"
+        ],
+        "items.5.implementer": [
+          "subaybayan-billboard-3218"
+        ],
+        "items.6.implementer": [
+          "subaybayan-billboard-3219"
+        ],
+        "items.7.implementer": [
+          "subaybayan-billboard-3225"
+        ],
+        "items.8.implementer": [
+          "subaybayan-billboard-3226"
+        ],
+        "items.9.implementer": [
+          "subaybayan-billboard-3228"
+        ],
+        "items.10.implementer": [
+          "subaybayan-billboard-3230"
+        ],
+        "items.11.implementer": [
+          "subaybayan-billboard-3232"
+        ],
+        "items.12.implementer": [
+          "subaybayan-billboard-3234"
+        ],
+        "items.13.implementer": [
+          "subaybayan-billboard-3236"
+        ],
+        "items.14.implementer": [
+          "subaybayan-billboard-16702"
+        ],
+        "items.15.implementer": [
+          "subaybayan-billboard-16704"
+        ],
+        "items.16.implementer": [
+          "subaybayan-form3-1420"
+        ],
+        "items.17.implementer": [
+          "subaybayan-billboard-27485"
+        ],
+        "items.18.implementer": [
+          "subaybayan-form3-1426"
+        ],
+        "items.19.implementer": [
+          "subaybayan-form3-1446"
+        ],
+        "items.20.implementer": [
+          "subaybayan-billboard-27608"
+        ],
+        "items.21.implementer": [
+          "subaybayan-billboard-27611"
+        ],
+        "items.22.implementer": [
+          "subaybayan-billboard-27622"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela projects board editor",
-      "notes": "UPDATES the existing record of the same id (review was due 2026-11-26).",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "maddela-barangay-officials-2026-dilg-bops",
       "type": "official-snapshot",
-      "label": "Barangay officials for all 32 Maddela barangays, including Sangguniang Kabataan councils and appointed officers, as listed by the DILG Barangay Officials Profiling System (names retrieved 2026-08-28; four principal roles rechecked 2026-12-22)",
+      "label": "Barangay and SK officials of all 32 barangays, from the DILG list of December 23, 2026",
       "sourceIds": [
         "dilg-bops-barangay-officials-2026",
         "dilg-bops-region2-masterlist-2026-08",
@@ -5907,14 +6044,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "nextReviewOn": "2027-01-21",
       "updateCadence": "monthly",
       "owner": "BetterMaddela governance data steward",
-      "notes": "UPDATES the existing record with this id; the officials array is unchanged. Replaces the termBasis statement that elections were scheduled for November 2, 2026. Owner approved publication on 2026-08-28 in the project review conversation, including official office email addresses and shared telephone numbers. The Region 2 masterlist export supplied by the owner the same day extends the listing with SK members, treasurers and secretaries, and adds the source's TERM column; it also lists three officials twice (published here once) and carries a lost-character marker in 23 cells, restored to Ñ as described in the listing basis. The earlier barangay-officials evidence round (2026-08-26) could not verify any punong barangay; the DILG BOPS listing independently corroborates its single weak lead (Pedro Blanza Salvador, Diduyon).",
+      "notes": "The owner approved publication on August 28, 2026. The DILG file names three officials twice; they appear once here.",
       "data": {
-        "listingBasis": "Names, positions, term ordinals and telephone numbers are reproduced verbatim from the DILG Barangay Officials Profiling System Region 2 masterlist export (official-list_02_2026-08-28.xlsx, 42,919 rows, TERM column 2023 - 2026), filtered to QUIRINO / MADDELA: 633 rows, published here as 630 officials after removing three exact duplicate rows (Mae Ann Pedronan Bueno, Cofcaville SK member; Irish Pearl Jamias Joguilon, Manglad SK member; Arnel Ramos Ambrocio, San Bernabe sangguniang barangay member). The export carries a lost-character marker (U+FFFD) in place of Ñ in 23 cells: the 19 Santo Niño barangay cells and the names of Fredireck Leaño and Recto Leaño are restored to the spelling used by the system's own web listing, while Jay-Ar Leaño (San Pedro SK member) and Noemi Maraña (Villa Hermosa Sur treasurer) are restored contextually because the web listing does not cover those roles. Official office email addresses appear only in the system's web listing and are cross-referenced from it; every web row matches exactly one masterlist row. Personal names are composed by concatenating the dataset's separate first-name, middle-name, last-name and suffix fields in that order; no other rewriting was applied.",
-        "termBasis": "Officials elected on October 30, 2023 remain in office. The barangay and Sangguniang Kabataan elections planned for November 2, 2026 were not held: Republic Act No. 12326, approved September 24, 2026, set a five-year term and moved the next elections to the second Monday of November 2028 (November 13, 2028). Incumbents continue under the hold-over rule until successors are elected and qualified, as the Supreme Court explained on November 6, 2026. A motion for partial reconsideration was filed on November 10, 2026; no ruling on it was found as of December 22, 2026. The masterlist's own TERM column still states 2023 - 2026 for every listed official. Term-in-present-position ordinals are reproduced where the source states them (blank for appointed treasurer and secretary roles).",
+        "listingBasis": "Names, positions, term ordinals and telephone numbers are reproduced verbatim from the DILG Barangay Officials Profiling System Region 2 masterlist export (file of August 28, 2026, checked row by row against the file of December 23, 2026), filtered to QUIRINO / MADDELA: 633 rows, published here as 630 officials after removing three exact duplicate rows (Mae Ann Pedronan Bueno, Cofcaville SK member; Irish Pearl Jamias Joguilon, Manglad SK member; Arnel Ramos Ambrocio, San Bernabe sangguniang barangay member). The August file had lost the Ñ in 23 cells: the 19 Santo Niño barangay cells and the names of Fredireck Leaño and Recto Leaño are restored to the spelling used by the system's own web listing, while Jay-Ar Leaño (San Pedro SK member) and Noemi Maraña (Villa Hermosa Sur treasurer) are restored too. Official office email addresses appear only in the system's web listing and are cross-referenced from it; every web row matches exactly one masterlist row. Personal names are composed by concatenating the dataset's separate first-name, middle-name, last-name and suffix fields in that order; no other rewriting was applied.",
+        "termBasis": "Officials elected on October 30, 2023 remain in office. The barangay and Sangguniang Kabataan elections planned for November 2, 2026 were not held: Republic Act No. 12326, approved September 24, 2026, set a five-year term and moved the next elections to the second Monday of November 2028 (November 13, 2028). Incumbents continue under the hold-over rule until successors are elected and qualified, as the Supreme Court explained on November 6, 2026. A motion for partial reconsideration was filed on November 10, 2026; no ruling on it was found as of December 22, 2026. The masterlist's own TERM column says 2023 - 2028 for every listed official. Term-in-present-position ordinals are reproduced where the source states them (blank for appointed treasurer and secretary roles).",
         "officials": [
           {
             "barangay": "Abbag",
@@ -10957,10 +11094,10 @@
             "telephone": null
           }
         ],
-        "limitations": "Names are reproduced verbatim in the source's uppercase styling; mid-term appointments or replacements may not be reflected. Telephone numbers are shared barangay office lines (13 distinct numbers across the 66 entries that carry one), so a number identifies the barangay office rather than an individual official. Email addresses are published for 23 of 630 officials; all other contact values are absent at source (N/A, NONE, or blank markers) and are shown as not published. The source publishes no photographs of officials. On December 22, 2026 only the punong barangay, sangguniang barangay member, SK chairperson and barangay secretary entries could be rechecked; SK members, treasurers, SK secretaries and SK treasurers rest on the August 28, 2026 export."
+        "limitations": "Names are reproduced verbatim in the source's uppercase styling; mid-term appointments or replacements may not be reflected. DILG does not say what each telephone number is for (13 numbers across 66 entries). Only the one in Diduyon is the same for almost everyone listed, so only that one is shown as the barangay office. Email addresses are published for 23 of 630 officials; all other contact values are absent at source (N/A, NONE, or blank markers) and are shown as not published. The source publishes no photographs of officials. DILG lists one person in Divisoria Norte both as kagawad and as SK chairperson; both entries are kept here as listed."
       },
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "maddela-aerial-photo-2012-commons",
@@ -11036,13 +11173,13 @@
       },
       "status": "verified",
       "lastVerified": "2026-08-29",
-      "acceptedBy": "owner-approval-2026-08-29",
-      "acceptedAt": "2026-08-29T05:01:30+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00",
       "nextReviewOn": "2027-08-29",
       "updateCadence": "annually",
       "owner": "BetterMaddela barangay and statistics data steward",
       "effectiveFrom": "2026-08-29",
-      "notes": "Rights handoff: research/2026-08-29-maddela-imagery-rights.md. The 2012 capture date is 14 years before retrieval; captions must state the date and must not imply current conditions. Rejected sources (Flickr CC BY-NC-ND Siitan River shots; non-Maddela stock imagery) are listed in the handoff."
+      "notes": "Taken in April 2012. It does not show how Maddela looks today."
     },
     {
       "id": "maddela-barangay-boundaries-codab-2026-08",
@@ -11173,13 +11310,13 @@
       },
       "status": "verified",
       "lastVerified": "2026-12-22",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:26:39+08:00",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00",
       "nextReviewOn": "2027-01-21",
       "updateCadence": "monthly",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-08-29",
-      "notes": "The original matched the publisher's file; the served copy is a crop of it. capturedAt 2026-03-11 is corroborated by the InfraTrack submission date (20260311) and the attachment file name read 2026-08-29. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1 government works)."
+      "notes": "Taken on March 11, 2026. The photo here is a crop of DPWH's file. The photographer is not named. We take it as the work of DPWH."
     },
     {
       "id": "maddela-rice-2026-purchase-request-file",
@@ -11628,12 +11765,12 @@
     {
       "id": "subaybayan-maddela-cy2026-municipal-works",
       "type": "procurement-register",
-      "label": "DILG SubayBAYAN LIME-20 municipal works, Maddela, CY 2026 (20 records as listed)",
+      "label": "Local projects in Maddela listed by DILG, 2026 (20 projects)",
       "data": {
-        "projectName": "DILG SubayBAYAN LIME-20 municipal works, Maddela, CY 2026",
-        "category": "Municipal infrastructure (LGU Development Fund)",
-        "implementingAgency": "Municipal Government of Maddela (implementing unit, as encoded in DILG SubayBAYAN)",
-        "summary": "20 CY 2026 works: 16 listed Completed with 100.00% physical accomplishment, 4 listed Not Yet Started with no amounts.",
+        "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2026",
+        "category": "Local government projects (LIME-20 list, local development fund)",
+        "implementingAgency": "Municipality of Maddela for 14, Province of Quirino for 1, office not shown for 5",
+        "summary": "20 projects for 2026: 16 listed Completed with 100.00% physical accomplishment, 4 listed Not Yet Started with no amounts.",
         "stage": "SubayBAYAN physical status: 16 Completed, 4 Not Yet Started",
         "stageAsOf": "2026-12-22",
         "amountLabel": "Total obligation (SubayBAYAN)",
@@ -11656,7 +11793,8 @@
             "photoCount": 11,
             "lat": 16.290535,
             "lng": 121.666644,
-            "coordinateSource": "EXIF GPS of 34920_Completed20260914131908.jpg"
+            "coordinateSource": "EXIF GPS of 34920_Completed20260914131908.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-2",
@@ -11675,7 +11813,8 @@
             "photoCount": 11,
             "lat": 16.394171,
             "lng": 121.71552,
-            "coordinateSource": "EXIF GPS of 34923_Completed20260916132402.jpg"
+            "coordinateSource": "EXIF GPS of 34923_Completed20260916132402.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-3",
@@ -11695,7 +11834,8 @@
             "lat": 16.274934,
             "lng": 121.647659,
             "coordinateSource": "EXIF GPS of 34927_Completed20260917105732.jpg",
-            "coordinateNote": "Point falls in Cabaruan on the site's simplified COD-AB boundary, not the listed barangay"
+            "coordinateNote": "Point falls in Cabaruan on the site's simplified COD-AB boundary, not the listed barangay",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-4",
@@ -11714,7 +11854,8 @@
             "photoCount": 9,
             "lat": 16.372521,
             "lng": 121.744592,
-            "coordinateSource": "EXIF GPS of 34928_Completed20260918085704.jpg"
+            "coordinateSource": "EXIF GPS of 34928_Completed20260918085704.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-5",
@@ -11734,7 +11875,8 @@
             "lat": 16.379849,
             "lng": 121.681775,
             "coordinateSource": "EXIF GPS of 34944_Completed20260918102103.jpg",
-            "coordinateNote": "Point falls in San Bernabe on the site's simplified COD-AB boundary, not the listed barangay"
+            "coordinateNote": "Point falls in San Bernabe on the site's simplified COD-AB boundary, not the listed barangay",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-6",
@@ -11753,7 +11895,8 @@
             "photoCount": 25,
             "lat": 16.289941,
             "lng": 121.736481,
-            "coordinateSource": "EXIF GPS of 35114_Completed20261117105950.jpg"
+            "coordinateSource": "EXIF GPS of 35114_Completed20261117105950.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-7",
@@ -11772,7 +11915,8 @@
             "photoCount": 12,
             "lat": 16.2945,
             "lng": 121.687617,
-            "coordinateSource": "EXIF GPS of 35115_Completed20260918094533.jpg"
+            "coordinateSource": "EXIF GPS of 35115_Completed20260918094533.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-8",
@@ -11791,7 +11935,8 @@
             "photoCount": 11,
             "lat": 16.286088,
             "lng": 121.66249,
-            "coordinateSource": "EXIF GPS of 35117_Completed20260916150825.jpg"
+            "coordinateSource": "EXIF GPS of 35117_Completed20260916150825.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-9",
@@ -11810,7 +11955,8 @@
             "photoCount": 17,
             "lat": 16.339409,
             "lng": 121.683969,
-            "coordinateSource": "EXIF GPS of 35124_Completed20261119092827.jpg"
+            "coordinateSource": "EXIF GPS of 35124_Completed20261119092827.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-10",
@@ -11829,7 +11975,8 @@
             "photoCount": 10,
             "lat": 16.361125,
             "lng": 121.597033,
-            "coordinateSource": "EXIF GPS of 35258_Completed20261020100707.jpg"
+            "coordinateSource": "EXIF GPS of 35258_Completed20261020100707.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-11",
@@ -11848,7 +11995,8 @@
             "photoCount": 9,
             "lat": 16.389762,
             "lng": 121.784292,
-            "coordinateSource": "EXIF GPS of 35259_Completed20261019143428.jpg"
+            "coordinateSource": "EXIF GPS of 35259_Completed20261019143428.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-12",
@@ -11887,7 +12035,8 @@
             "lat": 16.358555,
             "lng": 121.665278,
             "coordinateSource": "EXIF GPS of 35261_Completed20261015100406.jpg",
-            "coordinateNote": "Point falls in Dumabato Norte on the site's simplified COD-AB boundary, not the listed barangay"
+            "coordinateNote": "Point falls in Dumabato Norte on the site's simplified COD-AB boundary, not the listed barangay",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-14",
@@ -11906,7 +12055,8 @@
             "photoCount": 9,
             "lat": 16.333829,
             "lng": 121.682946,
-            "coordinateSource": "EXIF GPS of 39946_Completed20260917101342.jpg"
+            "coordinateSource": "EXIF GPS of 39946_Completed20260917101342.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-15",
@@ -11947,7 +12097,8 @@
             "photoCount": 18,
             "lat": 16.296297,
             "lng": 121.680972,
-            "coordinateSource": "EXIF GPS of 39986_Completed20261118140659.jpg"
+            "coordinateSource": "EXIF GPS of 39986_Completed20261118140659.jpg",
+            "implementer": "municipality"
           },
           {
             "code": "LIME-26-02-57-04-000-18",
@@ -11977,7 +12128,8 @@
             "photoCount": 7,
             "lat": 16.373553,
             "lng": 121.725186,
-            "coordinateSource": "EXIF GPS of 42046_Completed20260918084626.jpg"
+            "coordinateSource": "EXIF GPS of 42046_Completed20260918084626.jpg",
+            "implementer": "province"
           },
           {
             "code": "LIME-26-02-57-04-000-20",
@@ -11992,11 +12144,26 @@
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Status and percent are encoded by the LGU in DILG monitoring and are not an independent audit. Amount is the obligation in the page TOTAL row, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank at the source."
+        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. Fund Source is blank at the source. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
-        "subaybayan-lime-cy2026-details"
+        "subaybayan-lime-cy2026-details",
+        "subaybayan-billboard-34920",
+        "subaybayan-billboard-34923",
+        "subaybayan-billboard-34927",
+        "subaybayan-billboard-34928",
+        "subaybayan-billboard-34944",
+        "subaybayan-billboard-35114",
+        "subaybayan-billboard-35115",
+        "subaybayan-billboard-35117",
+        "subaybayan-billboard-35124",
+        "subaybayan-billboard-35258",
+        "subaybayan-billboard-35259",
+        "subaybayan-billboard-35261",
+        "subaybayan-billboard-39946",
+        "subaybayan-billboard-39986",
+        "subaybayan-billboard-42046"
       ],
       "claimSources": {
         "projectName": [
@@ -12009,7 +12176,22 @@
         ],
         "implementingAgency": [
           "subaybayan-lime-maddela-listing",
-          "subaybayan-lime-cy2026-details"
+          "subaybayan-lime-cy2026-details",
+          "subaybayan-billboard-34920",
+          "subaybayan-billboard-34923",
+          "subaybayan-billboard-34927",
+          "subaybayan-billboard-34928",
+          "subaybayan-billboard-34944",
+          "subaybayan-billboard-35114",
+          "subaybayan-billboard-35115",
+          "subaybayan-billboard-35117",
+          "subaybayan-billboard-35124",
+          "subaybayan-billboard-35258",
+          "subaybayan-billboard-35259",
+          "subaybayan-billboard-35261",
+          "subaybayan-billboard-39946",
+          "subaybayan-billboard-39986",
+          "subaybayan-billboard-42046"
         ],
         "summary": [
           "subaybayan-lime-maddela-listing",
@@ -12042,26 +12224,70 @@
         "limitations": [
           "subaybayan-lime-maddela-listing",
           "subaybayan-lime-cy2026-details"
+        ],
+        "items.0.implementer": [
+          "subaybayan-billboard-34920"
+        ],
+        "items.1.implementer": [
+          "subaybayan-billboard-34923"
+        ],
+        "items.2.implementer": [
+          "subaybayan-billboard-34927"
+        ],
+        "items.3.implementer": [
+          "subaybayan-billboard-34928"
+        ],
+        "items.4.implementer": [
+          "subaybayan-billboard-34944"
+        ],
+        "items.5.implementer": [
+          "subaybayan-billboard-35114"
+        ],
+        "items.6.implementer": [
+          "subaybayan-billboard-35115"
+        ],
+        "items.7.implementer": [
+          "subaybayan-billboard-35117"
+        ],
+        "items.8.implementer": [
+          "subaybayan-billboard-35124"
+        ],
+        "items.9.implementer": [
+          "subaybayan-billboard-35258"
+        ],
+        "items.10.implementer": [
+          "subaybayan-billboard-35259"
+        ],
+        "items.12.implementer": [
+          "subaybayan-billboard-35261"
+        ],
+        "items.13.implementer": [
+          "subaybayan-billboard-39946"
+        ],
+        "items.16.implementer": [
+          "subaybayan-billboard-39986"
+        ],
+        "items.18.implementer": [
+          "subaybayan-billboard-42046"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela projects board editor",
-      "notes": "New record. None of these 20 works was in the 2026-08-28 listing.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-maddela-fy2022-fy2024-municipal-works",
       "type": "procurement-register",
-      "label": "DILG SubayBAYAN LIME-20 municipal works, Maddela, FY 2022-2024 (20 records as listed)",
+      "label": "Local projects in Maddela listed by DILG, 2022 to 2024 (20 projects)",
       "data": {
-        "projectName": "DILG SubayBAYAN LIME-20 municipal works, Maddela, FY 2022-2024",
-        "category": "Municipal infrastructure (LGU Development Fund)",
-        "implementingAgency": "Municipal Government of Maddela (implementing unit, as encoded in DILG SubayBAYAN)",
-        "summary": "20 works: 2 of FY 2022, 2 of FY 2023 and 16 of FY 2024, all listed COMPLETED.",
+        "projectName": "Local projects in Maddela on DILG SubayBAYAN, 2022 to 2024",
+        "category": "Local government projects (LIME-20 list, local development fund)",
+        "implementingAgency": "Municipality of Maddela for 17, office not shown for 3",
+        "summary": "20 projects: 2 for 2022, 2 for 2023 and 16 for 2024, all listed COMPLETED.",
         "stage": "SubayBAYAN project status: 20 of 20 COMPLETED",
         "stageAsOf": "2026-12-22",
         "amountLabel": "Total obligation (SubayBAYAN)",
@@ -12081,7 +12307,8 @@
             "lastMonthReported": "Aug (2024)",
             "description": "The proposed project are composed of paved road with a width of of 3m and a length of 372m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11282?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-10",
@@ -12096,7 +12323,8 @@
             "lastMonthReported": "Jan (2025)",
             "description": "The proposed project are composed of 276.08m Length road concreting, 20 ln.m of 36\" dia. Pipe Culverts and 509.1 cu.m of Stone Masonry",
             "url": "https://subaybayan.dilg.gov.ph/lime/11310?source=RPMES",
-            "photoCount": 8
+            "photoCount": 8,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-1",
@@ -12112,7 +12340,8 @@
             "lastMonthReported": "Jun (2024)",
             "description": "Road Opening with the width of 5m, net length of 177.33m, and Plain Cement Concrete 200m thickness with the area of 900 sq.m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11361?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-2",
@@ -12128,7 +12357,8 @@
             "lastMonthReported": "Jul (2024)",
             "description": "Road Opening with the width of 5m, net length of 168m, and Plain Cement Concrete 200m thickness with the area of 840 sq.m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11367?source=RPMES",
-            "photoCount": 9
+            "photoCount": 9,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-3",
@@ -12144,7 +12374,8 @@
             "lastMonthReported": "Jul (2024)",
             "description": "The proposed project are composed of paved road with a width of of 5m and a length of 174m, and 12.92 cu.m of Stone Masonry",
             "url": "https://subaybayan.dilg.gov.ph/lime/11376?source=RPMES",
-            "photoCount": 9
+            "photoCount": 9,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-4",
@@ -12160,7 +12391,8 @@
             "lastMonthReported": "Jun (2024)",
             "description": "Road Opening with the width of 5m, net length of 192m, 24” Ø Pipe culverts of 7ln.m, and Plain Cement Concrete 200m thickness with the area of 960 sq. m, and stone masonry/wing wall of 5.42 cu. m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11378?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-5",
@@ -12176,7 +12408,8 @@
             "lastMonthReported": "Jun (2024)",
             "description": "The proposed project are composed of paved road with a width of of 5m and a length of 139m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11382?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-11",
@@ -12192,7 +12425,8 @@
             "lastMonthReported": "Jul (2024)",
             "description": "The proposed project are composed of paved road with a width of of 5m and a length of 174m, 10 linear meter 36\" dia. RCP and 24.5 cu.m of Stone Masonry",
             "url": "https://subaybayan.dilg.gov.ph/lime/11392?source=RPMES",
-            "photoCount": 9
+            "photoCount": 9,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-6",
@@ -12208,7 +12442,8 @@
             "lastMonthReported": "Jul (2024)",
             "description": "Road Opening with the width of 8m, net length of 820m, 36” Ø Pipe culverts of 32 pcs, and Stone masonry of 26.4 cu.m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11400?source=RPMES",
-            "photoCount": 10
+            "photoCount": 10,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-7",
@@ -12224,7 +12459,8 @@
             "lastMonthReported": "Jun (2024)",
             "description": "Road Opening with length and width of 1400m and 7m respectively, Concreting of Road with a width of 5m and a length of 100m, 28 pcs of (36” Ø) Pipe Culverts, 56 pcs of (24” Ø) Pipe Culverts, Box Culvert (Minor Structure) of 35.00 cu.m and 63.28 cu.m Stone Masonry with Wingwall",
             "url": "https://subaybayan.dilg.gov.ph/lime/11408?source=RPMES",
-            "photoCount": 10
+            "photoCount": 10,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-12",
@@ -12240,7 +12476,8 @@
             "lastMonthReported": "Aug (2024)",
             "description": "The proposed project are composed of road opening with a width of of 7m and a length of 700m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11413?source=RPMES",
-            "photoCount": 10
+            "photoCount": 10,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-13",
@@ -12256,7 +12493,8 @@
             "lastMonthReported": "Oct (2024)",
             "description": "The proposed project are composed of Road Opening with 420.0m Net Length, Drainage and Slope Protection that consists of 14 linear meter 36\" Ø Pipe Culverts with Wing Wall and 95.31 cu.m of Stone Masonry (Headwall)",
             "url": "https://subaybayan.dilg.gov.ph/lime/11423?source=RPMES",
-            "photoCount": 8
+            "photoCount": 8,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-14",
@@ -12272,7 +12510,8 @@
             "lastMonthReported": "Aug (2024)",
             "description": "The proposed project is composed Drainage and Slope Protection that consists of 28 linear meter 36\" Ø Pipe Culverts with Wing Wall and 119.54 cu.m of Stone Masonry (Headwall)",
             "url": "https://subaybayan.dilg.gov.ph/lime/11443?source=RPMES",
-            "photoCount": 11
+            "photoCount": 11,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-8",
@@ -12287,7 +12526,8 @@
             "lastMonthReported": "Dec (2024)",
             "description": "A proposed project of Slaughterhouse Building A with the area of 225 sq.m, Building B with the area of 112.5 sq.m, Access Road of 420 sq.m and Slope protection of 15 cu.m",
             "url": "https://subaybayan.dilg.gov.ph/lime/11455?source=RPMES",
-            "photoCount": 23
+            "photoCount": 23,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-15",
@@ -12303,7 +12543,8 @@
             "description": "A Two storey  four classroom building  with the dimension of  9.6m x 19 m, area of 182.4 sq.m.",
             "url": "https://subaybayan.dilg.gov.ph/lime/11468?source=RPMES",
             "photoCount": 14,
-            "note": "Source TOTAL row shows obligation Php 5,989,235.14 and disbursement Php 6,991,235.14"
+            "note": "Source TOTAL row shows obligation Php 5,989,235.14 and disbursement Php 6,991,235.14",
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-16",
@@ -12335,7 +12576,8 @@
             "lastMonthReported": "Aug (2023)",
             "description": "Road Concreting with a width of 4 meters, 137.35 meters in length and with a box culvert extension of 10 cu.m.",
             "url": "https://subaybayan.dilg.gov.ph/lime/7682?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-24-02-57-04-000-18",
@@ -12351,7 +12593,8 @@
             "lastMonthReported": "Sep (2023)",
             "description": "Opening of Barangay Road with a PCCP of 5 meters in width, 32 meters in length and box culvert extension of 18cu.m",
             "url": "https://subaybayan.dilg.gov.ph/lime/7688?source=RPMES",
-            "photoCount": 7
+            "photoCount": 7,
+            "implementer": "municipality"
           },
           {
             "code": "RLIP-22-02-57-04-000-1",
@@ -12387,11 +12630,28 @@
           }
         ],
         "canonicalUrl": "https://subaybayan.dilg.gov.ph/lime/index?LimeModelSearch[region_c]=02&LimeModelSearch[province_c]=057&LimeModelSearch[citymun_c]=04",
-        "limitations": "Status and percent are encoded by the LGU in DILG monitoring and are not an independent audit. Amount is the obligation in the page TOTAL row, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. FY 2022 and FY 2023 have only two encoded records each; that may be an encoding gap. Codes RLIP-24-...-000-17 and -18 are listed under Funding Year 2023 at the source."
+        "limitations": "Local governments report the status and percent to DILG. This is not an independent check. The amount is the money committed for the project, not a contract price. Coordinates come from GPS data embedded in the published project photographs, not from a survey. FY 2022 and FY 2023 have only two encoded records each; that may be an encoding gap. Codes RLIP-24-...-000-17 and -18 are listed under Funding Year 2023 at the source. DILG's project page does not name the office in charge. We name it only where a billboard photo or a monitoring form in the same portal does."
       },
       "sourceIds": [
         "subaybayan-lime-maddela-listing",
-        "subaybayan-lime-fy2022-fy2024-details"
+        "subaybayan-lime-fy2022-fy2024-details",
+        "subaybayan-billboard-11282",
+        "subaybayan-billboard-11310",
+        "subaybayan-billboard-11361",
+        "subaybayan-billboard-11367",
+        "subaybayan-billboard-11376",
+        "subaybayan-billboard-11378",
+        "subaybayan-billboard-11382",
+        "subaybayan-billboard-11392",
+        "subaybayan-billboard-11400",
+        "subaybayan-billboard-11408",
+        "subaybayan-billboard-11413",
+        "subaybayan-billboard-11423",
+        "subaybayan-billboard-11443",
+        "subaybayan-billboard-11455",
+        "subaybayan-billboard-11468",
+        "subaybayan-billboard-7682",
+        "subaybayan-billboard-7688"
       ],
       "claimSources": {
         "projectName": [
@@ -12404,7 +12664,24 @@
         ],
         "implementingAgency": [
           "subaybayan-lime-maddela-listing",
-          "subaybayan-lime-fy2022-fy2024-details"
+          "subaybayan-lime-fy2022-fy2024-details",
+          "subaybayan-billboard-11282",
+          "subaybayan-billboard-11310",
+          "subaybayan-billboard-11361",
+          "subaybayan-billboard-11367",
+          "subaybayan-billboard-11376",
+          "subaybayan-billboard-11378",
+          "subaybayan-billboard-11382",
+          "subaybayan-billboard-11392",
+          "subaybayan-billboard-11400",
+          "subaybayan-billboard-11408",
+          "subaybayan-billboard-11413",
+          "subaybayan-billboard-11423",
+          "subaybayan-billboard-11443",
+          "subaybayan-billboard-11455",
+          "subaybayan-billboard-11468",
+          "subaybayan-billboard-7682",
+          "subaybayan-billboard-7688"
         ],
         "summary": [
           "subaybayan-lime-maddela-listing",
@@ -12437,21 +12714,71 @@
         "limitations": [
           "subaybayan-lime-maddela-listing",
           "subaybayan-lime-fy2022-fy2024-details"
+        ],
+        "items.0.implementer": [
+          "subaybayan-billboard-11282"
+        ],
+        "items.1.implementer": [
+          "subaybayan-billboard-11310"
+        ],
+        "items.2.implementer": [
+          "subaybayan-billboard-11361"
+        ],
+        "items.3.implementer": [
+          "subaybayan-billboard-11367"
+        ],
+        "items.4.implementer": [
+          "subaybayan-billboard-11376"
+        ],
+        "items.5.implementer": [
+          "subaybayan-billboard-11378"
+        ],
+        "items.6.implementer": [
+          "subaybayan-billboard-11382"
+        ],
+        "items.7.implementer": [
+          "subaybayan-billboard-11392"
+        ],
+        "items.8.implementer": [
+          "subaybayan-billboard-11400"
+        ],
+        "items.9.implementer": [
+          "subaybayan-billboard-11408"
+        ],
+        "items.10.implementer": [
+          "subaybayan-billboard-11413"
+        ],
+        "items.11.implementer": [
+          "subaybayan-billboard-11423"
+        ],
+        "items.12.implementer": [
+          "subaybayan-billboard-11443"
+        ],
+        "items.13.implementer": [
+          "subaybayan-billboard-11455"
+        ],
+        "items.14.implementer": [
+          "subaybayan-billboard-11468"
+        ],
+        "items.16.implementer": [
+          "subaybayan-billboard-7682"
+        ],
+        "items.17.implementer": [
+          "subaybayan-billboard-7688"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela projects board editor",
-      "notes": "New record. Itemizes the 20 records only counted in maddela-works-portal-aggregates.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "dpwh-maddela-contract-map-2016-2025",
       "type": "procurement-register",
-      "label": "DPWH contracts whose title places them in Maddela, 2016-2025, with coordinates (303 records)",
+      "label": "DPWH contracts in Maddela, 2016 to 2025 (303 contracts)",
       "data": {
         "projectName": "DPWH contracts located in Maddela, Quirino, infrastructure years 2016-2025",
         "category": "National infrastructure (DPWH)",
@@ -16533,12 +16860,13 @@
           }
         ],
         "canonicalUrl": "https://huggingface.co/datasets/bettergovph/dpwh-transparency-data",
-        "limitations": "Republished DPWH data, not read from DPWH on 2026-12-22. DPWH flags every coordinate as not verified. Statuses are historical. Portal budget, ABC and award amount are separate figures and must not be mixed. Contractor, approved budget and award columns are left out of this copy; the source file holds them."
+        "limitations": "This is a republished copy of DPWH data. DPWH marks every map point as not verified, and most statuses are from late November 2025. The amounts are DPWH's budget figures, not contract prices or money paid. Contractor names, approved budgets and awards are left out here; the source file has them. We file a work under the barangay its title names, and use DPWH's map point only when the title names none. We read \"Villa Norte\" and \"Villa Sur\" as Villa Hermosa Norte and Villa Hermosa Sur, because DILG lists projects with those names there."
       },
       "sourceIds": [
         "bettergov-dpwh-transparency-dataset-2026-01",
         "dpwh-transparency-api-maddela",
-        "dpwh-arcgis-flood-control-projects"
+        "dpwh-arcgis-flood-control-projects",
+        "subaybayan-lime-maddela-listing"
       ],
       "claimSources": {
         "projectName": [
@@ -16589,17 +16917,18 @@
         "limitations": [
           "bettergov-dpwh-transparency-dataset-2026-01",
           "dpwh-transparency-api-maddela",
-          "dpwh-arcgis-flood-control-projects"
+          "dpwh-arcgis-flood-control-projects",
+          "subaybayan-lime-maddela-listing"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela projects board editor",
-      "notes": "New record. Reviewer decision needed: the item list rests on a secondary republication. laterStatus fields (11 items) come from the accepted 2026-08-28 record. 2016-2017 rows have no award amounts. The source dpwh-transparency-api-maddela already exists in sources.json and is not repeated here.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "The list comes from a public copy of DPWH's portal, not from DPWH itself. The status of 11 works was read again on the DPWH portal on August 28, 2026. DPWH contracts for 2026 are not in it.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "maddela-election-results-2025",
@@ -18121,9 +18450,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. The project shows no obligation at the source. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3204",
@@ -18207,9 +18536,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3219",
@@ -18293,9 +18622,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3225",
@@ -18379,9 +18708,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3228",
@@ -18465,9 +18794,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3236",
@@ -18551,9 +18880,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-16704",
@@ -18647,9 +18976,9 @@
       "updateCadence": "manual",
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
-      "notes": "Candidate only; file is in the research media folder, not yet in public/. Footer also carries \"All rights reserved\"; reviewer to confirm the rights basis.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:27:21+08:00"
+      "notes": "The portal's footer says its content is in the public domain unless otherwise stated, and also says \"All rights reserved\". We rely on the law that works of the government carry no copyright.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "maddela-storm-impacts-2020-2025",
@@ -21536,9 +21865,9 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Water Supply Systems - Construction of Maddela Water System, Maddela, Quirino. Barangay found by placing the camera GPS point on the site boundary file. The image carries the DPWH logo and a data stamp. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:48:19+08:00"
+      "notes": "Project title at source: Construction of Water Supply Systems - Construction of Maddela Water System, Maddela, Quirino. The barangay comes from the camera's own location. The image carries the DPWH logo and a data stamp. The photographer is not named. We take it as the work of DPWH.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "dpwh-photo-villa-hermosa-norte-dike-2026-04",
@@ -21616,9 +21945,9 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Flood Mitigation Structure - Construction of Cagayan River Flood Control Downstream (Villa Sur Section), Maddela, Quirino. Barangay found by placing the camera GPS point on the site boundary file. The image carries the DPWH logo and a data stamp. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed. DPWH titles this the Villa Sur Section, but the GPS point is in Villa Hermosa Norte.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:48:20+08:00"
+      "notes": "Project title at source: Construction of Flood Mitigation Structure - Construction of Cagayan River Flood Control Downstream (Villa Sur Section), Maddela, Quirino. The barangay comes from the camera's own location. The image carries the DPWH logo and a data stamp. The photographer is not named. We take it as the work of DPWH. DPWH titles this the Villa Sur Section, but the GPS point is in Villa Hermosa Norte.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "dpwh-photo-san-pedro-dike-2-2026-10",
@@ -21696,9 +22025,9 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Flood Mitigation Structure - Construction of Cagayan River Flood Control Downstream (San Pedro Section), Maddela, Quirino. Barangay found by placing the camera GPS point on the site boundary file. The image carries the DPWH logo and a data stamp. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:48:20+08:00"
+      "notes": "Project title at source: Construction of Flood Mitigation Structure - Construction of Cagayan River Flood Control Downstream (San Pedro Section), Maddela, Quirino. The barangay comes from the camera's own location. The image carries the DPWH logo and a data stamp. The photographer is not named. We take it as the work of DPWH.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "dpwh-photo-kimmalugong-road-1-2026-07",
@@ -21776,9 +22105,9 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Kimmalugong Falls, Jose Ancheta, Maddela, Quirino. Barangay found by placing the camera GPS point on the site boundary file. The image carries the DPWH logo and a data stamp. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed. Shows the finished road; existing media records show the same contract under construction in October 2025.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:48:20+08:00"
+      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Kimmalugong Falls, Jose Ancheta, Maddela, Quirino. The barangay comes from the camera's own location. The image carries the DPWH logo and a data stamp. The photographer is not named. We take it as the work of DPWH. Shows the finished road.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "dpwh-photo-diduyon-corn-drying-2025-11",
@@ -21856,9 +22185,9 @@
       "updateCadence": "annually",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Pedlisan Falls, Maddela, Quirino. Barangay found by placing the camera GPS point on the site boundary file. The image carries the DPWH logo and a data stamp. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:48:20+08:00"
+      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Pedlisan Falls, Maddela, Quirino. The barangay comes from the camera's own location. The image carries the DPWH logo and a data stamp. The photographer is not named. We take it as the work of DPWH.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "legal-ra-8943-2000",
@@ -22658,9 +22987,9 @@
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Bantay Aran, Villa Agullana, Maddela, Quirino (contract 25BK0007, component P00937620LZ-CW1). Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "notes": "Project title at source: Construction of Concrete Road - Access Road leading to Bantay Aran, Villa Agullana, Maddela, Quirino (contract 25BK0007, component P00937620LZ-CW1). The photographer is not named. We take it as the work of DPWH.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-27482",
@@ -22671,7 +23000,7 @@
         "sha256": "bd5ac8ddcbc0875bad5169f76fcadbbad9af23a7fd5df61c5e22c68cbdeb138e",
         "dimensions": "1200x953",
         "bytes": 250374,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Provincial Government of Quirino.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/27482?source=RBME",
         "alt": "Concrete street between houses and garden plants",
@@ -22683,7 +23012,8 @@
       },
       "sourceIds": [
         "subaybayan-photo-file-27482",
-        "subaybayan-lime-cy2025-details"
+        "subaybayan-lime-cy2025-details",
+        "subaybayan-form3-1420"
       ],
       "claimSources": {
         "file": [
@@ -22704,7 +23034,8 @@
         ],
         "credit": [
           "subaybayan-photo-file-27482",
-          "subaybayan-lime-cy2025-details"
+          "subaybayan-lime-cy2025-details",
+          "subaybayan-form3-1420"
         ],
         "license": [
           "subaybayan-photo-file-27482",
@@ -22740,14 +23071,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-27485",
@@ -22758,7 +23089,7 @@
         "sha256": "34c642cac963fbf75231ccb7f3f95e07dac168b62da6508adcd1aa24d0abe909",
         "dimensions": "1200x960",
         "bytes": 354249,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Provincial Government of Quirino.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/27485?source=RBME",
         "alt": "Narrow concrete road through thick green trees",
@@ -22770,7 +23101,8 @@
       },
       "sourceIds": [
         "subaybayan-photo-file-27485",
-        "subaybayan-lime-cy2025-details"
+        "subaybayan-lime-cy2025-details",
+        "subaybayan-billboard-27485"
       ],
       "claimSources": {
         "file": [
@@ -22791,7 +23123,8 @@
         ],
         "credit": [
           "subaybayan-photo-file-27485",
-          "subaybayan-lime-cy2025-details"
+          "subaybayan-lime-cy2025-details",
+          "subaybayan-billboard-27485"
         ],
         "license": [
           "subaybayan-photo-file-27485",
@@ -22827,14 +23160,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-27486",
@@ -22845,7 +23178,7 @@
         "sha256": "6c7593da993d54c57cb67d51ffaf99ecab557e130d0727ff9e767adc9ec46b75",
         "dimensions": "1200x960",
         "bytes": 263945,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Provincial Government of Quirino.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/27486?source=RBME",
         "alt": "Concrete road climbing a grassy hill",
@@ -22857,7 +23190,8 @@
       },
       "sourceIds": [
         "subaybayan-photo-file-27486",
-        "subaybayan-lime-cy2025-details"
+        "subaybayan-lime-cy2025-details",
+        "subaybayan-form3-1426"
       ],
       "claimSources": {
         "file": [
@@ -22878,7 +23212,8 @@
         ],
         "credit": [
           "subaybayan-photo-file-27486",
-          "subaybayan-lime-cy2025-details"
+          "subaybayan-lime-cy2025-details",
+          "subaybayan-form3-1426"
         ],
         "license": [
           "subaybayan-photo-file-27486",
@@ -22914,14 +23249,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-27564",
@@ -22932,7 +23267,7 @@
         "sha256": "980c4a6f916ed0879eada9de4f4fa2f4338f75b12f9ab0407f075032d978b9b1",
         "dimensions": "1200x855",
         "bytes": 199947,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Provincial Government of Quirino.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/27564?source=RBME",
         "alt": "High steel roof on concrete posts over an open court",
@@ -22944,7 +23279,8 @@
       },
       "sourceIds": [
         "subaybayan-photo-file-27564",
-        "subaybayan-lime-cy2025-details"
+        "subaybayan-lime-cy2025-details",
+        "subaybayan-form3-1446"
       ],
       "claimSources": {
         "file": [
@@ -22965,7 +23301,8 @@
         ],
         "credit": [
           "subaybayan-photo-file-27564",
-          "subaybayan-lime-cy2025-details"
+          "subaybayan-lime-cy2025-details",
+          "subaybayan-form3-1446"
         ],
         "license": [
           "subaybayan-photo-file-27564",
@@ -23001,14 +23338,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-3218",
@@ -23881,9 +24218,9 @@
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Project title at source: Construction of Concrete Road - Divisoria Sur - San Salvador - Dungo Road Connecting Banana Chips Making, Feeds Processing, Muscovado Processing and Sugar Cane Juice Making and Cordon - Aurora Road (National Secondary Road) in support of the Agri-business: Food and Resourced Based Processing, Maddela and Aglipay, Quirino (contract 25BK0058, component P00937586LZ-CW1). Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so DPWH authorship is presumed.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "notes": "Project title at source: Construction of Concrete Road - Divisoria Sur - San Salvador - Dungo Road Connecting Banana Chips Making, Feeds Processing, Muscovado Processing and Sugar Cane Juice Making and Cordon - Aurora Road (National Secondary Road) in support of the Agri-business: Food and Resourced Based Processing, Maddela and Aglipay, Quirino (contract 25BK0058, component P00937586LZ-CW1). The photographer is not named. We take it as the work of DPWH.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-35117",
@@ -24155,7 +24492,7 @@
         "sha256": "88136bc1619c16bdce2966bc59249e413580b5cdbd5dc84d9bb6ea7c51646dff",
         "dimensions": "1200x674",
         "bytes": 146529,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/35260?source=RBME",
         "alt": "Square blue concrete water tank on a hill with mountains behind",
@@ -24224,14 +24561,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "subaybayan-photo-35261",
@@ -24416,7 +24753,7 @@
         "sha256": "687b5484370749cd8a771445cad238d9de8d646bd52c84b064d1daeee206a54b",
         "dimensions": "1200x489",
         "bytes": 115395,
-        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Municipal Government of Maddela.",
+        "credit": "Photograph published by the DILG SubayBAYAN portal; project of the Provincial Government of Quirino.",
         "license": "SubayBAYAN footer: \"All content is in the public domain unless otherwise stated.\" Work of the Government of the Philippines; no copyright subsists under Sec. 176.1 of Republic Act 8293.",
         "sourcePage": "https://subaybayan.dilg.gov.ph/lime/42046?source=RBME",
         "alt": "Tall street light beside a stone wall under a blue sky",
@@ -24428,7 +24765,8 @@
       },
       "sourceIds": [
         "subaybayan-photo-file-42046",
-        "subaybayan-lime-cy2026-details"
+        "subaybayan-lime-cy2026-details",
+        "subaybayan-billboard-42046"
       ],
       "claimSources": {
         "file": [
@@ -24449,7 +24787,8 @@
         ],
         "credit": [
           "subaybayan-photo-file-42046",
-          "subaybayan-lime-cy2026-details"
+          "subaybayan-lime-cy2026-details",
+          "subaybayan-billboard-42046"
         ],
         "license": [
           "subaybayan-photo-file-42046",
@@ -24485,14 +24824,14 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "manual",
-      "nextReviewOn": "2027-12-22",
+      "nextReviewOn": "2027-12-23",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
       "notes": "Barangay and project are as listed on the SubayBAYAN detail page.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T19:17:07+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "food-photos-commons-2026-12",
@@ -25061,9 +25400,9 @@
       "nextReviewOn": "2027-12-22",
       "owner": "BetterMaddela projects and media data steward",
       "effectiveFrom": "2026-12-22",
-      "notes": "Ceremony photograph published by the municipality as its own news. Rights basis: research/2026-08-29-maddela-imagery-rights.md (Sec. 176.1); the photographer is not named, so municipal staff authorship is presumed. Identity rests on the caption and a second news source, not on appearance. Remove on request of the person shown.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T21:05:16+08:00"
+      "notes": "Ceremony photograph published by the municipality as its own news. The photographer is not named. We take it as the work of municipal staff. Identity rests on the caption and a second news source, not on appearance. Remove on request of the person shown.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "local-office-duties-ra-7160",
@@ -25132,6 +25471,11 @@
           "members": "Seven elected council members and the youth council chairperson",
           "appointed": "Barangay secretary and barangay treasurer",
           "section": "Sections 387 and 390"
+        },
+        "barangayAssembly": {
+          "meets": "At least twice a year",
+          "about": "The barangay council's activities and finances, and problems in the barangay",
+          "section": "Section 397(b)"
         }
       },
       "sourceIds": [
@@ -25152,6 +25496,9 @@
         ],
         "barangayCouncil": [
           "lawphil-ra-7160-1991"
+        ],
+        "barangayAssembly": [
+          "lawphil-ra-7160-1991"
         ]
       },
       "status": "verified",
@@ -25161,8 +25508,8 @@
       "owner": "BetterMaddela services steward",
       "effectiveFrom": "1992-01-01",
       "notes": "Task wording is ours, written from the cited sections. Barangay protection orders are left out until safety content is confirmed directly.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-b",
-      "acceptedAt": "2026-12-23T09:30:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:30:00+08:00"
     },
     {
       "id": "national-budget-maddela-2020-2026",

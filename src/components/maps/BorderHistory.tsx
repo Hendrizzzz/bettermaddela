@@ -19,7 +19,7 @@ interface Step {
 const STEPS: Step[] = [
   {
     year: "1950", title: "A town of Nueva Vizcaya", lines: ["whole"], town: "maddela1950",
-    say: "The order that set these borders gave Maddela 225,972 hectares, almost three times its size today.",
+    say: "The order that set these borders gave Maddela 225,972 hectares, almost three times the Maddela drawn here.",
     labels: [{ text: "Nueva Vizcaya", x: 285, y: 330 }, { text: "Maddela", x: 640, y: 420, tone: "town" }],
   },
   {

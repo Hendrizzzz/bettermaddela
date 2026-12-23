@@ -85,9 +85,9 @@ export default function VisitPage() {
       <section className="section">
         <div className="container cols-two visit-more">
           <div>
-            <h2>The festival is on June 12 to 15</h2>
-            <p>Panagsasalog fills the streets with music and dance. The dancers play farming families who leave home at dawn and return at nightfall.</p>
-            <p className="fine">These are the dates on the provincial tourism page. Other pages say July, so check with the town.</p>
+            <h2>Panagsasalog, the yearly festival</h2>
+            <p>It fills the streets with music and dance. The dancers play farming families who leave home at dawn and return at nightfall.</p>
+            <p className="fine">The provincial tourism page says June 12 to 15. Other pages say July, so check with the town.</p>
           </div>
           <div>
             <h2>Try the river food</h2>

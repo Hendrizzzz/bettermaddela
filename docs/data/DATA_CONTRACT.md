@@ -135,6 +135,8 @@ Exception — community-reported facts (owner override, adopted 2026-08-30). Whe
 - Keep unlike documents separate; do not collapse appropriations, expenditures, procurement ceilings, contract amounts, and project costs into one “budget” value.
 - Hash downloaded source files used as evidence and keep document dates distinct from retrieval dates.
 - Report procurement and project status exactly as published. Award, funding, announcement, or groundbreaking does not prove completion.
+- Name the office that runs a project only where its billboard, a monitoring form or the source itself prints it. Otherwise say the office is not shown. DILG's local project list covers municipal and provincial projects alike.
+- Show the date beside the status of any unfinished project. A project at 100 percent is not complete until its source marks it complete.
 - Each project-stage change requires its own evidence. Summaries of audit findings must stay faithful to the complete report and avoid unsupported conclusions.
 
 ### Emergency and health contacts
@@ -271,7 +273,7 @@ A reviewer must independently inspect the handoff and evidence before accepting 
 - Treating search snippets, AI-generated prose, directory aggregators, or unsourced summaries as final evidence.
 - Inventing citations, dates, fees, processing times, titles, contact purposes, document status, coordinates, or missing values.
 - Choosing one value from conflicting sources without documenting and resolving the conflict.
-- Publishing personal phone numbers as office lines without explicit confirmation that public use is intended.
+- Publishing personal phone numbers as office lines without explicit confirmation that public use is intended. On a barangay page, a number may be called the barangay office's only when it is the one number listed there and most of the listed officials share it.
 - Calling a project complete because it was announced, funded, bid, awarded, or contracted.
 - Presenting a partial roster, document index, or reporting period as complete.
 - Reusing media because it is publicly viewable without establishing reuse rights.
