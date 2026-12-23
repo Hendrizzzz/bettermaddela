@@ -1,0 +1,33 @@
+name: Data freshness
+
+on:
+  schedule:
+    - cron: "17 8 * * 1" # Mondays 8:17 in Manila. Not on the hour, when GitHub is busiest.
+      timezone: "Asia/Manila"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: data-freshness
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.repository == 'Hendrizzzz/bettermaddela' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check the sources and update the issue
+        run: node scripts/freshness/issue.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
