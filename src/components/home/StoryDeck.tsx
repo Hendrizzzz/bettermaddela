@@ -3,11 +3,15 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
 import gsap from "gsap";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export interface Story { key: string; ask: string; title: ReactNode; note: string; link: string; href: string; look: "river" | "ink" | "light" | "forest"; scene: ReactNode }
 
-/** Room to hold a whole slide under the header, and a reader who has not asked for less motion. pages.css uses the same query. */
-const HOLD = "(min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
+/**
+ * Room to hold slides under the header, and a reader who has not asked for less motion. pages.css uses the same query.
+ * Slides that do not fit whole, or larger text, get the class is-free and scroll sideways like on a phone.
+ */
+const HOLD = "(min-width: 1200px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled)";
 
 /** Each slide rests for a moment before the next one moves in. */
 function settle(progress: number) {
@@ -17,14 +21,16 @@ function settle(progress: number) {
 
 /**
  * One question a resident might ask, one answer, one picture, then the next.
- * On a computer the slides stay in place while the page scrolls, and scrolling
+ * On a computer with room for them the slides stay in place while the page scrolls, and scrolling
  * down moves them to the right. Everywhere else it is a plain sideways list
  * that scrolls and snaps, so swiping, the arrow keys and a page without
  * scripts all work.
  */
 export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: string; previous: string; next: string; list: string } }) {
   const [current, setCurrent] = useState(0);
+  const { language, largeText } = useLanguage();
   const [held, setHeld] = useState(false);
+  const [free, setFree] = useState(false);
   const room = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLUListElement>(null);
   const asks = useRef<HTMLDivElement>(null);
@@ -38,11 +44,31 @@ export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: 
 
   useEffect(() => {
     const query = window.matchMedia(HOLD);
-    const update = () => setHeld(query.matches);
+    let frame = 0;
+    const measure = () => {
+      const box = room.current;
+      if (!box) return;
+      // Look at every slide as it would be held, then decide.
+      const was = box.classList.contains("is-free");
+      box.classList.remove("is-free");
+      const fits = [...box.querySelectorAll(".story")].every((slide) => {
+        const inside = slide.getBoundingClientRect().bottom - parseFloat(getComputedStyle(slide).paddingBottom);
+        return slide.lastElementChild!.getBoundingClientRect().bottom <= inside + 1;
+      });
+      box.classList.toggle("is-free", was);
+      const hold = query.matches && !largeText && fits;
+      setHeld(hold);
+      setFree(query.matches && !hold);
+    };
+    const update = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(measure); };
     update();
+    // Fonts and pictures change what fits, and so does the window, which can grow without changing a slide.
+    const sizes = new ResizeObserver(update);
+    room.current?.querySelectorAll(".story, .story > *").forEach((part) => sizes.observe(part));
     query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
-  }, []);
+    window.addEventListener("resize", update);
+    return () => { cancelAnimationFrame(frame); sizes.disconnect(); query.removeEventListener("change", update); window.removeEventListener("resize", update); };
+  }, [language, largeText]);
 
   // Held in place: the page's own scroll decides which slide shows.
   useEffect(() => {
@@ -80,7 +106,7 @@ export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: 
 
   function go(index: number) {
     const box = room.current, node = track.current;
-    if (!box || !node) return;
+    if (!box || !node || index < 0 || index > last) return;
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (held) {
       const pin = box.firstElementChild as HTMLElement;
@@ -91,9 +117,10 @@ export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: 
   }
 
   return (
-    <div className="deck-room" ref={room} style={{ "--slides": last } as CSSProperties}>
+    <div className={free ? "deck-room is-free" : "deck-room"} ref={room} style={{ "--slides": last } as CSSProperties}>
       <div className="deck">
         <div className="deck-side">
+          <a className="deck-skip" href="#after-slides">{language === "fil" ? "Laktawan ang mga larawan" : "Skip the slides"}</a>
           <h2>{copy.title}</h2>
           <div className="deck-asks" role="group" aria-label={copy.list} ref={asks}>
             {stories.map((story, index) => (
@@ -102,8 +129,8 @@ export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: 
           </div>
           {!held && (
             <div className="deck-steps">
-              <button type="button" className="icon-btn" aria-label={copy.previous} disabled={current === 0} onClick={() => go(current - 1)}><i className="bi bi-arrow-left" aria-hidden="true" /></button>
-              <button type="button" className="icon-btn" aria-label={copy.next} disabled={current === last} onClick={() => go(current + 1)}><i className="bi bi-arrow-right" aria-hidden="true" /></button>
+              <button type="button" className="icon-btn" aria-label={copy.previous} aria-disabled={current === 0} onClick={() => go(current - 1)}><i className="bi bi-arrow-left" aria-hidden="true" /></button>
+              <button type="button" className="icon-btn" aria-label={copy.next} aria-disabled={current === last} onClick={() => go(current + 1)}><i className="bi bi-arrow-right" aria-hidden="true" /></button>
             </div>
           )}
         </div>
@@ -129,6 +156,7 @@ export function StoryDeck({ stories, copy }: { stories: Story[]; copy: { title: 
           ))}
         </ul>
       </div>
+      <div id="after-slides" tabIndex={-1} />
     </div>
   );
 }

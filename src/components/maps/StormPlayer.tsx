@@ -41,6 +41,7 @@ export function StormPlayer({ storms, land, town, months, townName, highlight, l
   const clock = useRef<gsap.core.Tween | null>(null);
   const hand = useRef({ t: 0 });
   const touched = useRef(false);
+  const play = useRef<HTMLButtonElement>(null);
   const live = useRef<Mode>("all");
 
   /** When each storm passes town, in seconds. Recent ones get more time. */
@@ -55,8 +56,10 @@ export function StormPlayer({ storms, land, town, months, townName, highlight, l
   /** Draw the moment t: how long each trail is, and where each swirl stands. */
   function draw(t: number) {
     const narrow = (stage.current?.clientWidth ?? 900) < 640;
-    let closest = 0, free = 0;
-    times.pass.forEach((value, index) => { if (Math.abs(value - t) < Math.abs(times.pass[closest] - t)) closest = index; });
+    let free = 0;
+    const count = times.pass.filter((value) => value <= t + 0.001).length;
+    // A phone has room for one name on the map: the storm the large text is about.
+    const told = Math.max(0, count - 1);
     storms.forEach((storm, index) => {
       const line = lines.current[index];
       if (!line) return;
@@ -74,11 +77,11 @@ export function StormPlayer({ storms, land, town, months, townName, highlight, l
       head.style.left = `${x * 100}%`;
       head.style.top = `${y * 100}%`;
       head.hidden = x < 0 || x > 1 || y < 0 || y > 1;
-      head.className = `storm-head${LATE.has(monthOf(storm)) ? " is-late" : ""}${x > (narrow ? 0.6 : 0.8) ? " is-left" : ""}${narrow && index !== closest ? " is-quiet" : ""}`;
+      head.className = `storm-head${LATE.has(monthOf(storm)) ? " is-late" : ""}${x > (narrow ? 0.6 : 0.8) ? " is-left" : ""}${narrow && index !== told ? " is-quiet" : ""}`;
       head.lastElementChild!.textContent = `${nameOf(storm)} ${yearOf(storm)}`;
     });
     for (; free < HEADS; free += 1) { const head = heads.current[free]; if (head) head.hidden = true; }
-    setPassed(times.pass.filter((value) => value <= t + 0.001).length);
+    setPassed(count);
   }
 
   function rest() {
@@ -185,11 +188,11 @@ export function StormPlayer({ storms, land, town, months, townName, highlight, l
       </div>
 
       <div className="storms-tools">
-        <button type="button" className="works-play" onClick={toggle}>
+        <button ref={play} type="button" className="works-play" onClick={toggle}>
           <i className={mode === "playing" ? "bi bi-pause-fill" : "bi bi-play-fill"} aria-hidden="true" />
           {mode === "playing" ? "Pause" : mode === "paused" ? "Continue" : "Play again"}
         </button>
-        {mode !== "all" && <button type="button" className="storms-all" onClick={() => { touched.current = true; rest(); }}>Show all {last}</button>}
+        {mode !== "all" && <button type="button" className="storms-all" onClick={() => { touched.current = true; play.current?.focus({ preventScroll: true }); rest(); }}>Show all {last}</button>}
         <label className="works-years">
           <span>{yearOf(storms[0])}</span>
           <input type="range" min={1} max={last} value={Math.max(1, passed)} aria-label="Go to a storm" aria-valuetext={`${nameOf(recent)}, ${date(recent)}`} onChange={(event) => seek(Number(event.target.value))} />

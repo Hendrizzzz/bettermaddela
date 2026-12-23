@@ -251,7 +251,9 @@ freshness, upkeep and blind spots. These rules came out of the fixes.
    below the header. Internal notes are never shown.
 7. **Three stylesheets, plus icons and paper.** `icons.css` is made by `bun run icons`;
    `print.css` holds only print rules.
-8. **Anyone named here can find out how to ask for a change** from the footer, the contact
+8. **Slides hold only when every slide fits.** That means at least 1200px wide and 620px high,
+   at normal text size. Otherwise they swipe. Search highlights a guess but never opens it.
+9. **Anyone named here can find out how to ask for a change** from the footer, the contact
    page and the privacy page.
 
 ## Technology decisions (owner-approved 2026-08-26)

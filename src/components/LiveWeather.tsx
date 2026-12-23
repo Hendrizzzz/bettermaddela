@@ -1,10 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 const CACHE_TTL = 30 * 60 * 1000;
 const DEGRADED_CACHE_TTL = 6 * 60 * 60 * 1000;
+/** km/h, where PAGASA's wind signal 2 and gale-force winds begin. */
+const GALE = 62;
+const PAGASA_FORECAST = "https://bagong.pagasa.dost.gov.ph/regional-forecast/nlprsd";
 
 export interface WeatherConfigData {
   pagasaStation: {
@@ -45,7 +48,10 @@ interface DayForecast {
   date: string;
   maximum: number;
   minimum: number;
-  precipitationProbability: number;
+  /** Millimeters. */
+  rain: number;
+  /** Strongest steady wind, km/h. */
+  wind: number;
   weatherCode: number;
 }
 
@@ -79,7 +85,8 @@ interface OpenMeteoResponse {
     time?: string[];
     temperature_2m_max?: number[];
     temperature_2m_min?: number[];
-    precipitation_probability_max?: number[];
+    precipitation_sum?: number[];
+    wind_speed_10m_max?: number[];
     weather_code?: number[];
   };
 }
@@ -106,9 +113,9 @@ const weatherLabels: Record<number, { en: string; fil: string; icon: string }> =
   82: { en: "Heavy showers", fil: "Malakas na buhos ng ulan", icon: "bi-cloud-rain-heavy-fill" },
   85: { en: "Snow showers", fil: "Pabugsong niyebe", icon: "bi-cloud-snow-fill" },
   86: { en: "Heavy snow showers", fil: "Malakas na pabugsong niyebe", icon: "bi-cloud-snow-fill" },
-  95: { en: "Thunderstorm", fil: "Pagkulog at pagkidlat", icon: "bi-cloud-lightning-rain-fill" },
-  96: { en: "Thunderstorm with hail", fil: "Pagkulog na may yelo", icon: "bi-cloud-lightning-rain-fill" },
-  99: { en: "Severe thunderstorm", fil: "Malakas na pagkulog", icon: "bi-cloud-lightning-rain-fill" },
+  95: { en: "Rain with thunder", fil: "Ulan na may kulog", icon: "bi-cloud-lightning-rain-fill" },
+  96: { en: "Thunder with hail", fil: "Kulog na may yelo", icon: "bi-cloud-lightning-rain-fill" },
+  99: { en: "Thunder with heavy hail", fil: "Kulog na may malakas na yelo", icon: "bi-cloud-lightning-rain-fill" },
 };
 
 const copy = {
@@ -122,7 +129,10 @@ const copy = {
     wind: "Wind",
     nextHours: "Next hours",
     nextDays: "Next days",
-    rain: "rain",
+    rain: { none: "No rain", trace: "Almost no rain", light: "Light rain", some: "Rain", heavy: "Heavy rain" },
+    gale: "Very strong wind",
+    galeNote: "Very strong wind in the forecast. Check PAGASA for warnings.",
+    official: "PAGASA forecast",
     updated: "Updated",
     cached: "Temporarily showing a recent cached forecast.",
     modelForecast: "model forecast",
@@ -139,7 +149,10 @@ const copy = {
     wind: "Hangin",
     nextHours: "Mga susunod na oras",
     nextDays: "Mga susunod na araw",
-    rain: "ulan",
+    rain: { none: "Walang ulan", trace: "Halos walang ulan", light: "Mahinang ulan", some: "Ulan", heavy: "Malakas na ulan" },
+    gale: "Napakalakas na hangin",
+    galeNote: "May napakalakas na hangin sa taya. Tingnan ang babala ng PAGASA.",
+    official: "Taya ng PAGASA",
     updated: "Na-update",
     cached: "Pansamantalang ipinapakita ang kamakailang nakatagong taya.",
     modelForecast: "taya ng computer",
@@ -155,6 +168,20 @@ function weatherLabel(code: number) {
     icon: "bi-cloud-fill",
   };
 }
+
+const GALE_LABEL = { en: copy.en.gale, fil: copy.fil.gale, icon: "bi-wind" };
+
+/** The amount says more than the chance: the model gives 100 percent even for a trace. The bands are the daily ones in India's weather glossary: light to 7.5 mm, heavy from 64.5. */
+function rainWords(rain: number, words: (typeof copy)[keyof typeof copy]["rain"]) {
+  if (rain <= 0) return words.none;
+  if (rain < 1) return words.trace;
+  const mm = Math.round(rain);
+  return `${mm < 8 ? words.light : mm < 65 ? words.some : words.heavy}, ${mm} mm`;
+}
+
+const today = () => new Date(Date.now() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+const isHour = (value: unknown) => typeof value === "string" && /^\d{4}-\d\d-\d\dT[\d:]{5}$/.test(value) && !Number.isNaN(Date.parse(`${value}:00+08:00`));
+const isDay = (value: unknown) => typeof value === "string" && /^\d{4}-\d\d-\d\d$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00+08:00`));
 
 function round(value: unknown): number {
   return typeof value === "number" && Number.isFinite(value) ? Math.round(value) : 0;
@@ -181,7 +208,7 @@ function parseResponse(response: OpenMeteoResponse): WeatherData {
   const hourly: ForecastSlot[] = [];
 
   for (let index = hourlyStart; index < Math.min(hourlyStart + 4, hourlyTimes.length); index += 1) {
-    if (typeof hourlyTemperatures[index] !== "number" || typeof hourlyCodes[index] !== "number") continue;
+    if (!isHour(hourlyTimes[index]) || typeof hourlyTemperatures[index] !== "number" || typeof hourlyCodes[index] !== "number") continue;
     hourly.push({
       time: hourlyTimes[index],
       temperature: round(hourlyTemperatures[index]),
@@ -192,22 +219,26 @@ function parseResponse(response: OpenMeteoResponse): WeatherData {
   const dailyTimes = response.daily?.time ?? [];
   const dailyMaximums = response.daily?.temperature_2m_max ?? [];
   const dailyMinimums = response.daily?.temperature_2m_min ?? [];
-  const dailyPrecipitation = response.daily?.precipitation_probability_max ?? [];
+  const dailyRain = response.daily?.precipitation_sum ?? [];
+  const dailyWind = response.daily?.wind_speed_10m_max ?? [];
   const dailyCodes = response.daily?.weather_code ?? [];
   const daily: DayForecast[] = [];
 
-  for (let index = 0; index < Math.min(3, dailyTimes.length); index += 1) {
+  for (let index = 0; index < Math.min(4, dailyTimes.length); index += 1) {
     if (
+      !isDay(dailyTimes[index]) ||
       typeof dailyMaximums[index] !== "number" ||
       typeof dailyMinimums[index] !== "number" ||
-      typeof dailyPrecipitation[index] !== "number" ||
+      typeof dailyRain[index] !== "number" ||
+      typeof dailyWind[index] !== "number" ||
       typeof dailyCodes[index] !== "number"
     ) continue;
     daily.push({
       date: dailyTimes[index],
       maximum: round(dailyMaximums[index]),
       minimum: round(dailyMinimums[index]),
-      precipitationProbability: round(dailyPrecipitation[index]),
+      rain: dailyRain[index],
+      wind: round(dailyWind[index]),
       weatherCode: dailyCodes[index],
     });
   }
@@ -230,12 +261,15 @@ function readCache(key: string, maximumAge: number): WeatherData | null {
     const raw = window.localStorage.getItem(key);
     if (!raw) return null;
     const data = JSON.parse(raw) as WeatherData;
-    if (!data.fetchedAt || Date.now() - data.fetchedAt > maximumAge) {
+    const age = Date.now() - data.fetchedAt;
+    // Damaged, too old, or saved while the clock was ahead.
+    if (!(age >= 0 && age <= maximumAge) || !data.hourly.every(({ time }) => isHour(time)) || !data.daily.every(({ date }) => isDay(date))) {
       window.localStorage.removeItem(key);
       return null;
     }
     return data;
   } catch {
+    // Blocked or damaged storage only means a new request.
     return null;
   }
 }
@@ -254,8 +288,9 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
   const [data, setData] = useState<WeatherData | null>(null);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const [cached, setCached] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
   const cacheKey = useMemo(
-    () => `bettermaddela-weather-v1:${config.forecastPoint.latitude}:${config.forecastPoint.longitude}`,
+    () => `bettermaddela-weather-v2:${config.forecastPoint.latitude}:${config.forecastPoint.longitude}`,
     [config.forecastPoint.latitude, config.forecastPoint.longitude],
   );
 
@@ -277,7 +312,7 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
       longitude: String(config.forecastPoint.longitude),
       current: "temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m",
       hourly: "temperature_2m,weather_code",
-      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max",
+      daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max",
       timezone: config.forecastProvider.timezone,
       forecast_days: "4",
     });
@@ -315,8 +350,10 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
 
   const locale = language === "fil" ? "fil-PH" : "en-PH";
 
+  const frame = (content: ReactNode) => <div id="weather" className="weather" ref={box} tabIndex={-1}>{content}</div>;
+
   if (status === "loading") {
-    return (
+    return frame(
       <div className="weather-loading" role="status" aria-label={text.loading} aria-busy="true">
         <noscript><p>The weather needs JavaScript, which is off in this browser.</p></noscript>
         <div className="weather-current">
@@ -340,12 +377,12 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
   }
 
   if (status === "error" || !data) {
-    return (
+    return frame(
       <div className="weather-error" role="status">
         <div className="weather-error-content">
           <i className="bi bi-cloud-slash" aria-hidden="true" />
           <p>{text.unavailable}</p>
-          <button type="button" className="btn btn-sm btn-primary weather-retry-btn" onClick={() => void load(true)}>
+          <button type="button" className="btn btn-sm btn-primary weather-retry-btn" onClick={() => { box.current?.focus({ preventScroll: true }); void load(true); }}>
             <i className="bi bi-arrow-clockwise" aria-hidden="true" /> {text.retry}
           </button>
         </div>
@@ -353,7 +390,9 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
     );
   }
 
-  const current = weatherLabel(data.weatherCode);
+  const current = data.windSpeed >= GALE ? GALE_LABEL : weatherLabel(data.weatherCode);
+  const days = data.daily.filter((day) => day.date >= today()).slice(0, 3);
+  const gale = data.windSpeed >= GALE || days.some((day) => day.wind >= GALE);
   const updated = new Intl.DateTimeFormat(locale, {
     timeZone: config.forecastProvider.timezone,
     month: "short",
@@ -362,8 +401,13 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
     minute: "2-digit",
   }).format(data.fetchedAt);
 
-  return (
+  return frame(
     <div className="weather-widget" role="region" aria-label={`${text.location}: ${current[language]}`}>
+      {gale && (
+        <p className="note weather-gale">
+          <i className="bi bi-wind" aria-hidden="true" /> <a href={PAGASA_FORECAST} target="_blank" rel="noreferrer">{text.galeNote}</a>
+        </p>
+      )}
       <div className="weather-current">
         <div className="weather-current-icon" aria-hidden="true">
           <i className={`bi ${current.icon}`} />
@@ -415,19 +459,22 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
         </div>
       )}
 
-      {data.daily.length > 0 && (
+      {days.length > 0 && (
         <div className="weather-daily" role="list" aria-label={text.nextDays}>
-          {data.daily.map((day, index) => {
-            const dayWeather = weatherLabel(day.weatherCode);
-            const dayLabel = index === 0
+          {days.map((day) => {
+            const strong = day.wind >= GALE;
+            // The code names the wettest hour, so a day with almost no rain would still get a rain cloud.
+            const dry = day.rain < 1 && day.weatherCode > 50 && day.weatherCode < 95;
+            const dayWeather = strong ? GALE_LABEL : weatherLabel(dry ? 3 : day.weatherCode);
+            const dayLabel = day.date === today()
               ? (language === "fil" ? "Ngayon" : "Today")
               : new Intl.DateTimeFormat(locale, { weekday: "short", timeZone: config.forecastProvider.timezone })
                 .format(new Date(`${day.date}T00:00:00+08:00`));
             return (
-              <div className="weather-day" role="listitem" key={day.date} title={dayWeather[language]}>
+              <div className="weather-day" role="listitem" key={day.date}>
                 <span className="weather-day-name">{dayLabel}</span>
                 <i className={`bi ${dayWeather.icon}`} aria-hidden="true" />
-                <span className="weather-day-rain"><i className="bi bi-droplet" aria-hidden="true" /> {day.precipitationProbability}%</span>
+                <span className="weather-day-rain">{strong ? text.gale : rainWords(day.rain, text.rain)}</span>
                 <span className="weather-day-temp"><strong>{day.maximum}°</strong> {day.minimum}°</span>
               </div>
             );
@@ -440,7 +487,8 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
         <a href={config.forecastProvider.documentationUrl} target="_blank" rel="noreferrer">
           <span lang="en">{config.forecastProvider.attribution}</span>, {text.modelForecast}
         </a>
-        <span>, {text.updated} {updated}</span>
+        <span>, {text.updated} {updated}. </span>
+        <a href={PAGASA_FORECAST} target="_blank" rel="noreferrer">{text.official}</a>
       </p>
     </div>
   );

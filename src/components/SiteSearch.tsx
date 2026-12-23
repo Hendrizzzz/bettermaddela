@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useMemo, useState, type FormEvent, type KeyboardEvent } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { SearchEntry } from "@/lib/search-index";
+import { search, wholeWords, wordsOf } from "@/lib/search-match";
 
 const MAX_RESULTS = 7;
 
@@ -14,6 +15,8 @@ const searchCopy = {
     placeholder: "Search a service, office or barangay",
     empty: "Nothing matches that yet.",
     browse: "Browse all services",
+    person: "Looking for a barangay official?",
+    lookup: "Search their names",
     results: (count: number) => `${count} ${count === 1 ? "result" : "results"}`,
     kinds: { service: "Service", page: "Page", barangay: "Barangay" },
   },
@@ -22,44 +25,52 @@ const searchCopy = {
     placeholder: "Maghanap ng serbisyo, tanggapan o barangay",
     empty: "Wala pang tumutugma.",
     browse: "Tingnan ang lahat ng serbisyo",
+    person: "May hinahanap na opisyal ng barangay?",
+    lookup: "Hanapin ang pangalan",
     results: (count: number) => `${count} resulta`,
     kinds: { service: "Serbisyo", page: "Pahina", barangay: "Barangay" },
   },
 } as const;
 
+/** `guess`: nothing has every word. `sure`: Enter may open the first answer without asking. */
 function findMatches(index: SearchEntry[], query: string) {
-  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return [];
-  return index
-    .filter((entry) => {
-      const haystack = `${entry.label.en} ${entry.label.fil} ${entry.keywords}`.toLowerCase();
-      return words.every((word) => haystack.includes(word));
-    })
-    .slice(0, MAX_RESULTS);
+  const pages = index.map((entry) => ({ item: entry, words: wordsOf(`${entry.label.en} ${entry.label.fil} ${entry.keywords}`) }));
+  const { found, words, exact } = search(pages, query);
+  // "may sunog dito": when no page has every word, offer the pages that have one of them.
+  const long = words.filter((word) => word.length > 3);
+  const close = found.length > 0 ? found : pages.filter((page) => page.item.kind !== "barangay" && long.some((word) => page.words.includes(word)));
+  const entries = close.sort((a, b) => wholeWords(b, words) - wholeWords(a, words)).slice(0, MAX_RESULTS).map(({ item }) => item);
+  const guess = !exact || found.length === 0;
+  return { entries, guess, sure: !guess && words.every((word) => word.length > 3 || (word.length > 1 && wholeWords(close[0], [word]) > 0)) };
 }
 
 export function SiteSearch({
   index,
   id,
   autoFocus = false,
+  onDone,
 }: {
   index: SearchEntry[];
   id: string;
   autoFocus?: boolean;
+  /** Called when a result is chosen, also when it is the page already open. */
+  onDone?: () => void;
 }) {
   const { language } = useLanguage();
   const copy = searchCopy[language];
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState(0);
-  const matches = useMemo(() => findMatches(index, query), [index, query]);
+  const [picked, setPicked] = useState<number | null>(null);
+  const { entries: matches, guess, sure } = useMemo(() => (query.trim() ? findMatches(index, query) : { entries: [], guess: false, sure: true }), [index, query]);
+  const active = picked ?? (sure ? 0 : -1);
   const showPanel = open && query.trim() !== "";
   const listId = `${id}-results`;
 
   function go(entry: SearchEntry | undefined) {
     if (!entry) return;
     setOpen(false);
+    onDone?.();
     router.push(entry.href);
   }
 
@@ -67,7 +78,9 @@ export function SiteSearch({
     event.preventDefault();
     if (query.trim() === "") return;
     setOpen(true);
-    go(matches[active] ?? matches[0]);
+    // A guess is shown first and opened only when it is chosen.
+    if (active < 0) setPicked(matches.length > 0 ? 0 : null);
+    else go(matches[active]);
   }
 
   function handleKeyDown(event: KeyboardEvent) {
@@ -80,7 +93,7 @@ export function SiteSearch({
     event.preventDefault();
     setOpen(true);
     const step = event.key === "ArrowDown" ? 1 : -1;
-    setActive((current) => (current + step + matches.length) % matches.length);
+    setPicked((Math.max(active, step > 0 ? -1 : 0) + step + matches.length) % matches.length);
   }
 
   return (
@@ -109,7 +122,7 @@ export function SiteSearch({
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
-            setActive(0);
+            setPicked(null);
             setOpen(true);
           }}
           onFocus={() => setOpen(true)}
@@ -127,7 +140,7 @@ export function SiteSearch({
               aria-selected={position === active}
               className="search-result"
               onMouseDown={(event) => event.preventDefault()}
-              onMouseEnter={() => setActive(position)}
+              onMouseEnter={() => setPicked(position)}
               onClick={() => go(entry)}
             >
               {entry.label[language]} <span>{copy.kinds[entry.kind]}</span>
@@ -136,7 +149,12 @@ export function SiteSearch({
         </ul>
         {matches.length === 0 && (
           <p className="search-empty">
-            {copy.empty} <Link className="text-link" href="/services">{copy.browse}</Link>
+            {copy.empty} <Link className="text-link" href="/services" onClick={onDone}>{copy.browse}</Link>
+          </p>
+        )}
+        {guess && (
+          <p className="search-empty">
+            {copy.person} <a className="text-link" href={`/government/barangay-officials/?name=${encodeURIComponent(query.trim())}`}>{copy.lookup}</a>
           </p>
         )}
       </div>

@@ -1,5 +1,6 @@
 import { getRecord } from "@/data/civic";
 import { slugify } from "@/lib/slugify";
+import { spots } from "@/lib/visit";
 
 export interface SearchEntry {
   href: string;
@@ -8,43 +9,56 @@ export interface SearchEntry {
   keywords: string;
 }
 
-const services: Omit<SearchEntry, "kind">[] = [
-  { href: "/services/certificates", label: { en: "Get a birth or marriage certificate", fil: "Kumuha ng birth o marriage certificate" }, keywords: "death certificate civil registry vital records kapanganakan kasal kamatayan" },
-  { href: "/services/business", label: { en: "Open or renew a business", fil: "Magbukas o mag-renew ng negosyo" }, keywords: "business permit license renewal trade negosyo lisensya" },
-  { href: "/services/tax-payments", label: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at bayarin" }, keywords: "real property tax payment treasury amilyar ari-arian bayad" },
-  { href: "/services/social-services", label: { en: "Ask for assistance", fil: "Humingi ng tulong" }, keywords: "social services welfare dswd philhealth sss senior pwd" },
-  { href: "/services/health", label: { en: "See a doctor or clinic", fil: "Magpatingin sa doktor o klinika" }, keywords: "health hospital philhealth medicine birthing kalusugan ospital" },
-  { href: "/services/agriculture", label: { en: "Get help for farmers", fil: "Tulong para sa magsasaka" }, keywords: "agriculture farm crop livestock magsasaka sakahan" },
-  { href: "/services/infrastructure", label: { en: "Ask about a road or building", fil: "Magtanong tungkol sa kalsada o gusali" }, keywords: "infrastructure engineering public works" },
-  { href: "/services/education", label: { en: "Find school support", fil: "Tulong sa pag-aaral" }, keywords: "education scholarship training paaralan" },
-  { href: "/services/public-safety", label: { en: "Prepare for storms", fil: "Maghanda sa bagyo" }, keywords: "disaster public safety typhoon flood evacuation sakuna" },
-  { href: "/services/environment", label: { en: "Waste and environment", fil: "Basura at kapaligiran" }, keywords: "garbage clearance trees" },
-];
+const leaders = (title: string) =>
+  getRecord<{ leaders: { name: string; title: string }[] }>("maddela-officials-2025-term").data.leaders
+    .filter((leader) => leader.title.includes(title)).map(({ name }) => name).join(" ");
 
-const pages: Omit<SearchEntry, "kind">[] = [
-  { href: "/contact", label: { en: "Who to call", fil: "Sino ang tatawagan" }, keywords: "contact phone hotline emergency numbers email office telepono 911 143" },
-  { href: "/government", label: { en: "Who runs Maddela", fil: "Sino ang namumuno sa Maddela" }, keywords: "government officials mayor vice council sangguniang bayan alkalde konsehal" },
-  { href: "/government/officials", label: { en: "Council votes, May 2025", fil: "Mga boto sa konseho, Mayo 2025" }, keywords: "election results councilor halalan konsehal" },
-  { href: "/government/barangay-officials", label: { en: "Barangay officials", fil: "Mga opisyal ng barangay" }, keywords: "captain kapitan kagawad sk punong barangay" },
-  { href: "/barangays", label: { en: "All barangays and map", fil: "Lahat ng barangay at mapa" }, keywords: "atlas map population mapa" },
-  { href: "/statistics", label: { en: "Statistics", fil: "Estadistika" }, keywords: "population age households homes water poverty growth census food prices rice electricity rain typhoon storm trees populasyon presyo bigas kuryente ulan bagyo" },
-  { href: "/budget", label: { en: "Where the money goes", fil: "Saan napupunta ang pera" }, keywords: "budget transparency spending income procurement disclosure loan finance gastos national gaa bettergov people 2027 pambansa" },
-  { href: "/projects", label: { en: "Public works map", fil: "Mapa ng mga proyekto" }, keywords: "projects infrastructure road bridge building flood control dpwh contract kalsada tulay" },
-  { href: "/legislative", label: { en: "Ordinances and laws", fil: "Mga ordinansa at batas" }, keywords: "legislative resolution ordinance" },
-  { href: "/legal-history", label: { en: "History of Maddela", fil: "Kasaysayan ng Maddela" }, keywords: "legal timeline quirino nagtipunan republic act kasaysayan" },
-  { href: "/visit", label: { en: "Places to see", fil: "Mga pasyalan" }, keywords: "tourism tourist visit travel falls waterfall rapids governor caves eco park kimmalugong maria angela pedlisan busibos bantay aran festival panagsasalog food talon kuweba pasyal turismo pista" },
-  { href: "/services", label: { en: "Which hall do you go to?", fil: "Saang hall ka pupunta?" }, keywords: "barangay hall municipal hall munisipyo clearance permit where saan" },
-  { href: "/news", label: { en: "News and updates", fil: "Mga balita at update" }, keywords: "announcement balita" },
-  { href: "/sources", label: { en: "Sources and verification", fil: "Mga sanggunian at beripikasyon" }, keywords: "evidence record" },
-  { href: "/faq", label: { en: "Frequently asked questions", fil: "Mga madalas itanong" }, keywords: "help tanong" },
+/** To add a page or a word, add it here. Use a word only when the page really answers it. The first entry wins a tie, so emergencies stay on top. */
+const entries: SearchEntry[] = [
+  { kind: "page", href: "/contact", label: { en: "Who to call, 911 and offices", fil: "Sino ang tatawagan, 911 at mga tanggapan" }, keywords: "help contact phone telephone number hotline emergency emergencies numbers email office telepono numero 911 143 police pulis fire sunog nasusunog bumbero bombero bfp pnp ambulance ambulansya rescue saklolo red cross accident aksidente flood baha disaster sakuna mdrrmo lost missing nawawala abuse abuso violence vawc rape bugbog crime krimen theft thief nakaw magnanakaw dswd pantawid 4ps governor provincial capitol" },
+  { kind: "page", href: "/contact#power", label: { en: "No power? Call Quirelco", fil: "Walang kuryente? Tumawag sa Quirelco" }, keywords: "quirelco brownout blackout power outage no electricity walang ilaw kuryente" },
+
+  { kind: "service", href: "/services/certificates", label: { en: "Get a birth or marriage certificate", fil: "Kumuha ng birth o marriage certificate" }, keywords: "copy death certificate certificates civil registry registrar vital records psa nso born kapanganakan kasal kamatayan nbi clearance national id philsys valid id" },
+  { kind: "service", href: "/services/business", label: { en: "Open or renew a business", fil: "Magbukas o mag-renew ng negosyo" }, keywords: "mayors permit business license renewal trade negosyo lisensya bplo tindahan store" },
+  { kind: "service", href: "/services/tax-payments", label: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at bayarin" }, keywords: "real property tax taxes payment pay treasury treasurer amilyar ari-arian bayad buwis buis cedula sedula community tax" },
+  { kind: "service", href: "/services/social-services", label: { en: "Ask for assistance", fil: "Humingi ng tulong" }, keywords: "social services welfare mswdo philhealth sss abuse abuso violence vawc family pamilya" },
+  { kind: "page", href: "/services/social-services#seniors", label: { en: "Money for seniors", fil: "Pera para sa senior" }, keywords: "senior seniors citizen elderly matanda osca social pension birthday gift centenarian lolo lola" },
+  { kind: "page", href: "/services/social-services#pwd", label: { en: "Persons with disability", fil: "May kapansanan (PWD)" }, keywords: "pwd disability disabled id kapansanan" },
+  { kind: "page", href: "/services/social-services#cash", label: { en: "Cash help from DSWD", fil: "Tulong na pera ng DSWD" }, keywords: "aics dswd ayuda cash medicine hospital bill burial libing funeral" },
+  { kind: "service", href: "/services/health", label: { en: "See a doctor or clinic", fil: "Magpatingin sa doktor o klinika" }, keywords: "health hospital philhealth medicine birthing kalusugan ospital gamot agas dog bite kagat aso rabies buntis pregnant panganganak checkup sick may-sakit maysakit" },
+  { kind: "service", href: "/services/agriculture", label: { en: "Get help for farmers", fil: "Tulong para sa magsasaka" }, keywords: "agriculture farm farming crop livestock magsasaka sakahan palay mais talon crop insurance pcic" },
+  { kind: "service", href: "/services/infrastructure", label: { en: "Ask about a road or building", fil: "Magtanong tungkol sa kalsada o gusali" }, keywords: "infrastructure engineer engineering public works building permit daan bridge tulay" },
+  { kind: "service", href: "/services/education", label: { en: "Find school support", fil: "Tulong sa pag-aaral" }, keywords: "education scholarship scholar student training paaralan iskolar eskwela estudyante enrollment school calendar pasukan" },
+  { kind: "service", href: "/services/public-safety", label: { en: "Prepare for storms", fil: "Maghanda sa bagyo" }, keywords: "disaster public safety typhoon storm bagyo flood baha evacuation evacuate lumikas sakuna pagasa warning hazard" },
+  { kind: "service", href: "/services/environment", label: { en: "Waste and environment", fil: "Basura at kapaligiran" }, keywords: "garbage trash trees puno collection basura" },
+
+  { kind: "page", href: "/services#vote", label: { en: "Register to vote", fil: "Magparehistro para bumoto" }, keywords: "comelec voter voters voting registration botante rehistro boto" },
+  { kind: "page", href: "/services", label: { en: "Which hall do you go to?", fil: "Saang hall ka pupunta?" }, keywords: "barangay hall municipal hall munisipyo clearance permit where broken road sirang sira kalsada daan no water walang tubig danum line neighbor kapitbahay away dispute treasurer registrar engineer mayors office" },
+  { kind: "page", href: "/government", label: { en: "Who runs Maddela", fil: "Sino ang namumuno sa Maddela" }, keywords: `government officials mayor vice council sangguniang bayan alkalde bise konsehal councilor ${leaders("Mayor")}` },
+  { kind: "page", href: "/government/officials", label: { en: "Council votes, May 2025", fil: "Mga boto sa konseho, Mayo 2025" }, keywords: `election results councilor halalan konsehal ${leaders("Member")}` },
+  { kind: "page", href: "/government/barangay-officials", label: { en: "Barangay officials", fil: "Mga opisyal ng barangay" }, keywords: "captain kapitan chairman kagawad sk youth kabataan punong barangay secretary treasurer kalihim council members" },
+  { kind: "page", href: "/barangays", label: { en: "Barangays", fil: "Mga barangay" }, keywords: "all list atlas map population mapa" },
+  { kind: "page", href: "/statistics", label: { en: "Statistics", fil: "Estadistika" }, keywords: "people population age households homes water poverty growth census food rain typhoon storm trees populasyon ulan bagyo tubig" },
+  { kind: "page", href: "/statistics#prices", label: { en: "Rice and food prices", fil: "Presyo ng bigas at pagkain" }, keywords: "price cost eggs itlog chicken manok pork baboy fish isda tilapia bagas" },
+  { kind: "page", href: "/statistics#power", label: { en: "How much higher is your light bill?", fil: "Gaano tumaas ang bayad sa ilaw?" }, keywords: "electricity electric rate bill singil" },
+  { kind: "page", href: "/statistics#storms", label: { en: "Storms and rain in Maddela", fil: "Bagyo at ulan sa Maddela" }, keywords: "typhoon history uwan" },
+  { kind: "page", href: "/#weather", label: { en: "Weather now", fil: "Panahon ngayon" }, keywords: "forecast temperature rain ulan init today tomorrow bukas" },
+  { kind: "page", href: "/budget", label: { en: "Where the money goes", fil: "Saan napupunta ang pera" }, keywords: "budget badyet transparency spending income procurement bidding disclosure loan utang finance gastos pondo national gaa bettergov people 2027 pambansa" },
+  { kind: "page", href: "/projects", label: { en: "Public works map", fil: "Mapa ng mga proyekto" }, keywords: "project projects infrastructure road bridge building flood control dpwh contract contractor kalsada tulay" },
+  { kind: "page", href: "/legislative", label: { en: "Ordinances", fil: "Mga ordinansa" }, keywords: "legislative resolution laws batas town rules curfew minors videoke karaoke market days palengke helmet smoking sigarilyo speed limit junk food" },
+  { kind: "page", href: "/legal-history", label: { en: "History of Maddela", fil: "Kasaysayan ng Maddela" }, keywords: "legal timeline quirino nagtipunan republic act kasaysayan" },
+  { kind: "page", href: "/visit", label: { en: "Places to see", fil: "Mga pasyalan" }, keywords: `tourism tourist visit travel waterfalls waterfall talon kweba kuweba cave ecotourism festival panagsasalog food pasyal turismo pista ${spots.map(({ name }) => name).join(" ")}` },
+  { kind: "page", href: "/news", label: { en: "News and updates", fil: "Mga balita at update" }, keywords: "announcement balita" },
+  { kind: "page", href: "/faq#wrong", label: { en: "Report a mistake on this site", fil: "Mag-ulat ng mali sa site na ito" }, keywords: "correction error wrong volunteer remove my name" },
+  { kind: "page", href: "/sources", label: { en: "Sources and verification", fil: "Mga sanggunian at beripikasyon" }, keywords: "evidence record" },
+  { kind: "page", href: "/faq", label: { en: "Questions and answers", fil: "Mga tanong at sagot" }, keywords: "faq frequently asked madalas itanong" },
 ];
 
 /** Built on the server so the civic records never ship to the browser. */
 export function buildSearchIndex(): SearchEntry[] {
   const { barangays } = getRecord<{ barangays: { name: string }[] }>("barangay-dataset-2026q2").data;
   return [
-    ...services.map((entry) => ({ ...entry, kind: "service" as const })),
-    ...pages.map((entry) => ({ ...entry, kind: "page" as const })),
+    ...entries,
     ...barangays.map(({ name }) => ({
       href: `/government/barangays/${slugify(name)}`,
       label: { en: `Barangay ${name}`, fil: `Barangay ${name}` },

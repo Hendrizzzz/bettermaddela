@@ -98,7 +98,7 @@ export default function GovernmentPage() {
           <div className="section-head"><h2>Closer to home</h2></div>
           <div className="doors">
             {[
-              ["/government/barangay-officials", "Barangay officials", `Search ${format(barangayOfficialsRecord.data.officials.length)} names`],
+              ["/government/barangay-officials", "Barangay officials", `Search ${format(new Set(barangayOfficialsRecord.data.officials.map(({ barangay, name }) => `${barangay} ${name}`)).size)} names`],
               ["/barangays", "Barangay map", "Open any of the 32 barangays"],
               ["/contact#municipal", "Contact", "Email and hotlines"],
             ].map(([href, title, note]) => (

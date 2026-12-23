@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FocusEvent, type MouseEvent } from "react";
 import { Logo } from "@/components/Logo";
 import { ReadingControls } from "@/components/ReadingControls";
 import { SiteSearch } from "@/components/SiteSearch";
@@ -22,6 +22,12 @@ const serviceLinks = [
   ["/services/environment", "dropdown-environment"],
 ] as const;
 
+/** While the phone menu is open the page behind it neither scrolls nor takes focus. */
+function holdPage(held: boolean) {
+  document.body.classList.toggle("mobile-menu-open", held);
+  document.querySelectorAll("#main-content, .site-footer").forEach((part) => part.toggleAttribute("inert", held));
+}
+
 function isMobileNavigation() {
   return typeof window !== "undefined" && window.matchMedia("(max-width: 1247px)").matches;
 }
@@ -40,39 +46,39 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
   const pathname = usePathname();
   const { language, t } = useLanguage();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [openDropdown, setOpenDropdown] = useState<number | null>(null);
+  const [servicesOpen, setServicesOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
-  const scrollPositionRef = useRef(0);
+  const servicesRef = useRef<HTMLAnchorElement>(null);
   const searchRef = useRef<HTMLDialogElement>(null);
   const [searchOpen, setSearchOpen] = useState(false);
 
-  const unlockBodyScroll = useCallback(() => {
-    if (!document.body.classList.contains("mobile-menu-open")) return;
-    document.body.classList.remove("mobile-menu-open");
-    document.body.style.top = "";
-    window.scrollTo(0, scrollPositionRef.current);
-  }, []);
-
   const closeMenu = useCallback(() => {
     setMobileMenuOpen(false);
-    setOpenDropdown(null);
-    unlockBodyScroll();
-  }, [unlockBodyScroll]);
+    setServicesOpen(false);
+    holdPage(false);
+  }, []);
 
   const openMenu = useCallback(() => {
-    scrollPositionRef.current = window.scrollY;
-    document.body.classList.add("mobile-menu-open");
-    document.body.style.top = `-${scrollPositionRef.current}px`;
+    holdPage(true);
     setMobileMenuOpen(true);
   }, []);
 
-  const toggleDropdown = useCallback((index: number, event: MouseEvent<HTMLAnchorElement>) => {
-    if (!isMobileNavigation()) return;
-    if (openDropdown === index) return;
+  /** A chosen link closes the menu, also when it leads to the page already open. */
+  function leave() {
+    (isMobileNavigation() ? toggleRef : servicesRef).current?.focus({ preventScroll: true });
+    closeMenu();
+  }
+
+  // On a phone the first tap opens the list of services and the second one goes to the page.
+  function chooseServices(event: MouseEvent<HTMLAnchorElement>) {
+    if (!isMobileNavigation() || servicesOpen) return leave();
     event.preventDefault();
-    setOpenDropdown(index);
-  }, [openDropdown]);
+    setServicesOpen(true);
+  }
+
+  // On a computer the list opens for a pointer or the keyboard.
+  const showServices = (open: boolean) => { if (!isMobileNavigation()) setServicesOpen(open); };
 
   useEffect(() => {
     closeMenu();
@@ -86,9 +92,10 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
-      if (event.key !== "Escape" || !mobileMenuOpen) return;
+      if (event.key !== "Escape" || (!mobileMenuOpen && !servicesOpen)) return;
+      if (mobileMenuOpen) toggleRef.current?.focus({ preventScroll: true });
+      else if (navRef.current?.contains(document.activeElement)) servicesRef.current?.focus({ preventScroll: true });
       closeMenu();
-      toggleRef.current?.focus();
     }
 
     function handleOutsideClick(event: globalThis.MouseEvent) {
@@ -105,7 +112,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
       document.removeEventListener("keydown", handleEscape);
       document.removeEventListener("click", handleOutsideClick);
     };
-  }, [closeMenu, mobileMenuOpen]);
+  }, [closeMenu, mobileMenuOpen, servicesOpen]);
 
   useEffect(() => {
     function handleResize() {
@@ -115,8 +122,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("resize", handleResize);
-      document.body.classList.remove("mobile-menu-open");
-      document.body.style.top = "";
+      holdPage(false);
     };
   }, [closeMenu]);
 
@@ -136,10 +142,16 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
         <nav ref={navRef} id="primary-navigation" className={`main-nav ${mobileMenuOpen ? "active" : ""}`} aria-label={t("a11y-main-nav")}>
           <ReadingControls className="reading--menu" />
           <ul>
-            <li className={`has-dropdown ${openDropdown === 0 ? "dropdown-open" : ""}`}>
-              <Link href="/services" className={pathname.startsWith("/services") ? "active" : ""} aria-haspopup="true" aria-expanded={openDropdown === 0} onClick={(event) => toggleDropdown(0, event)}>{t("nav-services")} <i className="bi bi-chevron-down nav-caret" aria-hidden="true" /></Link>
+            <li
+              className={`has-dropdown ${servicesOpen ? "dropdown-open" : ""}`}
+              onMouseEnter={() => showServices(true)}
+              onMouseLeave={() => showServices(false)}
+              onFocus={() => showServices(true)}
+              onBlur={(event: FocusEvent) => { if (!event.currentTarget.contains(event.relatedTarget)) showServices(false); }}
+            >
+              <Link ref={servicesRef} href="/services" className={pathname.startsWith("/services") ? "active" : ""} aria-haspopup="true" aria-expanded={servicesOpen} onClick={chooseServices}>{t("nav-services")} <i className="bi bi-chevron-down nav-caret" aria-hidden="true" /></Link>
               <ul className="dropdown-menu">
-                {serviceLinks.map(([href, key]) => <li key={href}><Link href={href}>{t(key)}</Link></li>)}
+                {serviceLinks.map(([href, key]) => <li key={href}><Link href={href} onClick={leave}>{t(key)}</Link></li>)}
               </ul>
             </li>
             {navLinks.map(([href, key]) => {
@@ -147,7 +159,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
               const active = current && !(href === "/government" && pathname.startsWith("/government/barangay"));
               return (
                 <li key={href}>
-                  <Link href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined}>{t(key)}</Link>
+                  <Link href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={() => { if (isMobileNavigation()) leave(); }}>{t(key)}</Link>
                 </li>
               );
             })}
@@ -175,7 +187,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
           if (event.target === event.currentTarget) event.currentTarget.close();
         }}
       >
-        {searchOpen && <SiteSearch index={searchIndex} id="header-search" autoFocus />}
+        {searchOpen && <SiteSearch index={searchIndex} id="header-search" autoFocus onDone={() => searchRef.current?.close()} />}
       </dialog>
     </header>
   );

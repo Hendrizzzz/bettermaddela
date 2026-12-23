@@ -35,8 +35,13 @@
 .weather-hour-time { color: var(--color-text-light); font-size: var(--text-meta); white-space: nowrap; }
 .weather-hour-temp { font-weight: 600; }
 .weather-daily { grid-column: 3; grid-row: 1 / span 2; }
-.weather-day { display: grid; grid-template-columns: 1fr 28px 64px 72px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-body); }
+.weather-gale ~ .weather-forecast-block, .weather-gale ~ .weather-daily { grid-row: 2 / span 2; }
+.weather { scroll-margin-top: 140px; }
+.weather:focus { outline: none; }
+.weather-gale { grid-column: 1 / -1; max-width: none; }
+.weather-day { display: grid; grid-template-columns: auto 24px minmax(0, 1fr) auto; gap: 0 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-body); }
 .weather-day > i { color: var(--color-primary); }
+.weather-day-name { min-width: 3.4em; }
 .weather-day-rain, .weather-day-temp { color: var(--color-text-light); text-align: right; }
 .weather-day-temp strong { color: var(--color-text); }
 .weather-source-note { grid-column: 1 / -1; color: var(--color-text-light); font-size: var(--text-meta); }
@@ -58,9 +63,13 @@
 .deck-asks button { position: relative; padding: 15px 0 15px 20px; border-left: 3px solid var(--color-line); color: var(--color-text-light); font-size: var(--text-lead); font-weight: 600; line-height: 1.35; text-align: left; }
 .deck-asks button:hover { color: var(--color-text); }
 .deck-asks button[aria-current] { border-color: var(--color-accent); color: var(--color-text); font-weight: 700; }
+/* For the keyboard only: it shows when Tab reaches it. */
+.deck-skip { position: absolute; z-index: 2; padding: 12px 20px; border-radius: var(--radius-sm); background: var(--color-text); color: var(--color-white); font-weight: 600; }
+.deck-skip:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+#after-slides:focus { outline: none; }
 .deck-steps { display: flex; gap: 8px; margin-top: auto; padding-top: 24px; }
 .deck-steps .icon-btn { border: 1px solid var(--color-line); }
-.deck-steps .icon-btn:disabled { opacity: 0.4; cursor: default; }
+.deck-steps .icon-btn[aria-disabled="true"] { opacity: 0.4; cursor: default; }
 .deck-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: var(--radius-lg); }
 .deck-track::-webkit-scrollbar { display: none; }
 .story { flex: 0 0 calc(100% - 44px); min-width: 0; display: flex; flex-direction: column; min-height: 600px; padding: 40px 44px 32px; border-radius: var(--radius-lg); scroll-snap-align: start; scroll-snap-stop: always; }
@@ -80,26 +89,26 @@
 .story:not(.story--light) .text-link { text-decoration-color: currentColor; }
 .story:not(.story--light) :focus-visible { outline-color: var(--color-white); }
 /* On a computer the slides stay in place and the page's scroll moves them. StoryDeck.tsx uses the same query. */
-@media (min-width: 1025px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  .deck-room { --slide: min(620px, 100svh - 112px); height: calc(100svh - 72px + var(--slides) * 62vh); }
-  .deck { position: sticky; top: 72px; height: calc(100svh - 72px); align-items: center; }
-  .deck-side, .deck-track { height: var(--slide); }
-  .deck-track { overflow: hidden; scroll-snap-type: none; }
-  .story { min-height: 0; padding-block: clamp(24px, 4.4vh, 40px) clamp(20px, 3.4vh, 32px); }
-  .story h3 { max-width: 34ch; text-wrap: balance; }
-  .story-scene { padding-block: clamp(8px, 2vh, 24px); }
-  .deck-asks::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3px; background: var(--color-accent); transform: scaleY(var(--done, 0)); transform-origin: top; }
-  .deck-asks { position: relative; }
-  .deck-asks button[aria-current] { border-color: var(--color-line); }
-  .deck-steps { display: none; }
-  .deck .story .lights-map { height: calc(var(--slide) - 236px); }
-  .deck .story .shelf-row { max-width: calc((var(--slide) - 300px) * 2.15); }
-  .deck .story .sky { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; }
-  .deck .story .sky-key { grid-row: 1; }
-  .deck .story .sky-year { grid-column: 1 / -1; margin-bottom: 0; }
-  .deck .story .sky-storms { gap: 0; padding-bottom: 6px; font-size: var(--text-meta); }
-  .deck .story .sky-year > div { grid-template-rows: 1fr auto clamp(32px, 6.4vh, 84px); }
-  .deck .story .sky-rain { height: clamp(32px, 6.4vh, 84px); }
+@media (min-width: 1200px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .deck-room:not(.is-free) { --slide: min(620px, 100svh - 112px); height: calc(100svh - 72px + var(--slides) * 62vh); }
+  .deck-room:not(.is-free) .deck { position: sticky; top: 72px; height: calc(100svh - 72px); align-items: center; }
+  .deck-room:not(.is-free) .deck-side, .deck-room:not(.is-free) .deck-track { height: var(--slide); }
+  .deck-room:not(.is-free) .deck-track { overflow: hidden; scroll-snap-type: none; }
+  .deck-room:not(.is-free) .story { min-height: 0; padding-block: clamp(24px, 4.4vh, 40px) clamp(20px, 3.4vh, 32px); }
+  .deck-room:not(.is-free) .story h3 { max-width: 34ch; text-wrap: balance; }
+  .deck-room:not(.is-free) .story-scene { padding-block: clamp(8px, 1.6vh, 14px); }
+  .deck-room:not(.is-free) .deck-asks::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3px; background: var(--color-accent); transform: scaleY(var(--done, 0)); transform-origin: top; }
+  .deck-room:not(.is-free) .deck-asks { position: relative; }
+  .deck-room:not(.is-free) .deck-asks button[aria-current] { border-color: var(--color-line); }
+  .deck-room:not(.is-free) .deck-steps { display: none; }
+  .deck-room:not(.is-free) .deck .story .lights-map { height: calc(var(--slide) - 236px); }
+  .deck-room:not(.is-free) .deck .story .shelf-row { max-width: min(660px, (var(--slide) - 296px) * 2.15); }
+  .deck-room:not(.is-free) .deck .story .sky { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; }
+  .deck-room:not(.is-free) .deck .story .sky-key { grid-row: 1; }
+  .deck-room:not(.is-free) .deck .story .sky-year { grid-column: 1 / -1; margin-bottom: 0; }
+  .deck-room:not(.is-free) .deck .story .sky-storms { gap: 0; padding-bottom: 6px; font-size: var(--text-meta); }
+  .deck-room:not(.is-free) .deck .story .sky-year > div { grid-template-rows: 1fr auto clamp(32px, 6.4vh, 84px); }
+  .deck-room:not(.is-free) .deck .story .sky-rain { height: clamp(32px, 6.4vh, 84px); }
 }
 /* A finger can swipe, so it needs no arrows. */
 @media (hover: none) { .deck-steps { display: none; } }
@@ -191,6 +200,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .brgy-dir-mini { width: 72px; height: 42px; fill: var(--color-line); }
 .brgy-dir-mini-active { fill: var(--color-accent); stroke: var(--color-text); stroke-width: 8; }
 .dir-body { padding: 4px 0 32px 96px; }
+.dir-end a { display: inline-block; padding: 12px 0; }
 .dir-people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px 32px; margin: 8px 0 16px; }
 .empty { padding: 56px 24px; text-align: center; border-block: 1px solid var(--color-line); }
 .empty p { margin-bottom: 16px; }
@@ -452,7 +462,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .split, .directory, .faq { grid-template-columns: minmax(0, 1fr); }
   .sitemap { grid-template-columns: 1fr 1fr; }
   .weather-widget, .weather-loading { grid-template-columns: 1fr 1fr; }
-  .weather-daily { grid-column: 1 / -1; grid-row: auto; }
+  .weather-daily, .weather-gale ~ .weather-daily { grid-column: 1 / -1; grid-row: auto; }
   .dir-people { grid-template-columns: 1fr 1fr; }
   .legal-wrapper { grid-template-columns: minmax(0, 1fr); }
   .legal-toc { position: static; }
@@ -481,7 +491,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .tile { min-height: 104px; padding: 16px; }
   .tile h3 { font-size: var(--text-body); }
   .weather-widget, .weather-loading { grid-template-columns: minmax(0, 1fr); }
-  .weather-forecast-block, .weather-daily, .weather-loading .weather-hourly { grid-column: 1; grid-row: auto; }
+  .weather-forecast-block, .weather-daily, .weather-loading .weather-hourly, .weather-gale ~ .weather-forecast-block, .weather-gale ~ .weather-daily { grid-column: 1; grid-row: auto; }
   .news-row { grid-template-columns: minmax(0, 1fr); padding: 20px 0; }
   .news-row > i { display: none; }
   .ledger-head { grid-template-columns: minmax(0, 1fr); }

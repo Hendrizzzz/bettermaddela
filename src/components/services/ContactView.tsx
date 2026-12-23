@@ -84,7 +84,7 @@ export function ContactView({ emergency, municipal, power, provincial, national,
       <section className="section section--tight">
         <div className="container">
           <Directory id="municipal" title={t.town} note={t.townNote} group={municipal}>{map}</Directory>
-          <Directory title={t.power} note={t.powerNote} group={power} />
+          <Directory id="power" title={t.power} note={t.powerNote} group={power} />
           <Directory id="province" title={t.province} note={t.provinceNote(longDate(provincial.retrievedOn, language))} group={provincial} />
           <Directory title={t.national} note={t.nationalNote(longDate(national.retrievedOn, language))} group={national} />
         </div>

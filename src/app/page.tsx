@@ -50,7 +50,7 @@ export default function HomePage() {
         photos: PHOTOS.map(photo),
         mayor: holder("Municipal Mayor"),
         viceMayor: holder("Municipal Vice Mayor"),
-        barangayOfficialCount: barangayOfficials.data.officials.length,
+        barangayOfficialCount: new Set(barangayOfficials.data.officials.map(({ barangay, name }) => `${barangay} ${name}`)).size,
         news: [...news.data.items]
           .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))
           .slice(0, 3)
