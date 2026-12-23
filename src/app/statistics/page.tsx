@@ -7,13 +7,14 @@ import { Bars } from "@/components/viz/charts";
 import { Hundred, type HundredQuestion } from "@/components/viz/Hundred";
 import { PowerBill } from "@/components/viz/PowerBill";
 import { LandMap, landParts } from "@/components/maps/LandMap";
-import { StormMap } from "@/components/maps/StormMap";
+import { StormPlayer } from "@/components/maps/StormPlayer";
 import { Tally } from "@/components/viz/scenes";
 import { YearSky } from "@/components/viz/YearSky";
 import { getRecord } from "@/data/civic";
 import { atlas, SATELLITE_CREDIT } from "@/lib/atlas";
-import { ageGroups, ageShares, foodMonths, goods, lateStorms, lifeRecords, monthYear, rainMonths, rateBefore, rateNow, stormMonths, unitsOf } from "@/lib/life";
+import { ageGroups, ageShares, foodMonths, goods, lateStorms, lifeRecords, monthYear, rainMonths, rateBefore, rateNow, unitsOf } from "@/lib/life";
 import { outOf } from "@/lib/share";
+import { passingStorms, stormMap } from "@/lib/storms";
 
 const satellite = getRecord("maddela-satellite-image-2026-11-17");
 const landMap = getRecord("maddela-land-cover-maps-2021");
@@ -153,17 +154,21 @@ export default function StatisticsPage() {
               <h2>Most storms come from August to November</h2>
               <p>{lateStorms} of the {tracks.data.countWithin50Km} storms that passed within 50 km came in those four months.</p>
             </div>
-            <StormMap
-              name="Maddela"
-              highlight={{ date: "2025-11-09", text: "Uwan, 2025" }}
+            <StormPlayer
+              storms={passingStorms}
+              land={stormMap.land}
+              town={stormMap.town}
+              townName="Maddela"
+              highlight="2025308N09145"
+              months={months.map((month, index) => ({ short: month, long: new Intl.DateTimeFormat("en-PH", { month: "long" }).format(new Date(2026, index, 15)) }))}
               label={`Map of Luzon with the paths of ${tracks.data.countWithin50Km} storms that passed within 50 km of Maddela since 1951. Nearly all come from the sea in the east.`}
             />
+            <h3 className="scene-sub">The rain comes with them</h3>
             <YearSky
               months={months}
-              storms={stormMonths}
               rain={rainMonths}
-              label={`Storms and rain by month. ${months.map((month, index) => `${month}: ${stormMonths[index]} storms, ${Math.round(rainMonths[index])} millimeters of rain`).join("; ")}.`}
-              copy={{ storms: "One swirl is one storm since 1951", rain: "Longer blue bars mean more rain", now: "Now" }}
+              label={`Rain by month. ${months.map((month, index) => `${month}: ${Math.round(rainMonths[index])} millimeters`).join("; ")}.`}
+              copy={{ rain: "Longer blue bars mean more rain", now: "Now" }}
             />
           </div>
           <details className="disclose disclose--inline fig-more">
@@ -182,7 +187,7 @@ export default function StatisticsPage() {
               <p className="fig-note">From DSWD reports. Ulysses counts families affected, because its report gives no total for those who left. Other storms may be missing.</p>
             </div>
           </details>
-          <p className="fig-note">We counted the storms ourselves from tracks published by NOAA. Rain is a computer model of the area from 1991 to 2020, not a rain gauge in town.</p>
+          <p className="fig-note">We counted the storms ourselves from tracks published by NOAA. Here they all move at the same speed, and dates follow world time (UTC). Most storms since 2006 carry their PAGASA name, and older ones their international name. Rain is a computer model of the area from 1991 to 2020, not a rain gauge in town.</p>
           <RecordMetaGroup records={[{ label: "storm tracks", record: tracks }, { label: "rain", record: lifeRecords.climate }, { label: "storm reports", record: storms }]} />
         </div>
       </section>

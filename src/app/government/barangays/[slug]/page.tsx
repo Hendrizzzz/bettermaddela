@@ -20,6 +20,7 @@ import { allWorks, dpwhRecord, municipalRecords, shortPeso } from "@/lib/works";
 type Row = { psgcCode: string };
 const barangayRecord = getRecord<{ barangays: (Row & { name: string; classification: string; population: number })[] }>("barangay-dataset-2026q2");
 const landRecord = getRecord<{ barangays: (Row & { sharePct: Record<string, number> })[] }>("maddela-land-cover-2021");
+const officeDuties = getRecord("local-office-duties-ra-7160");
 const officialsRecord = getRecord<{ officials: (ListedOfficial & { barangay: string })[] }>("maddela-barangay-officials-2026-dilg-bops");
 const landMapRecord = getRecord("maddela-land-cover-maps-2021");
 const boundariesRecord = getRecord("maddela-barangay-boundaries-codab-2026-08");
@@ -201,7 +202,7 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
             <Link className="text-link" href="/government/barangay-officials">Search all officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           <BarangayPeople officials={officials} />
-          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, August 2026", record: officialsRecord }]} />
+          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, August 2026", record: officialsRecord }, { label: "who sits in a barangay council", record: officeDuties }]} />
         </div>
       </section>
     </>

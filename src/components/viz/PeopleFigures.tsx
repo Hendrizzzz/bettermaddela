@@ -56,10 +56,10 @@ export function PeopleFigures() {
           label={`People by age and sex in 2020: ${decades.map((row) => `${row.label}, ${format(row.left)} male and ${format(row.right)} female`).join("; ")}`}
         />
       </Figure>
-      <Figure title={`Fewer babies: ${newer.total} in ${newer.year}, down from ${older.total}`} note={`Births by where the mother lives, and deaths by where the person lived. ${newer.year} figures.`}>
-        <div className="versus" role="img" aria-label={`${newer.year}: ${newer.total} births and ${deaths.total} deaths.`}>
-          <div aria-hidden="true"><i className="tone-forest" style={{ height: "100%" }} /><strong>{newer.total}</strong><span>born</span></div>
-          <div aria-hidden="true"><i className="tone-tint" style={{ height: `${(deaths.total / newer.total) * 100}%` }} /><strong>{deaths.total}</strong><span>died</span></div>
+      <Figure title={`Fewer babies: ${newer.total} in ${newer.year}, down from ${older.total}`} note={`Births by where the mother lives. In ${deaths.year}, ${deaths.total} people from Maddela died.`}>
+        <div className="versus" role="img" aria-label={`${older.total} babies in ${older.year} and ${newer.total} in ${newer.year}.`}>
+          <div aria-hidden="true"><i className="tone-tint" style={{ height: `${(older.total / Math.max(older.total, newer.total)) * 100}%` }} /><strong>{older.total}</strong><span>babies in {older.year}</span></div>
+          <div aria-hidden="true"><i className="tone-forest" style={{ height: `${(newer.total / Math.max(older.total, newer.total)) * 100}%` }} /><strong>{newer.total}</strong><span>babies in {newer.year}</span></div>
         </div>
       </Figure>
       <RecordMetaGroup records={[{ label: "population", record: history }, { label: "ages", record: ages }, { label: "births and deaths", record: births }]} />

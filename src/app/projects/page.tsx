@@ -102,10 +102,11 @@ export default function ProjectsPage() {
           <Figure
             wide
             title={<>{Math.round((roads / allWorks.length) * 10)} in 10 works are roads</>}
-            note="All works we have records for, whoever built them."
+            note={`A full bar would be all ${allWorks.length} works we have records for, whoever built them.`}
           >
             <Bars
-              label="Public works by kind"
+              label={`Public works by kind, out of ${allWorks.length}`}
+              max={allWorks.length}
               rows={kinds.map(({ kind, count }) => ({ key: kind, label: KIND_LABEL[kind], icon: KIND_ICON[kind], value: count, text: String(count), tone: kind === "road" ? "river" : "tint" }))}
             />
           </Figure>
