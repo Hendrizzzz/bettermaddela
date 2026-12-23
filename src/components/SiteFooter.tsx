@@ -60,7 +60,7 @@ export function SiteFooter() {
 
         <div className="footer-bottom">
           <strong>{t("footer-disclaimer")}</strong>
-          <span className="print-only">{SITE_URL.replace("https://", "")}{pathname}</span>
+          <span className="print-only" suppressHydrationWarning>{SITE_URL.replace("https://", "")}{pathname}</span>
           <span>{t("footer-cost-label")}: ₱0</span>
           <span>© BetterMaddela, MIT and CC BY 4.0</span>
         </div>

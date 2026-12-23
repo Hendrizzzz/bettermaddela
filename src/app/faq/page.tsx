@@ -88,7 +88,7 @@ export default function FAQPage() {
                 Today you need a free GitHub account to reach us. We have no email address yet. Tell us the page and what is
                 wrong. Everyone can read what you write, so never post a phone number, an address or anything private.
               </p>
-              <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues/new" target="_blank" rel="noopener noreferrer">
+              <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues/new/choose" target="_blank" rel="noopener noreferrer">
                 Tell us on GitHub <i className="bi bi-arrow-up-right" aria-hidden="true" />
               </a>
               <p>
