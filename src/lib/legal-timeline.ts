@@ -31,6 +31,10 @@ export const TIMELINE_COPY: Record<string, TimelineCopy> = {
     sentence:
       "Barangays then within Maddela are separated and constituted into the Municipality of Nagtipunan.",
   },
+  "legal-bp-509-1983": {
+    label: "Maddela High School gets a new name",
+    sentence: "Makes it an agro-industrial school: the Maddela Agro-Industrial National High School.",
+  },
   "legal-bp-533-1983": {
     label: "Maddela Municipal Hospital established",
     sentence: "Provides for a ten-bed hospital known as the Maddela Municipal Hospital.",
@@ -41,8 +45,8 @@ export const TIMELINE_COPY: Record<string, TimelineCopy> = {
       "Increases the stated bed capacity of Maddela Medicare Community Hospital from 10 to 25 beds.",
   },
   "legal-ra-8943-2000": {
-    label: "A Maddela school annex becomes its own school",
-    sentence: "Separates the Nagtipunan annex from the Maddela Agro-Industrial National High School.",
+    label: "The high school's annex becomes its own school",
+    sentence: "Separates the Nagtipunan annex from the Maddela Agro-Industrial National High School, renamed in 1983.",
   },
   "legal-proc-779-2005": {
     label: "Protected landscape redrawn",

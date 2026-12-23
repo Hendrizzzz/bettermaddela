@@ -18,7 +18,7 @@ The words **must**, **must not**, and **should** describe required and recommend
 4. Conflicting or stale claims fail closed: block or remove the claim instead of selecting a convenient value.
 5. Site-wide review dates never replace record-level verification dates.
 6. Research evidence and production content remain separate until review accepts the record.
-7. Public data must not contain credentials, private correspondence, unnecessary personal information, or machine-local paths.
+7. The repository must not contain credentials, private correspondence, unnecessary personal information, or machine-local paths.
 
 ## Minimum record shape
 
@@ -68,7 +68,7 @@ Every `sourceId` must resolve to exactly one source entry.
 
 A direct-confirmation source has no invented URL. It must instead record the office contacted, date and time, method, public purpose of the confirmation, outcome, and the reviewer who performed it. Do not publish private conversation details or a confirmer's personal data.
 
-A `community-report` source documents a claim relayed to the project owner from the community. It has no URL by nature and must record in `notes` the channel and date received, the location of the verbatim transcript (a research memo), the owner's attestation, and a prohibition on publishing the reporter's identity or personal data. A community report is evidence of a claim, never verification of it; it may support only records whose status is `reported`, never `verified`.
+A `community-report` source documents a claim relayed to the project owner from the community. It has no URL by nature and must record in `notes` only the date received and the owner's attestation. Transcripts, quotes, translations and screenshots of private messages are kept out of the repository, including `research/`, and so are the reporter's identity and personal data. An unconfirmed claim about a named person's health, family or conduct is never written down here, even as something to check; write only what is missing, such as “one seat needs a fresh official roster”. A community report is evidence of a claim, never verification of it; it may support only records whose status is `reported`, never `verified`.
 
 ## Verification vocabulary
 
@@ -128,6 +128,8 @@ Exception — community-reported facts (owner override, adopted 2026-08-30). Whe
 - Link the full text. Label plain-language explanations as summaries and do not present legal advice.
 - Do not infer effectivity without the measure's effectivity clause and any required posting or publication evidence.
 - Record amendments, supersession, or uncertain status; a title or social-media snippet alone cannot establish the law's complete content.
+- The town's own archived list of ordinances may be published as a list. Say where it ends and that the hall can confirm what is still in force. In titles, correct only capital letters and spacing. Leave out titles that name a private person. Label copies without signatures.
+- State what a rule says (an hour, a speed, an exception) only after reading the whole paper, and only from a signed copy.
 
 ### Budgets, transparency, procurement, and projects
 

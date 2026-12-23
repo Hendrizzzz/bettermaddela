@@ -42,14 +42,14 @@ export default function OfficialsPage() {
                 }))}
               />
             </div>
-            <p className="fig-note">Results as published by Rappler from Comelec servers, with all precincts reporting.</p>
+            <p className="fig-note">Unofficial count: Comelec server figures published by Rappler, with all precincts reporting.</p>
           </section>
           <section className="fig">
             <h2>How we checked the names</h2>
             <div className="fig-body">
               <p>
                 We matched the May 2025 results with Comelec’s 2022 candidate list. A full name appears only where both agree. We have not seen
-                Comelec’s signed certificate for Maddela, or official papers for any change since the election.
+                Comelec’s signed certificate for Maddela.
               </p>
               <details className="disclose disclose--inline fig-more">
                 <summary>See the check for each name</summary>

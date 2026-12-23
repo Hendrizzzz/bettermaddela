@@ -5,6 +5,18 @@
 - Question: Are any Maddela municipal ordinances or resolutions publicly accessible ONLINE, at a quality suitable for a browsable legislation corpus?
 - Relationship to existing notes: extends `research/2026-08-legislation-archive.md` (cutoff 2026-08-23), which reached the same conclusion from a wider surface sweep (COA, eJournal/eLibrary, DILG R2 news page 1, provincial transparency/downloads pages). This file records fresh attempts plus newly identified access points.
 
+## Update, 2026-12-23: a town list was found
+
+The findings below are out of date. The Internet Archive holds the town's own list of ordinances and nearly all of its scanned papers.
+
+- List: `https://web.archive.org/web/20220713143025/http://maddela-quirino.gov.ph/documents/ordinances/`, 307 rows, 1980 to July 20, 2020. Records: `maddela-ordinance-list-1980-2020` and `maddela-daily-ordinances-2011-2020`.
+- Ten papers were read in full and are signed. Their hashes are in `sources.json`.
+- Left out of the site: two titles that name a private person, and one broken row with no title or file (its label reads "Ord. 02 June 25").
+- Fifty-two rows give no year. The year was read on the first page of each paper. The list's "Ord# 13, s. 1993" is Ordinance No. 96-13 of August 12, 1996 on paper.
+- The file for 1993-8 is an empty page. The copies of 2017-42, 2017-43, 2017-44 and 2018-02 have no signatures.
+- The paper for market days is numbered 2016-38 but was passed on February 6, 2017.
+- Not checked: whether any of these is still in force, and anything passed after July 2020.
+
 ## BOTTOM LINE
 
 **No. Essentially nothing is verifiable online.** As of retrieval date:

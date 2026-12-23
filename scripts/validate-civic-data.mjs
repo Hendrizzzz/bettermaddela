@@ -45,6 +45,7 @@ const cadenceMaxWindowDays = new Map([
 const allowedRecordTypes = new Set([
   "municipal-identity",
   "legal-instrument",
+  "legislative-item",
   "statistic",
   "statistic-series",
   "barangay-dataset",

@@ -238,8 +238,8 @@ weight, which the measurements above support.
 
 ### 4.4 Government
 - **Question:** who is in charge? **Cap: 80 words** (now 336, plus 219 on the officials page).
-- **Lead visual:** council picture. Mayor on top, vice mayor below, then seats in a half circle: eight elected filled, three ex-officio outlined and labeled "Community-reported, awaiting official confirmation", as the contract requires.
-- **Data:** `maddela-officials-2025-term` (10 names) and the ex-officio report. That report says Councilor Carlos Cajoga Naboye has died and that Melchor Sad-en took the seat. The chart still lists Naboye as sitting, with only a small-print pointer. Resolve this before a larger picture repeats it. No licensed portraits: use names, not empty circles.
+- **Lead visual:** council picture. Mayor on top, vice mayor below, then seats in a half circle: eight elected filled, three added seats outlined and marked as not confirmed.
+- **Data:** `maddela-officials-2025-term` (10 names) only. One seat needs a fresh official roster before a larger picture is drawn. No licensed portraits: use names, not empty circles.
 - **Headline:** "Mayor Rimel C. Tolentino leads Maddela", then "{n} people make the local laws".
 - **Interaction:** tap a seat to show the name and evidence date. All names are also listed under the picture.
 - **Phone:** seats in rows of four, not an arc.
