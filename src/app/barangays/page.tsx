@@ -37,13 +37,13 @@ const questions: PlaceQuestion[] = [
     const share = Math.round((sum(values.slice(0, 10)) / total) * 100);
     return { answer: share === 50 ? "Half of Maddela lives in these ten" : `${share} of every 100 people live in these ten`, note: `${format(sum(values.slice(0, 10)))} of ${format(total)} people in the 2024 census. A bigger circle means more people.` };
   }),
-  ask("growth", "Where is it growing fastest?", (place) => place.growth, (value) => `${value > 0 ? "+" : ""}${Math.round(value)}%`, 2, (values, names) => ({
-    answer: `${names[0]} and ${names[1]} are growing fastest`, note: `Change in people from the 2015 to the 2024 census. A bigger circle means faster growth. ${values.filter(({ value }) => value < 0).length} barangays lost people and show as a dot.`,
+  ask("growth", "Where did it grow fastest?", (place) => place.growth, (value) => `${value > 0 ? "+" : ""}${Math.round(value)}%`, 2, (values, names) => ({
+    answer: `${names[0]} and ${names[1]} grew fastest from 2015 to 2024`, note: `Change in people between the two censuses. A bigger circle means faster growth. ${values.filter(({ value }) => value < 0).length} barangays lost people and show as a dot.`,
   })),
   ask("children", "Where are the children?", (place) => place.under15, format, 3, (values, names) => ({
-    answer: `${names[0]} has the most children`, note: `${values[0].text} people under 15 in the 2020 census, of ${format(sum(values))} in the whole town.`,
+    answer: `${names[0]} had the most children in 2020`, note: `${values[0].text} people under 15 in the census, of ${format(sum(values))} in the whole town.`,
   })),
-  ask("works", "Where were projects built?", (place) => place.works, String, 3, (values, names) => ({
+  ask("works", "Where are the public works?", (place) => place.works, String, 3, (values, names) => ({
     answer: `${names[0]} has the most public works on record`, note: `${values[0].text} works by the town and DPWH. Works with no barangay in the records are not counted.`,
   })),
 ];

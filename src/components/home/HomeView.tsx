@@ -20,7 +20,8 @@ export interface HomeData {
   riceMonths: { now: string; before: string };
   storms: { months: number[]; rain: number[]; late: number; total: number };
   outsideShare: number;
-  works: { total: number; roads: number; points: [number, number][] };
+  /** Finished works only. Not every work has a published point. */
+  works: { total: number; roads: number; points: { at: [number, number]; road: boolean }[] };
   photos: { file: string; alt: string; caption: string }[];
   mayor: string | null;
   viceMayor: string | null;
@@ -58,15 +59,16 @@ const homeCopy = {
     servicesNote: "Fees and requirements are not verified here yet. Ask the office before you go.",
     deck: { title: "What people ask", previous: "Previous picture", next: "Next picture", list: "Pick a question" },
     money: {
-      ask: "Where does the town’s money come from?", title: (share: number) => `₱${share} of every ₱100 comes from outside`,
-      groups: ["from outside Maddela", "raised in Maddela"], note: "What the town earned in 2025", link: "Follow the money",
+      ask: "Where does the town’s money come from?", title: (share: number) => `Of every ₱100 the town earned in 2025, ₱${share} came from outside`,
+      groups: ["from outside Maddela", "raised in Maddela"], note: "Loans and money left from 2024 are not counted", link: "Follow the money",
     },
     works: {
-      ask: "What has been built?", title: (total: number, roads: number) => `${roads} of ${total} public works were roads`,
-      note: "Each light is a project with a published location", link: "Play the years",
+      ask: "What has been built?", title: (total: number, roads: number) => `${roads} of ${total} finished public works are roads`,
+      note: "Big blue dots are roads, small white dots are other works",
+      picture: (roads: number, others: number) => `Map of Maddela with ${roads} finished roads and ${others} other finished works that have a published location`, link: "Play the years",
     },
     rice: {
-      ask: "How much rice does ₱500 buy?", title: (gap: number) => `₱500 now buys ${gap} fewer kilos of rice`, unit: "kilos",
+      ask: "How much rice does ₱500 buy?", title: (gap: number, now: string, before: string) => `₱500 bought ${gap} fewer kilos of rice in ${now} than in ${before}`, unit: "kilos",
       note: "Average price of regular rice in Quirino", link: "Try eggs, chicken and pork",
     },
     storms: {
@@ -74,7 +76,7 @@ const homeCopy = {
       note: (late: number, total: number) => `${late} of the ${total} that passed within 50 km`, link: "See storms and rain",
     },
     people: {
-      ask: "Who lives here?", title: (young: number) => `If we were 100 people, ${young} would be children`,
+      ask: "Who lives here?", title: (young: number) => `In 2020, ${young} of every 100 people were children`,
       groups: ["under 15", "aged 15 to 64", "65 and older"], note: "From the 2020 census", link: "Ask more about the 100",
     },
     photos: "Around Maddela", photosLink: "Places to see",
@@ -97,29 +99,30 @@ const homeCopy = {
     map: {
       pick: "Piliin ang barangay mo", open: "Tingnan ang {name}", people: "tao", homes: "bahay", children: "sa bawat 10 ay bata", works: ["proyektong nakatala", "proyektong nakatala"], barangays: "barangay",
       town: "Pindutin ang mapa o piliin ang barangay mo.", kept: "Tatandaan ng device na ito ang barangay mo.", forget: "Kalimutan", above: "Ang {name} mula sa itaas",
-      credit: "Ang Maddela noong Nobyembre 17, 2026. Contains modified Copernicus Sentinel data 2026.",
+      credit: <>Ang Maddela noong Nobyembre 17, 2026. <span lang="en">Contains modified Copernicus Sentinel data 2026.</span></>,
     },
     services: "Ano ang kailangan mong gawin?",
     servicesNote: "Hindi pa beripikado rito ang mga bayarin at requirement. Magtanong muna sa tanggapan bago pumunta.",
     deck: { title: "Madalas itanong", previous: "Nakaraang larawan", next: "Susunod na larawan", list: "Pumili ng tanong" },
     money: {
-      ask: "Saan galing ang pera ng bayan?", title: (share: number) => `₱${share} sa bawat ₱100 ay galing sa labas`,
-      groups: ["galing sa labas ng Maddela", "nalikom sa Maddela"], note: "Kinita ng bayan noong 2025", link: "Tingnan ang pondo",
+      ask: "Saan galing ang pera ng bayan?", title: (share: number) => `Sa bawat ₱100 na kinita ng bayan noong 2025, ₱${share} ay galing sa labas`,
+      groups: ["galing sa labas ng Maddela", "nalikom sa Maddela"], note: "Hindi kasama ang utang at ang perang natira mula 2024", link: "Tingnan ang pondo",
     },
     works: {
-      ask: "Ano na ang naipatayo?", title: (total: number, roads: number) => `${roads} sa ${total} proyekto ay kalsada`,
-      note: "Bawat ilaw ay proyektong may inilathalang lokasyon", link: "Panoorin ang bawat taon",
+      ask: "Ano na ang naipatayo?", title: (total: number, roads: number) => `${roads} sa ${total} natapos na proyekto ay kalsada`,
+      note: "Malaking asul na tuldok ang kalsada, maliit na puti ang iba",
+      picture: (roads: number, others: number) => `Mapa ng Maddela na may ${roads} natapos na kalsada at ${others} iba pang natapos na proyektong may inilathalang lokasyon`, link: "Panoorin ang bawat taon",
     },
     rice: {
-      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number) => `Nabawasan ng ${gap} kilo ang bigas na mabibili ng ₱500`, unit: "kilo",
-      note: "Karaniwang presyo ng regular na bigas sa Quirino", link: "Subukan ang itlog, manok at baboy",
+      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number, now: string, before: string) => `Bawas ng ${gap} kilo ang ₱500 na bigas mula ${before} hanggang ${now}`, unit: "kilo",
+      note: "Karaniwang presyo ng regular na bigas sa Quirino", link: "Subukan ang itlog, manok, baboy",
     },
     storms: {
       ask: "Kailan dumarating ang bagyo?", title: "Karamihan ng bagyo ay mula Agosto hanggang Nobyembre", key: { storms: "Bawat ikot ay isang bagyo mula 1951", rain: "Mas mahabang asul, mas maraming ulan", now: "Ngayon" },
       note: (late: number, total: number) => `${late} sa ${total} na dumaan sa loob ng 50 km`, link: "Tingnan ang bagyo at ulan",
     },
     people: {
-      ask: "Sino ang nakatira rito?", title: (young: number) => `Kung 100 tao tayo, ${young} ang bata`,
+      ask: "Sino ang nakatira rito?", title: (young: number) => `Noong 2020, ${young} sa bawat 100 tao ay bata`,
       groups: ["wala pang 15", "edad 15 hanggang 64", "65 pataas"], note: "Mula sa 2020 census", link: "Magtanong pa tungkol sa 100",
     },
     photos: "Sa paligid ng Maddela", photosLink: "Mga pasyalan",
@@ -150,8 +153,9 @@ export function HomeView({ data }: { data: HomeData }) {
   const { money, works, rice, storms, people } = copy;
   const spoken = (labels: readonly string[], counts: number[]) => labels.map((label, index) => `${counts[index]} ${label}`).join("; ");
 
-  // Zoom in to where the works are, so each light can be told apart.
-  const xs = data.works.points.map(([x]) => x), ys = data.works.points.map(([, y]) => y);
+  // Zoom in to where the works are, so each dot can be told apart.
+  const xs = data.works.points.map(({ at }) => at[0]), ys = data.works.points.map(({ at }) => at[1]);
+  const roads = data.works.points.filter(({ road }) => road), others = data.works.points.filter(({ road }) => !road);
   const lights = [Math.min(...xs) - 16, Math.min(...ys) - 16, Math.max(...xs) - Math.min(...xs) + 32, Math.max(...ys) - Math.min(...ys) + 32].join(" ");
 
   const stories: Story[] = [
@@ -171,16 +175,17 @@ export function HomeView({ data }: { data: HomeData }) {
     {
       key: "works", ask: works.ask, title: works.title(data.works.total, data.works.roads), note: works.note, link: works.link, href: "/projects", look: "ink",
       scene: (
-        <svg className="lights-map" viewBox={lights} preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <svg className="lights-map" viewBox={lights} preserveAspectRatio="xMidYMid slice" role="img" aria-label={works.picture(roads.length, others.length)} focusable="false">
           <defs><clipPath id="lights-clip"><path d={data.map.outline} /></clipPath></defs>
           <image href="/assets/images/satellite/maddela.webp" width={data.map.width} height={data.map.height} clipPath="url(#lights-clip)" preserveAspectRatio="none" />
           <path d={data.map.outline} />
-          {data.works.points.map(([x, y], index) => <circle key={index} cx={x} cy={y} r="3" />)}
+          {others.map(({ at }, index) => <circle key={index} cx={at[0]} cy={at[1]} r="1.8" />)}
+          {roads.map(({ at }, index) => <circle key={index} className="is-road" cx={at[0]} cy={at[1]} r="3.4" />)}
         </svg>
       ),
     },
     {
-      key: "rice", ask: rice.ask, title: rice.title(round(riceBefore - riceNow)), note: rice.note, link: rice.link, href: "/statistics#prices", look: "light",
+      key: "rice", ask: rice.ask, title: rice.title(round(riceBefore - riceNow), month(data.riceMonths.now), month(data.riceMonths.before)), note: rice.note, link: rice.link, href: "/statistics#prices", look: "light",
       scene: (
         <div className="shelves">
           <Shelf amount={riceBefore} photo={data.rice.photo} unit={rice.unit} when={month(data.riceMonths.before)} />
@@ -208,7 +213,7 @@ export function HomeView({ data }: { data: HomeData }) {
   ];
 
   return (
-    <>
+    <div lang={language}>
       <section className="hero">
         <div className="container hero-grid">
           <div>
@@ -294,7 +299,7 @@ export function HomeView({ data }: { data: HomeData }) {
                 <li className="row" key={item.id}>
                   <a className="who" href={item.canonicalUrl} target="_blank" rel="noreferrer">
                     <h3>{item.title} <i className="bi bi-arrow-up-right" aria-hidden="true" /></h3>
-                    <p>{formatDate(item.publishedAt)}, {item.publisher}</p>
+                    <p><span lang={language}>{formatDate(item.publishedAt)}</span>, {item.publisher}</p>
                   </a>
                 </li>
               ))}
@@ -309,6 +314,6 @@ export function HomeView({ data }: { data: HomeData }) {
           <LiveWeather config={data.weather} />
         </div>
       </section>
-    </>
+    </div>
   );
 }

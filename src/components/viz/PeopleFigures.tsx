@@ -31,7 +31,7 @@ export function PeopleFigures() {
     <>
       <Figure
         wide
-        title={<>Maddela has <span className="text-coral">{format(last.population - first.population)}</span> more people than in {first.referenceDate.slice(0, 4)}</>}
+        title={<>Maddela gained <span className="text-coral">{format(last.population - first.population)}</span> people from {first.referenceDate.slice(0, 4)} to {last.referenceDate.slice(0, 4)}</>}
         more={
           <table>
             <thead><tr><th scope="col">Census date</th><th scope="col" className="numeric">People</th></tr></thead>
@@ -45,8 +45,8 @@ export function PeopleFigures() {
         />
       </Figure>
       <Figure
-        title={`${Math.round((ages.data.broadAges.under15 / ages.data.total) * 10)} in 10 people are children under 15`}
-        note="Everyone counted in the 2020 census, by age."
+        title={`${Math.round((ages.data.broadAges.under15 / ages.data.total) * 10)} in 10 people were children under 15 in 2020`}
+        note="Everyone counted in the census, by age."
       >
         <Pyramid
           rows={decades}

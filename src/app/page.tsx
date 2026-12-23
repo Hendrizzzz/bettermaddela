@@ -7,7 +7,7 @@ import { mapBarangays } from "@/lib/barangays";
 import { ageShares, foodMonths, goods, lateStorms, lifeRecords, rainMonths, stormMonths } from "@/lib/life";
 import { photo } from "@/lib/photos";
 import { buildSearchIndex } from "@/lib/search-index";
-import { allWorks } from "@/lib/works";
+import { allWorks, dpwhRecord, municipalRecords } from "@/lib/works";
 
 const PHOTOS = [
   "dpwh-photo-villa-hermosa-sur-road-fields-2026-08",
@@ -15,6 +15,8 @@ const PHOTOS = [
   "subaybayan-photo-3232",
   "dpwh-photo-diduyon-corn-drying-2025-11",
 ];
+
+const finished = allWorks.filter((work) => work.status === "Completed");
 
 // Reads every reviewed record on the server and hands the client view only
 // the fields it shows.
@@ -41,9 +43,9 @@ export default function HomePage() {
         storms: { months: stormMonths, rain: rainMonths, late: lateStorms, total: lifeRecords.tracks.data.countWithin50Km },
         outsideShare: Math.round((income.data.externalSourcesActual / income.data.totalCurrentOperatingIncomeActual) * 100),
         works: {
-          total: allWorks.length,
-          roads: allWorks.filter((work) => work.kind === "road").length,
-          points: allWorks.flatMap((work) => (work.point ? [work.point] : [])),
+          total: finished.length,
+          roads: finished.filter((work) => work.kind === "road").length,
+          points: finished.flatMap(({ point, kind }) => (point ? [{ at: point, road: kind === "road" }] : [])),
         },
         photos: PHOTOS.map(photo),
         mayor: holder("Municipal Mayor"),
@@ -56,7 +58,11 @@ export default function HomePage() {
         weather: getRecord<WeatherConfigData>("maddela-weather-config").data,
         records: [
           { id: "maddela-fdp-sre-cy2025", label: { en: "2025 income", fil: "kita noong 2025" } },
-          { id: "dpwh-maddela-contract-map-2016-2025", label: { en: "public works", fil: "mga proyekto" } },
+          { id: dpwhRecord.id, label: { en: "DPWH works", fil: "mga proyekto ng DPWH" } },
+          ...municipalRecords.map(({ id }, index) => {
+            const years = ["2026", "2025", "2022 to 2024"][index];
+            return { id, label: { en: `town works ${years}`, fil: `mga proyekto ng bayan ${years.replace("to", "hanggang")}` } };
+          }),
           { id: "quirino-retail-food-prices-2018-2026", label: { en: "food prices", fil: "presyo ng pagkain" } },
           { id: "maddela-storm-tracks-within-50km", label: { en: "storm tracks", fil: "daan ng mga bagyo" } },
           { id: "maddela-climate-context-1991-2020", label: { en: "rain", fil: "ulan" } },

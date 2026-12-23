@@ -31603,6 +31603,39 @@
       "notes": "This law gives no founding date for the high school. In 2000, Republic Act No. 8943 made its Nagtipunan annex a separate school.",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:47:00+08:00"
+    },
+    {
+      "id": "maddela-agta-community",
+      "type": "community-profile",
+      "label": "The Agta community in Maddela",
+      "data": {
+        "name": "Agta",
+        "statement": "The Agta have a community in Maddela, which researchers visited for a study published in 2021.",
+        "limitations": "The study is about ancestry. It gives no date for the visit and no count of people, so none is shown, and we do not show where families live. The study says each community chose the name used for it. We have not asked the community about this sentence."
+      },
+      "sourceIds": [
+        "larena-2021-current-biology"
+      ],
+      "claimSources": {
+        "name": [
+          "larena-2021-current-biology"
+        ],
+        "statement": [
+          "larena-2021-current-biology"
+        ],
+        "limitations": [
+          "larena-2021-current-biology"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:05:00+08:00",
+      "nextReviewOn": "2027-12-23",
+      "updateCadence": "annually",
+      "owner": "BetterMaddela community-profile data steward",
+      "effectiveFrom": "2021-08-12",
+      "notes": "The study is about ancestry. It gives no date for the visit and no count of people, so none is shown, and we do not show where families live. The study says each community chose the name used for it. We have not asked the community about this sentence."
     }
   ]
 }

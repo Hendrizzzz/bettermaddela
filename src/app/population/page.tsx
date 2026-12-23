@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { RecordMeta } from "@/components/RecordMeta";
 import { PeopleFigures } from "@/components/viz/PeopleFigures";
+import { getRecord } from "@/data/civic";
+
+const agta = getRecord<{ statement: string }>("maddela-agta-community");
 
 export const metadata: Metadata = {
   title: "Population",
@@ -15,6 +19,10 @@ export default function PopulationPage() {
       <section className="section section--lead">
         <div className="container figs">
           <PeopleFigures />
+          <div className="fig--wide">
+            <p>{agta.data.statement}</p>
+            <RecordMeta record={agta} />
+          </div>
           <p className="fig--wide"><Link className="text-link" href="/barangays">See each barangay <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
         </div>
       </section>
