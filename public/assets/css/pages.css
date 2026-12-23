@@ -67,6 +67,11 @@
 .story h3 { max-width: 20ch; font-size: var(--text-h2); line-height: 1.1; letter-spacing: -0.03em; }
 .story-scene { flex: 1; display: grid; align-content: center; min-width: 0; padding: 24px 0; }
 .story-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; }
+.story-foot .text-link { white-space: normal; }
+/* "Now" is longer than its month in Filipino. Near the edge it grows inwards. */
+.story .sky-year > div { grid-template-columns: minmax(0, 1fr); }
+.story .sky-month.is-now { justify-self: center; min-width: 100%; }
+.story .sky-year > div:nth-child(n + 11) .is-now { justify-self: end; }
 .story--river { background: var(--color-accent); }
 .story--ink { background: var(--color-text); }
 .story--forest { background: var(--color-forest); }
@@ -81,13 +86,14 @@
   .deck-side, .deck-track { height: var(--slide); }
   .deck-track { overflow: hidden; scroll-snap-type: none; }
   .story { min-height: 0; padding-block: clamp(24px, 4.4vh, 40px) clamp(20px, 3.4vh, 32px); }
+  .story h3 { max-width: 34ch; text-wrap: balance; }
   .story-scene { padding-block: clamp(8px, 2vh, 24px); }
   .deck-asks::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 3px; background: var(--color-accent); transform: scaleY(var(--done, 0)); transform-origin: top; }
   .deck-asks { position: relative; }
   .deck-asks button[aria-current] { border-color: var(--color-line); }
   .deck-steps { display: none; }
   .deck .story .lights-map { height: calc(var(--slide) - 236px); }
-  .deck .story .shelf-row { max-width: calc((var(--slide) - 240px) * 2.15); }
+  .deck .story .shelf-row { max-width: calc((var(--slide) - 300px) * 2.15); }
   .deck .story .sky { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; }
   .deck .story .sky-key { grid-row: 1; }
   .deck .story .sky-year { grid-column: 1 / -1; margin-bottom: 0; }
@@ -100,7 +106,8 @@
 .lights-map { width: 100%; height: clamp(300px, 34vw, 430px); border-radius: var(--radius); }
 .lights-map image { opacity: 0.5; }
 .lights-map > path { fill: none; stroke: var(--color-sky); stroke-opacity: 0.5; stroke-width: 1.5; }
-.lights-map circle { fill: var(--color-mint); fill-opacity: 0.85; }
+.lights-map circle { fill: var(--color-white); fill-opacity: 0.8; }
+.lights-map .is-road { fill: var(--color-sky); fill-opacity: 0.9; stroke: var(--color-text); stroke-width: 0.6; }
 
 .mosaic { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .mosaic figure:first-child { grid-column: 1 / -1; }

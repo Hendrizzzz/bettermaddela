@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import Link from "next/link";
 import { useMyBarangay } from "@/lib/my-barangay";
 
@@ -30,7 +30,7 @@ export interface MapCopy {
   barangays: string;
   town: string;
   above: string;
-  credit: string;
+  credit: ReactNode;
   /** Shown once a choice is kept on the device. */
   kept: string;
   forget: string;
@@ -89,7 +89,7 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
       </label>
       <div className="sat-card" aria-live="polite">
         {place
-          ? <img key={place.slug} src={place.photo?.file ?? `/assets/images/satellite/barangay-${place.slug}.webp`} alt={place.photo?.alt ?? fill(copy.above, place.name)} />
+          ? <img key={place.slug} lang={place.photo ? "en" : undefined} src={place.photo?.file ?? `/assets/images/satellite/barangay-${place.slug}.webp`} alt={place.photo?.alt ?? fill(copy.above, place.name)} />
           : <img src="/assets/images/satellite/town.webp" alt={fill(copy.above, "Maddela")} />}
         <div>
           <p className="sat-name">{place ? place.name : "Maddela"}</p>

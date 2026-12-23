@@ -133,7 +133,7 @@ const copy = {
     loading: "Kinukuha ang live na taya ng panahon",
     unavailable: "Pansamantalang hindi available ang live na taya ng panahon.",
     retry: "Subukan muli",
-    location: "Punto ng forecast malapit sa Maddela",
+    location: "Punto ng taya malapit sa Maddela",
     feelsLike: "Pakiramdam",
     humidity: "Halumigmig",
     wind: "Hangin",
@@ -141,8 +141,8 @@ const copy = {
     nextDays: "Mga susunod na araw",
     rain: "ulan",
     updated: "Na-update",
-    cached: "Pansamantalang ipinapakita ang kamakailang naka-cache na forecast.",
-    modelForecast: "model forecast",
+    cached: "Pansamantalang ipinapakita ang kamakailang nakatagong taya.",
+    modelForecast: "taya ng computer",
     temperatureCelsius: "digri Celsius",
     details: "Mga detalye ng panahon",
   },
@@ -437,7 +437,7 @@ export function LiveWeather({ config }: { config: WeatherConfigData }) {
       <p className="weather-source-note">
         {cached && <span>{text.cached} </span>}
         <a href={config.forecastProvider.documentationUrl} target="_blank" rel="noreferrer">
-          {config.forecastProvider.attribution}, {text.modelForecast}
+          <span lang="en">{config.forecastProvider.attribution}</span>, {text.modelForecast}
         </a>
         <span>, {text.updated} {updated}</span>
       </p>

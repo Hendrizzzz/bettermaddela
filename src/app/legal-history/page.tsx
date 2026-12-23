@@ -41,7 +41,6 @@ function LawDetails({ record }: { record: CivicRecord<LegalData> }) {
       {(data.relevantProvision ?? data.statedAction) && <p>{data.relevantProvision ?? data.statedAction}</p>}
       {data.conditionalProvision && <p>{data.conditionalProvision}</p>}
       <p>{data.effectivity}</p>
-      {record.notes && <p className="fine">{record.notes}</p>}
       {url && <p><a className="text-link" href={url} target="_blank" rel="noreferrer">Read the full text <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></p>}
       <RecordMeta record={record} />
     </div>
@@ -58,7 +57,7 @@ export default function HistoryPage() {
 
   return (
     <>
-      <PageHeader title="How Maddela came to be" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Ordinances", href: "/legislative" }, { label: "History" }]} />
+      <PageHeader title="How Maddela came to be" breadcrumbs={[{ label: "Home", href: "/" }, { label: "History" }]} />
 
       <section className="section section--lead">
         <div className="container">

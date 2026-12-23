@@ -4534,6 +4534,20 @@
       "verifier": "research-agent:ordinances-2026-12-23",
       "sourceState": "active",
       "notes": "Full text opened. It ends \"Approved: June 10, 1983\"."
+    },
+    {
+      "id": "larena-2021-current-biology",
+      "title": "Philippine Ayta possess the highest level of Denisovan ancestry in the world",
+      "publisher": "Current Biology (Cell Press), article by Larena and others",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8596304/",
+      "documentType": "webpage",
+      "publishedAt": "2021-08-12",
+      "retrievedAt": "2026-12-23",
+      "verifiedAt": "2026-12-23",
+      "verifier": "bettermaddela-review-2026-12-23-c",
+      "sourceState": "active",
+      "sha256": "e8812d397d468eb268c3f503d225d53d5996d4d8dc5290b574499fc28d28bd08",
+      "notes": "The section on the communities in the study lists “Agta Maddela of Maddela, Quirino” and says the researchers visited it. The hash is of the full text in XML from Europe PMC, article PMC8596304."
     }
   ]
 }
