@@ -62,6 +62,8 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
   const at = ([x, y]: [number, number]) => ({ left: `${((x - EDGE) / (width - EDGE * 2)) * 100}%`, top: `${((y - EDGE) / (height - EDGE * 2)) * 100}%` });
   return (
     <div className="sat">
+      {/* The map is what people look at first, so it loads ahead of the photos below it. */}
+      <link rel="preload" as="image" href="/assets/images/satellite/maddela.webp" fetchPriority="high" />
       <div className="sat-map" aria-hidden="true">
         <svg viewBox={`${EDGE} ${EDGE} ${width - EDGE * 2} ${height - EDGE * 2}`} focusable="false" className={place ? "has-pick" : undefined} onMouseLeave={() => setActive("")}>
           <defs><clipPath id="sat-clip"><path d={outline} /></clipPath></defs>
@@ -90,7 +92,7 @@ export function SatelliteMap({ barangays, outline, width, height, copy, locale =
       <div className="sat-card" aria-live="polite">
         {place
           ? <img key={place.slug} lang={place.photo ? "en" : undefined} src={place.photo?.file ?? `/assets/images/satellite/barangay-${place.slug}.webp`} alt={place.photo?.alt ?? fill(copy.above, place.name)} />
-          : <img src="/assets/images/satellite/town.webp" alt={fill(copy.above, "Maddela")} />}
+          : <img src="/assets/images/satellite/town-small.webp" alt={fill(copy.above, "Maddela")} fetchPriority="low" />}
         <div>
           <p className="sat-name">{place ? place.name : "Maddela"}</p>
           <ul>

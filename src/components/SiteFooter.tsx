@@ -37,6 +37,7 @@ export function SiteFooter() {
             <h2 className="footer-heading">{t("footer-quick-links")}</h2>
             <ul>
               <li><Link href="/faq">{t("footer-faq")}</Link></li>
+              <li><Link href="/faq#wrong">{t("footer-wrong")}</Link></li>
               <li><Link href="/accessibility">{t("footer-accessibility")}</Link></li>
               <li><Link href="/privacy">{t("footer-privacy")}</Link></li>
               <li><Link href="/terms">{t("footer-terms")}</Link></li>

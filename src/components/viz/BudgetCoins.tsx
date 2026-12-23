@@ -91,7 +91,6 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
               key={entry}
               className={draft ? "pile is-draft" : "pile"}
               aria-pressed={open === entry}
-              aria-label={`${entry}${draft ? ", not final" : ""}: ${ours.length ? `${millions(sum(ours))} million for ${projects(ours.length)}` : "nothing named"}`}
               onClick={() => setYear(open === entry && place ? null : entry)}
             >
               <span className="pile-sum">{ours.length ? `${millions(sum(ours))}M` : <small>none named</small>}</span>
@@ -99,7 +98,7 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
                 {coins.map((kind, index) => <i key={index} className={`coin coin--${kind}`} />)}
                 {Array.from({ length: rest }, (_, index) => <i key={`rest-${index}`} className="coin" />)}
               </span>
-              <span className="pile-year">{entry}{draft && <small>not final</small>}</span>
+              <span className="pile-year">{entry}{draft && <small>not final</small>}{ours.length > 0 && <span className="sr-only">, {projects(ours.length)}</span>}</span>
             </button>
           );
         })}

@@ -1,4 +1,4 @@
-import { atlas } from "@/lib/atlas";
+import { atlas, TOWN_CROP } from "@/lib/atlas";
 import { places as all } from "@/lib/barangays";
 
 /**
@@ -21,12 +21,16 @@ export function WhereMap({ spots, label, near = false, links = false }: {
     frame = { left: (Math.max(...xs) + Math.min(...xs) - width) / 2, top: (Math.max(...ys) + Math.min(...ys) - height) / 2 - height * 0.05, width, height };
   }
   const id = `where-${spots.map((spot) => spot.slug).join("-")}${near ? "-near" : ""}`;
+  const inTown = frame.left >= TOWN_CROP.left && frame.top >= TOWN_CROP.top
+    && frame.left + frame.width <= TOWN_CROP.left + TOWN_CROP.width && frame.top + frame.height <= TOWN_CROP.top + TOWN_CROP.height;
+  const picture = inTown ? { file: "maddela-town", ...TOWN_CROP } : { file: near ? "maddela" : "maddela-small", left: 0, top: 0, width: atlas.width, height: atlas.height };
   return (
     <div className={near ? "where where--near" : "where"} {...(links ? {} : { role: "img", "aria-label": label })}>
+      {picture.file === "maddela" && <link rel="preload" as="image" href="/assets/images/satellite/maddela.webp" fetchPriority="high" />}
       {links && <span className="sr-only">{label}</span>}
       <svg viewBox={`${frame.left} ${frame.top} ${frame.width} ${frame.height}`} aria-hidden="true" focusable="false">
         <defs><clipPath id={id}><path d={atlas.outline} /></clipPath></defs>
-        <image href={`/assets/images/satellite/${near ? "maddela" : "maddela-small"}.webp`} width={atlas.width} height={atlas.height} clipPath={`url(#${id})`} preserveAspectRatio="none" />
+        <image href={`/assets/images/satellite/${picture.file}.webp`} x={picture.left} y={picture.top} width={picture.width} height={picture.height} clipPath={`url(#${id})`} preserveAspectRatio="none" />
         {all.map((entry) => {
           const path = <path key={entry.slug} d={entry.d} vectorEffect={near ? "non-scaling-stroke" : undefined} className={lit.some(({ slug }) => slug === entry.slug) ? "is-on" : undefined} />;
           return links ? <a key={entry.slug} href={`/government/barangays/${entry.slug}`} tabIndex={-1}><title>{entry.name}</title>{path}</a> : path;

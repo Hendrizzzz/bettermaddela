@@ -261,7 +261,7 @@ export function HomeView({ data }: { data: HomeData }) {
           <div className="mosaic" lang="en">
             {data.photos.map((photo, index) => (
               <figure className="photo" key={photo.file}>
-                <img src={photo.file} alt={photo.alt} loading={index ? "lazy" : undefined} />
+                <img src={photo.file} alt={photo.alt} loading="lazy" />
                 <figcaption>{photo.caption}</figcaption>
               </figure>
             ))}

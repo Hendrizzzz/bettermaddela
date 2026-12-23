@@ -175,7 +175,7 @@ export function StormPlayer({ storms, land, town, months, townName, highlight, l
           {months.map((entry, index) => {
             const own = storms.map((storm, order) => ({ storm, order })).filter(({ storm }) => monthOf(storm) === index);
             return (
-              <button type="button" key={entry.short} aria-pressed={month === index} aria-label={`${entry.long}, ${own.length} ${own.length === 1 ? "storm" : "storms"}`} className={LATE.has(index) ? "is-late" : undefined} onClick={() => pick(index)}>
+              <button type="button" key={entry.short} aria-pressed={month === index} aria-label={`${entry.short}, ${own.length} ${own.length === 1 ? "storm" : "storms"}`} className={LATE.has(index) ? "is-late" : undefined} onClick={() => pick(index)}>
                 <span>{entry.short}</span>
                 <span className="storms-count">{own.map(({ storm, order }) => <i key={storm.id} className={order < passed ? "bi bi-hurricane is-here" : "bi bi-hurricane"} aria-hidden="true" />)}</span>
               </button>
