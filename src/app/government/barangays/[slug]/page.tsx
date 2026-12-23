@@ -40,9 +40,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const barangay = barangayRecord.data.barangays.find((item) => slugify(item.name) === slug);
   if (!barangay) return { title: "Barangay not found" };
+  const title = `Barangay ${barangay.name}`;
+  const description = `${format(barangay.population)} people live here (2024 census). See its map, public works and officials.`;
+  const images = [{ url: `/assets/images/share/${slug}.jpg`, width: 1200, height: 630, alt: `${title} seen from space, with its boundary drawn in white` }];
   return {
-    title: `Barangay ${barangay.name}`,
-    description: `Barangay ${barangay.name}, Maddela, from above: its people, land, public works and officials.`,
+    title,
+    description,
+    openGraph: { type: "website", siteName: "BetterMaddela", locale: "en_PH", url: "./", title, description, images },
+    twitter: { card: "summary_large_image", title, description, images },
   };
 }
 

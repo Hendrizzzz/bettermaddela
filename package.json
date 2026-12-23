@@ -11,6 +11,7 @@
     "check:repository": "node scripts/check-repository.mjs",
     "check:design": "node scripts/check-design-tokens.mjs",
     "audit:inherited": "node scripts/check-repository.mjs --audit-inherited",
+    "icons": "python scripts/make-icons.py",
     "validate:data": "node scripts/validate-civic-data.mjs",
     "test:accessibility": "node scripts/check-accessibility.mjs",
     "test:accessibility-manual": "node scripts/check-a11y-manual.mjs",

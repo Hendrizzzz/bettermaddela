@@ -394,3 +394,6 @@ thead th { font-weight: 600; }
 @media (max-width: 350px) {
   .logo svg { height: 38px; }
 }
+
+.print-only { display: none; }
+.record-due { display: block; margin-top: 6px; color: var(--color-coral-text); font-weight: 600; }

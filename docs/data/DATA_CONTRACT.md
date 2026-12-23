@@ -191,6 +191,24 @@ Default review expectations for this project are:
 
 These are maximum routine intervals, not guarantees that a claim stays valid until the deadline.
 
+### What the site shows after a date passes
+
+A published page cannot remove a fact by itself. Until a maintainer rechecks or removes an
+overdue record, the pages check dates in the reader's browser and warn, even when nobody
+has rebuilt the site. This warning never replaces the review: validation still fails on an
+overdue record, so it must be rechecked or removed before the next release.
+
+- **Review date passed.** The fact stays, marked in its sources row: "This may have
+  changed. We last checked it on" and the date.
+- **The fact itself ended.** When a record holds an end date (`accreditedUntil`,
+  `registrationEnd`, a closure), the page stops making the claim the day after that date
+  and says what was true and when. Keep the place or office on the page. Use the `Until`
+  component with the date from the record, never a date typed into the page.
+- **Not hidden by the browser alone.** 911, the Red Cross line and official office lines are
+  marked like any other record, never made to vanish while someone may need them. A failed
+  test, a conflict or a known change still removes a number at once, as the emergency gate
+  requires.
+
 ## Incoming research Markdown handoff
 
 Research must stop at evidence collection. It must not edit production data directly. Submit one Markdown file using the structure below; tables may link to separate lawful evidence files when needed.

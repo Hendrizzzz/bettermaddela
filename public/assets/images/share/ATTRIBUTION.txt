@@ -1,0 +1,4 @@
+Share cards (one JPG per barangay), drawn by scripts/make-share-cards.mjs
+Picture: Contains modified Copernicus Sentinel data 2026
+Boundaries: UN OCHA Philippines COD-AB, CC BY-IGO 3.0, simplified
+Lettering: Bricolage Grotesque and Onest, SIL Open Font License 1.1

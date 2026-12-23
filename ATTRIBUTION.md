@@ -42,7 +42,7 @@ required attribution, and modification status. Material without a demonstrable r
 basis must be removed before release.
 
 The public interface serves the Bricolage Grotesque and Onest fonts from this site,
-both under the SIL Open Font License 1.1, and requests Bootstrap Icons from jsDelivr
+both under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in
 `public/assets/images/`.

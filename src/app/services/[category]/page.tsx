@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/layout/PageHeader";
 import { RecordMeta } from "@/components/RecordMeta";
+import { Until } from "@/components/Until";
 import { WhereMap } from "@/components/maps/WhereMap";
 import { getRecord } from "@/data/civic";
 import { places } from "@/lib/barangays";
@@ -73,7 +74,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
           <div>
             {category === "health" && (
               <div className="help">
-                <h2>Places that accept PhilHealth</h2>
+                <h2><Until date={care.nextReviewOn} after="Places on PhilHealth’s 2026 list">Places that accept PhilHealth</Until></h2>
                 <WhereMap
                   near
                   label={`Map: ${careSpots.map(({ name, count }) => `${count} in ${name}`).join(", ")}`}
@@ -87,7 +88,7 @@ export default async function ServiceCategoryPage({ params }: { params: Promise<
                       <p>{place.address}</p>
                       <p><strong>{[...new Set(place.listedFor.map((item) => CARE_WORDS[item] ?? item))].join(", ")}</strong></p>
                       {place.accreditedBeds && <p>{place.accreditedBeds} beds</p>}
-                      <p className="fine">{place.ownership}. Accredited until {longDate(place.accreditedUntil)}</p>
+                      <p className="fine">{place.ownership}. <Until date={place.accreditedUntil} after={`Its PhilHealth listing ran to ${longDate(place.accreditedUntil)}. Ask if it was renewed.`}>Accredited until {longDate(place.accreditedUntil)}</Until></p>
                     </li>
                   ))}
                 </ul>

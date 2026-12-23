@@ -11,8 +11,8 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "BetterMaddela",
-    template: "%s | BetterMaddela",
+    default: "BetterMaddela, independent guide to Maddela, Quirino",
+    template: "%s | BetterMaddela, independent site",
   },
   description:
     "Independent, source-linked civic information about Maddela, Quirino.",
@@ -20,8 +20,10 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "BetterMaddela",
     locale: "en_PH",
-    url: SITE_URL,
+    // Each page gives its own address, so a shared link never points to the home page.
+    url: "./",
   },
+  alternates: { canonical: "./" },
   twitter: {
     card: "summary_large_image",
   },
@@ -44,11 +46,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         <link
           rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+          href="/assets/css/icons.css"
         />
         <link rel="stylesheet" href="/assets/css/system.css" />
         <link rel="stylesheet" href="/assets/css/pages.css" />
         <link rel="stylesheet" href="/assets/css/viz.css" />
+        <link rel="stylesheet" href="/assets/css/print.css" media="print" />
       </head>
       <body>
         <LanguageProvider>
