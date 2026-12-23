@@ -15,9 +15,13 @@
     "validate:data": "node scripts/validate-civic-data.mjs",
     "freshness": "node scripts/freshness/watch.mjs",
     "test:freshness": "node --test scripts/freshness/watch.test.mjs",
+    "site-watch": "node scripts/site-watch/watch.mjs",
+    "test:site-watch": "node --test scripts/site-watch/watch.test.mjs",
+    "test:output": "node scripts/check-output.mjs",
+    "test:behavior": "node scripts/check-behavior.mjs",
     "test:accessibility": "node scripts/check-accessibility.mjs",
     "test:accessibility-manual": "node scripts/check-a11y-manual.mjs",
-    "verify": "bun run check:repository && bun run check:design && bun run audit:inherited && bun run validate:data && bun run typecheck && bun run build && bun run test:accessibility"
+    "verify": "bun run check:repository && bun run check:design && bun run audit:inherited && bun run validate:data && bun run typecheck && bun run test:freshness && bun run test:site-watch && bun run build && bun run test:output && bun run test:behavior && bun run test:accessibility"
   },
   "browserslist": [
     "chrome 80",

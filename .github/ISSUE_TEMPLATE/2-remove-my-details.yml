@@ -1,0 +1,39 @@
+name: Remove my details / Ipatanggal ang detalye ko
+description: Your number, address, name or photo is on the site and you want it taken down. Nasa site ang numero, tirahan, pangalan o larawan mo at gusto mo itong ipatanggal.
+title: "Please remove personal details"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this form.** Never paste the phone number or address here. Only say where it is on the site. To tell us in private, use the [private form](https://github.com/Hendrizzzz/bettermaddela/security/advisories/new).
+
+        **Mababasa ito ng lahat.** Huwag isulat dito ang mismong numero o tirahan. Sabihin lang kung nasaan ito sa site. Kung gusto mong pribado, gamitin ang [pribadong form](https://github.com/Hendrizzzz/bettermaddela/security/advisories/new).
+
+        Private details come down first and are checked after. Facts about a public office stay up while we check them. Tinatanggal muna ang pribadong detalye bago suriin. Nananatili ang impormasyon tungkol sa posisyon sa gobyerno habang sinusuri.
+  - type: input
+    id: page
+    attributes:
+      label: Which page? / Saang pahina?
+      placeholder: https://bettermaddela.vercel.app/government/barangay-officials
+    validations:
+      required: true
+  - type: dropdown
+    id: what
+    attributes:
+      label: What should we take down? / Ano ang tatanggalin?
+      options:
+        - A phone number / Numero ng telepono
+        - An address / Tirahan
+        - An email / Email
+        - A name / Pangalan
+        - A photo / Larawan
+        - Something else / Iba pa
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where on the page? / Saan sa pahina?
+      placeholder: Third line under Barangay Dipintin / Ikatlong linya sa ilalim ng Barangay Dipintin
+    validations:
+      required: true

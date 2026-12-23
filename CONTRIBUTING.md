@@ -92,7 +92,8 @@ bun run verify
 ```
 
 `bun run verify` includes the inherited-content audit, civic-data validation, static
-build, and automated accessibility checks. Never report a check as passing unless it
+build, checks of links, page weight and behavior, and automated accessibility checks. The
+behavior checks need Chrome. See `docs/operations/SITE_HEALTH.md`. Never report a check as passing unless it
 ran successfully on your current tree.
 
 By contributing, you agree that your work may be distributed under the repository's license and that you have the right to submit it.

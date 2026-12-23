@@ -45,7 +45,7 @@ The site is a Next.js 16 App Router project in TypeScript, built as a static exp
 
 ```bash
 bun install --frozen-lockfile
-bun run verify   # repository policy, civic data, types, build, accessibility
+bun run verify   # repository policy, civic data, types, build, links, behavior, accessibility
 bun run dev      # http://localhost:3000
 ```
 

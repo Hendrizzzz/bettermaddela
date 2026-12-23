@@ -13,32 +13,34 @@ bun run test:accessibility         # axe scan, every route, 390x844
 bun run test:accessibility-manual  # scripted manual checks, representative routes
 ```
 
-Both must pass with zero findings for a release. The manual script exits non-zero and
-prints each finding when a check fails.
+Both must pass with zero findings for a release. Each command prints every finding, or how
+many routes, widths and keyboard stops it covered. Those numbers change with the site, so
+read them there and do not copy them into the sections below. The versions of the tools are
+in `bun.lock`.
 
 ## Tools and environment
 
-- axe-core via `@axe-core/playwright` 4.13 (WCAG-oriented rules, color contrast included)
-- `playwright-core` 1.62 driving Chrome (headless, `channel: "chrome"`)
+- axe-core via `@axe-core/playwright` (WCAG-oriented rules, color contrast included)
+- `playwright-core` driving Chrome (headless, `channel: "chrome"`)
 - Static export served locally from `out/` by the check scripts
-- Latest review date: 2026-12-22, against round 9 (new logo and the mayor's photo)
+- Latest review: the last entry under Results
 
 ## Coverage
 
-`check-accessibility.mjs` axe-scans **every generated route** (66 routes at the time
-of this record) at 390x844: no serious or critical findings.
+`check-accessibility.mjs` axe-scans **every generated route** at 390x844 and accepts no
+findings. It also fails when a page has a script error.
 
-`check-a11y-manual.mjs` adds scripted manual checks on 20 representative routes — one or
+`check-a11y-manual.mjs` adds scripted manual checks on representative routes, one or
 more for every shared layout and interaction:
 
 | Route | Layout / interaction represented |
 | --- | --- |
 | `/` | Home: search and satellite map hero, services, three figures, photos, officials, news, weather |
 | `/services` | Services index |
-| `/services/certificates` | Service category layout (all 10 categories share it) |
+| `/services/certificates` | Service category layout (every category shares it) |
 | `/government` | Mayor, vice mayor and council, with vote charts |
 | `/government/officials` | Council votes and name checks |
-| `/government/barangays/dipintin` | Barangay detail layout with locator and land maps (all 32 share it) |
+| `/government/barangays/dipintin` | Barangay detail layout with locator and land maps (every barangay shares it) |
 | `/barangays` | Satellite map, picker and question map |
 | `/statistics`, `/population` | Glance-first numeric and chart layouts |
 | `/budget`, `/projects` | Money charts and coin piles; public works map with filters |
@@ -56,7 +58,7 @@ Checks run on each representative route:
   headings.
 - **Accessible names**: every `img` has an `alt`; inline SVGs are `aria-hidden`,
   presented, or labelled. Charts carry one text label that states their numbers.
-- **Scripted keyboard traversal** (709 stops recorded): the skip link is the first tab
+- **Scripted keyboard traversal**: the skip link is the first tab
   stop on every route and jumps to `#main-content`; every focusable element reached by
   `Tab` has a visible focus indicator (outline, box shadow, or underline via computed
   styles); focus cycles normally to the end of each page.
