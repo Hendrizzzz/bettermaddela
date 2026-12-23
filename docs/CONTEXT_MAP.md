@@ -11,7 +11,7 @@ current task, and the exact files being changed are always required.
 | Identity, creative direction, or locality-focused design | `research/2026-08-identity-brief-bettergov-aligned.md` (research input, not production data) | `docs/PROJECT_SCOPE.md`; affected `src/` and `public/` files; `docs/data/DATA_CONTRACT.md` before importing any record it proposes |
 | Wording, labels, or names of pages and people | `docs/content/VOCABULARY.md` | Affected `src/` files; `src/lib/search-index.ts` when a page name changes |
 | UI, accessibility, navigation, or PWA behavior | `docs/PROJECT_SCOPE.md`; affected UI files and tests | `docs/ACCESSIBILITY.md` for release checks and recorded results; data contract for factual copy; current deployment guidance for the changed surface |
-| Build, dependencies, scripts, or CI | `package.json`; lockfile; affected configuration and workflow files | Security policy and current official version-specific documentation when behavior may have changed |
+| Build, dependencies, scripts, or CI | `package.json`; lockfile; affected configuration and workflow files; `docs/operations/SITE_HEALTH.md` | Security policy and current official version-specific documentation when behavior may have changed |
 | Weekly data check, stale facts, dead sources | `docs/operations/DATA_FRESHNESS.md` | `docs/data/DATA_CONTRACT.md` before changing a record |
 | Security, privacy, secrets, or reporting | `SECURITY.md`; affected data flow or workflow | `docs/data/DATA_CONTRACT.md` for evidence or civic data; deployment documentation for an actual deployment boundary |
 | Contribution, review, or repository delivery | `CONTRIBUTING.md`; affected workflow files | Governing product, data, security, or implementation document for the change being delivered |

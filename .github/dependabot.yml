@@ -4,10 +4,32 @@ updates:
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 2
+    commit-message:
+      prefix: build
+    # A bad or hijacked release is usually found and pulled within days.
+    cooldown:
+      default-days: 7
+    # Grouped, because separate pull requests all rewrite the same lockfile.
+    groups:
+      fixes:
+        update-types: [patch]
+      features:
+        update-types: [minor]
+    ignore:
+      # Big steps are planned work, done by hand.
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: monthly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: ci
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

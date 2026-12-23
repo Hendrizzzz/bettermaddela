@@ -55,7 +55,7 @@ export default function AccessibilityPage() {
               <h2>Something not working for you?</h2>
               <p>Report it in the public issue tracker. Do not include private personal information.</p>
             </div>
-            <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues" target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues/new/choose" target="_blank" rel="noopener noreferrer">
               Report a problem <i className="bi bi-arrow-up-right" aria-hidden="true" />
             </a>
           </div>

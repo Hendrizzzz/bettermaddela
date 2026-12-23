@@ -1,0 +1,215 @@
+// Uses the built site the way a visitor does. Stories look for roles, addresses and numbers, not wording, so a change of
+// words does not break them. Everything outside this site is blocked, so a slow weather service cannot break a result.
+// One browser at a time: BROWSER=chrome (default), webkit or firefox.
+import * as playwright from "playwright-core";
+import { serveOut } from "./serve-out.mjs";
+
+const name = process.env.BROWSER ?? "chrome";
+const { base, close } = await serveOut();
+const browser = name === "chrome" ? await playwright.chromium.launch({ channel: "chrome" }) : await playwright[name].launch();
+const errors = [];
+let told = 0;
+
+async function until(page, what, test, argument, timeout = 20000) {
+  await page.waitForFunction(test, argument, { timeout }).catch(() => { throw new Error(what); });
+}
+async function open(page, path) {
+  await page.goto(base + path, { waitUntil: "load", timeout: 30000 });
+  // Typing or tapping before React takes over the page would be lost.
+  await until(page, `${path} never became interactive`, () => Object.keys(document.querySelector("#main-content") ?? {}).some((key) => key.startsWith("__reactFiber")), undefined, 30000);
+}
+
+/** One visit with one purpose. Script errors and missing files fail it. Tried twice at most: a real break fails both times. */
+async function story(title, path, { clock, ...options }, run) {
+  told += 1;
+  for (let attempt = 1; ; attempt += 1) {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, ...options });
+    await context.route((url) => !url.href.startsWith(base), (route) => route.abort());
+    const page = await context.newPage(), broken = [];
+    page.setDefaultTimeout(20000);
+    // WebKit reports a prefetch cut short by leaving the page as an "access control" error.
+    page.on("pageerror", (error) => /access control checks/.test(error.message) || broken.push(`script error on ${page.url().replace(base, "")}: ${error.message.slice(0, 160)}`));
+    page.on("response", (response) => response.status() >= 400 && broken.push(`${response.status()} for ${response.url().replace(base, "")}`));
+    let bell;
+    try {
+      if (clock) await page.clock.setFixedTime(new Date(clock));
+      const late = new Promise((_, fail) => { bell = setTimeout(() => fail(new Error("no answer from the page in 90 seconds")), 90000); });
+      await Promise.race([open(page, path).then(() => run(page)), late]);
+      if (broken.length > 0) throw new Error(broken.slice(0, 3).join("; "));
+      console.log(`  ok  ${title}`);
+      return;
+    } catch (error) {
+      if (attempt < 2) continue;
+      errors.push(`${title}: ${error.message.split("\n")[0]}`);
+      console.log(`  NO  ${title}`);
+      return;
+    } finally {
+      clearTimeout(bell);
+      await context.close();
+    }
+  }
+}
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(name === "firefox" ? {} : { isMobile: true }) };
+
+// The home slides: a group of questions, one marked as current, and a sideways list with one slide for each.
+const shows = (index) => {
+  const asks = [...document.querySelectorAll('[role="group"] button')].filter((button) => button.parentElement.querySelector("[aria-current]"));
+  const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === asks.length && list.scrollWidth > list.clientWidth);
+  if (!track) return false;
+  const want = index < 0 ? asks.length + index : index, left = track.getBoundingClientRect().left;
+  const near = [...track.children].map((slide) => Math.abs(slide.getBoundingClientRect().left - left));
+  return asks[want].getAttribute("aria-current") === "true" && near[want] < track.clientWidth * 0.15;
+};
+const asks = (page) => page.locator('main [role="group"]:has(> button[aria-current]) > button');
+
+await story("home slides follow the page's scroll on a computer", "/", {}, async (page) => {
+  await asks(page).first().scrollIntoViewIfNeeded();
+  await until(page, "the first slide is not up at the start", shows, 0);
+  let reached = false;
+  for (let step = 0; step < 80 && !reached; step += 1) {
+    await page.evaluate(() => scrollBy({ top: 250, behavior: "instant" }));
+    await page.waitForTimeout(60);
+    reached = await asks(page).last().getAttribute("aria-current") === "true";
+  }
+  await until(page, "scrolling down did not bring the last slide", shows, -1);
+  await asks(page).nth(1).click();
+  await until(page, "picking the second question did not show its slide", shows, 1);
+});
+
+await story("home slides follow a tap and a swipe on a phone", "/", phone, async (page) => {
+  await asks(page).nth(2).tap();
+  await until(page, "tapping the third question did not show its slide", shows, 2);
+  await page.evaluate(() => {
+    const count = document.querySelectorAll('main [role="group"]:has(> button[aria-current]) > button').length;
+    const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === count && list.scrollWidth > list.clientWidth);
+    track.scrollTo({ left: track.children[1].offsetLeft - track.children[0].offsetLeft, behavior: "instant" });
+  });
+  await until(page, "swiping to the second slide did not mark its question", shows, 1);
+});
+
+await story("site search opens a barangay, and says so when nothing matches", "/", {}, async (page) => {
+  const form = page.getByRole("search").first(), field = form.getByRole("combobox");
+  await field.fill("qqqzzz");
+  await form.locator('a[href^="/services"]').first().waitFor();
+  if (await form.getByRole("option").count()) throw new Error("nonsense words found something");
+  await field.fill("dipintin");
+  await form.getByRole("option").first().waitFor();
+  await field.press("Enter");
+  await page.waitForURL("**/barangays/dipintin/**");
+  await page.getByRole("heading", { level: 1, name: /dipintin/i }).waitFor();
+});
+
+await story("ordinance search shows only what matches", "/legislative/", {}, async (page) => {
+  const field = page.getByRole("main").getByRole("searchbox");
+  const shown = () => page.locator("main details li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));
+  await field.fill("tricycle");
+  await until(page, "nothing opened", () => [...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+  const found = await shown(), said = Number((await page.locator("main [aria-live]").first().innerText()).match(/\d+/)?.[0]);
+  if (found.some((text) => !text.includes("tricycle"))) throw new Error("it shows titles without the word");
+  if (found.length !== said) throw new Error(`it says ${said} but shows ${found.length}`);
+  await field.fill("qqqzzz");
+  await until(page, "nonsense words still show titles", () => ![...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+});
+
+await story("the storm map starts, pauses, jumps and shows a month", "/statistics/", {}, async (page) => {
+  const box = page.locator("[data-mode]").filter({ has: page.getByRole("slider", { name: /storm/i }) });
+  await box.locator('[role="img"]').first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  await box.and(page.locator('[data-mode="playing"]')).waitFor();
+  await box.getByRole("button", { name: /pause/i }).click();
+  const slider = box.getByRole("slider"), first = await slider.getAttribute("aria-valuetext");
+  await slider.fill(await slider.getAttribute("max"));
+  await page.waitForTimeout(100);
+  if ((await slider.getAttribute("aria-valuetext")) === first) throw new Error("the slider did not move to another storm");
+  const month = box.getByRole("button", { name: /^Oct/ }), count = Number((await month.getAttribute("aria-label")).match(/\d+/)[0]);
+  await month.click();
+  await box.locator("path.is-picked").first().waitFor({ state: "attached" });
+  const lit = await box.locator("path.is-picked").count();
+  if (lit !== count) throw new Error(`October counts ${count} storms but the map lights ${lit}`);
+});
+
+await story("the storm map stays still for people who ask for less motion", "/statistics/", { reducedMotion: "reduce" }, async (page) => {
+  const box = page.locator("[data-mode]").filter({ has: page.getByRole("slider", { name: /storm/i }) });
+  await box.locator('[role="img"]').first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
+  const moved = await box.and(page.locator('[data-mode="playing"]')).waitFor({ timeout: 3000 }).then(() => true, () => false);
+  if (moved) throw new Error("it moved");
+});
+
+await story("project filter and year slider agree with the list", "/projects/", {}, async (page) => {
+  const kind = page.locator('main [role="group"] button[aria-pressed="false"]').filter({ hasText: /\d+\s*$/ }).first();
+  const count = Number((await kind.innerText()).match(/(\d+)\s*$/)[1]), list = page.locator("main details ul.works > li");
+  await kind.click();
+  await until(page, `the button counts ${count} works but the list does not`, (want) => document.querySelectorAll("main details ul.works > li").length === want, count);
+  const years = page.getByRole("main").getByRole("slider").first();
+  await years.fill(await years.getAttribute("min"));
+  await page.waitForTimeout(100);
+  if ((await list.count()) >= count) throw new Error("the year slider changed nothing");
+});
+
+await story("the officials list narrows to one barangay", "/government/barangay-officials/", {}, async (page) => {
+  const choice = page.getByRole("main").getByRole("combobox", { name: /barangay/i });
+  const barangay = await choice.locator("option").nth(5).getAttribute("value");
+  await choice.selectOption(barangay);
+  await until(page, `choosing ${barangay} did not leave only ${barangay}`, (want) => {
+    const groups = [...document.querySelectorAll("main details h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent.trim());
+    return groups.length === 1 && groups[0] === want;
+  }, barangay);
+});
+
+await story("the chosen language holds on the next page", "/", {}, async (page) => {
+  const filipino = page.getByRole("button", { name: /Filipino/ }).first();
+  await filipino.click();
+  await open(page, "/contact/");
+  await until(page, "the next page forgot the language", () => [...document.querySelectorAll('button[aria-pressed="true"]')].some((button) => /Filipino/.test(button.getAttribute("aria-label") ?? "")));
+});
+
+const inView = (id) => {
+  const box = document.getElementById(id)?.getBoundingClientRect();
+  return Boolean(box) && box.top > -5 && box.top < innerHeight * 0.6;
+};
+for (const [kind, options] of [["a computer", {}], ["a phone", phone]]) {
+  await story(`/faq/#wrong opens at how to report a mistake on ${kind}`, "/faq/#wrong", options, async (page) => {
+    await until(page, "the page did not go to that part", inView, "wrong");
+    if (!(await page.locator('#wrong a[href*="/issues/new"]').first().isVisible())) throw new Error("the report link is not there");
+  });
+}
+
+await story("a source link opens the right record", "/projects/", {}, async (page) => {
+  const link = page.locator('main a[href*="/sources"][href*="#record-"]').first(), id = (await link.getAttribute("href")).split("#")[1];
+  const opened = (want) => { const record = document.getElementById(want); return Boolean(record?.open) && record.querySelector("a, p").checkVisibility(); };
+  await link.click();
+  await page.waitForURL(`**/sources/#${id}`);
+  await until(page, `${id} did not open after a click`, opened, id);
+  await until(page, `${id} is open but not on screen`, inView, id);
+  await page.goto("about:blank");
+  await open(page, `/sources/#${id}`);
+  await until(page, `${id} did not open from its address`, opened, id);
+  await until(page, `${id} is open but not on screen from its address`, inView, id);
+});
+
+await story("facts inside their check date carry no warning", "/contact/", {}, async (page) => {
+  await page.waitForTimeout(300);
+  if (await page.locator(".record-due").count()) throw new Error("a fresh fact is marked as old");
+});
+for (const path of ["/contact/", "/government/", "/services/health/", "/government/barangays/dipintin/"]) {
+  await story(`facts past their check date say so on ${path}`, path, { clock: "2099-06-01T00:00:00Z" }, async (page) => {
+    const mark = page.locator("main .record-due").first();
+    await mark.waitFor();
+    if (!/\d{4}/.test(await mark.innerText())) throw new Error("the warning does not say when we last checked");
+  });
+}
+
+// The day a page is opened is not the day it was built. A page that prints the date differently breaks in React.
+const year = new Date().getFullYear() + 1;
+for (const [place, options] of [["Maddela", { timezoneId: "Asia/Manila" }], ["California", { timezoneId: "America/Los_Angeles" }]]) {
+  await story(`no page breaks on January 1, ${year}, in ${place}`, "/", { ...options, clock: `${year}-01-01T00:10:00+08:00` }, async (page) => {
+    for (const path of ["/contact/", "/services/", "/services/health/", "/government/", "/statistics/", "/budget/", "/news/", "/visit/", "/government/barangays/dipintin/"]) await open(page, path);
+  });
+}
+
+await browser.close();
+close();
+if (errors.length > 0) {
+  console.error(`Behavior check failed in ${name} (${errors.length} of ${told} stories).`);
+  for (const error of errors) console.error(`- ${error}`);
+  process.exitCode = 1;
+} else console.log(`Behavior check passed in ${name}: ${told} stories.`);

@@ -1,0 +1,5 @@
+blank_issues_enabled: true # pages on the site link to a blank issue
+contact_links:
+  - name: Tell us something in private / Magsabi nang pribado
+    url: https://github.com/Hendrizzzz/bettermaddela/security/advisories/new
+    about: For private details and security problems. Only the maintainers can read it. Mga maintainer lang ang makakabasa.

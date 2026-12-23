@@ -1,0 +1,29 @@
+name: Something is wrong or missing / May mali o kulang
+description: A name, number, date or picture on the site is wrong, old or missing. May mali, luma o kulang sa site.
+title: "Correction: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this form.** Never write a private phone number, home address or ID here. For private matters, use the [private form](https://github.com/Hendrizzzz/bettermaddela/security/advisories/new).
+
+        **Mababasa ito ng lahat.** Huwag magsulat dito ng pribadong numero ng telepono, tirahan o ID. Kung pribado, gamitin ang [pribadong form](https://github.com/Hendrizzzz/bettermaddela/security/advisories/new).
+  - type: input
+    id: page
+    attributes:
+      label: Which page? / Saang pahina?
+      description: Paste its address. I-paste ang address nito.
+      placeholder: https://bettermaddela.vercel.app/contact
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it say? / Ano ang mali, at ano ang tama?
+    validations:
+      required: true
+  - type: textarea
+    id: proof
+    attributes:
+      label: How do you know? / Paano mo nalaman?
+      description: A link, a paper or an office we can check. We change a fact only after we see a source. Isang link, papel o tanggapan na puwede naming tingnan. Binabago lang namin kapag may nakita kaming pinagmulan.
