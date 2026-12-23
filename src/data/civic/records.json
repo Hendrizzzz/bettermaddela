@@ -2640,7 +2640,7 @@
       "label": "National emergency hotlines (911 and 143)",
       "data": {
         "scope": "National emergency hotlines serving Maddela and the rest of the Philippines",
-        "retrievedOn": "2026-12-22",
+        "retrievedOn": "2026-12-23",
         "entries": [
           {
             "service": "National emergency hotline (Unified 911)",
@@ -2650,9 +2650,27 @@
           {
             "service": "Philippine Red Cross emergency hotline",
             "details": "143",
-            "basis": "Philippine Red Cross contact page and the eGov PH hotline page (retrieved 2026-12-22)"
+            "basis": "Philippine Red Cross contact page and the eGov PH hotline page (retrieved 2026-12-23)"
           }
         ],
+        "about911": {
+          "free": true,
+          "hours": "24 hours a day, every day",
+          "languages": [
+            "Tagalog",
+            "Cebuano",
+            "Ilocano",
+            "Waray",
+            "Tausug"
+          ],
+          "otherLanguages": true,
+          "answers": [
+            "Police",
+            "Fire",
+            "Medical",
+            "Disaster"
+          ]
+        },
         "limitations": "Maddela-specific emergency lines (PNP Maddela, BFP Maddela, LDRRMO Maddela) and the provincial PDRRMO Rescue 910 lines are deliberately not republished anywhere on this site pending direct confirmation and test calls. In an emergency, call 911."
       },
       "sourceIds": [
@@ -2680,6 +2698,9 @@
           "egov-ph-emergency-hotlines-2026",
           "redcross-contact-2026"
         ],
+        "about911": [
+          "dilg-unified-911-launch-2025"
+        ],
         "limitations": [
           "dilg-unified-911-launch-2025",
           "dilg-unified-911-campaign-2026",
@@ -2688,21 +2709,21 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "monthly",
       "nextReviewOn": "2027-01-21",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "UPDATE of an existing record. Numbers unchanged. The basis for 911 moves from the 2016 Official Gazette page (HTTP 403 to this check) to the 2025 Unified 911 rollout. No call was placed; publication continues to rest on the owner's 2026-08-29 decision.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "Both numbers were seen again on official pages on December 23, 2026. No call was placed. The free, all day and language facts are what DILG announced for 911.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "quirino-provincial-contacts-2026",
       "type": "contact",
-      "label": "Provincial Government of Quirino contact directory (live pages, retrieved 2026-12-22)",
+      "label": "Provincial Government of Quirino contact directory (live pages, retrieved 2026-12-23)",
       "data": {
         "scope": "Provincial Government of Quirino offices",
-        "retrievedOn": "2026-12-22",
+        "retrievedOn": "2026-12-23",
         "entries": [
           {
             "office": "Office of the Governor - Admin Section",
@@ -2750,25 +2771,31 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-22",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "UPDATE of an existing record. Every value re-read on the live pages on 2026-12-22 and unchanged.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "Every value was read again on the live pages on December 23, 2026 and is unchanged.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "national-agency-contacts-2026",
       "type": "contact",
-      "label": "National agencies serving Quirino: published contact lines (retrieved 2026-12-22)",
+      "label": "National agencies serving Quirino: published contact lines (retrieved 2026-12-23)",
       "data": {
         "scope": "National agencies with a published Quirino or Cagayan Valley presence",
-        "retrievedOn": "2026-12-22",
+        "retrievedOn": "2026-12-23",
         "entries": [
           {
+            "office": "DSWD office in Quirino (SWAD Quirino)",
+            "details": "0917 125 3970; swadquirino.fo2@dswd.gov.ph",
+            "address": "2nd floor, PSWDO Building, Capitol Hills, San Marcos, Cabarroguis, Quirino"
+          },
+          {
             "office": "DSWD Field Office 2 (Cagayan Valley)",
-            "details": "Front desk (078) 375-2640; email fo2@dswd.gov.ph; DSWD hotline +63 956 473 2954"
+            "details": "Front desk (078) 375-2640; email fo2@dswd.gov.ph; DSWD hotline +63 956 473 2954",
+            "address": "#3 Dalan na Pagayaya, Regional Government Center, Carig, Tuguegarao City 3500"
           },
           {
             "office": "DSWD FO2 provincial line for Quirino (Pantawid Pamilya provincial link and SLP provincial coordinator)",
@@ -2780,38 +2807,43 @@
             "address": "37 EDSA corner Boni Avenue, Barangka-Ilaya, Mandaluyong City 1550"
           }
         ],
-        "limitations": "No Quirino chapter contact for the Philippine Red Cross is published at the source. The DSWD directory page shows no street address."
+        "limitations": "The Philippine Red Cross page lists no Quirino chapter. The DSWD Quirino office line and both DSWD addresses come from the 2026 DSWD charter for Region 2."
       },
       "sourceIds": [
         "dswd-fo2-directory-2026",
-        "redcross-contact-2026"
+        "redcross-contact-2026",
+        "dswd-fo2-citizens-charter-2026"
       ],
       "claimSources": {
         "scope": [
           "dswd-fo2-directory-2026",
-          "redcross-contact-2026"
+          "redcross-contact-2026",
+          "dswd-fo2-citizens-charter-2026"
         ],
         "retrievedOn": [
           "dswd-fo2-directory-2026",
-          "redcross-contact-2026"
+          "redcross-contact-2026",
+          "dswd-fo2-citizens-charter-2026"
         ],
         "entries": [
           "dswd-fo2-directory-2026",
-          "redcross-contact-2026"
+          "redcross-contact-2026",
+          "dswd-fo2-citizens-charter-2026"
         ],
         "limitations": [
           "dswd-fo2-directory-2026",
-          "redcross-contact-2026"
+          "redcross-contact-2026",
+          "dswd-fo2-citizens-charter-2026"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
-      "nextReviewOn": "2027-03-22",
+      "nextReviewOn": "2027-03-19",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "UPDATE of an existing record. Removes a DSWD address and lines no longer on the source page, and lines that belong to residential centers. Adds the Quirino line. Corrects two Red Cross entries that joined a direct line to the trunkline's extension.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "All lines were read again on December 23, 2026. The DSWD office in Cabarroguis and the regional street address are new.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "subaybayan-maddela-cy2025-municipal-works",
@@ -16843,9 +16875,9 @@
     {
       "id": "maddela-philhealth-facilities-2026",
       "type": "place",
-      "label": "PhilHealth-accredited health facilities in Maddela, 2026",
+      "label": "Health facilities in Maddela on PhilHealth’s 2026 lists",
       "data": {
-        "scope": "Facilities in Maddela on five PhilHealth accreditation lists for calendar year 2026",
+        "scope": "Facilities in Maddela on ten PhilHealth lists for 2026",
         "facilities": [
           {
             "name": "Maddela District Hospital",
@@ -16854,10 +16886,33 @@
             "listedFor": [
               "Hospital, Level 1",
               "Animal bite package",
-              "GAMOT outpatient medicines"
+              "GAMOT outpatient medicines",
+              "Malaria package",
+              "TB treatment (DOTS)"
             ],
             "accreditedBeds": 39,
-            "accreditedUntil": "2026-12-31"
+            "accreditedUntil": "2026-12-31",
+            "packages": [
+              {
+                "name": "Hospital, Level 1",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "Animal bite package",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "GAMOT outpatient medicines",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "Malaria package",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "TB treatment (DOTS)"
+              }
+            ]
           },
           {
             "name": "Maddela Rural Health Unit",
@@ -16866,27 +16921,92 @@
             "listedFor": [
               "YAKAP clinic",
               "GAMOT outpatient medicines",
-              "Maternity care (birthing center)"
+              "Maternity care (birthing center)",
+              "Oral health package",
+              "Malaria package",
+              "TB treatment (DOTS)"
             ],
-            "accreditedUntil": "2026-12-31"
+            "accreditedUntil": "2026-12-31",
+            "packages": [
+              {
+                "name": "YAKAP clinic",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "GAMOT outpatient medicines",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "Maternity care (birthing center)",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "Oral health package",
+                "listedUntil": "2028-12-31"
+              },
+              {
+                "name": "Malaria package",
+                "listedUntil": "2028-12-31"
+              },
+              {
+                "name": "TB treatment (DOTS)"
+              }
+            ]
           },
           {
             "name": "Hearts and Minds Birthing Home Inc.",
             "ownership": "Private",
             "address": "151 Rubia Street, Poblacion Norte, Maddela",
             "listedFor": [
-              "Maternity care"
+              "Maternity care",
+              "Family planning"
             ],
-            "accreditedUntil": "2026-12-31"
+            "accreditedUntil": "2026-12-31",
+            "packages": [
+              {
+                "name": "Maternity care",
+                "listedUntil": "2026-12-31"
+              },
+              {
+                "name": "Family planning",
+                "listedUntil": "2026-12-31"
+              }
+            ]
           },
           {
             "name": "Corpuz-Salvador Wellness Center",
             "ownership": "Private",
             "address": "Purok Namnama, Poblacion Norte, Maddela",
             "listedFor": [
-              "Maternity care"
+              "Maternity care",
+              "Family planning"
             ],
-            "accreditedUntil": "2028-12-31"
+            "accreditedUntil": "2028-12-31",
+            "packages": [
+              {
+                "name": "Maternity care",
+                "listedUntil": "2028-12-31"
+              },
+              {
+                "name": "Family planning",
+                "listedUntil": "2028-12-31"
+              }
+            ]
+          },
+          {
+            "name": "Ukare Advance Dialysis Center",
+            "ownership": "Private",
+            "address": "Provincial Highway, Dumabato Norte, Maddela",
+            "listedFor": [
+              "Dialysis"
+            ],
+            "accreditedUntil": "2026-12-31",
+            "packages": [
+              {
+                "name": "Dialysis",
+                "listedUntil": "2026-12-31"
+              }
+            ]
           }
         ],
         "quirinoHospitalBeds": [
@@ -16915,14 +17035,34 @@
             "beds": 150
           }
         ],
-        "limitations": "Accreditation status only. Absence from these lists does not mean a facility is closed. Phone numbers are withheld under the health-contact gate."
+        "list": {
+          "year": 2026,
+          "printedEnd": "2026-12-31",
+          "nextYear": 2027,
+          "nextListPublished": false,
+          "checkedOn": "2026-12-23",
+          "url": "https://www.philhealth.gov.ph/partners/providers/facilities/accredited/"
+        },
+        "renewal": {
+          "filedFrom": "2026-10-01",
+          "filedTo": "2026-12-29",
+          "rule": "A place that sent complete renewal papers in this period stays accredited while PhilHealth decides. If PhilHealth says no, it stays accredited for 30 days after it gets the letter."
+        },
+        "limitations": "A printed end date does not mean a place has closed or lost PhilHealth. We do not know which places have filed to renew, so ask before you go. The TB list has not been updated since September 2026, so no end date is shown for TB treatment. The dialysis list covers clinics outside hospitals only. Phone numbers are left out until they are confirmed."
       },
       "sourceIds": [
         "philhealth-hospitals-2026-09",
         "philhealth-animal-bite-2026-09",
         "philhealth-gamot-2026-11",
         "philhealth-yakap-2026-11",
-        "philhealth-maternity-2026-09"
+        "philhealth-maternity-2026-09",
+        "philhealth-dialysis-2026-09",
+        "philhealth-oral-health-2026-09",
+        "philhealth-family-planning-2026-09",
+        "philhealth-malaria-2026-09",
+        "philhealth-tb-dots-2026-09",
+        "philhealth-accredited-lists-index-2026-12",
+        "philhealth-advisory-2026-0065"
       ],
       "claimSources": {
         "scope": [
@@ -16930,36 +17070,59 @@
           "philhealth-animal-bite-2026-09",
           "philhealth-gamot-2026-11",
           "philhealth-yakap-2026-11",
-          "philhealth-maternity-2026-09"
+          "philhealth-maternity-2026-09",
+          "philhealth-dialysis-2026-09",
+          "philhealth-oral-health-2026-09",
+          "philhealth-family-planning-2026-09",
+          "philhealth-malaria-2026-09",
+          "philhealth-tb-dots-2026-09"
         ],
         "facilities": [
           "philhealth-hospitals-2026-09",
           "philhealth-animal-bite-2026-09",
           "philhealth-gamot-2026-11",
           "philhealth-yakap-2026-11",
-          "philhealth-maternity-2026-09"
+          "philhealth-maternity-2026-09",
+          "philhealth-dialysis-2026-09",
+          "philhealth-oral-health-2026-09",
+          "philhealth-family-planning-2026-09",
+          "philhealth-malaria-2026-09",
+          "philhealth-tb-dots-2026-09"
         ],
         "quirinoHospitalBeds": [
           "philhealth-hospitals-2026-09"
+        ],
+        "list": [
+          "philhealth-accredited-lists-index-2026-12"
+        ],
+        "renewal": [
+          "philhealth-advisory-2026-0065"
         ],
         "limitations": [
           "philhealth-hospitals-2026-09",
           "philhealth-animal-bite-2026-09",
           "philhealth-gamot-2026-11",
           "philhealth-yakap-2026-11",
-          "philhealth-maternity-2026-09"
+          "philhealth-maternity-2026-09",
+          "philhealth-dialysis-2026-09",
+          "philhealth-oral-health-2026-09",
+          "philhealth-family-planning-2026-09",
+          "philhealth-malaria-2026-09",
+          "philhealth-tb-dots-2026-09",
+          "philhealth-accredited-lists-index-2026-12",
+          "philhealth-advisory-2026-0065"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
-      "updateCadence": "quarterly",
-      "nextReviewOn": "2026-12-31",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "monthly",
+      "nextReviewOn": "2027-01-18",
       "owner": "BetterMaddela contacts data steward",
       "effectiveFrom": "2026-01-01",
       "effectiveTo": "2026-12-31",
-      "notes": "NEW. Three of the four accreditations end on 2026-12-31, so re-check the 2027 lists before or soon after publishing. Ownership is read from the SEC column (G or P). Provincial bed counts are province-level context.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "Government or private comes from the last column of each list. Hospital beds in other towns are for comparison.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "national-voter-registration-2026-2027",
@@ -16999,12 +17162,34 @@
           "office": "COMELEC Office of the Election Officer, Maddela",
           "email": "quirino.maddela@comelec.gov.ph"
         },
-        "limitations": "An application is not a completed registration until the Election Registration Board approves it. Dates shown are for Offices of the Election Officer and satellite sites; Register Anywhere sites close earlier in each 2027 period. The email comes from a 2024 COMELEC document, and no office address was found."
+        "holidayClosure": {
+          "announcedOn": "2026-12-19",
+          "firstDay": "2026-12-21",
+          "lastDay": "2027-01-01",
+          "closedDates": [
+            "2026-12-21",
+            "2026-12-22",
+            "2026-12-23",
+            "2026-12-24",
+            "2026-12-25",
+            "2026-12-28",
+            "2026-12-30",
+            "2026-12-31",
+            "2027-01-01"
+          ],
+          "notStated": [
+            "2026-12-29"
+          ],
+          "nextHearingCountsFrom": "2027-01-05"
+        },
+        "limitations": "An application is not a completed registration until the Election Registration Board approves it. Dates shown are for Offices of the Election Officer and satellite sites; Register Anywhere sites close earlier in each 2027 period. The email comes from a 2024 COMELEC document, and no office address was found. Comelec did not say if offices are open on December 29, 2026 or which day they open again in January."
       },
       "sourceIds": [
         "pna-voter-registration-2026-11-09",
         "pna-erb-hearings-2026-12-05",
-        "comelec-field-directory-2024"
+        "comelec-field-directory-2024",
+        "inquirer-comelec-holiday-closure-2026-12-19",
+        "gma-comelec-holiday-closure-2026-12-20"
       ],
       "claimSources": {
         "scope": [
@@ -17028,22 +17213,29 @@
         "localOffice": [
           "comelec-field-directory-2024"
         ],
+        "holidayClosure": [
+          "inquirer-comelec-holiday-closure-2026-12-19",
+          "gma-comelec-holiday-closure-2026-12-20",
+          "pna-erb-hearings-2026-12-05"
+        ],
         "limitations": [
           "pna-voter-registration-2026-11-09",
           "pna-erb-hearings-2026-12-05",
-          "comelec-field-directory-2024"
+          "comelec-field-directory-2024",
+          "inquirer-comelec-holiday-closure-2026-12-19",
+          "gma-comelec-holiday-closure-2026-12-20"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "monthly",
       "nextReviewOn": "2027-01-20",
       "owner": "BetterMaddela contacts data steward",
       "effectiveFrom": "2026-11-10",
       "effectiveTo": "2027-07-30",
-      "notes": "NEW. National service, not municipal. 'contact' is the nearest type the validator allows. The reviewer should add the COMELEC resolution when it is found.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "A national service, not a town service. The holiday dates come from two news reports of the Comelec advisory of December 19, 2026.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "national-branch-offices-near-quirino-2026",
@@ -17056,44 +17248,49 @@
             "agency": "PhilHealth",
             "office": "Local Health Insurance Office, Santiago City",
             "address": "Ground Floor, MECC Bldg., National Highway, Villasis, Santiago City, Isabela",
-            "details": "(078) 3050181; santiago.pro2@philhealth.gov.ph"
+            "details": "(078) 305-0181; santiago.pro2@philhealth.gov.ph"
           },
           {
             "agency": "SSS",
             "office": "Santiago, Isabela branch",
-            "address": "Xentro Mall Santiago, Four Lanes St. corner Maharlika Highway, Santiago City, Isabela",
+            "address": "2nd floor, Xentro Mall Santiago, Four Lanes St. corner Maharlika Highway, Villasis, Santiago City, Isabela",
+            "details": "(078) 305-0498; santiago@sss.gov.ph",
             "latitude": 16.69152763004806,
             "longitude": 121.55525005600076
           }
         ],
-        "limitations": "PhilHealth entries are from its live directory. SSS entries are from a 2024 SSS document. Travel distance was not measured, so these are not called the nearest. Both agencies also list offices in other neighboring provinces."
+        "limitations": "We did not measure the trip, so these are not called the nearest. Both agencies also have offices in other nearby provinces. The SSS map point comes from a 2024 SSS file. Check for holiday closings before you go."
       },
       "sourceIds": [
         "philhealth-regional-directory-2026",
-        "sss-branch-coordinates-2024"
+        "sss-branch-coordinates-2024",
+        "sss-citizens-charter-2026"
       ],
       "claimSources": {
         "scope": [
           "philhealth-regional-directory-2026",
-          "sss-branch-coordinates-2024"
+          "sss-branch-coordinates-2024",
+          "sss-citizens-charter-2026"
         ],
         "offices": [
           "philhealth-regional-directory-2026",
-          "sss-branch-coordinates-2024"
+          "sss-branch-coordinates-2024",
+          "sss-citizens-charter-2026"
         ],
         "limitations": [
           "philhealth-regional-directory-2026",
-          "sss-branch-coordinates-2024"
+          "sss-branch-coordinates-2024",
+          "sss-citizens-charter-2026"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-22",
+      "lastVerified": "2026-12-23",
       "updateCadence": "quarterly",
-      "nextReviewOn": "2027-03-22",
+      "nextReviewOn": "2027-03-23",
       "owner": "BetterMaddela contacts data steward",
-      "notes": "NEW. National agencies, not municipal. SSS coordinates are the agency's own.",
-      "acceptedBy": "bettermaddela-review-2026-12-22-a",
-      "acceptedAt": "2026-12-22T11:25:39+08:00"
+      "notes": "National agencies, not town offices. The SSS address, phone and email now come from its 2026 charter.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     },
     {
       "id": "quirelco-residential-rate-2022-2026",
@@ -27143,6 +27340,846 @@
       "notes": "The versions are compared, never added. Replace with the signed law once it is printed.",
       "acceptedBy": "bettermaddela-review-2026-12-23-a",
       "acceptedAt": "2026-12-23T01:15:00+08:00"
+    },
+    {
+      "id": "dswd-aics-cash-help-2026",
+      "type": "office-observation",
+      "label": "Help from DSWD with medicine, hospital, burial, school, food or fare (AICS)",
+      "data": {
+        "program": "Assistance to Individuals in Crisis Situations (AICS)",
+        "helpsWith": [
+          "Medicine",
+          "Hospital bill",
+          "Burial",
+          "School",
+          "Food",
+          "Fare"
+        ],
+        "who": "Families and people who are poor, at risk or in a crisis. A social worker decides.",
+        "fee": "None",
+        "time": "2 hours and 30 minutes",
+        "where": {
+          "office": "DSWD office in Quirino (SWAD Quirino)",
+          "address": "2nd floor, PSWDO Building, Capitol Hills, San Marcos, Cabarroguis, Quirino",
+          "phone": "0917 125 3970",
+          "email": "swadquirino.fo2@dswd.gov.ph",
+          "hours": "Monday to Friday, 8 a.m. to 5 p.m., no noon break"
+        },
+        "bringAlways": [
+          "A valid government ID, with 2 photocopies",
+          "A signed authorization letter, if you are applying for someone who is not immediate family"
+        ],
+        "papers": [
+          {
+            "need": "Medicine",
+            "bring": [
+              "Medical certificate with the diagnosis, not older than 3 months",
+              "Prescription with the doctor’s name, license number and signature, not older than 3 months",
+              "Official price quotation, not older than 3 months",
+              "Social case study report"
+            ]
+          },
+          {
+            "need": "Hospital bill",
+            "bring": [
+              "Medical certificate with the diagnosis, not older than 3 months",
+              "Hospital bill or statement of account signed by the billing clerk. If the patient is still admitted, it must be dated within 1 to 2 days",
+              "Certificate of balance or promissory note, if the patient has left the hospital",
+              "Social case study report, not older than 3 months"
+            ]
+          },
+          {
+            "need": "Burial",
+            "bring": [
+              "Death certificate",
+              "Funeral contract signed by you and the funeral parlor, not older than 3 months",
+              "Social case study report, not older than 3 months",
+              "Certificate of balance or promissory note, not older than 3 months, if the burial is over"
+            ]
+          },
+          {
+            "need": "School",
+            "bring": [
+              "Valid ID and school ID, with 1 photocopy",
+              "Enrollment assessment form or certificate of registration",
+              "Statement of account signed by the school",
+              "Photocopy of a parent’s or guardian’s ID, if the student is a minor"
+            ]
+          },
+          {
+            "need": "Food",
+            "bring": [
+              "Photocopy of a valid ID",
+              "Barangay certificate of residency or indigency, not older than 3 months",
+              "Medical certificate, not older than 3 months, if someone is in the hospital",
+              "Social case study report or a social worker’s assessment"
+            ]
+          },
+          {
+            "need": "Fare",
+            "bring": [
+              "A paper that shows why you must travel, with 1 photocopy. Examples are a police blotter, a medical certificate marked fit to travel, a court order or a death certificate"
+            ]
+          }
+        ],
+        "caseStudyFrom": "A registered social worker, such as one at the municipal social welfare office or the hospital",
+        "steps": [
+          "Get a queue number and fill out the information sheet",
+          "Show your papers and talk to the social worker",
+          "Receive the help, if it is approved"
+        ],
+        "limitations": "The fee and time are for cash given at the DSWD office. A guarantee letter can take longer. The social worker decides if you qualify, what kind of help and how much, and may ask for other papers. The hours are the regional office’s promise in its charter. Call before you travel, and check for holidays."
+      },
+      "sourceIds": [
+        "dswd-fo2-citizens-charter-2026"
+      ],
+      "claimSources": {
+        "program": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "helpsWith": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "who": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "fee": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "time": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "where": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "bringAlways": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "papers": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "caseStudyFrom": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "steps": [
+          "dswd-fo2-citizens-charter-2026"
+        ],
+        "limitations": [
+          "dswd-fo2-citizens-charter-2026"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-10",
+      "owner": "BetterMaddela services steward",
+      "effectiveFrom": "2026-01-01",
+      "notes": "From the 2026 DSWD charter for Region 2, 1st Edition.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "national-id-center-cabarroguis-2026",
+      "type": "place",
+      "label": "Where to register for a National ID in Quirino",
+      "data": {
+        "service": "National ID registration",
+        "place": "Ground Floor, Aguas Building, San Marcos, Cabarroguis, Quirino",
+        "days": "Monday to Saturday",
+        "hours": "8 a.m. to 5 p.m.",
+        "listAsOf": "2026-11-20",
+        "url": "https://philsys.gov.ph/registration-center/",
+        "limitations": "This is the only center in Quirino on the National ID list of November 20, 2026. The list does not give holiday hours or say which papers to bring."
+      },
+      "sourceIds": [
+        "philsys-registration-centers-2026-11"
+      ],
+      "claimSources": {
+        "service": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "place": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "days": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "hours": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "listAsOf": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "url": [
+          "philsys-registration-centers-2026-11"
+        ],
+        "limitations": [
+          "philsys-registration-centers-2026-11"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-12",
+      "owner": "BetterMaddela services steward",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "nbi-clearance-santiago-2026",
+      "type": "place",
+      "label": "Where to get an NBI clearance outside Quirino",
+      "data": {
+        "office": "NBI clearance center, Santiago City",
+        "address": "78 National Highway, Santiago City, Isabela",
+        "hours": "8 a.m. to 5 p.m.",
+        "alsoAt": "Capitol Compound, Bayombong, Nueva Vizcaya",
+        "basicFeePesos": 130,
+        "serviceCharge": "About ₱25 to ₱30 more to pay online",
+        "bring": [
+          "Reference number or QR code from your online application",
+          "2 valid government IDs, original and not expired"
+        ],
+        "steps": [
+          "Apply and choose a branch at clearance.nbi.gov.ph",
+          "Pay, then wait until your status says PAID",
+          "Go to the branch with your IDs and reference number"
+        ],
+        "applyUrl": "https://clearance.nbi.gov.ph",
+        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not say which days the branch is open."
+      },
+      "sourceIds": [
+        "nbi-clearance-offices-2026",
+        "nbi-clearance-how-to-2026"
+      ],
+      "claimSources": {
+        "office": [
+          "nbi-clearance-offices-2026"
+        ],
+        "address": [
+          "nbi-clearance-offices-2026"
+        ],
+        "hours": [
+          "nbi-clearance-offices-2026"
+        ],
+        "alsoAt": [
+          "nbi-clearance-offices-2026"
+        ],
+        "basicFeePesos": [
+          "nbi-clearance-how-to-2026"
+        ],
+        "serviceCharge": [
+          "nbi-clearance-how-to-2026"
+        ],
+        "bring": [
+          "nbi-clearance-how-to-2026"
+        ],
+        "steps": [
+          "nbi-clearance-how-to-2026"
+        ],
+        "applyUrl": [
+          "nbi-clearance-how-to-2026"
+        ],
+        "limitations": [
+          "nbi-clearance-offices-2026",
+          "nbi-clearance-how-to-2026"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-16",
+      "owner": "BetterMaddela services steward",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "dswd-social-pension-seniors-2026",
+      "type": "office-observation",
+      "label": "Monthly social pension for poor senior citizens",
+      "data": {
+        "monthlyPesos": 1000,
+        "who": [
+          "60 years old or older",
+          "Sick or with a disability",
+          "No pension from SSS, GSIS, PVAO or another agency",
+          "No regular income or steady support from close family"
+        ],
+        "bring": [
+          "Completed social pension form",
+          "National ID or any government ID"
+        ],
+        "limitations": "DSWD stated the amount and papers in November 2025 and who qualifies in May 2026. We found no notice of a new amount for 2027. Ask the municipal social welfare office where to file."
+      },
+      "sourceIds": [
+        "dswd-social-pension-papers-2025-11",
+        "dswd-social-pension-who-2026-05"
+      ],
+      "claimSources": {
+        "monthlyPesos": [
+          "dswd-social-pension-papers-2025-11"
+        ],
+        "who": [
+          "dswd-social-pension-who-2026-05",
+          "dswd-social-pension-papers-2025-11"
+        ],
+        "bring": [
+          "dswd-social-pension-papers-2025-11"
+        ],
+        "limitations": [
+          "dswd-social-pension-who-2026-05",
+          "dswd-social-pension-papers-2025-11"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-02-08",
+      "owner": "BetterMaddela services steward",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "senior-birthday-cash-gifts-ra-11982",
+      "type": "office-observation",
+      "label": "Cash gifts at ages 80, 85, 90, 95 and 100",
+      "data": {
+        "gifts": [
+          {
+            "age": 80,
+            "pesos": 10000
+          },
+          {
+            "age": 85,
+            "pesos": 10000
+          },
+          {
+            "age": 90,
+            "pesos": 10000
+          },
+          {
+            "age": 95,
+            "pesos": 10000
+          },
+          {
+            "age": 100,
+            "pesos": 100000
+          }
+        ],
+        "formFee": "Free",
+        "where": "Office for Senior Citizens Affairs or the municipal social welfare office",
+        "bring": [
+          "Grantee claim form",
+          "PSA birth certificate, or a photocopy of the National ID with the original to show",
+          "Full body photo printed on A4 paper"
+        ],
+        "withoutPrimaryId": "Two other IDs from the list on the NCSC page",
+        "payout": [
+          "Bank account",
+          "LandBank account",
+          "Verified GCash",
+          "Palawan Pawnshop"
+        ],
+        "url": "https://www.ncsc.gov.ph/eca",
+        "limitations": "The senior citizens commission sets the payout date after it checks the papers. Muslim and indigenous elders without a PSA birth certificate can use other papers named on its page."
+      },
+      "sourceIds": [
+        "ncsc-expanded-centenarians-2026"
+      ],
+      "claimSources": {
+        "gifts": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "formFee": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "where": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "bring": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "withoutPrimaryId": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "payout": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "url": [
+          "ncsc-expanded-centenarians-2026"
+        ],
+        "limitations": [
+          "ncsc-expanded-centenarians-2026"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-18",
+      "owner": "BetterMaddela services steward",
+      "notes": "Under Republic Act No. 11982, the Expanded Centenarians Act.",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "free-crop-insurance-pcic-2026",
+      "type": "office-observation",
+      "label": "Free crop insurance for listed farmers, 2026",
+      "data": {
+        "asOf": "2026-01-22",
+        "cost": "Free",
+        "who": "Farmers listed in the government farmer registry (RSBSA)",
+        "minimumSquareMeters": 1000,
+        "maximumHectares": 3,
+        "covers": [
+          "Rice",
+          "Corn",
+          "High-value crops",
+          "Livestock",
+          "Fisheries",
+          "Farm machinery"
+        ],
+        "cropCoverPesosPerHectare": {
+          "before": 20000,
+          "selectedAreasUpTo": 25000
+        },
+        "claimTargetDays": 20,
+        "offices": [
+          "Tuguegarao City (regional office)",
+          "Abulug, Cagayan",
+          "Santiago City, Isabela"
+        ],
+        "limitations": "These are the 2026 rules as told by the regional manager in January 2026. We have not seen the 2027 rules. No street address was given for the Santiago office, so ask the municipal agriculture office first. Claims can take longer after a big storm."
+      },
+      "sourceIds": [
+        "pia-pcic-region-2-2026-01-22"
+      ],
+      "claimSources": {
+        "asOf": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "cost": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "who": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "minimumSquareMeters": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "maximumHectares": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "covers": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "cropCoverPesosPerHectare": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "claimTargetDays": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "offices": [
+          "pia-pcic-region-2-2026-01-22"
+        ],
+        "limitations": [
+          "pia-pcic-region-2-2026-01-22"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-02-10",
+      "owner": "BetterMaddela services steward",
+      "effectiveFrom": "2026-01-01",
+      "effectiveTo": "2026-12-31",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "deped-school-calendar-2026-2027",
+      "type": "office-observation",
+      "label": "DepEd school calendar, December 2026 to June 2027",
+      "data": {
+        "schoolYear": "2026 to 2027",
+        "events": [
+          {
+            "id": "year-end-break",
+            "name": "Christmas break",
+            "start": "2026-12-19",
+            "end": "2026-12-31"
+          },
+          {
+            "id": "term-3",
+            "name": "Third term",
+            "start": "2027-01-04",
+            "end": "2027-04-08"
+          },
+          {
+            "id": "early-registration",
+            "name": "Early registration",
+            "start": "2027-01-30",
+            "end": "2027-02-26",
+            "who": [
+              "Kinder",
+              "Grade 1",
+              "Grade 7",
+              "Grade 11",
+              "Out-of-school children, youth and adults",
+              "Transferees"
+            ]
+          },
+          {
+            "id": "end-of-year-rites",
+            "name": "End of school year rites",
+            "start": "2027-04-06",
+            "end": "2027-04-07"
+          },
+          {
+            "id": "school-break",
+            "name": "End of school year break",
+            "start": "2027-04-09",
+            "end": "2027-05-09"
+          },
+          {
+            "id": "enrollment",
+            "name": "Enrollment and Brigada Eskwela",
+            "start": "2027-06-07",
+            "end": "2027-06-11"
+          }
+        ],
+        "limitations": "This is the national DepEd calendar. A storm or a local holiday can stop classes, and a private school may follow its own dates. Ask your school."
+      },
+      "sourceIds": [
+        "deped-order-009-s-2026"
+      ],
+      "claimSources": {
+        "schoolYear": [
+          "deped-order-009-s-2026"
+        ],
+        "events": [
+          "deped-order-009-s-2026"
+        ],
+        "limitations": [
+          "deped-order-009-s-2026"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-01",
+      "owner": "BetterMaddela services steward",
+      "effectiveFrom": "2026-06-08",
+      "effectiveTo": "2027-06-11",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "minimum-wage-quirino-towns-2026-2027",
+      "type": "statistic-series",
+      "label": "Minimum wage in Quirino towns",
+      "data": {
+        "area": "Towns in Quirino, Maddela included",
+        "sector": "Private companies",
+        "hoursPerDay": 8,
+        "previousPesosPerDay": 500,
+        "rates": [
+          {
+            "start": "2026-12-16",
+            "pesosPerDay": 520
+          },
+          {
+            "start": "2027-05-01",
+            "pesosPerDay": 530
+          }
+        ],
+        "order": "Wage Order No. RTWPB II-25",
+        "limitations": "This is the lowest daily pay for up to 8 hours of work in private companies. Cities such as Santiago have a higher rate. Pay for house helpers and government workers is not shown here."
+      },
+      "sourceIds": [
+        "wage-order-rtwpb-ii-25"
+      ],
+      "claimSources": {
+        "area": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "sector": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "hoursPerDay": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "previousPesosPerDay": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "rates": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "order": [
+          "wage-order-rtwpb-ii-25"
+        ],
+        "limitations": [
+          "wage-order-rtwpb-ii-25"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "annually",
+      "nextReviewOn": "2027-11-16",
+      "owner": "BetterMaddela statistics data steward",
+      "effectiveFrom": "2026-12-16",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "quirelco-maddela-branch-contact-2026",
+      "type": "contact",
+      "label": "QUIRELCO electric cooperative, Maddela branch",
+      "data": {
+        "office": "QUIRELCO Maddela branch",
+        "phone": "0935 641 7523",
+        "email": "quirelco@yahoo.com",
+        "headOffice": "Aurora East, Diffun, Quirino",
+        "headOfficePhone": "0967 775 2619",
+        "url": "https://quirelco.com/contact-us/",
+        "limitations": "This is the branch line on the cooperative’s own contact page. We have not called it. The page gives no hours or street address for the Maddela branch. It is not an emergency line. In danger, call 911."
+      },
+      "sourceIds": [
+        "quirelco-contact-page-2026-12"
+      ],
+      "claimSources": {
+        "office": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "phone": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "email": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "headOffice": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "headOfficePhone": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "url": [
+          "quirelco-contact-page-2026-12"
+        ],
+        "limitations": [
+          "quirelco-contact-page-2026-12"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-08",
+      "owner": "BetterMaddela contacts data steward",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "maddela-storm-warning-links",
+      "type": "contact",
+      "label": "Official warning and hazard pages for Maddela",
+      "data": {
+        "links": [
+          {
+            "id": "pagasa",
+            "name": "PAGASA warnings for Northern Luzon",
+            "use": "See rain and storm warnings now",
+            "url": "https://bagong.pagasa.dost.gov.ph/regional-forecast/nlprsd"
+          },
+          {
+            "id": "hazardhunter",
+            "name": "HazardHunterPH",
+            "use": "Check the hazards at your house",
+            "url": "https://hazardhunter.georisk.gov.ph/map"
+          }
+        ],
+        "limitations": "These open government websites. We do not copy their warnings here because they change through the day. In an emergency, call 911."
+      },
+      "sourceIds": [
+        "pagasa-northern-luzon-warnings",
+        "hazardhunterph-map"
+      ],
+      "claimSources": {
+        "links": [
+          "pagasa-northern-luzon-warnings",
+          "hazardhunterph-map"
+        ],
+        "limitations": [
+          "pagasa-northern-luzon-warnings",
+          "hazardhunterph-map"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-05",
+      "owner": "BetterMaddela weather-integration maintainer",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "psa-certificates-online-2026",
+      "type": "office-observation",
+      "label": "PSA birth, marriage and death certificates delivered to your door",
+      "data": {
+        "services": [
+          {
+            "id": "psahelpline",
+            "name": "PSAHelpline",
+            "url": "https://psahelpline.ph/",
+            "deliveredPesos": {
+              "birthMarriageDeath": 365,
+              "cenomarCenodeath": 420
+            },
+            "deliveryOutsideManila": "3 to 8 working days"
+          },
+          {
+            "id": "psaserbilis",
+            "name": "PSA Serbilis",
+            "url": "https://www.psaserbilis.com.ph/",
+            "deliveredPesos": {
+              "birthMarriageDeath": 330,
+              "cenomarCenodeath": 430
+            },
+            "viewOnlinePesos": {
+              "birthMarriageDeath": 130,
+              "cenomarCenodeath": 185
+            },
+            "deliveryOutsideManila": "6 to 8 working days"
+          }
+        ],
+        "limitations": "Prices are for one copy, delivery included. Both sites say they are authorized by the PSA. Checking a hard to find record can add days. Before you buy the online copy, ask if the office that needs it accepts one."
+      },
+      "sourceIds": [
+        "psahelpline-prices-2026-12",
+        "psaserbilis-prices-2026-12"
+      ],
+      "claimSources": {
+        "services": [
+          "psahelpline-prices-2026-12",
+          "psaserbilis-prices-2026-12"
+        ],
+        "limitations": [
+          "psahelpline-prices-2026-12",
+          "psaserbilis-prices-2026-12"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-03",
+      "owner": "BetterMaddela services steward",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "local-tax-due-dates-2027",
+      "type": "office-observation",
+      "label": "When local business and property taxes are due in 2027",
+      "data": {
+        "year": 2027,
+        "businessTax": {
+          "dueDates": [
+            "2027-01-20",
+            "2027-04-20",
+            "2027-07-20",
+            "2027-10-20"
+          ],
+          "rule": "Pay within the first 20 days of January, or of each quarter if you pay in four parts",
+          "mayChange": "The town council may give more time, up to 6 months",
+          "section": "Sections 165 and 167"
+        },
+        "propertyTax": {
+          "dueDates": [
+            "2027-03-31",
+            "2027-06-30",
+            "2027-09-30",
+            "2027-12-31"
+          ],
+          "rule": "Four equal parts, with no interest if paid on time",
+          "discount": "The local council may give up to 20% off if you pay early. We have not found the discount for Maddela.",
+          "section": "Sections 250 and 251"
+        },
+        "limitations": "These dates come from the national law. We have not seen the local tax ordinances, and the town council may change this. Ask the municipal treasurer before the date."
+      },
+      "sourceIds": [
+        "lawphil-ra-7160-1991"
+      ],
+      "claimSources": {
+        "year": [
+          "lawphil-ra-7160-1991"
+        ],
+        "businessTax": [
+          "lawphil-ra-7160-1991"
+        ],
+        "propertyTax": [
+          "lawphil-ra-7160-1991"
+        ],
+        "limitations": [
+          "lawphil-ra-7160-1991"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "annually",
+      "nextReviewOn": "2027-12-01",
+      "owner": "BetterMaddela services steward",
+      "effectiveFrom": "2027-01-01",
+      "effectiveTo": "2027-12-31",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
+    },
+    {
+      "id": "philhealth-changes-january-2027",
+      "type": "office-observation",
+      "label": "What changes in PhilHealth on January 1, 2027",
+      "data": {
+        "startsOn": "2027-01-01",
+        "hospitalTopUp": {
+          "name": "PhilHealth TAPAT",
+          "percentOfFirstCaseRate": 20,
+          "who": "Paying members and their qualified dependents",
+          "rule": "At least 15 monthly payments in the 18 months before admission. Late payments count only if made at least 3 months before.",
+          "where": "All accredited hospitals",
+          "firstRunMonths": 12
+        },
+        "freeCheckups": {
+          "program": "YAKAP",
+          "rule": "No extra charge at a public YAKAP clinic for people registered with that clinic"
+        },
+        "limitations": "The extra 20% is for hospital stays only. It does not cover dialysis, outpatient care or GAMOT medicines. Members who do not qualify keep their usual benefits."
+      },
+      "sourceIds": [
+        "philhealth-circular-2026-0023-questions",
+        "philhealth-circular-2026-0025"
+      ],
+      "claimSources": {
+        "startsOn": [
+          "philhealth-circular-2026-0023-questions",
+          "philhealth-circular-2026-0025"
+        ],
+        "hospitalTopUp": [
+          "philhealth-circular-2026-0023-questions"
+        ],
+        "freeCheckups": [
+          "philhealth-circular-2026-0025"
+        ],
+        "limitations": [
+          "philhealth-circular-2026-0023-questions"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-23",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-15",
+      "owner": "BetterMaddela services steward",
+      "effectiveFrom": "2027-01-01",
+      "acceptedBy": "bettermaddela-review-2026-12-23-c",
+      "acceptedAt": "2026-12-23T10:15:00+08:00"
     }
   ]
 }
