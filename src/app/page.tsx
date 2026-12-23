@@ -23,7 +23,7 @@ const finished = allWorks.filter((work) => work.status === "Completed");
 export default function HomePage() {
   const income = getRecord<{ localSourcesActual: number; externalSourcesActual: number; totalCurrentOperatingIncomeActual: number }>("maddela-fdp-sre-cy2025");
   const term = getRecord<{ leaders: { name: string; title: string }[] }>("maddela-officials-2025-term");
-  const barangayOfficials = getRecord<{ officials: unknown[] }>("maddela-barangay-officials-2026-dilg-bops");
+  const barangayOfficials = getRecord<{ officials: { barangay: string; name: string }[] }>("maddela-barangay-officials-2026-dilg-bops");
   const news = getRecord<{ items: { id: string; title: string; publisher: string; publishedAt: string; canonicalUrl: string }[] }>("maddela-news-feed");
   const holder = (title: string) => term.data.leaders.find((leader) => leader.title === title)?.name ?? null;
 

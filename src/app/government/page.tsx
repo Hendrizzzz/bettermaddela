@@ -15,7 +15,7 @@ const electionRecord = getRecord<{
 }>("maddela-election-results-2025");
 const oathRecord = getRecord("maddela-mayor-oath-photo-2020");
 const oath = photo(oathRecord.id);
-const barangayOfficialsRecord = getRecord<{ officials: unknown[] }>("maddela-barangay-officials-2026-dilg-bops");
+const barangayOfficialsRecord = getRecord<{ officials: { barangay: string; name: string }[] }>("maddela-barangay-officials-2026-dilg-bops");
 
 // Seats the Local Government Code adds to every town council.
 const ADDED_SEATS = ["Head of the barangay captains", "Head of the youth councils", "Indigenous peoples' representative"];
