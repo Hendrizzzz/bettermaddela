@@ -106,6 +106,14 @@ Checks run on each representative route:
   representative routes at 3 widths, 801 keyboard stops. Automated only: no screen reader and no
   physical phone.
 
+- 2026-12-23: re-run after round 12 (fixes from fourteen reviews, newer axe). The newer axe
+  found that the two language buttons were named without the letters they show; they now
+  begin with "EN" and "FIL". Both commands then pass. Also new: Escape closes the Services
+  menu, the page behind the phone menu cannot be reached, keyboard users can skip the
+  slides, service and contact pages switch fully to Filipino and are marked with their
+  language, and pictures stay visible in contrast themes. Automated only: no screen reader
+  and no physical phone.
+
 ### Things that move (round 11)
 
 - The storm map starts by itself, so it can be stopped at any moment with "Pause" or
