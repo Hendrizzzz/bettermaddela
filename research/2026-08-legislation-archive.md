@@ -1,5 +1,7 @@
 # BetterMaddela research handoff: Maddela local legislation archive (municipal ordinances, resolutions, and SB session records)
 
+Out of date since 2026-12-23: an archived town list was found. See the update in `2026-08-ordinances-evidence.md`.
+
 - Prepared by: research-agent:legislation-2026-08 (non-human automated preparer)
 - Prepared at: 2026-08-23T08:03:09+08:00
 - Research cutoff: 2026-08-23

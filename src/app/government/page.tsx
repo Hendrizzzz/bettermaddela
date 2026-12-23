@@ -58,16 +58,19 @@ export default function GovernmentPage() {
               <p>Leads the council meetings</p>
             </div>
             <div className="town-council">
-              <h3>The council writes local laws and approves the budget</h3>
+              <h3>Elected to the council in May 2025</h3>
               <ul>
                 {council.map((name) => <li key={name}><strong>{name}</strong></li>)}
+              </ul>
+              <h3>Three more seats are added by law</h3>
+              <ul>
                 {ADDED_SEATS.map((seat) => <li key={seat} className="is-open"><strong>Name not confirmed</strong><span>{seat}</span></li>)}
               </ul>
             </div>
           </div>
           <p className="fine">
-            Elected on May 12, 2025, and in office since June 30, 2025. We have not seen official papers for the three added seats or for any change
-            since the election. <Link href="/government/officials">See the votes</Link>
+            The council writes local laws and approves the budget. These are the winners of the May 12, 2025 election; we have not seen a newer
+            official list. <Link href="/government/officials">See the votes</Link>
           </p>
         </div>
       </section>

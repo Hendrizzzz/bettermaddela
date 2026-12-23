@@ -72,12 +72,11 @@ publication, so no record is proposed.
 | Councilor | Albano, Prescy; Ylanan Jr., Renato; Balderas, Eleazar | As listed in 2025 | No change found |
 | Councilor | Ruiz, Ace Pong | 2022 ballot was RUIZ, ACE (Lorene Ace Apostol Ruiz) | Probably the same person, not proven |
 | Councilor | Cadavis, Jun | 2022 ballot was CADAVIS, ALBERTO (Alberto Jr. Sanchez Cadavis) | Probably the same person, not proven |
-| Councilor | Naboye, Carlos Cajoga | See conflict 1 | Disputed |
+| Councilor | Naboye, Carlos Cajoga | As listed in 2025. Earlier COMELEC lists give another middle name, see conflict 1 | Name as listed |
 | Representative | Midy N. Cua | The House site refused access. Search listings only | Not re-verified |
 
-Ex-officio seats and succession: no official or news source was found for Reynaldo Ramos (ABC president),
-Roxanne Valdez (SK federation president), Rudy Rafael (IPMR), or Melchor Sad-en replacing Carlos Naboye.
-These remain community reports. Two facts help:
+Added seats and changes since the election: no official or news source was found for the holders of the three
+added seats. One seat needs a fresh official roster. Two facts help:
 
 - The two barangay-based seats did not lapse through a November 2026 election, because none was held.
 - An older LGU page does name Felipe K. Lumiwes as IPMR, Francisco B. Gadingan as barangay captains' league
@@ -161,8 +160,7 @@ mayor, 18 for councilor. Rappler's archived page shows zero for everyone and mus
 
 1. **Carlos Naboye may be two people.** COMELEC's 2019 and 2022 lists give NABOYE, CARLOS CALINGAYAN. The 2025
    tally gives NABOYE CARLOS CAJOGA. A different middle name can mean a relative, a name change or an error.
-   The community report says the 2025 councilor has died. Do not join these entries or publish a death without an
-   official document. Next step: the 2025 certified candidate list for Maddela, or an SB resolution.
+   Do not join these entries without an official document. Next step: the 2025 certified candidate list for Maddela.
 2. **Media reports and terms.** News calls RA 12326 a postponement; the Court calls it "a term-fixing law, not
    an election postponement law". "The next election is set for November 13, 2028" is accurate either way.
 3. **Names on the 2022 list** prove who used a nickname in 2022. Carrying that to 2025 is a strong match, not
@@ -174,7 +172,7 @@ mayor, 18 for councilor. Rappler's archived page shows zero for everyone and mus
 - Registered voters for the cancelled 2026 election, by municipality.
 - 2016 turnout; 2022 votes per candidate; losing candidates' votes for 2016 and 2019.
 - 2025 certificate of canvass, proclamation or certified candidate list for Maddela.
-- Any instrument for the ex-officio seats or the council succession.
+- Any official paper for the three added seats, or a fresh official roster of the council.
 
 ## Could not open
 
@@ -240,5 +238,5 @@ In the proposals file, all `provisional`:
 | maddela-election-winners-2019, maddela-election-winners-2016 | New, historical |
 
 Not proposed because no official source could be opened: governor, representative, office heads and the
-community-reported seats. In a scratch copy with placeholder reviewer fields, the proposals added no
+three added seats. In a scratch copy with placeholder reviewer fields, the proposals added no
 validator errors. The 27 that remained were overdue dates on other records.
