@@ -97,9 +97,9 @@ export function ContactView({ emergency, municipal, power, provincial, national,
               <h2>{t.mistake}</h2>
               <p>{t.mistakeNote}</p>
             </div>
-            <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues" target="_blank" rel="noopener noreferrer">
-              {t.report} <i className="bi bi-arrow-up-right" aria-hidden="true" />
-            </a>
+            <Link className="btn btn-primary" href="/faq#wrong">
+              {t.report} <i className="bi bi-arrow-right" aria-hidden="true" />
+            </Link>
           </div>
           <p className="fine">
             {t.check} <a href={links.psa} target="_blank" rel="noopener noreferrer">{t.psa}</a>, <a href={links.zip} target="_blank" rel="noopener noreferrer">{t.zip}</a>, <Link href="/sources">{t.sources}</Link>

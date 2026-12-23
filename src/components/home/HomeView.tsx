@@ -56,7 +56,7 @@ const homeCopy = {
       credit: "Maddela on November 17, 2026. Contains modified Copernicus Sentinel data 2026.",
     },
     services: "What do you need to do?",
-    servicesNote: "Fees and requirements are not verified here yet. Ask the office before you go.",
+    servicesNote: "Town fees and papers are not confirmed yet. Ask the office first.",
     deck: { title: "What people ask", previous: "Previous picture", next: "Next picture", list: "Pick a question" },
     money: {
       ask: "Where does the town’s money come from?", title: (share: number) => `Of every ₱100 the town earned in 2025, ₱${share} came from outside`,
@@ -102,7 +102,7 @@ const homeCopy = {
       credit: <>Ang Maddela noong Nobyembre 17, 2026. <span lang="en">Contains modified Copernicus Sentinel data 2026.</span></>,
     },
     services: "Ano ang kailangan mong gawin?",
-    servicesNote: "Hindi pa beripikado rito ang mga bayarin at requirement. Magtanong muna sa tanggapan bago pumunta.",
+    servicesNote: "Hindi pa tiyak ang bayad at papeles sa munisipyo. Magtanong muna sa opisina.",
     deck: { title: "Madalas itanong", previous: "Nakaraang larawan", next: "Susunod na larawan", list: "Pumili ng tanong" },
     money: {
       ask: "Saan galing ang pera ng bayan?", title: (share: number) => `Sa bawat ₱100 na kinita ng bayan noong 2025, ₱${share} ay galing sa labas`,

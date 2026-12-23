@@ -87,7 +87,7 @@ export default function BarangaysPage() {
           </div>
           <RecordMetaGroup records={[
             { label: "ages in 2020", record: ageRecord },
-            ...municipalRecords.map((record, index) => ({ label: `town projects ${["2026", "2025", "2022 to 2024"][index]}`, record })),
+            ...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })),
             { label: "DPWH contracts", record: dpwhRecord },
           ]} />
         </div>

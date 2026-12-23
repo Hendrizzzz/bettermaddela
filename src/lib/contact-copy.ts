@@ -10,7 +10,7 @@ export const contactCopy = {
     power: "Electricity", powerNote: "For lost power and bills. In danger, call 911.",
     province: "Province of Quirino", provinceNote: (date: string) => `From the province’s own pages, ${date}.`,
     national: "National agencies", nationalNote: (date: string) => `From agency pages, ${date}.`,
-    mistake: "Found a mistake?", mistakeNote: "Tell the volunteers through the public issue tracker. Do not post private records or emergency requests there.", report: "Report a correction",
+    mistake: "Found a mistake?", mistakeNote: "Tell us which page and what is wrong. You can also ask us to correct or remove details about you.", report: "See how to tell us",
     check: "Checking a figure yourself?", psa: "PSA record for Maddela", zip: "PHLPost ZIP codes", sources: "All our sources",
   },
   fil: {
@@ -22,7 +22,7 @@ export const contactCopy = {
     power: "Kuryente", powerNote: "Para sa brownout at bill. Kung may panganib, tumawag sa 911.",
     province: "Lalawigan ng Quirino", provinceNote: (date: string) => `Mula sa mga pahina ng lalawigan, ${date}.`,
     national: "Mga pambansang ahensya", nationalNote: (date: string) => `Mula sa mga pahina ng ahensya, ${date}.`,
-    mistake: "May nakita kang mali?", mistakeNote: "Sabihin sa mga volunteer sa pampublikong issue tracker. Huwag mag-post doon ng pribadong papeles o hiling na pang-emergency.", report: "I-report ang mali",
+    mistake: "May nakita kang mali?", mistakeNote: "Sabihin kung aling page at ano ang mali. Puwede mo ring ipatama o ipaalis ang detalye tungkol sa iyo.", report: "Tingnan kung paano",
     check: "Gusto mong suriin ang isang numero?", psa: "PSA record ng Maddela", zip: "Mga ZIP code ng PHLPost", sources: "Lahat ng aming sanggunian",
   },
 };

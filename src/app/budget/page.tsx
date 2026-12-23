@@ -397,7 +397,7 @@ export default function BudgetPage() {
             wide
             sources={<RecordMetaGroup records={[{ label: "national shares", record: shares }, { label: "2024", record: year2024 }, { label: "2025", record: year2025 }]} />}
             title={`The national share grew from ₱${Math.round(national[0].y / 1e6)} million to ₱${Math.round(now.nationalTaxAllotmentActual / 1e6)} million`}
-            note="The gap is years we have no record for. 2008 to 2014 are shares announced by the budget department; 2024 and 2025 are amounts the town reported receiving. Prices also rose in this time."
+            note="The gap is years we have no record for. 2008 to 2014 are shares announced by the budget department; 2024 and 2025 are amounts the town reported receiving. The amounts are not adjusted for rising prices."
           >
             <Trend points={national} label={`National tax share by year: ${national.map(({ label, text }) => `${label}, ${text}`).join("; ")}`} />
           </Figure>

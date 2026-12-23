@@ -144,7 +144,7 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
               points={historyRecord.data.referenceDates.map((date, index) => ({ x: Number(date.slice(0, 4)), y: past[index], label: date.slice(0, 4), text: format(past[index]), strong: true }))}
             />
           </Figure>
-          <Figure title={`Picture 10 neighbours: about ${children} are children`} note="From the 2020 census.">
+          <Figure title={`Picture 10 neighbors: about ${children} are children`} note="From the 2020 census.">
             <TenPeople
               label={`Ages in 2020: ${format(ages.under15)} under 15, ${format(ages.age15to64)} aged 15 to 64, ${format(ages.age65plus)} aged 65 and older.`}
               groups={[
