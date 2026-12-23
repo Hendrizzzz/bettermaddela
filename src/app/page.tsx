@@ -61,7 +61,7 @@ export default function HomePage() {
           { id: dpwhRecord.id, label: { en: "DPWH works", fil: "mga proyekto ng DPWH" } },
           ...municipalRecords.map(({ id }, index) => {
             const years = ["2026", "2025", "2022 to 2024"][index];
-            return { id, label: { en: `town works ${years}`, fil: `mga proyekto ng bayan ${years.replace("to", "hanggang")}` } };
+            return { id, label: { en: `local projects ${years}`, fil: `mga lokal na proyekto ${years.replace("to", "hanggang")}` } };
           }),
           { id: "quirino-retail-food-prices-2018-2026", label: { en: "food prices", fil: "presyo ng pagkain" } },
           { id: "maddela-storm-tracks-within-50km", label: { en: "storm tracks", fil: "daan ng mga bagyo" } },

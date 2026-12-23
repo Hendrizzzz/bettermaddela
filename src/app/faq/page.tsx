@@ -77,7 +77,7 @@ export default function FAQPage() {
             <div className="faq-wrong">
               <p>
                 We name people for the public office they hold or ran for. Town officials come from the May 2025 results
-                published by Rappler and from Comelec. Barangay officials come from the DILG list of August 2026. Some
+                published by Rappler and from Comelec. Barangay officials come from the DILG list of December 2026. Some
                 papers on the Budget page also carry names.
               </p>
               <p>

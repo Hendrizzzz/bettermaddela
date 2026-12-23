@@ -259,7 +259,7 @@ export function HomeView({ data }: { data: HomeData }) {
         <div className="container">
           <div className="section-head"><h2>{copy.photos}</h2><Link className="text-link" href="/visit">{copy.photosLink} <i className="bi bi-arrow-right" aria-hidden="true" /></Link></div>
           <div className="mosaic" lang="en">
-            {data.photos.map((photo, index) => (
+            {data.photos.map((photo) => (
               <figure className="photo" key={photo.file}>
                 <img src={photo.file} alt={photo.alt} loading="lazy" />
                 <figcaption>{photo.caption}</figcaption>
