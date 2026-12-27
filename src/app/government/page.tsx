@@ -49,6 +49,10 @@ export default function GovernmentPage() {
                 <p>Mayor</p>
                 <h2>{mayor}</h2>
                 <p>Runs the town: its offices, budget and projects</p>
+                <p className="town-links">
+                  <Link className="text-link" href="/budget">See the budget <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+                  <Link className="text-link" href="/projects">See public works <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+                </p>
                 <p className="fine">On the left, taking the oath on September 11, 2020. Photo by the Municipality of Maddela.</p>
               </div>
             </div>
@@ -72,6 +76,7 @@ export default function GovernmentPage() {
             The council writes local laws and approves the budget. These are the winners of the May 12, 2025 election; we have not seen a newer
             official list. <Link href="/government/officials">See the votes</Link>
           </p>
+          <Link className="text-link" href="/legislative">See town ordinances <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
         </div>
       </section>
 

@@ -170,6 +170,22 @@ await story("the officials list narrows to one barangay", "/government/barangay-
   }, barangay);
 });
 
+await story("picking a need leaves the places that offer it, with the way there", "/services/health/", {}, async (page) => {
+  const main = page.getByRole("main"), places = main.locator("li.place-card"), all = await places.count();
+  await main.getByRole("group").getByRole("button", { name: "Animal bites" }).click();
+  await until(page, `picking a need did not narrow ${all} places to one`, () => document.querySelectorAll("main li.place-card").length === 1);
+  const way = places.first().locator('a[href*="/maps/dir/"]').last();
+  // The hospital's checked point.
+  if (!(await way.getAttribute("href")).endsWith("destination=16.3286384,121.6587085")) throw new Error("the directions do not go to the hospital");
+});
+
+await story("choosing a barangay offers that barangay's page", "/services/environment/", {}, async (page) => {
+  const main = page.getByRole("main");
+  await main.getByRole("combobox", { name: /barangay/i }).selectOption("dipintin");
+  await main.locator('a[href="/government/barangays/dipintin/"]').click();
+  await page.waitForURL("**/government/barangays/dipintin/**");
+});
+
 await story("the chosen language holds on the next page", "/", {}, async (page) => {
   const filipino = page.getByRole("button", { name: /Filipino/ }).first();
   await filipino.click();

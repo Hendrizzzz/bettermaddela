@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { RecordMetaGroup } from "@/components/RecordMeta";
 import { Bars } from "@/components/viz/charts";
@@ -63,6 +64,7 @@ export default function OfficialsPage() {
             </div>
           </section>
           <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "2025 election", record: electionRecord }]} />
+          <p><Link className="text-link" href="/legislative">See town ordinances <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
         </div>
       </section>
     </>

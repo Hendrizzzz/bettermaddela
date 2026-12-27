@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
-import { Fact, Sources, type SourceRow } from "@/components/services/Parts";
+import { BarangayPick, directionsTo, Fact, MapLink, Sources, type BarangayChoice, type SourceRow, type Spot } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { serviceCategories } from "@/lib/service-categories";
@@ -17,7 +17,7 @@ function Hall({ icon, name, where, tasks }: { icon: string; name: string; where:
     <li>
       <i className={`bi ${icon}`} aria-hidden="true" />
       <h3>{name}</h3>
-      <p>{where}</p>
+      <div className="hall-where">{where}</div>
       <ul>
         {tasks.map(({ key, task, office, href }) => (
           <li key={key}>
@@ -33,7 +33,7 @@ function Hall({ icon, name, where, tasks }: { icon: string; name: string; where:
 const fromRecord = ({ task, office, href }: Task) => ({ key: task, task: <Fact>{task}</Fact>, office: office && <Fact>{office}</Fact>, href });
 
 /** /services: pick a task, find which door to knock on, or register to vote. */
-export function ServicesView({ barangay, municipal, sources, voting }: { barangay: Task[]; municipal: Task[]; sources: SourceRow[]; voting: Voting }) {
+export function ServicesView({ townHall, barangays, barangay, municipal, sources, voting }: { townHall: Spot; barangays: BarangayChoice[]; barangay: Task[]; municipal: Task[]; sources: SourceRow[]; voting: Voting }) {
   const { language } = useLanguage();
   const copy = serviceCopy[language], t = copy.directory;
   const other = ([task, office]: string[], href: string) => ({ key: href, task, office, href });
@@ -58,12 +58,12 @@ export function ServicesView({ barangay, municipal, sources, voting }: { baranga
         <div className="container">
           <div className="section-head"><h2>{t.which}</h2></div>
           <ul className="halls">
-            <Hall icon="bi-house-door" name={t.barangayHall} where={<Link href="/government/barangay-officials">{copy.officials}</Link>} tasks={barangay.map(fromRecord)} />
-            <Hall icon="bi-building" name={t.townHall} where={t.inTown} tasks={municipal.map(fromRecord)} />
+            <Hall icon="bi-house-door" name={t.barangayHall} where={<BarangayPick barangays={barangays} />} tasks={barangay.map(fromRecord)} />
+            <Hall icon="bi-building" name={t.townHall} where={<><p>{t.inTown}</p><MapLink href={directionsTo(townHall.lat, townHall.lng)}>{copy.place.directions}</MapLink></>} tasks={municipal.map(fromRecord)} />
             <Hall
               icon="bi-signpost-split"
               name={t.elsewhere}
-              where={t.elsewhereFor}
+              where={<p>{t.elsewhereFor}</p>}
               tasks={[other(t.vote, "#vote"), other(t.cash, "/services/social-services#cash"), other(t.insurance, "/services/social-services#insurance"), other(t.id, "/services/certificates#papers"), other(t.doctor, "/services/health")]}
             />
           </ul>

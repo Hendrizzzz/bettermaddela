@@ -36,8 +36,8 @@ more for every shared layout and interaction:
 | Route | Layout / interaction represented |
 | --- | --- |
 | `/` | Home: search and satellite map hero, services, three figures, photos, officials, news, weather |
-| `/services` | Services index |
-| `/services/certificates` | Service category layout (every category shares it) |
+| `/services` | Services index: task tiles, the three places to go, a barangay choice and voter dates |
+| `/services/certificates` | Service category layout (every category shares it): where to go, street map with directions, barangay choice |
 | `/government` | Mayor, vice mayor and council, with vote charts |
 | `/government/officials` | Council votes and name checks |
 | `/government/barangays/dipintin` | Barangay detail layout with locator and land maps (every barangay shares it) |
@@ -45,7 +45,7 @@ more for every shared layout and interaction:
 | `/statistics`, `/population` | Glance-first numeric and chart layouts |
 | `/budget`, `/projects` | Money charts and coin piles; public works map with filters |
 | `/legislative`, `/news`, `/legal-history`, `/visit` | Feed layouts; border history on a map |
-| `/contact`, `/sources` | Contact/corrections and source directory |
+| `/contact`, `/sources` | Contact/corrections (with the municipal hall street map) and source directory |
 | `/faq` | Accordion layout |
 | `/privacy`, `/accessibility` | Policy page layout (shared by `/terms`, `/security`) |
 | `/_not-found` | Error-state layout |
@@ -123,6 +123,16 @@ Checks run on each representative route:
 - The home slides are a plain list. Moving keyboard focus into a slide brings that slide
   into view. With reduced motion, a short window or no scripts, the list scrolls sideways
   and nothing is held in place.
+
+### Places and maps
+
+- A street map picture names the place in its alternative text and opens directions. It is
+  left out of the tab order because the "Get directions" button beside it does the same.
+- On the health page, the "What do you need?" buttons say which one is pressed and the
+  number of places shown is announced. Without scripts the buttons are hidden and every
+  place is listed.
+- The barangay list has a visible label. Choosing one adds a link and never moves the page
+  by itself.
 
 ## Justified exceptions and limitations
 

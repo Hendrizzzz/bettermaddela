@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
-import { DateStrip, Desk, Fact, More, Sources, telHref, Ticks } from "@/components/services/Parts";
+import { BarangayPick, DateStrip, Desk, directionsTo, Fact, MapCredit, MapLink, More, Place, Sources, telHref, Ticks, TownHall, type BarangayChoice } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy } from "@/lib/contact-copy";
@@ -12,7 +12,7 @@ import { longDate, peso, serviceCopy, shortDate, type Language, type ServiceCopy
 import type { ServiceData } from "@/lib/service-data";
 
 type Slug = keyof ServiceData;
-interface Shared { copy: ServiceCopy; language: Language; map: ReactNode; mayorEmail: string }
+interface Shared { copy: ServiceCopy; language: Language; barangays: BarangayChoice[]; mayorEmail: string }
 
 /** The one honest line about what is missing, with the only confirmed way to ask from home. */
 function Missing({ children, copy, email }: { children: string; copy: ServiceCopy; email?: string }) {
@@ -24,13 +24,12 @@ function Missing({ children, copy, email }: { children: string; copy: ServiceCop
   );
 }
 
-const OFFICIALS = "/government/barangay-officials";
-
-function Certificates({ data, copy, map, mayorEmail }: Shared & { data: ServiceData["certificates"] }) {
+function Certificates({ data, copy, barangays, mayorEmail }: Shared & { data: ServiceData["certificates"] }) {
   const t = copy.certificates;
   return (
     <>
-      <Desk icon="bi-building" title={t.go}><p>{copy.hall}</p><p>{t.for}</p></Desk>
+      <Desk icon="bi-building" title={t.go}><p>{t.for}</p></Desk>
+      <TownHall spot={data.townHall} />
       <section>
         <h2>{t.online}</h2>
         <ul className="cards">
@@ -50,14 +49,13 @@ function Certificates({ data, copy, map, mayorEmail }: Shared & { data: ServiceD
       <section id="papers">
         <h2>{t.others}</h2>
         <ul className="cards">
-          <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}. {t.nbiHours}</p><Ticks items={data.nbi.bring} />
+          <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}. {t.nbiHours}</p><p><MapLink href={directionsTo(data.nbi.lat, data.nbi.lng)}>{copy.place.directions}</MapLink></p><Ticks items={data.nbi.bring} />
             <details className="disclose need"><summary>{t.firstJob}</summary><div className="disclose-body"><p>{t.firstJobGo}</p><Ticks items={data.nbi.firstJob.alsoBring} /><p><a href={data.nbi.firstJob.url} target="_blank" rel="noreferrer">{t.firstJobButton}</a></p></div></details>
             <a className="btn btn-secondary" href={data.nbi.url} target="_blank" rel="noreferrer">{t.nbiButton} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></li>
-          <li><h3>{t.id}</h3><p>{data.id.place}</p><p><Fact>{data.id.days}</Fact>, <Fact>{data.id.hours}</Fact></p><p>{t.idUnknown}</p></li>
-          <li><h3>{t.barangay}</h3><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></li>
+          <li><h3>{t.id}</h3><p>{data.id.place}</p><p><Fact>{data.id.days}</Fact>, <Fact>{data.id.hours}</Fact></p><p>{t.idUnknown}</p><p><MapLink href={data.id.url}>{t.idList}</MapLink></p></li>
+          <li><h3>{t.barangay}</h3><p>{t.barangayFor}</p><BarangayPick barangays={barangays} /></li>
         </ul>
       </section>
-      {map}
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
     </>
   );
@@ -70,14 +68,15 @@ function NextDate({ dates: [first, ...rest] }: { dates: string[] }) {
   return rest.length > 0 ? <Until date={first} after={<NextDate dates={rest} />}>{text}</Until> : <>{text}</>;
 }
 
-function Business({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["business"] }) {
+function Business({ data, copy, language, barangays, mayorEmail }: Shared & { data: ServiceData["business"] }) {
   const t = copy.business;
   return (
     <>
       <div className="desks">
-        <Desk icon="bi-house-door" title={t.first}><p>{t.firstFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+        <Desk icon="bi-house-door" title={t.first}><p>{t.firstFor}</p><BarangayPick barangays={barangays} /></Desk>
         <Desk icon="bi-building" title={t.then}><p>{copy.hall}</p><p>{t.thenFor}</p></Desk>
       </div>
+      <TownHall spot={data.townHall} />
       <section>
         <Until date={data.dates[data.dates.length - 1]} after={<p>{t.over}</p>}>
           <Until date={data.dates[0]} after={<h2>{t.next} <NextDate dates={data.dates.slice(1)} /></h2>}>
@@ -87,18 +86,19 @@ function Business({ data, copy, language, map, mayorEmail }: Shared & { data: Se
           <DateStrip dates={data.dates} />
           <p><Fact>{data.mayChange}</Fact>. {t.ask}</p>
         </Until>
+        <Link className="text-link" href="/services/tax-payments">{t.allDates} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
       </section>
-      {map}
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
     </>
   );
 }
 
-function Taxes({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["tax-payments"] }) {
+function Taxes({ data, copy, language, mayorEmail }: Shared & { data: ServiceData["tax-payments"] }) {
   const t = copy.tax;
   return (
     <>
-      <Desk icon="bi-cash-coin" title={t.go}><p>{copy.hall}</p></Desk>
+      <Desk icon="bi-cash-coin" title={t.go} />
+      <TownHall spot={data.townHall} />
       <Until date={`${data.year}-12-31`} after={<p>{copy.business.over}</p>}>
         <section>
           <h2>{t.property} {data.year}</h2>
@@ -113,39 +113,85 @@ function Taxes({ data, copy, language, map, mayorEmail }: Shared & { data: Servi
           <p className="fine"><Fact>{data.businessTax.mayChange}</Fact>.</p>
         </section>
       </Until>
-      {map}
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
       <More links={[{ href: "/budget", title: t.money, note: t.moneyNote }]} />
     </>
   );
 }
 
-function Health({ data, copy, language, map }: Shared & { data: ServiceData["health"] }) {
+// The order the need buttons come in. Only the ones some place offers are shown.
+const NEEDS = ["Check-ups", "Animal bites", "Giving birth", "Dental care", "Medicines", "Family planning", "TB treatment", "Malaria", "Dialysis", "Hospital care"];
+
+type Clinic = ServiceData["health"]["places"][number];
+
+/** When the listing runs out, for the need that was picked or else for the place itself. */
+function Listed({ place, need, list, copy, language }: { place: Clinic; need: string; list: ServiceData["health"]["list"]; copy: ServiceCopy; language: Language }) {
   const t = copy.health;
+  if (place.undatedCare.includes(need)) return <><Fact>{need}</Fact>: {t.undated}.</>;
+  const until = place.laterCare.find(({ name }) => name === need)?.until ?? place.until;
+  return <><Until date={until} after={t.ended(list.year, longDate(list.checkedOn, language))}>{t.until(longDate(until, language))}</Until>{"."}</>;
+}
+
+function Health({ data, copy, language }: Shared & { data: ServiceData["health"] }) {
+  const t = copy.health;
+  const [need, setNeed] = useState("");
+  const shown = data.places.filter((place) => !need || place.care.includes(need));
+  const needs = NEEDS.filter((word) => data.places.some((place) => place.care.includes(word)));
   return (
     <>
       <a className="alarm" href="tel:911">{t.danger}</a>
       <section>
         <h2>{t.places}</h2>
+        <div className="need-pick">
+          <h3 id="need">{t.need}</h3>
+          <div className="filters" role="group" aria-labelledby="need">
+            {["", ...needs].map((word) => (
+              <button type="button" key={word} aria-pressed={need === word} onClick={() => setNeed(word)}>{word ? <Fact>{word}</Fact> : t.all}</button>
+            ))}
+          </div>
+        </div>
+        <p className="fine" aria-live="polite">{t.count(shown.length)}</p>
         <ul className="cards">
-          {data.places.map((place) => (
-            <li key={place.name}>
-              <i className={`bi ${place.beds ? "bi-hospital" : place.care.includes("Dialysis") ? "bi-droplet" : place.isPublic ? "bi-heart-pulse" : "bi-house-heart"}`} aria-hidden="true" />
-              <h3>{place.name}</h3>
-              <p><strong>{place.care.map((item, index) => <span key={item}>{index > 0 && ", "}<Fact>{item}</Fact></span>)}</strong></p>
-              <p>{place.address}</p>
-              <p className="fine">
-                {place.isPublic ? t.public : t.private}{place.beds && `, ${t.beds(place.beds)}`}.{" "}
-                <Until date={place.until} after={t.ended(data.list.year, longDate(data.list.checkedOn, language))}>{t.until(longDate(place.until, language))}</Until>{"."}
-                {place.laterCare.map(({ name, until }) => <span key={name}> <Fact>{name}</Fact>: {t.until(longDate(until, language)).replace(/^./, (first) => first.toLowerCase())}.</span>)}
-                {place.undatedCare.map((name) => <span key={name}> <Fact>{name}</Fact>: {t.undated}.</span>)}
-              </p>
-            </li>
-          ))}
+          {shown.map((place) => {
+            const care = <p><strong>{place.care.map((item, index) => <span key={item}>{index > 0 && ", "}<Fact>{item}</Fact></span>)}</strong></p>;
+            const status = (
+              <>
+                <p className="fine">
+                  {place.isPublic ? t.public : t.private}{place.beds && `, ${t.beds(place.beds)}`}.{" "}
+                  <Listed place={place} need={need} list={data.list} copy={copy} language={language} />
+                </p>
+                {place.notOpen && <p className="unsure">{t.notOpen}</p>}
+              </>
+            );
+            const { name, slug, frame: [left, top, right, bottom], d } = place.barangay;
+            return (
+              <li className="place-card" key={place.name}>
+                {place.spot ? <Place spot={place.spot} name={place.name} address={place.address} detail={care}>{status}</Place> : (
+                  <>
+                    <figure className="photo sat-crop">
+                      <div>
+                        <img src={`/assets/images/satellite/barangay-${slug}.webp`} alt={t.pictureAlt(name)} width={1080} height={720} loading="lazy" />
+                        <svg viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={d} vectorEffect="non-scaling-stroke" /></svg>
+                      </div>
+                      <figcaption>{t.fromAbove(name)}</figcaption>
+                    </figure>
+                    <div className="place-words">
+                      <h3>{place.name}</h3>
+                      {care}
+                      <p>{place.address}</p>
+                      {status}
+                      <Link className="text-link" href={`/government/barangays/${slug}`}>{copy.place.see(name)} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+                    </div>
+                  </>
+                )}
+              </li>
+            );
+          })}
         </ul>
+        {shown.some((place) => place.spot) && <MapCredit />}
+        {shown.some((place) => !place.spot) && <p className="fine">{t.pictures} {data.credit}.</p>}
         <p>{t.note}</p>
       </section>
-      {map}
       <p>
         <Until from={data.freeCheckupsFrom} date="9999-12-31" before={t.checkups(longDate(data.freeCheckupsFrom, language))}>{t.checkupsNow}</Until>
       </p>
@@ -154,7 +200,7 @@ function Health({ data, copy, language, map }: Shared & { data: ServiceData["hea
   );
 }
 
-function Social({ data, copy, map }: Shared & { data: ServiceData["social-services"] }) {
+function Social({ data, copy }: Shared & { data: ServiceData["social-services"] }) {
   const t = copy.social;
   return (
     <>
@@ -165,7 +211,8 @@ function Social({ data, copy, map }: Shared & { data: ServiceData["social-servic
       <p className="jumps">
         {Object.entries(t.jumps).map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
       </p>
-      <Desk icon="bi-people" title={t.go}><p>{copy.hall}</p><p>{t.for}</p></Desk>
+      <Desk icon="bi-people" title={t.go}><p>{t.for}</p></Desk>
+      <TownHall spot={data.townHall} />
       <p>{t.home}</p>
       <section id="seniors">
         <h2>{t.seniors}</h2>
@@ -191,6 +238,7 @@ function Social({ data, copy, map }: Shared & { data: ServiceData["social-servic
           <Fact>{data.cash.where.hours}</Fact><br />
           <a href={telHref(data.cash.where.phone)}>{data.cash.where.phone}</a>, <a href={`mailto:${data.cash.where.email}`}>{data.cash.where.email}</a>
         </address>
+        <MapLink href={data.cashMap}>{copy.place.map}</MapLink>
         <h3>{t.always}</h3>
         <Ticks items={data.cash.bringAlways} />
         <h3>{t.pick}</h3>
@@ -204,12 +252,11 @@ function Social({ data, copy, map }: Shared & { data: ServiceData["social-servic
         <ul className="cards">
           {data.branches.map((place) => {
             const [phone, email] = place.details.split("; ");
-            return <li key={place.agency}><h3>{place.agency}</h3><p>{place.address}</p><p><a href={telHref(phone)}>{phone}</a></p><p><a href={`mailto:${email}`}>{email}</a></p></li>;
+            return <li key={place.agency}><h3>{place.agency}</h3><p>{place.address}</p><p><a href={telHref(phone)}>{phone}</a></p><p><a href={`mailto:${email}`}>{email}</a></p>{place.point ? <MapLink href={directionsTo(place.point.lat, place.point.lng)}>{copy.place.directions}</MapLink> : place.search && <MapLink href={place.search}>{copy.place.map}</MapLink>}</li>;
           })}
         </ul>
         <p className="fine">{t.insuranceNote}</p>
       </section>
-      {map}
       <Missing copy={copy}>{t.unknown}</Missing>
     </>
   );
@@ -244,11 +291,12 @@ function Education({ data, copy, language }: Shared & { data: ServiceData["educa
   );
 }
 
-function Agriculture({ data, copy, language, map, mayorEmail }: Shared & { data: ServiceData["agriculture"] }) {
+function Agriculture({ data, copy, language, mayorEmail }: Shared & { data: ServiceData["agriculture"] }) {
   const t = copy.agriculture;
   return (
     <>
-      <Desk icon="bi-flower1" title={t.go}><p>{copy.hall}</p></Desk>
+      <Desk icon="bi-flower1" title={t.go} />
+      <TownHall spot={data.townHall} />
       <section>
         <h2>{t.insurance}</h2>
         <ul className="ticks">
@@ -259,13 +307,12 @@ function Agriculture({ data, copy, language, map, mayorEmail }: Shared & { data:
         <p className="fine"><Until date={data.until} after={t.over}>{t.asOf(longDate(data.asOf, language))}</Until></p>
       </section>
       <More links={[{ href: "/statistics#prices", title: t.prices, note: t.pricesNote }, { href: "/statistics#storms", title: t.rain, note: t.rainNote }]} />
-      {map}
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
     </>
   );
 }
 
-function Storms({ data, copy, language }: Shared & { data: ServiceData["public-safety"] }) {
+function Storms({ data, copy, language, barangays }: Shared & { data: ServiceData["public-safety"] }) {
   const t = copy.storms, contact = contactCopy[language];
   return (
     <>
@@ -278,44 +325,44 @@ function Storms({ data, copy, language }: Shared & { data: ServiceData["public-s
         <h2>{t.warnings}</h2>
         <More links={[{ href: data.pagasa, title: t.pagasa, note: t.pagasaNote, outside: true }, { href: data.hazard, title: t.hazard, note: t.hazardNote, outside: true }]} />
       </section>
-      <Desk icon="bi-signpost-split" title={t.centers}><p>{t.centersFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+      <Desk icon="bi-signpost-split" title={t.centers}><p>{t.centersFor}</p><BarangayPick barangays={barangays} /></Desk>
       <More links={[{ href: "/statistics#storms", title: t.past, note: t.pastNote }]} />
     </>
   );
 }
 
-function Roads({ data, copy, map, mayorEmail }: Shared & { data: ServiceData["infrastructure"] }) {
+function Roads({ data, copy, barangays, mayorEmail }: Shared & { data: ServiceData["infrastructure"] }) {
   const t = copy.roads;
   return (
     <>
       <div className="desks">
-        <Desk icon="bi-house-door" title={t.barangay}><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+        <Desk icon="bi-house-door" title={t.barangay}><p>{t.barangayFor}</p><BarangayPick barangays={barangays} /></Desk>
         <Desk icon="bi-cone-striped" title={t.town}><p>{t.townFor}</p><p>{copy.hall}</p></Desk>
         <Desk icon="bi-exclamation-triangle" title={t.power}><p>{t.powerFor}</p><p><a href={telHref(data.phone)}>{data.phone}</a></p></Desk>
       </div>
+      <TownHall spot={data.townHall} />
       <More links={[{ href: "/projects", title: t.works, note: t.worksNote }]} />
-      {map}
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
     </>
   );
 }
 
-function Waste({ copy, mayorEmail }: Shared) {
+function Waste({ copy, barangays, mayorEmail }: Shared) {
   const t = copy.waste;
   return (
     <>
-      <Desk icon="bi-recycle" title={t.go}><p>{t.for}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></Desk>
+      <Desk icon="bi-recycle" title={t.go}><p>{t.for}</p><BarangayPick barangays={barangays} /></Desk>
       <More links={[{ href: "/statistics#land", title: t.land, note: t.landNote }]} />
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
     </>
   );
 }
 
-/** One service, in this order: who to see, what to bring and pay, the map, then what is not known yet. */
-export function ServiceView({ slug, data, map, mayorEmail }: { slug: Slug; data: ServiceData[Slug]; map: ReactNode; mayorEmail: string }) {
+/** One service, in this order: who to see and where, what to bring and pay, then what is not known yet. */
+export function ServiceView({ slug, data, barangays, mayorEmail }: { slug: Slug; data: ServiceData[Slug]; barangays: BarangayChoice[]; mayorEmail: string }) {
   const { language } = useLanguage();
   const copy = serviceCopy[language];
-  const shared = { copy, language, map: map && <div className="answer-map">{map}</div>, mayorEmail };
+  const shared = { copy, language, barangays, mayorEmail };
   const entry = serviceCategories[slug];
   const pages: { [Key in Slug]: () => ReactNode } = {
     certificates: () => <Certificates {...shared} data={data as ServiceData["certificates"]} />,
