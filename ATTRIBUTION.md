@@ -46,7 +46,9 @@ both under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in
 `public/assets/images/`. The barangay and municipal borders are from UN OCHA Philippines
-COD-AB under CC BY 3.0 IGO, simplified for the maps.
+COD-AB under CC BY 3.0 IGO, simplified for the maps. The street maps in
+`public/assets/images/streets/` and their extract in `src/data/atlas/streets.json` use
+map data © OpenStreetMap contributors under the Open Database License 1.0.
 
 Maddela research submissions are evidence candidates, not automatically licensed
 project content. Publication and preservation of source material must follow

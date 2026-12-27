@@ -1,0 +1,7 @@
+Street maps of Maddela, Quirino (hospital, health-unit and town-hall files)
+Drawn by: BetterMaddela, with scripts/make-street-maps.mjs
+Map data: © OpenStreetMap contributors, read on 2026-12-27
+Source: https://www.openstreetmap.org/copyright
+Licence of the data: Open Database License 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+Changes: Streets, buildings and water were redrawn in this site's colours. The named place was marked with a pin. Not every building or street name is shown.
+The extract used is in src/data/atlas/streets.json, under the same licence.
