@@ -4565,6 +4565,20 @@
       "sha256": "e59dce24fb59834d3f62824874d44b4ecc5889ff5d8d6d975d4d42bd5c7a42a3",
       "rights": "Open Database License 1.0. Credit: OpenStreetMap contributors.",
       "notes": "Read through the Overpass service. Used for building shapes, street names and three points: hospital (way 1368854327), municipal hall (way 331177721) and Rural Health Unit (node 4412750994)."
+    },
+    {
+      "id": "nbi-new-clearance-system-advisory-2026-12",
+      "title": "Public advisory: transition to the new NBI clearance system",
+      "publisher": "National Bureau of Investigation",
+      "url": "https://www.facebook.com/NationalBureauofInvestigationOfficial/posts/pfbid0Aqrqo1k3UmaEuWGPVxkc8FuqPCjL2zyAkXfEAvRzWB43J9G4noJc7gaiyUNmdZhGl",
+      "documentType": "social-post",
+      "publishedAt": "2026-12-14",
+      "retrievedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27",
+      "verifier": "bettermaddela-review-2026-12-27",
+      "sourceState": "active",
+      "rights": "Facts cited with a link. No text or image was copied.",
+      "notes": "On December 27, 2026, clearance.nbi.gov.ph and firsttimejobseekers.nbi.gov.ph both redirected to this post."
     }
   ]
 }
