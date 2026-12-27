@@ -10,8 +10,13 @@ check: `docs/operations/DATA_FRESHNESS.md`.
 the build it reads and uses the finished site:
 
 - `bun run test:output` finds dead links inside the site, missing files, pages and pictures
-  that are too heavy, and photos that still say where they were taken. The limits are at
-  the top of `scripts/check-output.mjs`. Raise one only on purpose.
+  that are too heavy, and photos that still say where they were taken. It also checks that
+  every indexable page has a real Maddela title and description, a matching canonical link,
+  and an `og:image` file of 400 KB or less; that `sitemap.xml` matches the exact set of
+  indexable pages; that `robots.txt` names the sitemap and allows `*` and
+  `BetterLGUDirectoryBot`; and that the declared SVG icon is 1.2 MB or less with no scripts
+  or external links. The limits are at the top of `scripts/check-output.mjs`. Raise one
+  only on purpose.
 - `bun run test:behavior` visits the site in Chrome the way a person does: it searches,
   taps the maps and slides, changes the language, opens a source, and comes back on
   January 1 and long after the facts were last checked.
@@ -35,8 +40,13 @@ BROWSER=webkit bun run test:behavior    # or BROWSER=firefox, after installing i
 
 Every morning, and after each deployment, a GitHub job opens the live site and checks that
 the pages answer, their scripts and styles load, the safety headers from `vercel.json`
-arrive, the independence notice is there, and the newest commit is live. It also asks
-`bun audit` for high and critical security holes. It reads and writes issues, nothing else.
+arrive, the independence notice is there, and the newest commit is live. It probes the home
+page with the `BetterLGUDirectoryBot` user agent, fetches the advertised `og:image` URL
+with its query string to verify it returns an image of 400 KB or less, checks that
+`robots.txt` lists `sitemap.xml` and allows `*` and `BetterLGUDirectoryBot`, verifies that
+a missing address returns 404 with BetterMaddela's own not-found page, and checks that
+`/budget/` includes the national budget section. It also asks `bun audit` for high and
+critical security holes. It reads and writes issues, nothing else.
 
 It keeps at most two issues, "The live site has a problem" and "Packages with a serious
 security hole". Each one says what is wrong, comments only on something new, and closes
@@ -46,6 +56,10 @@ itself. If you close one by hand, it stays closed until something changes. Run
 - **A page does not answer, or an old version is live.** Open the project in Vercel and
   look at the last deployment. Promote the one before it if the new one is broken.
 - **A header is missing.** Compare `vercel.json` with what the site sends.
+- **Directory or link-preview check fails.** Check that `robots.txt` lists `sitemap.xml`
+  and allows `*` and `BetterLGUDirectoryBot`, that the advertised `og:image` is an image
+  of 400 KB or less, and that Vercel firewall rules are not blocking
+  `BetterLGUDirectoryBot`.
 - **"The page does not name its commit"** in the job's log. In Vercel, open Settings,
   Environment Variables, and turn on the system variables. Then deploy again.
 - **A package has a hole.** Merge the open Dependabot pull request, or run

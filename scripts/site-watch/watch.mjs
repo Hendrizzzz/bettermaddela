@@ -8,19 +8,84 @@ import { BOT } from "../freshness/issue.mjs";
 import { plain } from "../freshness/watch.mjs";
 
 export const SITE = "https://bettermaddela.vercel.app";
+export const DIRECTORY_BOT = "BetterLGUDirectoryBot";
+export const DIRECTORY_BOT_UA = "BetterLGUDirectoryBot/1.0 (+https://lgu.bettergov.ph)";
+export const OG_IMAGE_LIMIT = 400 * 1024;
+const BROWSER_UA = "Mozilla/5.0";
 const PAGES = ["/contact/", "/services/", "/statistics/", "/government/barangays/dipintin/", "/sources/"];
+
+const unescapeHtml = (value) =>
+  value
+    .replaceAll("&amp;", "&")
+    .replaceAll("&#x27;", "'")
+    .replaceAll("&#39;", "'")
+    .replaceAll("&quot;", '"')
+    .replaceAll("&lt;", "<")
+    .replaceAll("&gt;", ">");
+
+function findOgImage(html) {
+  const head = /<head\b[^>]*>([\s\S]*?)<\/head>/i.exec(html)?.[1] ?? html;
+  for (const [tag] of head.matchAll(/<meta\b[^>]*>/gi)) {
+    const attrs = {};
+    for (const [, name, dq, sq] of tag.matchAll(/\s([a-zA-Z0-9:-]+)=(?:"([^"]*)"|'([^']*)')/g)) {
+      attrs[name.toLowerCase()] = unescapeHtml(dq ?? sq ?? "");
+    }
+    if (attrs.property?.toLowerCase() === "og:image" && attrs.content?.trim()) return attrs.content.trim();
+  }
+  return "";
+}
+
+/** Whether robots.txt lets userAgent fetch path (RFC 9309 group matching, longest-match wins). */
+export function robotsAllows(text, path, userAgent = "*") {
+  const target = userAgent.toLowerCase().split("/")[0];
+  const groups = [];
+  let current = null;
+  for (const line of text.replace(/^\uFEFF/, "").split(/\r?\n/)) {
+    const [, field, raw] = line.replace(/#.*/, "").match(/^\s*([a-z-]+)\s*:\s*(.*?)\s*$/i) ?? [];
+    if (!field) continue;
+    const key = field.toLowerCase();
+    if (key === "user-agent") {
+      if (!current || current.hasDirective) {
+        current = { agents: [], rules: [], hasDirective: false };
+        groups.push(current);
+      }
+      if (raw) current.agents.push(raw.toLowerCase().split("/")[0]);
+    } else if ((key === "allow" || key === "disallow") && current) {
+      current.hasDirective = true;
+      if (raw) current.rules.push({ allow: key === "allow", pattern: raw });
+    }
+  }
+  const matched = target !== "*" ? groups.filter((g) => g.agents.includes(target)) : [];
+  const applicable = matched.length > 0 ? matched : groups.filter((g) => g.agents.includes("*"));
+  let best = { length: -1, allow: true };
+  for (const group of applicable) {
+    for (const rule of group.rules) {
+      const regex = new RegExp("^" + rule.pattern.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*").replace(/\\\$$/, "$"));
+      if (regex.test(path) && (rule.pattern.length > best.length || (rule.pattern.length === best.length && rule.allow))) {
+        best = { length: rule.pattern.length, allow: rule.allow };
+      }
+    }
+  }
+  return best.allow;
+}
 
 /** What is wrong with the live site right now. headers: what vercel.json promises. commit: what should be live, if known. */
 export async function lookAtSite({ fetch, headers = [], commit }) {
   const found = [];
   let note = "";
-  const get = (path) => fetch(SITE + path, { headers: { "user-agent": "Mozilla/5.0" }, redirect: "manual", signal: AbortSignal.timeout(20_000) });
-  const check = async (path, status, test) => {
+  const get = (target, ua = BROWSER_UA) =>
+    fetch(target.startsWith("https://") ? target : SITE + target, {
+      headers: { "user-agent": ua },
+      redirect: "manual",
+      signal: AbortSignal.timeout(20_000),
+    });
+  const check = async (target, status, test, ua = BROWSER_UA) => {
+    const label = target.startsWith(SITE) ? target.slice(SITE.length) || "/" : target;
     try {
-      const response = await get(path);
+      const response = await get(target, ua);
       const problem = response.status === status ? await test?.(response) : `answers ${response.status} instead of ${status}`;
-      if (problem) found.push(`${path} ${problem}`);
-    } catch (error) { found.push(`${path} gave no answer (${error.name})`); }
+      if (problem) found.push(`${label} ${problem}`);
+    } catch (error) { found.push(`${label} gave no answer (${error.name})`); }
   };
   const page = (text) => (/not an official/i.test(text) ? null : "does not say that this is not an official website");
 
@@ -35,11 +100,50 @@ export async function lookAtSite({ fetch, headers = [], commit }) {
     const built = /\\"b\\":\\"([0-9a-f]{40})\\"/.exec(text)?.[1];
     if (commit && !built) note = "the page does not name its commit, so we cannot tell if it is the newest";
     else if (commit && built !== commit) found.push(`/ still shows version ${built.slice(0, 7)}, but main is at ${commit.slice(0, 7)}. Look for a failed deployment in Vercel`);
+
+    const ogImage = findOgImage(text);
+    if (!ogImage) {
+      found.push("/ does not name an og:image preview picture");
+    } else {
+      let ogUrl;
+      try { ogUrl = new URL(ogImage, SITE); } catch { found.push("/ has an invalid og:image address"); }
+      if (ogUrl && ogUrl.protocol !== "https:") {
+        found.push("/ og:image does not use https");
+      } else if (ogUrl) {
+        await check(ogUrl.href, 200, async (imageResponse) => {
+          const type = imageResponse.headers.get("content-type") ?? "";
+          if (!/^image\//i.test(type)) {
+            await imageResponse.body?.cancel();
+            return "is not sent as a picture, so shared links have no preview";
+          }
+          const bytes = (await imageResponse.arrayBuffer()).byteLength;
+          if (bytes === 0) return "is empty, so shared links have no preview";
+          if (bytes > OG_IMAGE_LIMIT) return `is ${bytes} bytes, over the ${OG_IMAGE_LIMIT} byte limit`;
+          return null;
+        }, DIRECTORY_BOT_UA);
+      }
+    }
     return page(text);
-  });
+  }, DIRECTORY_BOT_UA);
+
   for (const path of PAGES) await check(path, 200, async (response) => page(await response.text()));
-  await check("/this-page-does-not-exist/", 404);
-  await check("/opengraph-image.png", 200, (response) => (response.headers.get("content-type") === "image/png" ? null : "is not sent as a picture, so shared links have no preview"));
+  await check("/budget/", 200, async (response) => {
+    const text = await response.text();
+    return page(text) ?? (/\bid="national"/.test(text) ? null : "does not show the national budget section");
+  }, DIRECTORY_BOT_UA);
+  await check("/this-page-does-not-exist/", 404, async (response) => {
+    const text = await response.text();
+    return /not an official|bettermaddela/i.test(text) ? null : "does not show BetterMaddela's own not-found page";
+  });
+  await check("/robots.txt", 200, async (response) => {
+    const text = await response.text();
+    if (!/^\s*sitemap\s*:\s*\S*sitemap\.xml\b/im.test(text)) return "does not list sitemap.xml";
+    for (const targetPath of ["/", "/budget/"]) {
+      if (!robotsAllows(text, targetPath, "*")) return `disallows ${targetPath} for *`;
+      if (!robotsAllows(text, targetPath, DIRECTORY_BOT)) return `disallows ${targetPath} for ${DIRECTORY_BOT}`;
+    }
+    return null;
+  }, DIRECTORY_BOT_UA);
   await check("/sitemap.xml", 200, async (response) => ((await response.text()).split("<loc>").length > 50 ? null : "lists fewer than 50 pages"));
   return { found, note };
 }
