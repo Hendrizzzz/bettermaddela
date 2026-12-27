@@ -1,5 +1,6 @@
 import { getRecord } from "@/data/civic";
 import type { SourceRow, Spot } from "@/components/services/Parts";
+import { CALENDAR_FILES } from "@/lib/calendar-ics";
 import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
 import { places } from "@/lib/barangays";
 
@@ -56,8 +57,8 @@ export const serviceData = {
       sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI"), pointsRow],
     };
   },
-  business: () => ({ townHall: townHall.spot, dates: taxes.businessTax.dueDates, mayChange: taxes.businessTax.mayChange, sources: [officesRow, taxRow, pointsRow] }),
-  "tax-payments": () => ({ ...taxes, townHall: townHall.spot, sources: [officesRow, taxRow, pointsRow] }),
+  business: () => ({ townHall: townHall.spot, dates: taxes.businessTax.dueDates, mayChange: taxes.businessTax.mayChange, calendar: CALENDAR_FILES.taxDates2027, sources: [officesRow, taxRow, pointsRow] }),
+  "tax-payments": () => ({ ...taxes, calendar: CALENDAR_FILES.taxDates2027, townHall: townHall.spot, sources: [officesRow, taxRow, pointsRow] }),
   health: () => {
     const care = getRecord<{
       facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string; openNotConfirmed?: boolean }[];
@@ -139,6 +140,7 @@ export function servicesHome() {
     municipal: duties.municipal.map(only),
     sources: [officesRow, pointsRow],
     voting: {
+      calendar: CALENDAR_FILES.voterRegistration2027,
       until: vote.registrationEnd, email: vote.localOffice.email,
       hours: `${vote.hours.replace(" at local COMELEC offices and selected malls", "").replace(/\.$/, "")}.`,
       closedFrom: vote.holidayClosure.firstDay, closedThrough: vote.holidayClosure.lastDay, unsureDay: vote.holidayClosure.notStated[0],

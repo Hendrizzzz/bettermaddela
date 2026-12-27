@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
-import { BarangayPick, DateStrip, Desk, directionsTo, Fact, MapCredit, MapLink, More, Place, Sources, telHref, Ticks, TownHall, type BarangayChoice } from "@/components/services/Parts";
+import { BarangayPick, CalendarLink, DateStrip, Desk, directionsTo, Fact, MapCredit, MapLink, More, Place, Sources, telHref, Ticks, TownHall, type BarangayChoice } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy } from "@/lib/contact-copy";
@@ -112,6 +112,7 @@ function Business({ data, copy, language, barangays, mayorEmail }: Shared & { da
           <p>{t.parts}</p>
           <DateStrip dates={data.dates} />
           <p><Fact>{data.mayChange}</Fact>. {t.ask}</p>
+          <CalendarLink file={data.calendar} note={copy.calendarNote} />
         </Until>
         <Link className="text-link" href="/services/tax-payments">{t.allDates} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
       </section>
@@ -139,6 +140,7 @@ function Taxes({ data, copy, language, mayorEmail }: Shared & { data: ServiceDat
           <p>{t.businessRule(shortDate(data.businessTax.dueDates[0], language))}</p>
           <p className="fine"><Fact>{data.businessTax.mayChange}</Fact>.</p>
         </section>
+        <CalendarLink file={data.calendar} note={copy.calendarNote} />
       </Until>
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
       <More links={[{ href: "/budget", title: t.money, note: t.moneyNote }]} />

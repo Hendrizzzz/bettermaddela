@@ -41,10 +41,13 @@ function Lines({ lines, names, place, years }: { lines: BudgetLine[]; names: Rec
 }
 
 /** What the national budget set aside for Maddela, as piles of coins. Pick a year or a barangay to see the projects. */
-export function BudgetCoins({ lines, next, barangays, documents }: {
+export function BudgetCoins({ lines, next, nextAsOf, nextChecked, barangays, documents }: {
   lines: BudgetLine[];
-  /** Next year's lines, agreed but not yet law. */
+  /** Next year's lines, approved by Congress but not yet law. */
   next: BudgetLine[];
+  /** Printed dates: when both houses approved the draft, and when we last checked it. */
+  nextAsOf: string;
+  nextChecked: string;
   barangays: { slug: string; name: string }[];
   documents: Record<number, { href: string; size: string }[]>;
 }) {
@@ -110,7 +113,7 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
 
       <div className="budget-open" aria-live="polite">
         <h3>{title}</h3>
-        {open === nextYear && <p>The House and Senate panel had agreed on these by December 16, 2026. They were not law yet on that date.</p>}
+        {open === nextYear && <p>This {nextYear} draft was approved by both houses on {nextAsOf} and was not yet signed when checked on {nextChecked}.</p>}
         {(place === "villa-hermosa-norte" || place === "villa-hermosa-sur") && <p>The budget also has projects in “Villa Norte” and “Villa Sur”. We leave them out here because it does not say which barangay it means.</p>}
         {unnamed.length > 0 && <p>Another {millions(sum(unnamed))} million for Maddela {open ? `in ${open}` : `from ${years[0]} to ${nextYear - 1}`} names no barangay, so some of it may be here.</p>}
         <Lines lines={shown.slice(0, 6)} names={names} place={place} years={!open} />
@@ -122,7 +125,7 @@ export function BudgetCoins({ lines, next, barangays, documents }: {
         )}
         {open && documents[open] && (
           <p className="fine">
-            Read it in the official budget: {documents[open].map(({ href, size }, index) => (
+            {open === nextYear ? `Read it in the ${nextYear} bicameral report (draft):` : "Read it in the official budget:"} {documents[open].map(({ href, size }, index) => (
               <span key={href}>{index > 0 && ", "}<a href={href} target="_blank" rel="noreferrer">{size}</a></span>
             ))}
           </p>

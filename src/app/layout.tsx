@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
 import { TopBar, type EmergencyLine } from "@/components/TopBar";
 import { getRecord } from "@/data/civic";
+import { buildOrganizationJsonLd, serializeJsonLd } from "@/lib/data-exports";
 import { buildSearchIndex } from "@/lib/search-index";
 import { SITE_URL } from "@/lib/site";
 import { LanguageProvider } from "@/contexts/LanguageContext";
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <link rel="stylesheet" href="/assets/css/pages.css" />
         <link rel="stylesheet" href="/assets/css/viz.css" />
         <link rel="stylesheet" href="/assets/css/print.css" media="print" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildOrganizationJsonLd()) }} />
       </head>
       <body>
         <LanguageProvider>

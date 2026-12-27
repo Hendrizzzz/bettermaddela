@@ -114,6 +114,13 @@ Checks run on each representative route:
   language, and pictures stay visible in contrast themes. Automated only: no screen reader
   and no physical phone.
 
+- 2026-12-27: re-run after adding data downloads, calendar files and the 2027 budget comparison.
+  Both commands pass: 67 routes, 21 representative routes at 3 widths, 908 keyboard stops.
+  The comparison table scrolls sideways on narrow screens inside a named region that takes
+  keyboard focus, and a missing amount is written as words, not left blank. Each CSV and JSON
+  link also names its table for screen readers. Automated only: no screen reader and no
+  physical phone.
+
 ### Things that move (round 11)
 
 - The storm map starts by itself, so it can be stopped at any moment with "Pause" or

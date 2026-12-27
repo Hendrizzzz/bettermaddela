@@ -4,6 +4,7 @@ import PageHeader from "@/components/layout/PageHeader";
 import { SourcesList, type SourceListRecord } from "@/components/SourcesList";
 import { records, sources, sourcesFor, type CivicRecord } from "@/data/civic";
 import withheld from "../../../research/2026-12-withheld-records.json";
+import { buildSourcesJsonLd, getDownloadCatalog, serializeJsonLd } from "@/lib/data-exports";
 import { plainDashes } from "@/lib/plain-text";
 
 export const metadata: Metadata = {
@@ -45,15 +46,18 @@ const list: SourceListRecord[] = records.map((record) => {
     checked: record.lastVerified,
     reviewBy: record.nextReviewOn,
     limit: limit && plainDashes(limit),
-    from: fromLine(from.map(({ publisher }) => publisher)),
-    sources: from.map(({ id, title, publisher, verifiedAt, url }) => ({ id, title, publisher, verifiedAt, url })),
+    from: plainDashes(fromLine(from.map(({ publisher }) => publisher))),
+    sources: from.map(({ id, title, publisher, verifiedAt, url }) => ({ id, title: plainDashes(title), publisher: plainDashes(publisher), verifiedAt, url })),
   };
 });
 const topics = TOPICS.map(({ title }) => title).filter((title) => list.some(({ topic }) => topic === title));
 
+const kilobytes = (bytes: number) => `${Math.max(1, Math.round(bytes / 1024))} KB`;
+
 export default function SourcesPage() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSourcesJsonLd()) }} />
       <PageHeader
         title="Check our sources"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sources" }]}
@@ -75,9 +79,30 @@ export default function SourcesPage() {
             </p>
           </div>
           <p className="sources-raw">
-            Something wrong? <Link href="/faq#wrong">See how to tell us</Link>. Want the raw data?{" "}
-            <a href="https://github.com/Hendrizzzz/bettermaddela/tree/main/src/data/civic" target="_blank" rel="noopener noreferrer">Get the files on GitHub</a>.
+            Something wrong? <Link href="/faq#wrong">See how to tell us</Link>.
           </p>
+          <div className="downloads" id="download">
+            <h2>Download the data</h2>
+            <ul className="rows">
+              {getDownloadCatalog().map((item) => (
+                <li className="row" key={item.id}>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.rowCount.toLocaleString("en-PH")} rows</p>
+                    <p className="fine">{item.license}</p>
+                  </div>
+                  <p className="files">
+                    {/* Plain links, so no slash is added after the file name. */}
+                    <a href={item.csvUrl} download>CSV, {kilobytes(item.csvBytes)}<span className="sr-only">, {item.title}</span></a>
+                    <a href={item.jsonUrl} download>JSON, {kilobytes(item.jsonBytes)}<span className="sr-only">, {item.title}</span></a>
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="fine">
+              Check your copy against the <a href="/data/index.json">manifest with SHA-256 checksums</a>. Personal contacts, internal notes and unverified drafts are left out.
+            </p>
+          </div>
           <div className="credits">
             <h2>Maps and pictures</h2>
             <ul className="source-links">

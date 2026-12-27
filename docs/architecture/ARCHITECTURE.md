@@ -13,13 +13,14 @@ with reviewed Maddela data and honest unavailable states.
 The repository contains one active web application:
 
 - Next.js 16 App Router with React and TypeScript;
-- application routes and the root layout under `src/app`;
+- application routes, static export route handlers under `src/app/data/` (curated CSV/JSON datasets and `/data/index.json`) and `/calendar/` (static calendar files), and the root layout under `src/app`;
 - shared interface code under `src/components`;
 - reviewed, repository-managed civic JSON under `src/data/civic`; and
 - build-time validation under `scripts`.
 
 Bun installs dependencies and runs repository scripts. `next.config.mjs` configures
-Next.js with `output: 'export'`; a production build writes the static site to `out`.
+Next.js with `output: 'export'`; a production build writes the static site to `out`,
+including plain static files under `out/data/` and `out/calendar/`.
 There is no service worker, runtime civic-data API, or required application server
 after export.
 
