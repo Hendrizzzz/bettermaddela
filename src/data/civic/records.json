@@ -28109,19 +28109,148 @@
     {
       "id": "national-budget-maddela-2027-draft",
       "type": "transparency-document",
-      "label": "National budget lines naming Maddela, 2027 draft",
+      "label": "National budget lines for Maddela, 2027 draft (NEP to Bicameral Report)",
       "data": {
-        "asOf": "2026-12-16",
+        "asOf": "2026-12-23",
+        "stageLabel": "Bicameral Conference Committee Report, awaiting presidential signature",
         "items": [
+          {
+            "year": 2027,
+            "title": "Dumabato Parallel Bridge 2, Jose Ancheta",
+            "printed": "Dumabato Parallel Br. 2 along Jct Victoria-Maddela-Alicia-Kasibu Bdry Rd (Jct Victoria-Kasibu Bdry) - K0379 + 472 - K0379 + 522",
+            "kind": "road",
+            "barangays": [
+              "Jose Ancheta"
+            ],
+            "nepAmount": 60200000,
+            "houseAmount": 60200000,
+            "senateAmount": 60200000,
+            "bicamAmount": 60200000,
+            "amount": 60200000,
+            "stageNote": "Unchanged at ₱60.2M across the President’s proposal, House Bill 10858, Senate, and bicameral report; the Senate added road markers K0379+472 to K0379+522. DPWH’s bridge inventory locates Dumabato Bridge 2 (B01299LZ) in Barangay Jose Ancheta, Maddela.",
+            "document": "bicam-2027-volume-1c",
+            "page": 284,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-dpwh-details",
+                "page": 221
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1c",
+                "page": 284
+              },
+              "senate": {
+                "document": "senate-2027-annex-a5",
+                "page": 30
+              },
+              "bicam": {
+                "document": "bicam-2027-volume-1c",
+                "page": 284
+              }
+            }
+          },
+          {
+            "year": 2027,
+            "title": "Nagtim-og Parallel Bridge, Balligui",
+            "printed": "Nagtim-og Parallel Br. along Jct Victoria-Maddela-Alicia-Kasibu Bdry Rd (Jct Victoria-Kasibu Bdry) - K0368 + 279 - K0368+ 308",
+            "kind": "road",
+            "barangays": [
+              "Balligui"
+            ],
+            "nepAmount": 35300000,
+            "houseAmount": 35300000,
+            "senateAmount": 35300000,
+            "bicamAmount": 35300000,
+            "amount": 35300000,
+            "stageNote": "Unchanged at ₱35.3M across the President’s proposal, House Bill 10858, Senate, and bicameral report under the Quirino district engineering office; the Senate added road markers K0368+279 to K0368+308. DPWH’s bridge inventory locates Nagtim-og Bridge (B02079LZ) in Barangay Balligui, Maddela.",
+            "document": "bicam-2027-volume-1c",
+            "page": 289,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-dpwh-details",
+                "page": 226
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1c",
+                "page": 289
+              },
+              "senate": {
+                "document": "senate-2027-annex-a5",
+                "page": 31
+              },
+              "bicam": {
+                "document": "bicam-2027-volume-1c",
+                "page": 289
+              }
+            }
+          },
           {
             "year": 2027,
             "title": "Women’s dormitory, QSU Maddela",
             "printed": "Construction of Women's Dormitory, Maddela Campus",
             "kind": "building",
             "barangays": [],
+            "nepAmount": 30000000,
+            "houseAmount": 30000000,
+            "senateAmount": 30000000,
+            "bicamAmount": 30000000,
             "amount": 30000000,
-            "document": "house-bill-10858-2027-volume-1a",
-            "page": 556
+            "stageNote": "Unchanged at ₱30M across the President’s proposal, House Bill 10858, Senate, and bicameral report.",
+            "document": "bicam-2027-volume-1a",
+            "page": 584,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-qsu",
+                "page": 4
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1a",
+                "page": 556
+              },
+              "senate": {
+                "document": "senate-2027-annex-a",
+                "page": 76
+              },
+              "bicam": {
+                "document": "bicam-2027-volume-1a",
+                "page": 584
+              }
+            }
+          },
+          {
+            "year": 2027,
+            "title": "Umilan Parallel Bridge, Balligui",
+            "printed": "Umilan Parallel Br. along Jct Victoria-Maddela-Alicia-Kasibu Bdry Rd (Jct Victoria-Kasibu Bdry) - K0372 + 295 - K0372 + 311",
+            "kind": "road",
+            "barangays": [
+              "Balligui"
+            ],
+            "nepAmount": 18800000,
+            "houseAmount": 18800000,
+            "senateAmount": 18800000,
+            "bicamAmount": 18800000,
+            "amount": 18800000,
+            "stageNote": "Unchanged at ₱18.8M across the President’s proposal, House Bill 10858, Senate, and bicameral report under the Quirino district engineering office; the Senate added road markers K0372+295 to K0372+311. DPWH’s bridge inventory locates Umilan Bridge (B02081LZ) in Barangay Balligui, Maddela.",
+            "document": "bicam-2027-volume-1c",
+            "page": 289,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-dpwh-details",
+                "page": 226
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1c",
+                "page": 289
+              },
+              "senate": {
+                "document": "senate-2027-annex-a5",
+                "page": 31
+              },
+              "bicam": {
+                "document": "bicam-2027-volume-1c",
+                "page": 289
+              }
+            }
           },
           {
             "year": 2027,
@@ -28131,9 +28260,29 @@
             "barangays": [
               "Balligui"
             ],
-            "amount": 25000000,
+            "nepAmount": 25000000,
+            "houseAmount": 25000000,
+            "senateAmount": 25000000,
+            "bicamAmount": null,
+            "amount": null,
+            "stageNote": "₱25M in the President’s proposal and House Bill 10858 (printed as 'Madella'); Senate Annex A-1 corrected the spelling to 'Maddela' at ₱25M; dropped from the December 23, 2026 bicameral report (absent from Volume I-B pp. 803–804).",
             "document": "senate-2027-annex-a1",
-            "page": 30
+            "page": 30,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-farm-roads",
+                "page": 10
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1b",
+                "page": 676
+              },
+              "senate": {
+                "document": "senate-2027-annex-a1",
+                "page": 30
+              },
+              "bicam": null
+            }
           },
           {
             "year": 2027,
@@ -28143,48 +28292,205 @@
             "barangays": [
               "Cabua-an"
             ],
-            "amount": 25000000,
+            "nepAmount": 25000000,
+            "houseAmount": 25000000,
+            "senateAmount": 25000000,
+            "bicamAmount": null,
+            "amount": null,
+            "stageNote": "₱25M in the President’s proposal and House Bill 10858 (printed as 'Brgy. Cabaruan, Madella'); Senate Annex A-1 corrected it to 'Brgy. Cabua-an, Maddela' at the same map point inside Cabua-an at ₱25M; dropped from the December 23, 2026 bicameral report (absent from Volume I-B pp. 803–804).",
             "document": "senate-2027-annex-a1",
-            "page": 31
+            "page": 31,
+            "stageCitations": {
+              "nep": {
+                "document": "nep-2027-farm-roads",
+                "page": 10
+              },
+              "house": {
+                "document": "house-bill-10858-2027-volume-1b",
+                "page": 676
+              },
+              "senate": {
+                "document": "senate-2027-annex-a1",
+                "page": 31
+              },
+              "bicam": null
+            }
           }
         ],
-        "limitations": "A draft, not yet a law when we read it on December 16, 2026. The final law may differ. It shows only the three lines that the panel of both houses had approved by then."
+        "exclusions": [
+          {
+            "title": "Ganano Parallel Br. along Cordon-Aurora Bdry Rd (Isabela Bdry-Jct Dumabato) - K0329 + 674 - K0329 + 778",
+            "amount": 110000000,
+            "reason": "Carries 'Jct Dumabato' only in the provincial road name; DPWH’s bridge inventory (B05087LZ, 16.5706°N, 121.5097°E) locates Ganano Bridge in Barangay Cajel, Diffun, Quirino, outside Maddela.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1c",
+            "page": 284
+          },
+          {
+            "title": "Sangbay Parallel Br. along Cordon-Aurora Bdry Rd (Jct Dumabato-Aurora Bdry) - K0383+ 531 - K0383 + 552",
+            "amount": 26100000,
+            "reason": "Under the Quirino district engineering office and carries 'Jct Dumabato' in the road name, but DPWH’s bridge inventory (B02082LZ, 16.2549°N, 121.6674°E) locates Sangbay Bridge in Barangay Sangbay, Nagtipunan, Quirino, outside Maddela.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1c",
+            "page": 289
+          },
+          {
+            "title": "Jct Abbag-Nagtipunan-Nueva Vizcaya Rd via Dupax (Mactol-Bucao Section), San Pugo, Quirino - Sta. 3+380 - Sta. 6+980",
+            "amount": 145348000,
+            "reason": "Names 'Jct Abbag' only as the corridor endpoint; the funded Mactol–Bucao section is in San Pugo, Nagtipunan, Quirino, outside Maddela.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1c",
+            "page": 233
+          },
+          {
+            "title": "Quirino District Engineering Office, Rainwater Collector System",
+            "amount": 4200000,
+            "reason": "Province-wide Quirino district engineering office allocation with no municipality or barangay breakdown, so Maddela’s share cannot be separated.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1c",
+            "page": 417
+          },
+          {
+            "title": "South Balligui Communal Irrigation System (NIA restoration)",
+            "amount": 3600000,
+            "reason": "Listed under Quirino province in the National Irrigation Administration’s annex without a municipality name or map coordinates; withheld from Maddela’s total pending primary confirmation of its exact municipal scope.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 1237
+          },
+          {
+            "title": "Lower Villahermosa Communal Irrigation System (NIA service roads)",
+            "amount": 3600000,
+            "reason": "Listed under Quirino province in the National Irrigation Administration’s annex without a municipality name or map coordinates; withheld from Maddela’s total pending primary confirmation of its exact municipal scope.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 1226
+          },
+          {
+            "title": "Maddela Comprehensive High School, annual school operating budget (DepEd)",
+            "amount": 55279000,
+            "reason": "Recurring staff pay and operating funds (Junior High staff pay ₱49,430,000 and operating ₱2,953,000 on p. 353; Senior High operating ₱2,896,000 on p. 419), kept separate from capital public works.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1a",
+            "page": 353
+          },
+          {
+            "title": "Maddela Integrated School of Arts and Trades, annual school operating budget (DepEd)",
+            "amount": 11869000,
+            "reason": "Recurring staff pay and operating funds (Junior High staff pay ₱10,618,000 and operating ₱764,000; Senior High operating ₱487,000), kept separate from capital public works.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 872
+          },
+          {
+            "title": "Maddela North CS Integrated SPED Center, annual school operating budget (DepEd)",
+            "amount": 2041000,
+            "reason": "Recurring staff pay and operating funds (Junior High staff pay ₱1,686,000 and operating ₱355,000), kept separate from capital public works.",
+            "stage": "NEP, House Bill 10858, Senate, Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 872
+          },
+          {
+            "title": "Barangay Development Program 2027 cleared-barangay list: San Dionisio I and Villa Jose V Ylanan",
+            "amount": null,
+            "reason": "Named among 1,948 cleared barangays sharing a ₱9,740,000,000 national lump sum (Vol. I-B pp. 712–713), with no per-barangay peso share printed in the bill; actual shares depend on later Department of Budget and Management guidelines.",
+            "stage": "House Bill 10858, Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 1288
+          },
+          {
+            "title": "DepEd School Building Program Masterlist (Quirino schools including Maddela Comprehensive High School)",
+            "amount": null,
+            "reason": "Masterlist names eligible Quirino schools (including Maddela Comprehensive High School, School ID 300660, and several Maddela barangay schools) without per-school peso appropriations.",
+            "stage": "Bicam",
+            "source": "bicam-2027-volume-1b",
+            "page": 1018
+          }
+        ],
+        "limitations": "A ratified congressional bill, not yet signed into law when checked on December 27, 2026; the President may still veto lines before enactment. Versions are compared across stages and never added together, and a blank entry means a line did not appear in that version rather than zero. Amounts are proposed or enrolled appropriations, not money released or spent. Both Maddela farm-to-market roads in earlier drafts were dropped in the December 23, 2026 bicameral report; school operating budgets, lump-sum allocations without per-barangay peso figures, out-of-town roads and bridges, and two Quirino irrigation lines without confirmed municipal boundaries are listed separately as exclusions."
       },
       "sourceIds": [
+        "dbm-2027-budget-index",
+        "nep-2027-qsu",
         "nep-2027-farm-roads",
-        "senate-2027-annex-a1",
+        "nep-2027-dpwh-details",
+        "nep-2027-irrigation",
         "house-bill-10858-2027-volume-1a",
-        "bettergov-peoples-budget-2026-12"
+        "house-bill-10858-2027-volume-1b",
+        "house-bill-10858-2027-volume-1c",
+        "senate-2027-annex-a",
+        "senate-2027-annex-a1",
+        "senate-2027-annex-a4",
+        "senate-2027-annex-a5",
+        "bicam-2027-volume-1a",
+        "bicam-2027-volume-1b",
+        "bicam-2027-volume-1c",
+        "dpwh-rbia-bridge-inventory-2026",
+        "dpwh-atlas-2025-bridge-table",
+        "bettergov-peoples-budget-2027-bicam"
       ],
       "claimSources": {
         "asOf": [
-          "nep-2027-farm-roads",
-          "senate-2027-annex-a1",
-          "house-bill-10858-2027-volume-1a",
-          "bettergov-peoples-budget-2026-12"
+          "dbm-2027-budget-index",
+          "bicam-2027-volume-1a",
+          "bicam-2027-volume-1b",
+          "bicam-2027-volume-1c",
+          "bettergov-peoples-budget-2027-bicam"
+        ],
+        "stageLabel": [
+          "dbm-2027-budget-index",
+          "bicam-2027-volume-1a",
+          "bicam-2027-volume-1b",
+          "bicam-2027-volume-1c",
+          "bettergov-peoples-budget-2027-bicam"
         ],
         "items": [
+          "nep-2027-qsu",
           "nep-2027-farm-roads",
-          "senate-2027-annex-a1",
+          "nep-2027-dpwh-details",
           "house-bill-10858-2027-volume-1a",
-          "bettergov-peoples-budget-2026-12"
+          "house-bill-10858-2027-volume-1b",
+          "house-bill-10858-2027-volume-1c",
+          "senate-2027-annex-a",
+          "senate-2027-annex-a1",
+          "senate-2027-annex-a5",
+          "bicam-2027-volume-1a",
+          "bicam-2027-volume-1b",
+          "bicam-2027-volume-1c",
+          "dpwh-rbia-bridge-inventory-2026",
+          "dpwh-atlas-2025-bridge-table"
+        ],
+        "exclusions": [
+          "nep-2027-dpwh-details",
+          "nep-2027-irrigation",
+          "house-bill-10858-2027-volume-1a",
+          "house-bill-10858-2027-volume-1b",
+          "house-bill-10858-2027-volume-1c",
+          "senate-2027-annex-a4",
+          "senate-2027-annex-a5",
+          "bicam-2027-volume-1a",
+          "bicam-2027-volume-1b",
+          "bicam-2027-volume-1c",
+          "dpwh-rbia-bridge-inventory-2026",
+          "dpwh-atlas-2025-bridge-table"
         ],
         "limitations": [
-          "nep-2027-farm-roads",
-          "senate-2027-annex-a1",
-          "house-bill-10858-2027-volume-1a",
-          "bettergov-peoples-budget-2026-12"
+          "dbm-2027-budget-index",
+          "bicam-2027-volume-1a",
+          "bicam-2027-volume-1b",
+          "bicam-2027-volume-1c",
+          "bettergov-peoples-budget-2027-bicam"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-23",
-      "nextReviewOn": "2027-01-08",
+      "lastVerified": "2026-12-27",
+      "nextReviewOn": "2027-01-15",
       "updateCadence": "monthly",
       "owner": "BetterMaddela budget and transparency data steward",
-      "effectiveFrom": "2026-12-16",
-      "notes": "The versions are compared, never added. Replace with the signed law once it is printed. Earlier limitations text: A draft, not a law. The amounts are the same in the President’s, House and Senate versions, and the bicameral panel’s decisions were read from People’s Budget as of December 16, 2026. The final law may differ. Only the three lines the panel had already approved are shown; school operating funds and national bridges were still pending.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T11:00:00+08:00"
+      "effectiveFrom": "2026-12-23",
+      "notes": "Stage-by-stage comparison of FY 2027 NEP, House Bill No. 10858 (3R), Senate 3R, and Dec 23, 2026 Bicameral Conference Committee Report. Versions are compared, never added. Replace with the signed FY 2027 GAA once DBM publishes it. Full evidence, SHA-256 hashes, and exclusion screening are recorded in research/2026-12-budget-2027-recheck.md. Zero FY 2027 lines matched Barangay Don Tomas Maddela (Bayombong, Nueva Vizcaya).",
+      "acceptedBy": "owner-approval-2026-12-27",
+      "acceptedAt": "2026-12-27T16:45:00+08:00"
     },
     {
       "id": "dswd-aics-cash-help-2026",
