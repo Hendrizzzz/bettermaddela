@@ -17481,7 +17481,8 @@
                 "name": "Dialysis",
                 "listedUntil": "2026-12-31"
               }
-            ]
+            ],
+            "openNotConfirmed": true
           }
         ],
         "quirinoHospitalBeds": [
@@ -17523,7 +17524,7 @@
           "filedTo": "2026-12-29",
           "rule": "A place that sent complete renewal papers in this period stays accredited while PhilHealth decides. If PhilHealth says no, it stays accredited for 30 days after it gets the letter."
         },
-        "limitations": "A printed end date does not mean a place has closed or lost PhilHealth. We do not know which places have filed to renew, so ask before you go. The TB list has not been updated since September 2026, so no end date is shown for TB treatment. The dialysis list covers clinics outside hospitals only. Phone numbers are left out until they are confirmed."
+        "limitations": "A printed end date does not mean a place has closed or lost PhilHealth. We do not know which places have filed to renew, so ask before you go. The TB list has not been updated since September 2026, so no end date is shown for TB treatment. The dialysis list covers clinics outside hospitals only. Phone numbers are left out until they are confirmed. We could not confirm that the dialysis center is still open, so ask before you travel."
       },
       "sourceIds": [
         "philhealth-hospitals-2026-09",
@@ -17589,15 +17590,15 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-27",
       "updateCadence": "monthly",
       "nextReviewOn": "2027-01-18",
       "owner": "BetterMaddela contacts data steward",
       "effectiveFrom": "2026-01-01",
       "effectiveTo": "2026-12-31",
       "notes": "Government or private comes from the last column of each list. Hospital beds in other towns are for comparison.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T10:15:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-27",
+      "acceptedAt": "2026-12-27T13:20:00+08:00"
     },
     {
       "id": "national-voter-registration-2026-2027",
@@ -25886,11 +25887,13 @@
           },
           {
             "task": "Get the barangay clearance for a business",
-            "section": "Section 152(c)"
+            "section": "Section 152(c)",
+            "href": "/services/business"
           },
           {
             "task": "Report a broken barangay road or water line",
-            "section": "Section 17(b)(1)(v)"
+            "section": "Section 17(b)(1)(v)",
+            "href": "/services/infrastructure"
           },
           {
             "task": "Ask about the barangay hall, plaza or court",
@@ -25898,7 +25901,8 @@
           },
           {
             "task": "Ask about garbage collection",
-            "section": "Section 17(b)(1)(iii)"
+            "section": "Section 17(b)(1)(iii)",
+            "href": "/services/environment"
           }
         ],
         "municipal": [
@@ -28394,7 +28398,9 @@
             "Barangay certificate saying you are a first-time job seeker",
             "Signed oath of undertaking"
           ]
-        }
+        },
+        "latitude": 16.687147,
+        "longitude": 121.5468723
       },
       "sourceIds": [
         "nbi-clearance-page-2026-12"
@@ -28425,6 +28431,12 @@
           "nbi-clearance-page-2026-12"
         ],
         "firstTimeJobSeekers": [
+          "nbi-clearance-page-2026-12"
+        ],
+        "latitude": [
+          "nbi-clearance-page-2026-12"
+        ],
+        "longitude": [
           "nbi-clearance-page-2026-12"
         ]
       },
@@ -31680,6 +31692,64 @@
       "owner": "BetterMaddela community-profile data steward",
       "effectiveFrom": "2021-08-12",
       "notes": "The study is about ancestry. It gives no date for the visit and no count of people, so none is shown, and we do not show where families live. The study says each community chose the name used for it. We have not asked the community about this sentence."
+    },
+    {
+      "id": "maddela-place-points",
+      "type": "place",
+      "label": "Where the hospital, the Rural Health Unit and the municipal hall stand",
+      "data": {
+        "places": [
+          {
+            "id": "hospital",
+            "lat": 16.3286384,
+            "lng": 121.6587085,
+            "mapMeters": 700,
+            "outline": 1368854327
+          },
+          {
+            "id": "health-unit",
+            "lat": 16.3408202,
+            "lng": 121.6847312,
+            "mapMeters": 520
+          },
+          {
+            "id": "town-hall",
+            "lat": 16.3407249,
+            "lng": 121.684495,
+            "mapMeters": 520,
+            "outline": 331177721
+          }
+        ],
+        "limitations": "Points come from a map made by volunteers. The hospital point is within 50 meters of three public works projects at the hospital. The Rural Health Unit point is beside Magsaysay Street, the address PhilHealth prints. No exact point was confirmed for the private clinics."
+      },
+      "sourceIds": [
+        "osm-maddela-streets-2026-12",
+        "bettergov-dpwh-transparency-dataset-2026-01",
+        "dpwh-transparency-api-maddela",
+        "dpwh-arcgis-flood-control-projects",
+        "subaybayan-lime-maddela-listing",
+        "philhealth-yakap-2026-11"
+      ],
+      "claimSources": {
+        "places": [
+          "osm-maddela-streets-2026-12"
+        ],
+        "limitations": [
+          "osm-maddela-streets-2026-12",
+          "bettergov-dpwh-transparency-dataset-2026-01",
+          "dpwh-transparency-api-maddela",
+          "dpwh-arcgis-flood-control-projects",
+          "subaybayan-lime-maddela-listing",
+          "philhealth-yakap-2026-11"
+        ]
+      },
+      "status": "verified",
+      "lastVerified": "2026-12-27",
+      "updateCadence": "quarterly",
+      "nextReviewOn": "2027-03-20",
+      "owner": "BetterMaddela contacts data steward",
+      "acceptedBy": "bettermaddela-review-2026-12-27",
+      "acceptedAt": "2026-12-27T13:20:00+08:00"
     }
   ]
 }

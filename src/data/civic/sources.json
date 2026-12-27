@@ -4550,6 +4550,21 @@
       "sourceState": "active",
       "sha256": "e8812d397d468eb268c3f503d225d53d5996d4d8dc5290b574499fc28d28bd08",
       "notes": "The section on the communities in the study lists “Agta Maddela of Maddela, Quirino” and says the researchers visited it. The hash is of the full text in XML from Europe PMC, article PMC8596304."
+    },
+    {
+      "id": "osm-maddela-streets-2026-12",
+      "title": "Streets, buildings and public places in Maddela town and Diduyon",
+      "publisher": "OpenStreetMap contributors",
+      "url": "https://www.openstreetmap.org/way/331177721",
+      "documentType": "dataset",
+      "effectivePeriod": "Map as of December 27, 2026",
+      "retrievedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27",
+      "verifier": "bettermaddela-review-2026-12-27",
+      "sourceState": "active",
+      "sha256": "e59dce24fb59834d3f62824874d44b4ecc5889ff5d8d6d975d4d42bd5c7a42a3",
+      "rights": "Open Database License 1.0. Credit: OpenStreetMap contributors.",
+      "notes": "Read through the Overpass service. Used for building shapes, street names and three points: hospital (way 1368854327), municipal hall (way 331177721) and Rural Health Unit (node 4412750994)."
     }
   ]
 }
