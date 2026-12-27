@@ -214,7 +214,7 @@ async function psaTables({ records, sources }) {
 
 async function philhealth({ sources }) {
   const folder = "https://www.philhealth.gov.ph/partners/providers/facilities/accredited/";
-  const cited = sources.filter((s) => s.sourceState === "active" && s.url?.startsWith(folder));
+  const cited = sources.filter((s) => s.sourceState === "active" && s.url?.startsWith(folder) && s.url.endsWith(".pdf"));
   if (!cited.length) return NOT_SHOWN;
   const page = await (await get(folder)).text(), files = [...page.matchAll(/href="([\w-]+\.pdf)"/g)].map((m) => m[1]);
   if (files.length < 5) throw new Error("the page with the lists has a new layout");
