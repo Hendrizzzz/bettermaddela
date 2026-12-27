@@ -154,7 +154,7 @@ const copy = {
     galeNote: "May napakalakas na hangin sa taya. Tingnan ang babala ng PAGASA.",
     official: "Taya ng PAGASA",
     updated: "Na-update",
-    cached: "Pansamantalang ipinapakita ang kamakailang nakatagong taya.",
+    cached: "Hindi makuha ang bagong taya. Ito ang huling na-save.",
     modelForecast: "taya ng computer",
     temperatureCelsius: "digri Celsius",
     details: "Mga detalye ng panahon",

@@ -31,10 +31,10 @@ export const serviceData = {
   certificates: () => {
     const psa = getRecord<{ services: { id: string; name: string; url: string; deliveredPesos: Fees; viewOnlinePesos?: Fees; deliveryOutsideManila: string }[] }>("psa-certificates-online-2026").data;
     const id = getRecord<{ place: string; days: string; hours: string }>("national-id-center-cabarroguis-2026").data;
-    const nbi = getRecord<{ address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string }>("nbi-clearance-santiago-2026").data;
+    const nbi = getRecord<{ address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string; firstTimeJobSeekers: { url: string; alsoBring: string[] } }>("nbi-clearance-santiago-2026").data;
     return {
       psa: psa.services, id: { place: id.place, days: id.days, hours: id.hours },
-      nbi: { address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl },
+      nbi: { address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl, firstJob: nbi.firstTimeJobSeekers },
       sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI")],
     };
   },
@@ -60,10 +60,10 @@ export const serviceData = {
   },
   "social-services": () => {
     const pension = getRecord<{ monthlyPesos: number; who: string[]; bring: string[] }>("dswd-social-pension-seniors-2026").data;
-    const gifts = getRecord<{ gifts: { age: number; pesos: number }[]; bring: string[] }>("senior-birthday-cash-gifts-ra-11982").data;
+    const gifts = getRecord<{ gifts: { age: number; pesos: number }[]; bring: string[]; withoutPrimaryId: string }>("senior-birthday-cash-gifts-ra-11982").data;
     const branches = getRecord<{ offices: { agency: string; address: string; details: string }[] }>("national-branch-offices-near-quirino-2026").data;
     return {
-      cash, pension: { pesos: pension.monthlyPesos, who: pension.who, bring: pension.bring }, gifts: gifts.gifts, giftBring: gifts.bring,
+      cash, pension: { pesos: pension.monthlyPesos, who: pension.who, bring: pension.bring }, gifts: gifts.gifts, giftBring: [...gifts.bring, gifts.withoutPrimaryId],
       branches: branches.offices.map(({ agency, address, details }) => ({ agency, address, details })),
       sources: [officesRow, cashRow, row("dswd-social-pension-seniors-2026", "senior pension", "pensyon ng senior"), row("senior-birthday-cash-gifts-ra-11982", "birthday gifts", "regalo sa kaarawan"), row("national-branch-offices-near-quirino-2026", "PhilHealth and SSS", "PhilHealth at SSS"), row("national-emergency-hotlines-2026", "911", "911")],
     };

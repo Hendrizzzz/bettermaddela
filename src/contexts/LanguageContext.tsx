@@ -48,7 +48,7 @@ const translations = {
     "info-bar-label": "Katayuan ng proyekto at mga linyang pang-emergency",
     "call-emergency": "Emergency", "call-red-cross": "Red Cross",
     "info-independent": "Malayang proyekto, hindi opisyal",
-    "skip-link": "Laktawan sa pangunahing nilalaman",
+    "skip-link": "Dumiretso sa pangunahing nilalaman",
     "a11y-open-nav": "Buksan ang menu", "a11y-close-nav": "Isara ang menu",
     "a11y-main-nav": "Pangunahing menu", "a11y-open-search": "Maghanap sa site",
     "text-larger": "Mas malaking letra", "lang-to-en": "EN, basahin sa Ingles", "lang-to-fil": "FIL, basahin sa Filipino",
@@ -65,7 +65,7 @@ const translations = {
     "footer-open-data": "Open Data Philippines",
     "footer-foi": "Kalayaan sa Impormasyon", "footer-cost-label": "Binayaran ng mga taga-Maddela para sa site na ito",
     "footer-contribute": "Mag-ambag sa GitHub", "footer-foundation": "BetterAurora",
-    "footer-attribution-note": "Hinango mula sa BetterAurora. Ang attribution ay hindi nangangahulugang pag-endorso.",
+    "footer-attribution-note": "Hinango mula sa BetterAurora. Hindi ibig sabihin nito na ineendorso nila ang proyektong ito.",
     "footer-disclaimer": "Malayang proyektong pangkomunidad, hindi opisyal na website ng pamahalaan.",
   },
 } as const;

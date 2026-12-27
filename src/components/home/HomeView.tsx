@@ -34,7 +34,7 @@ export interface HomeData {
 const services = [
   { slug: "certificates", icon: "bi-file-earmark-text", title: { en: "Get a birth or marriage certificate", fil: "Kumuha ng birth o marriage certificate" } },
   { slug: "business", icon: "bi-shop", title: { en: "Open or renew a business", fil: "Magbukas o mag-renew ng negosyo" } },
-  { slug: "tax-payments", icon: "bi-cash-coin", title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at iba pang buwis" } },
+  { slug: "tax-payments", icon: "bi-cash-coin", title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at iba pang singil" } },
   { slug: "health", icon: "bi-heart-pulse", title: { en: "See a doctor or clinic", fil: "Magpatingin sa doktor o klinika" } },
   { slug: "social-services", icon: "bi-people", title: { en: "Ask for assistance", fil: "Humingi ng tulong" } },
   { slug: "education", icon: "bi-mortarboard", title: { en: "Find school support", fil: "Humanap ng tulong sa pag-aaral" } },
@@ -64,7 +64,7 @@ const homeCopy = {
     },
     works: {
       ask: "What has been built?", title: (total: number, roads: number) => `${roads} of ${total} finished public works are roads`,
-      note: "Big blue dots are roads, small white dots are other works",
+      note: (mapped: number) => `The map shows the ${mapped} with a published place. Big blue dots are roads`,
       picture: (roads: number, others: number) => `Map of Maddela with ${roads} finished roads and ${others} other finished works that have a published location`, link: "Play the years",
     },
     rice: {
@@ -110,11 +110,11 @@ const homeCopy = {
     },
     works: {
       ask: "Ano na ang naipatayo?", title: (total: number, roads: number) => `${roads} sa ${total} natapos na proyekto ay kalsada`,
-      note: "Malaking asul na tuldok ang kalsada, maliit na puti ang iba",
+      note: (mapped: number) => `Nasa mapa ang ${mapped} na may inilathalang lugar. Malaking asul na tuldok ang kalsada`,
       picture: (roads: number, others: number) => `Mapa ng Maddela na may ${roads} natapos na kalsada at ${others} iba pang natapos na proyektong may inilathalang lokasyon`, link: "Panoorin ang bawat taon",
     },
     rice: {
-      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number, now: string, before: string) => `Mas kaunti ng ${gap} kilo ang bigas na nabibili ng ₱500 ngayong ${now} kaysa noong ${before}`, unit: "kilo",
+      ask: "Ilang kilong bigas ang ₱500?", title: (gap: number, now: string, before: string) => `Mas kaunti ng ${gap} kilo ang bigas na nabibili ng ₱500 noong ${now} kaysa noong ${before}`, unit: "kilo",
       note: "Karaniwang presyo ng regular na bigas sa Quirino", link: "Subukan ang itlog, manok, baboy",
     },
     storms: {
@@ -173,7 +173,7 @@ export function HomeView({ data }: { data: HomeData }) {
       ),
     },
     {
-      key: "works", ask: works.ask, title: works.title(data.works.total, data.works.roads), note: works.note, link: works.link, href: "/projects", look: "ink",
+      key: "works", ask: works.ask, title: works.title(data.works.total, data.works.roads), note: works.note(roads.length + others.length), link: works.link, href: "/projects", look: "ink",
       scene: (
         <svg className="lights-map" viewBox={lights} preserveAspectRatio="xMidYMid slice" role="img" aria-label={works.picture(roads.length, others.length)} focusable="false">
           <defs><clipPath id="lights-clip"><path d={data.map.outline} /></clipPath></defs>

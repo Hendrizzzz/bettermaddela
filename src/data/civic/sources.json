@@ -3102,11 +3102,12 @@
       "url": "https://www.ncsc.gov.ph/eca",
       "documentType": "webpage",
       "effectivePeriod": "Live page with a progress report as of October 13, 2026",
-      "retrievedAt": "2026-12-23",
-      "verifiedAt": "2026-12-23",
-      "verifier": "research-agent:services-recheck-2026-12",
+      "retrievedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27",
+      "verifier": "bettermaddela-review-2026-12-27",
       "sourceState": "active",
-      "sha256": "a51dd71539f5dfc815c645b4ca498c8e9150383b40fac9d181aca7b40c7d9057"
+      "sha256": "45ed4492caf4a0d48165bf4d7fc3fb2140c458c568925317602dc4f08144b1d9",
+      "notes": "Quote: \"Original o Certified True Copy ng PSA-issued birth certificate o photocopy ng National ID Card. Kung walang primary ID: Photocopy ng dalawa (2) secondary ID, na may tatak na “Verified from the Original Document” at pirmado ng LGU o NCSC - RO Staff.\""
     },
     {
       "id": "pia-pcic-region-2-2026-01-22",
