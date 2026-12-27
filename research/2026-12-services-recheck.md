@@ -43,8 +43,11 @@ Every source below is in `src/data/civic/sources.json` with its address, date an
 
 ## Conflicts and limits
 
-- **December 29.** One report quotes the advisory as silent on this day. Another gives December 28 to 31 as closed. The
-  record marks the day as not stated.
+- **December 29.** One report quotes the advisory as silent on this day. Another gives December 28 to 31 as closed, yet
+  says one central office takes documents again on December 29. The record marks the day as not stated, and the page says
+  reports disagree. Searched again on December 27, 2026: nothing newer was found.
+- **NBI.** By December 27, 2026 NBI had folded its how-to and office pages into one page. The fee, the papers and the
+  Santiago address are still there. The branch hours and the Bayombong center are not, so both were removed.
 - **TB treatment.** The September 2026 list prints end dates in October and November 2026 for the district hospital and the
   rural health unit. No newer list is out. The service is listed without a date.
 - **Dialysis.** The list covers clinics outside hospitals. It does not show whether a hospital has its own unit.

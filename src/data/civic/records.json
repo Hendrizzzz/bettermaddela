@@ -17657,14 +17657,15 @@
           ],
           "nextHearingCountsFrom": "2027-01-05"
         },
-        "limitations": "Applying is not yet being registered: a board must approve it. The dates are for Comelec offices and satellite sites. Register Anywhere sites close earlier. The email is from a 2024 Comelec paper, and we found no office address. Comelec did not say if offices are open on December 29, 2026, or which day they open again in January."
+        "limitations": "Applying is not yet being registered: a board must approve it. The dates are for Comelec offices and satellite sites. Register Anywhere sites close earlier. The email is from a 2024 Comelec paper, and we found no office address. News reports disagree on whether offices are open on December 29, 2026, and none says which day they open again in January."
       },
       "sourceIds": [
         "pna-voter-registration-2026-11-09",
         "pna-erb-hearings-2026-12-05",
         "comelec-field-directory-2024",
         "inquirer-comelec-holiday-closure-2026-12-19",
-        "gma-comelec-holiday-closure-2026-12-20"
+        "gma-comelec-holiday-closure-2026-12-20",
+        "philstar-comelec-holiday-closure-2026-12-21"
       ],
       "claimSources": {
         "scope": [
@@ -17691,26 +17692,28 @@
         "holidayClosure": [
           "inquirer-comelec-holiday-closure-2026-12-19",
           "gma-comelec-holiday-closure-2026-12-20",
-          "pna-erb-hearings-2026-12-05"
+          "pna-erb-hearings-2026-12-05",
+          "philstar-comelec-holiday-closure-2026-12-21"
         ],
         "limitations": [
           "pna-voter-registration-2026-11-09",
           "pna-erb-hearings-2026-12-05",
           "comelec-field-directory-2024",
           "inquirer-comelec-holiday-closure-2026-12-19",
-          "gma-comelec-holiday-closure-2026-12-20"
+          "gma-comelec-holiday-closure-2026-12-20",
+          "philstar-comelec-holiday-closure-2026-12-21"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-27",
       "updateCadence": "monthly",
       "nextReviewOn": "2027-01-20",
       "owner": "BetterMaddela contacts data steward",
       "effectiveFrom": "2026-11-10",
       "effectiveTo": "2027-07-30",
       "notes": "A national service, not a town service. The holiday dates come from two news reports of the Comelec advisory of December 19, 2026.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T10:15:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-27",
+      "acceptedAt": "2026-12-27T11:45:00+08:00"
     },
     {
       "id": "national-branch-offices-near-quirino-2026",
@@ -28368,68 +28371,59 @@
       "type": "place",
       "label": "Where to get an NBI clearance outside Quirino",
       "data": {
-        "office": "NBI clearance center, Santiago City",
+        "office": "NBI clearance center, Santiago Commercial Center",
         "address": "78 National Highway, Santiago City, Isabela",
-        "hours": "8 a.m. to 5 p.m.",
-        "alsoAt": "Capitol Compound, Bayombong, Nueva Vizcaya",
         "basicFeePesos": 130,
         "serviceCharge": "About ₱25 to ₱30 more to pay online",
         "bring": [
           "Reference number or QR code from your online application",
+          "Proof of payment or receipt",
           "2 valid government IDs, original and not expired"
         ],
         "steps": [
           "Apply and choose a branch at clearance.nbi.gov.ph",
           "Pay, then wait until your status says PAID",
-          "Go to the branch with your IDs and reference number"
+          "Go to the branch with your IDs, reference number and proof of payment"
         ],
         "applyUrl": "https://clearance.nbi.gov.ph",
-        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not say which days the branch is open."
+        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not show the branch's opening days or hours."
       },
       "sourceIds": [
-        "nbi-clearance-offices-2026",
-        "nbi-clearance-how-to-2026"
+        "nbi-clearance-page-2026-12"
       ],
       "claimSources": {
         "office": [
-          "nbi-clearance-offices-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "address": [
-          "nbi-clearance-offices-2026"
-        ],
-        "hours": [
-          "nbi-clearance-offices-2026"
-        ],
-        "alsoAt": [
-          "nbi-clearance-offices-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "basicFeePesos": [
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "serviceCharge": [
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "bring": [
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "steps": [
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "applyUrl": [
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ],
         "limitations": [
-          "nbi-clearance-offices-2026",
-          "nbi-clearance-how-to-2026"
+          "nbi-clearance-page-2026-12"
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-27",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-16",
       "owner": "BetterMaddela services steward",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T10:15:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-27",
+      "acceptedAt": "2026-12-27T11:45:00+08:00"
     },
     {
       "id": "dswd-social-pension-seniors-2026",

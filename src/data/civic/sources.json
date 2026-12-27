@@ -2873,6 +2873,20 @@
       "notes": "Lists the same dates and names Minute Resolution No. 26-0881 and Comelec Resolution No. 11294. Quote: \"The advisory did not specify whether voter registration and certification services would be available on December 29 or when regular operations would resume.\""
     },
     {
+      "id": "philstar-comelec-holiday-closure-2026-12-21",
+      "title": "Comelec suspends voter registration amid holidays",
+      "publisher": "The Philippine Star",
+      "url": "https://www.philstar.com/nation/2026/12/21/2578115/comelec-suspends-voter-registration-amid-holidays",
+      "documentType": "webpage",
+      "publishedAt": "2026-12-21",
+      "retrievedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27",
+      "verifier": "bettermaddela-review-2026-12-27",
+      "sourceState": "active",
+      "sha256": "66b43550af8c6ca1d4dbe9e9007d5f18cd2f716f2d65129ef650893c96b32a8a",
+      "notes": "Gives December 28 to 31 as closed, but says the Office of the Clerk of the Commission takes documents again on December 29. The other reports leave December 29 out of the closed days."
+    },
+    {
       "id": "philhealth-accredited-lists-index-2026-12",
       "title": "Accredited health facilities (index of lists)",
       "publisher": "Philippine Health Insurance Corporation",
@@ -3041,31 +3055,18 @@
       "notes": "Quote: \"Ground Floor, Aguas Building, San Marcos, Cabarroguis, Quirino [PSA-based] Monday to Saturday [8:00 am to 5:00 pm]\""
     },
     {
-      "id": "nbi-clearance-offices-2026",
-      "title": "NBI Clearance Offices",
+      "id": "nbi-clearance-page-2026-12",
+      "title": "NBI Clearance (how to apply and clearance office locator)",
       "publisher": "National Bureau of Investigation",
-      "url": "https://nbi.gov.ph/nbi-clearance-offices/",
+      "url": "https://nbi.gov.ph/nbi-clearance/",
       "documentType": "webpage",
-      "effectivePeriod": "Live page opened December 23, 2026",
-      "retrievedAt": "2026-12-23",
-      "verifiedAt": "2026-12-23",
-      "verifier": "research-agent:services-recheck-2026-12",
+      "effectivePeriod": "Live page opened December 27, 2026",
+      "retrievedAt": "2026-12-27",
+      "verifiedAt": "2026-12-27",
+      "verifier": "bettermaddela-review-2026-12-27",
       "sourceState": "active",
-      "sha256": "d1a31d14b8a993cbf9fdd3a3cdbd4ea3841cc9633d0cb1beda7f904750908d3a",
-      "notes": "Lists Santiago City and Bayombong. No office in Quirino is listed."
-    },
-    {
-      "id": "nbi-clearance-how-to-2026",
-      "title": "How to Apply for NBI Clearance",
-      "publisher": "National Bureau of Investigation",
-      "url": "https://nbi.gov.ph/how-to-apply-nbi-clearance/",
-      "documentType": "webpage",
-      "effectivePeriod": "Live page opened December 23, 2026",
-      "retrievedAt": "2026-12-23",
-      "verifiedAt": "2026-12-23",
-      "verifier": "research-agent:services-recheck-2026-12",
-      "sourceState": "active",
-      "sha256": "98ddcc57d262f3a3b49bd1d0121559c58aa19b0f095d37b901327fd04e7fdfd3"
+      "sha256": "658b64ad6d7ab9a841d410ca352f0c47288bc77b185834b0fdd4fc67c67abade",
+      "notes": "Replaces two pages read on December 23, 2026 that now say Page not found. The locator lists the Santiago center without hours, and no longer lists Bayombong. No center in Quirino is listed. Quote: \"Proof of payment / receipt.\""
     },
     {
       "id": "dswd-social-pension-who-2026-05",
