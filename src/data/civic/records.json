@@ -28390,7 +28390,7 @@
           "Go to the branch with your IDs, reference number and proof of payment"
         ],
         "applyUrl": "https://clearance.nbi.gov.ph",
-        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not show the branch's opening days or hours.",
+        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not show the branch's opening days or hours. NBI starts a new clearance system on January 4, 2027. The steps, fee and papers here are from before that change. On December 27, 2026, both application links opened only NBI’s notice about it.",
         "firstTimeJobSeekers": {
           "fee": "Free",
           "url": "https://firsttimejobseekers.nbi.gov.ph",
@@ -28400,10 +28400,20 @@
           ]
         },
         "latitude": 16.687147,
-        "longitude": 121.5468723
+        "longitude": 121.5468723,
+        "newSystem": {
+          "oldSystemLastDay": "2026-12-23",
+          "releaseOnly": [
+            "2026-12-28",
+            "2026-12-29"
+          ],
+          "startsOn": "2027-01-04",
+          "noticeUrl": "https://www.facebook.com/NationalBureauofInvestigationOfficial/posts/pfbid0Aqrqo1k3UmaEuWGPVxkc8FuqPCjL2zyAkXfEAvRzWB43J9G4noJc7gaiyUNmdZhGl"
+        }
       },
       "sourceIds": [
-        "nbi-clearance-page-2026-12"
+        "nbi-clearance-page-2026-12",
+        "nbi-new-clearance-system-advisory-2026-12"
       ],
       "claimSources": {
         "office": [
@@ -28428,7 +28438,8 @@
           "nbi-clearance-page-2026-12"
         ],
         "limitations": [
-          "nbi-clearance-page-2026-12"
+          "nbi-clearance-page-2026-12",
+          "nbi-new-clearance-system-advisory-2026-12"
         ],
         "firstTimeJobSeekers": [
           "nbi-clearance-page-2026-12"
@@ -28438,15 +28449,18 @@
         ],
         "longitude": [
           "nbi-clearance-page-2026-12"
+        ],
+        "newSystem": [
+          "nbi-new-clearance-system-advisory-2026-12"
         ]
       },
       "status": "verified",
       "lastVerified": "2026-12-27",
       "updateCadence": "quarterly",
-      "nextReviewOn": "2027-03-16",
+      "nextReviewOn": "2027-01-08",
       "owner": "BetterMaddela services steward",
       "acceptedBy": "bettermaddela-review-2026-12-27",
-      "acceptedAt": "2026-12-27T12:40:00+08:00"
+      "acceptedAt": "2026-12-27T13:20:00+08:00"
     },
     {
       "id": "dswd-social-pension-seniors-2026",
