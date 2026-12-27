@@ -7,6 +7,7 @@ import { Checklist, ManyOf } from "@/components/viz/scenes";
 import { WorksMap } from "@/components/works/WorksMap";
 import { records, type CivicRecord } from "@/data/civic";
 import { atlas } from "@/lib/atlas";
+import { places } from "@/lib/barangays";
 import { photoByCode } from "@/lib/photos";
 import { allWorks, dpwhRecord, KIND_LABEL, localWorks, municipalRecords, shortPeso, statusLine, type WorkKind } from "@/lib/works";
 
@@ -62,6 +63,7 @@ export default function ProjectsPage() {
           <h2 className="sr-only">Map of public works</h2>
           <WorksMap
             works={allWorks.map((work) => ({ ...work, statusLine: statusLine(work) }))}
+            barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))}
             outlines={atlas.barangays.map(({ slug, d }) => ({ slug, d }))}
             width={atlas.width}
             height={atlas.height}
@@ -98,7 +100,7 @@ export default function ProjectsPage() {
           >
             <Checklist
               label={`Local projects for ${latest}`}
-              items={[...thisYear].sort((a, b) => Number(b.status === "Completed") - Number(a.status === "Completed")).map((work) => ({ key: work.code, label: placed(checkTitle(work.title), work.barangayName), icon: KIND_ICON[work.kind], status: work.status, photo: photoByCode[work.code] }))}
+              items={[...thisYear].sort((a, b) => Number(b.status === "Completed") - Number(a.status === "Completed")).map((work) => ({ key: work.code, label: placed(checkTitle(work.title), work.barangayName), icon: KIND_ICON[work.kind], status: work.status, photo: photoByCode[work.code], url: work.url }))}
             />
           </Figure>
           <Figure
@@ -127,7 +129,7 @@ export default function ProjectsPage() {
                 <figure className="photo" key={id}>
                   <img src={data.file} alt={data.alt} loading="lazy" />
                   <figcaption>
-                    <strong>{data.caption}</strong>
+                    <strong>{work.url ? <a href={work.url} target="_blank" rel="noopener noreferrer">{data.caption} <i className="bi bi-arrow-up-right" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a> : data.caption}</strong>
                     <span>{[work.amount ? shortPeso(work.amount) : null, work.year].filter(Boolean).join(", ")}</span>
                   </figcaption>
                 </figure>

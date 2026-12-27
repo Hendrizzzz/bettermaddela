@@ -135,13 +135,13 @@ export function ManyOf({ count, photo, label }: { count: number; photo: string; 
 }
 
 /** A year's projects as a photo wall: a picture when finished, an empty frame when not. */
-export function Checklist({ items, label }: { items: { key: string; label: string; icon: string; status: string; photo?: { file: string; alt: string } }[]; label: string }) {
+export function Checklist({ items, label }: { items: { key: string; label: string; icon: string; status: string; photo?: { file: string; alt: string }; url?: string | null }[]; label: string }) {
   return (
     <ul className="checklist" aria-label={label}>
       {items.map((item) => (
         <li key={item.key} className={item.status === "Completed" ? "is-done" : undefined}>
           {item.photo ? <img src={item.photo.file} alt={item.photo.alt} loading="lazy" /> : <div aria-hidden="true"><i className={`bi ${item.icon}`} /></div>}
-          <span>{item.label}</span>
+          <span>{item.url ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.label} <i className="bi bi-arrow-up-right" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a> : item.label}</span>
           <b>{item.status === "Completed" ? <><i className="bi bi-check-lg" aria-hidden="true" /> Done</> : item.status}</b>
         </li>
       ))}

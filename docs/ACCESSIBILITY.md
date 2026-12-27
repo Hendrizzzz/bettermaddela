@@ -129,8 +129,17 @@ Checks run on each representative route:
 - A street map picture names the place in its alternative text and opens directions. It is
   left out of the tab order because the "Get directions" button beside it does the same.
 - On the health page, the "What do you need?" buttons say which one is pressed and the
-  number of places shown is announced. Without scripts the buttons are hidden and every
-  place is listed.
+  number of places shown is announced. The address can choose the need
+  (`/services/health#dental-care`), so search can open the list already narrowed. Without
+  scripts the buttons are hidden and every place is listed.
+- On the places page, each name on the map is a link to that place's card, with a 44px hit
+  area. Barangay pages link each place to the same card.
+- On the projects page, the barangay list above the map has a spoken label and narrows the
+  map, the counts and the list. Without scripts it is hidden.
+- Pages that are still in English show one Filipino line under the title when Filipino is
+  chosen.
+- Links that leave the site from the footer carry an arrow and hidden "opens in a new tab"
+  text.
 - The barangay list has a visible label. Choosing one adds a link and never moves the page
   by itself.
 

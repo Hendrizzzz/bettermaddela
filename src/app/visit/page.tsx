@@ -5,6 +5,7 @@ import { WhereMap } from "@/components/maps/WhereMap";
 import { RecordMetaGroup } from "@/components/RecordMeta";
 import { getRecord } from "@/data/civic";
 import { enactedBudget } from "@/lib/national-budget";
+import { slugify } from "@/lib/slugify";
 import { spots } from "@/lib/visit";
 
 export const metadata: Metadata = {
@@ -34,7 +35,8 @@ const ON_MAP = [
   { slug: "dumabato-sur", text: "Eco-Park" },
   { slug: "pedlisan", text: "Pedlisan Falls" },
   { slug: "jose-ancheta", text: "Two falls", below: true },
-];
+// Each name on the map jumps to the first card for that barangay.
+].map((mark) => ({ ...mark, href: `#${slugify(spots.find((spot) => spot.slug === mark.slug)!.name)}` }));
 
 export default function VisitPage() {
   return (
@@ -54,7 +56,7 @@ export default function VisitPage() {
             <p>The map lights the whole barangay, not the exact spot.</p>
             <div className="visit-care">
               <i className="bi bi-exclamation-triangle" aria-hidden="true" />
-              <p><strong>Ask before you travel.</strong> Fees, opening hours and river safety are not confirmed. <Link href="/contact#province">See who to call</Link></p>
+              <p><strong>Ask before you travel.</strong> Fees, opening hours and river safety are not confirmed. <Link href="/contact#provincial-government-main-line">Call the provincial government</Link></p>
             </div>
           </div>
         </div>
@@ -65,7 +67,7 @@ export default function VisitPage() {
           <div className="section-head"><h2>What you will find</h2></div>
           <ul className="sights">
             {spots.map((spot) => (
-              <li key={spot.name}>
+              <li key={spot.name} id={slugify(spot.name)}>
                 <figure className="photo">
                   <img src={spot.picture.file} alt={spot.picture.alt} loading="lazy" />
                   <figcaption>{spot.picture.caption}</figcaption>
@@ -87,7 +89,7 @@ export default function VisitPage() {
           <div>
             <h2>Panagsasalog, the yearly festival</h2>
             <p>It fills the streets with music and dance. The dancers play farming families who leave home at dawn and return at nightfall.</p>
-            <p className="fine">The provincial tourism page says June 12 to 15. Other pages say July, so check with the town.</p>
+            <p className="fine">The provincial tourism page says June 12 to 15. Other pages say July, so <Link href="/contact#municipal">check with the town</Link>.</p>
           </div>
           <div>
             <h2>Try the river food</h2>

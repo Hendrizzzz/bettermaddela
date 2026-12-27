@@ -625,3 +625,9 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   .filters button[aria-pressed="true"], .asks button[aria-pressed="true"], .hist-steps button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .deck-asks button[aria-current] { outline: 2px solid Highlight; }
 }
+
+/* Ten names would cover the dots, so they get their own column. */
+@media (min-width: 1025px) {
+  .spots--long { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .spots--long .spots-list { position: static; grid-column: 1; grid-row: 1; width: auto; }
+}

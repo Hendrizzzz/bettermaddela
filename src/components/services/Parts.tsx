@@ -108,10 +108,13 @@ export function Desk({ icon, title, children }: { icon: string; title: ReactNode
 }
 
 /** Things to bring or conditions to meet, one tick each. */
-export function Ticks({ items }: { items: string[] }) {
+export function Ticks({ items, linkFor }: { items: string[]; linkFor?: (item: string) => string | undefined }) {
   return (
     <ul className="ticks">
-      {items.map((item) => <li key={item}><i className="bi bi-check-lg" aria-hidden="true" /><span><Fact>{item}</Fact></span></li>)}
+      {items.map((item) => {
+        const href = linkFor?.(item);
+        return <li key={item}><i className="bi bi-check-lg" aria-hidden="true" /><span>{href ? <Link href={href}><Fact>{item}</Fact></Link> : <Fact>{item}</Fact>}</span></li>;
+      })}
     </ul>
   );
 }

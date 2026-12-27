@@ -8,12 +8,12 @@ import { places as all } from "@/lib/barangays";
  */
 export function WhereMap({ spots, label, near = false, links = false }: {
   /** `below` hangs the name under the barangay, for places at the left edge. Close up, it moves the name to the middle. */
-  spots: { slug: string; text?: string; below?: boolean }[];
+  spots: { slug: string; text?: string; below?: boolean; href?: string }[];
   label: string;
   near?: boolean;
   links?: boolean;
 }) {
-  const lit = spots.map((spot) => ({ ...all.find((entry) => entry.slug === spot.slug)!, text: spot.text, below: spot.below }));
+  const lit = spots.map((spot) => ({ ...all.find((entry) => entry.slug === spot.slug)!, text: spot.text, below: spot.below, href: spot.href }));
   let frame = { left: 20, top: 20, width: atlas.width - 40, height: atlas.height - 40 };
   if (near) {
     const xs = lit.map(({ center }) => center[0]), ys = lit.map(({ center }) => center[1]);
@@ -39,19 +39,23 @@ export function WhereMap({ spots, label, near = false, links = false }: {
           </g>
         ))}
       </svg>
-      {lit.map((entry) => entry.text && (
-        <span
-          key={entry.slug}
-          aria-hidden="true"
-          className={entry.below && !near ? "map-label map-label--below" : "map-label"}
-          style={{
-            left: `${((entry.center[0] - frame.left) / frame.width) * 100}%`,
-            top: `${(((near ? (entry.below ? entry.center[1] + entry.reach * 0.35 : entry.frame[1] + 2) : entry.below ? entry.center[1] + entry.reach * 0.35 : entry.tip[1]) - frame.top) / frame.height) * 100}%`,
-          }}
-        >
-          {entry.text}
-        </span>
-      ))}
+      {lit.map((entry) => {
+        if (!entry.text) return null;
+        const Tag = entry.href ? "a" : "span";
+        return (
+          <Tag
+            key={entry.slug}
+            {...(entry.href ? { href: entry.href } : { "aria-hidden": true })}
+            className={entry.below && !near ? "map-label map-label--below" : "map-label"}
+            style={{
+              left: `${((entry.center[0] - frame.left) / frame.width) * 100}%`,
+              top: `${(((near ? (entry.below ? entry.center[1] + entry.reach * 0.35 : entry.frame[1] + 2) : entry.below ? entry.center[1] + entry.reach * 0.35 : entry.tip[1]) - frame.top) / frame.height) * 100}%`,
+            }}
+          >
+            {entry.text}
+          </Tag>
+        );
+      })}
     </div>
   );
 }

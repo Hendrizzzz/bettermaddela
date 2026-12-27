@@ -21,8 +21,10 @@ export default function ContactPage() {
   const power = getRecord<{ office: string; phone: string; email: string; headOffice: string; headOfficePhone: string }>("quirelco-maddela-branch-contact-2026").data;
   const provincial = getRecord<{ entries: Entry[]; retrievedOn: string }>("quirino-provincial-contacts-2026").data;
   const national = getRecord<{ entries: Entry[]; retrievedOn: string }>("national-agency-contacts-2026").data;
+  const dswd = national.entries.find(({ office }) => office.startsWith("DSWD office in Quirino"))!.office;
   return (
     <ContactView
+      dswd={dswd}
       emergency={[row("national-emergency-hotlines-2026", "hotlines", "mga hotline")]}
       municipal={{ ...town, sources: [...town.sources, townHall.source] }}
       power={group("quirelco-maddela-branch-contact-2026", [

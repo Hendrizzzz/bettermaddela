@@ -101,16 +101,18 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
             </div>
             <figcaption>
               November 17, 2026. {SATELLITE_CREDIT}. The line is a simplified boundary, not a survey.{" "}
-              <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">Open in Google Maps</a>
+              <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">See the barangay area in Google Maps, not the hall</a>
             </figcaption>
           </figure>
           <div>
             <h2 className="sr-only">People</h2>
             <WhereMap links label={`${name} on the map of Maddela`} spots={[{ slug, text: name }]} />
-            {here.length > 0 && <p className="brgy-visit"><Link className="text-link" href="/visit">Places to see here: {here.map((spot) => spot.name).join(" and ")}</Link></p>}
+            {here.length > 0 && (
+              <p className="brgy-visit">Places to see here: {here.map((spot, index) => <span key={spot.name}>{index > 0 && " and "}<Link href={`/visit#${slugify(spot.name)}`}>{spot.name}</Link></span>)}</p>
+            )}
             <p className="brgy-pop">{format(population)}</p>
             <p>people in {format(homes.households)} homes, 2024</p>
-            <p className="brgy-rank">{rank === 1 ? "The largest" : rank === ranked.length ? "The smallest" : `Number ${rank} in size`} of {ranked.length} barangays</p>
+            <p className="brgy-rank">{rank === 1 ? "The largest" : rank === ranked.length ? "The smallest" : `Number ${rank}`} of {ranked.length} barangays by population</p>
             <DotStrip
               values={ranked.map((entry) => entry.population)}
               current={population}
@@ -182,7 +184,7 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
         <div className="container">
           <div className="section-head">
             <h2>{works.length ? `${works.length} public ${works.length === 1 ? "work" : "works"} on record` : "No public works on record"}</h2>
-            <Link className="text-link" href="/projects">See the whole map <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+            <Link className="text-link" href={`/projects?barangay=${slug}`}>See the whole map <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           {works.length ? (
             <ul className={seen ? "built built--seen" : "built"}>

@@ -53,10 +53,10 @@ export default function AccessibilityPage() {
           <div className="section-head">
             <div>
               <h2>Something not working for you?</h2>
-              <p>Report it in the public issue tracker. Do not include private personal information.</p>
+              <p>Report it on GitHub. You need a free GitHub account. Everyone can read what you write, so do not include private details.</p>
             </div>
             <a className="btn btn-primary" href="https://github.com/Hendrizzzz/bettermaddela/issues/new/choose" target="_blank" rel="noopener noreferrer">
-              Report a problem <i className="bi bi-arrow-up-right" aria-hidden="true" />
+              Report a problem on GitHub <i className="bi bi-arrow-up-right" aria-hidden="true" />
             </a>
           </div>
         </div>

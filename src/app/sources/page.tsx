@@ -7,7 +7,7 @@ import withheld from "../../../research/2026-12-withheld-records.json";
 import { plainDashes } from "@/lib/plain-text";
 
 export const metadata: Metadata = {
-  title: "Sources and Verification",
+  title: "Check our sources",
   description: "Where every fact on BetterMaddela comes from, when we checked it, and what it cannot tell you.",
 };
 
@@ -55,7 +55,7 @@ export default function SourcesPage() {
   return (
     <>
       <PageHeader
-        title="Check our work"
+        title="Check our sources"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sources" }]}
       />
 

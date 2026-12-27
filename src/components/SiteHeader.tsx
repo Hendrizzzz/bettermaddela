@@ -151,6 +151,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
             >
               <Link ref={servicesRef} href="/services" className={pathname.startsWith("/services") ? "active" : ""} aria-haspopup="true" aria-expanded={servicesOpen} onClick={chooseServices}>{t("nav-services")} <i className="bi bi-chevron-down nav-caret" aria-hidden="true" /></Link>
               <ul className="dropdown-menu">
+                <li className="dropdown-all"><Link href="/services" onClick={leave}>{t("dropdown-all")}</Link></li>
                 {serviceLinks.map(([href, key]) => <li key={href}><Link href={href} onClick={leave}>{t(key)}</Link></li>)}
               </ul>
             </li>

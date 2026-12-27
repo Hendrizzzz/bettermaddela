@@ -9,6 +9,10 @@ import { SITE_URL } from "@/lib/site";
 export function SiteFooter() {
   const { language, t } = useLanguage();
   const pathname = usePathname();
+  /** A link that leaves the site says so, to the eye and to a screen reader. */
+  const away = (href: string, label: string) => (
+    <li><a href={href} target="_blank" rel="noopener noreferrer">{label} <i className="bi bi-arrow-up-right" aria-hidden="true" /><span className="sr-only"> {t("new-tab")}</span></a></li>
+  );
 
   return (
     <footer className="site-footer" lang={language === "fil" ? "fil" : "en"}>
@@ -49,10 +53,10 @@ export function SiteFooter() {
           <div className="footer-column">
             <h2 className="footer-heading">{t("footer-resources")}</h2>
             <ul>
-              <li><a href="https://data.gov.ph" target="_blank" rel="noopener noreferrer">{t("footer-open-data")}</a></li>
-              <li><a href="https://www.foi.gov.ph/" target="_blank" rel="noopener noreferrer">{t("footer-foi")}</a></li>
-              <li><a href="https://github.com/Hendrizzzz/bettermaddela" target="_blank" rel="noopener noreferrer">{t("footer-contribute")}</a></li>
-              <li><a href="https://github.com/Jayke770/betteraurora" target="_blank" rel="noopener noreferrer">{t("footer-foundation")}</a></li>
+              {away("https://data.gov.ph", t("footer-open-data"))}
+              {away("https://www.foi.gov.ph/", t("footer-foi"))}
+              {away("https://github.com/Hendrizzzz/bettermaddela", t("footer-contribute"))}
+              {away("https://github.com/Jayke770/betteraurora", t("footer-foundation"))}
             </ul>
             <p>{t("footer-attribution-note")}</p>
           </div>
