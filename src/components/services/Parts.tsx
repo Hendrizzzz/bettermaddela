@@ -5,6 +5,7 @@ import { useId, type ReactNode } from "react";
 import { RecordLinks } from "@/components/RecordLinks";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { CalendarFileMeta } from "@/lib/calendar-ics";
 import { useMyBarangay } from "@/lib/my-barangay";
 import { inFilipino } from "@/lib/record-words";
 import { serviceCopy, shortDate } from "@/lib/service-copy";
@@ -126,6 +127,17 @@ export function DateStrip({ dates }: { dates: string[] }) {
     <ul className="date-strip">
       {dates.map((date) => <Until key={date} date={date}><li>{shortDate(date, language)}</li></Until>)}
     </ul>
+  );
+}
+
+/** A file that puts the dates in the reader's own calendar. */
+export function CalendarLink({ file, note }: { file: CalendarFileMeta; note?: string }) {
+  const { language } = useLanguage();
+  return (
+    <div className="calendar-add">
+      <a className="text-link" href={file.href} download={file.filename}><i className="bi bi-calendar-check" aria-hidden="true" /> {file.label[language]}</a>
+      {note && <p className="fine">{note}</p>}
+    </div>
   );
 }
 

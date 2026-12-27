@@ -319,6 +319,38 @@ Before a record enters production, review or automated checks should reject it w
 
 Validation may be manual or automated, but its result must be reproducible from the record and its referenced evidence. High-risk direct confirmations and media permissions always require human review.
 
+## Public data exports
+
+Static machine-readable downloads under `/data/` (a `/data/index.json` manifest plus paired `.csv` and `.json` files) are built from reviewed records in `src/data/civic/` through a strict per-table allowlist in `src/lib/data-exports.ts`. Raw `records.json` and `sources.json` files are never serialized directly into `/data/`.
+
+### Allowlist and exclusions
+
+Only curated, non-personal tabular datasets with explicit units and verified primary provenance are exported:
+
+- `barangays` (PSA PSGC 2Q 2026 codes and classifications joined with 2015, 2020, and 2024 census counts and 2024 households);
+- `national-budget` (enacted FY 2020 to FY 2026 General Appropriations Act lines naming Maddela; un-enacted draft budgets such as FY 2027 are excluded);
+- `dpwh-contracts` (primary DPWH portal contract fields for 2016 to 2025, excluding boundary-derived fields such as `pointBarangay`);
+- `local-projects` (DILG SubayBAYAN LIME-20 works for 2022 to 2026, preserving unfinished statuses, `status_as_of` dates, and billboard- or form-backed implementing offices only);
+- `town-accounts` (Commission on Audit 2014 to 2025 municipal financial series in thousand Philippine pesos and audit opinions); and
+- `sources` (only the source registry entries cited by the five tables above, restricted to public citation and checksum fields).
+
+The following categories are strictly excluded from `/data/` exports:
+
+- officials, barangay rosters, and any other personal data or personal contact details (emails, mobile numbers, `headOfOffice`);
+- emergency, health, office, and service records, procurement buying plans (APP), election results, media items, OpenStreetMap extracts, and UN OCHA COD-AB borders or fields derived from them (`pointBarangay`); and
+- internal review and workflow metadata (`notes`, `reviewNotes`, `acceptedBy`, `acceptedAt`, `owner`, `verifier`, `updateCadence`, `sourceState`, `claimSources`, `archivePath`).
+
+### Per-table licensing and formatting
+
+- **No blanket open license.** Philippine government datasets that state no license must be labeled honestly (for example, “Government source, no license stated”) rather than assigned blanket CC0 or CC BY terms. Where a secondary index or republication carries an explicit license (such as People's Budget Coalition / BetterGov.PH CC BY 4.0 line discovery or BetterGov.ph CC0 1.0 DPWH snapshot), credit and scope that component separately from the underlying government source. Structured data (`schema.org` `Dataset`) omits a `license` URL when no blanket license exists and states the terms in `usageInfo`.
+- **Unambiguous units and status.** Monetary, percentage, and coordinate columns carry explicit unit suffixes (`_php`, `_thousand_php`, `_percent`, `_wgs84`) and keep appropriations, DPWH portal budgets, local obligations, and COA accrual figures distinct. Unfinished projects preserve their exact source status and `status_as_of` date.
+- **Deterministic, spreadsheet-safe files.** CSV files use UTF-8 with BOM (`\uFEFF`), CRLF line endings, RFC 4180 quoting, deterministic sorting, and a formula-injection guard prefixing leading `=`, `+`, `-`, `@`, tab, or CR string cells with `'` while keeping numeric columns as plain numbers. Every exported JSON file and `/data/index.json` carries the independent-project notice and resident-facing `limitations`.
+
+### Automated export checks
+
+- `scripts/data-exports.test.mjs` (`node --test`) verifies CSV escaping, BOM preservation, formula guarding, strict allowlists, deterministic output, and reconciliation with `records.json`.
+- `scripts/check-data-exports.mjs` inspects the built `out/data/` files to confirm exact byte lengths and SHA-256 hashes against `index.json`, valid BOM/CRLF/RFC 4180 CSV structure, exact headers and row counts, reconciled peso and census totals, and the complete absence of email addresses, Philippine mobile numbers, or banned internal keys.
+
 ## Acceptance boundary
 
 Research is complete enough for implementation only record by record. A partially complete handoff is acceptable when it clearly identifies unresolved items; those items remain blocked. The site may ship with fewer facts or pages, but it must not lower these gates to appear complete.

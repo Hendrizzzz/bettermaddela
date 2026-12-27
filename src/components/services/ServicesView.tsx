@@ -3,14 +3,15 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
-import { BarangayPick, directionsTo, Fact, MapLink, Sources, type BarangayChoice, type SourceRow, type Spot } from "@/components/services/Parts";
+import { BarangayPick, CalendarLink, directionsTo, Fact, MapLink, Sources, type BarangayChoice, type SourceRow, type Spot } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { serviceCategories } from "@/lib/service-categories";
+import type { CalendarFileMeta } from "@/lib/calendar-ics";
 import { longDate, serviceCopy } from "@/lib/service-copy";
 import type { Task } from "@/lib/service-data";
 
-export interface Voting { until: string; hours: string; email: string; closedFrom: string; closedThrough: string; unsureDay: string; unsureHearing: string; countsFrom: string; dayBefore: string; sources: SourceRow[] }
+export interface Voting { until: string; hours: string; email: string; closedFrom: string; closedThrough: string; unsureDay: string; unsureHearing: string; countsFrom: string; dayBefore: string; calendar: CalendarFileMeta; sources: SourceRow[] }
 
 function Hall({ icon, name, where, tasks }: { icon: string; name: string; where: ReactNode; tasks: { key: string; task: ReactNode; office?: ReactNode; href?: string }[] }) {
   return (
@@ -85,6 +86,7 @@ export function ServicesView({ townHall, barangays, barangay, municipal, sources
                 </strong></p>
                 <p>{t.registerGo} <Fact>{voting.hours}</Fact></p>
               </Until>
+              <CalendarLink file={voting.calendar} />
             </Until>
             <p>{t.questions} <a href={`mailto:${voting.email}`}>{voting.email}</a></p>
             <Sources rows={voting.sources} />

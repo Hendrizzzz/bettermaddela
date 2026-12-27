@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import { DataLinks } from "@/components/DataLinks";
 import { RecordMetaGroup } from "@/components/RecordMeta";
 import { SatelliteMap } from "@/components/SatelliteMap";
 import { BarangayQuestions, type PlaceQuestion } from "@/components/maps/BarangayQuestions";
@@ -60,6 +61,7 @@ export default function BarangaysPage() {
               credit: `${boundariesRecord.data.attribution}, simplified. ${SATELLITE_CREDIT}, taken November 17, 2026.`,
             }}
           />
+          <DataLinks files={[{ id: "barangays", label: "barangay population and homes" }]} />
         </div>
       </section>
 

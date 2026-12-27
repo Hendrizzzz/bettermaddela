@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { BudgetStages } from "@/components/BudgetStages";
+import { DataLinks } from "@/components/DataLinks";
 import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
 import { BudgetCoins } from "@/components/viz/BudgetCoins";
 import { Trend } from "@/components/viz/charts";
@@ -103,6 +105,11 @@ function formatMillions(value: number) {
 
 function formatDate(value: string) {
   return new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Manila" })
+    .format(new Date(`${value}T00:00:00+08:00`));
+}
+
+function longDate(value: string) {
+  return new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" })
     .format(new Date(`${value}T00:00:00+08:00`));
 }
 
@@ -293,7 +300,7 @@ const PLAN_NAMES: Record<string, { label: string; icon: string; photo?: string }
 
 // Where each year's lines are printed, opening at the first page that names Maddela.
 const MEGABYTES: Record<string, string> = { "dbm-gaa-2024-dpwh-projects": "400 MB", "dbm-gaa-2021-dpwh-projects": "70 MB", "dbm-gaa-2020-dpwh-projects": "69 MB" };
-const budgetDocuments = [...enactedBudget.data.items, ...nextBudget.data.items].reduce<Record<number, { href: string; size: string }[]>>((found, { year, document, page }) => {
+const budgetDocuments = [...enactedBudget.data.items, ...nextBudget.data.items.filter((item) => item.amount !== null)].reduce<Record<number, { href: string; size: string }[]>>((found, { year, document, page }) => {
   const source = getSource(document);
   found[year] ??= [];
   if (!found[year].some(({ href }) => href.startsWith(source.url!))) {
@@ -423,6 +430,7 @@ export default function BudgetPage() {
             }
           >
             <TownBooks years={books} />
+            <DataLinks files={[{ id: "town-accounts", label: "town accounts" }]} />
           </Figure>
         </div>
       </section>
@@ -435,9 +443,11 @@ export default function BudgetPage() {
             title={<>The national budget set aside <span className="text-forest">₱{(setAside / 1e9).toFixed(1)} billion</span> for Maddela from {enactedLines[0].year} to {Math.max(...enactedLines.map(({ year }) => year))}</>}
             note="This money is on top of the town’s own budget. Set aside does not mean spent or built. Repairs on long national roads that only carry Maddela’s name are left out, because the spot may be in another town."
           >
-            <BudgetCoins lines={enactedLines} next={nextLines} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />
+            <BudgetCoins lines={enactedLines} next={nextLines} nextAsOf={longDate(nextBudget.data.asOf)} nextChecked={longDate(nextBudget.lastVerified)} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />
             <p className="fine">Lines found with the <a href="https://budget.bettergov.ph" target="_blank" rel="noreferrer">People’s Budget</a> data by the People’s Budget Coalition and BetterGov.PH (CC BY 4.0), then checked one by one against the printed budget.</p>
+            <DataLinks files={[{ id: "national-budget", label: "2020 to 2026 national budget lines" }]} />
           </Figure>
+          <BudgetStages />
         </div>
       </section>
 

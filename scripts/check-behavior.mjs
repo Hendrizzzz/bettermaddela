@@ -235,6 +235,36 @@ await story("the chosen language holds on the next page", "/", {}, async (page) 
   await until(page, "the next page forgot the language", () => [...document.querySelectorAll('button[aria-pressed="true"]')].some((button) => /Filipino/.test(button.getAttribute("aria-label") ?? "")));
 });
 
+await story("the data downloads list six tables, a manifest and the files", "/sources/#download", {}, async (page) => {
+  const section = page.locator("#download");
+  if ((await section.locator("li").count()) !== 6) throw new Error("it does not list six tables");
+  await section.locator('a[href="/data/index.json"]').waitFor();
+  await section.locator('a[href="/data/national-budget.csv"][download]').waitFor();
+});
+
+await story("the 2027 budget compares four versions and lists what was left out", "/budget/#national", {}, async (page) => {
+  const folds = page.locator("#national .stages details");
+  await folds.nth(0).locator("summary").click();
+  const heads = await folds.nth(0).locator("thead th").allInnerTexts();
+  if (!["NEP", "House", "Senate", "Bicam"].every((word) => heads.some((head) => head.includes(word)))) throw new Error(`the table columns are ${heads.join(", ")}`);
+  if (!(await folds.nth(0).locator("tbody td", { hasText: "Dropped" }).count())) throw new Error("no dropped line is marked");
+  if (await folds.nth(0).locator("tbody td", { hasText: /^₱0(\.0)?M?$/ }).count()) throw new Error("a missing amount is shown as zero");
+  await folds.nth(1).locator("summary").click();
+  if ((await folds.nth(1).locator("li").count()) !== 11) throw new Error("it does not list the 11 lines left out");
+});
+
+await story("the tax page offers the 2027 dates as a calendar file", "/services/tax-payments/", { clock: "2026-12-28T09:00:00+08:00" }, async (page) => {
+  const link = page.locator('main a[href="/calendar/maddela-tax-dates-2027.ics"][download]');
+  await link.waitFor();
+  if (!(await page.request.get(await link.evaluate((node) => node.href))).ok()) throw new Error("the calendar file is missing");
+});
+
+await story("voter registration offers its dates as a calendar file", "/services/", { clock: "2026-12-28T09:00:00+08:00" }, async (page) => {
+  const link = page.locator('#vote a[href="/calendar/maddela-voter-registration-2027.ics"][download]');
+  await link.waitFor();
+  if (!(await page.request.get(await link.evaluate((node) => node.href))).ok()) throw new Error("the calendar file is missing");
+});
+
 const inView = (id) => {
   const box = document.getElementById(id)?.getBoundingClientRect();
   return Boolean(box) && box.top > -5 && box.top < innerHeight * 0.6;

@@ -12,6 +12,7 @@ export const peso = (value: number) => `₱${value.toLocaleString("en-PH")}`;
 export const serviceCopy = {
   en: {
     home: "Home", services: "Services", hall: "Municipal hall, Poblacion Norte", free: "Free",
+    calendarNote: "The town council may change these dates.",
     other: "Something else?", officials: "Find your barangay officials", mayorEmail: "Mayor’s office email:", from: "to",
     place: {
       directions: "Get directions", map: "See on map", hallName: "Municipal hall", mapAlt: (name: string) => `Street map showing where ${name} is. Opens directions.`,
@@ -109,6 +110,7 @@ export const serviceCopy = {
   fil: {
     home: "Home", services: "Mga serbisyo", hall: "Munisipyo, Poblacion Norte", free: "Libre",
     other: "Iba ba ang kailangan mo?", officials: "Hanapin ang mga opisyal ng barangay mo", mayorEmail: "Email ng opisina ng mayor:", from: "hanggang",
+    calendarNote: "Maaaring baguhin ng konseho ng bayan ang mga petsang ito.",
     place: {
       directions: "Paano pumunta", map: "Tingnan sa mapa", hallName: "Munisipyo", mapAlt: (name: string) => `Mapa ng kalye kung nasaan ang ${name}. Bubukas ang direksyon.`,
       mine: "Barangay mo", choose: "Piliin ang barangay mo", see: (name: string) => `Tingnan ang ${name}`,

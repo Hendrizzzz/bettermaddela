@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import { DataLinks } from "@/components/DataLinks";
 import { RecordMetaGroup } from "@/components/RecordMeta";
 import { Bars } from "@/components/viz/charts";
 import { Figure } from "@/components/viz/Figure";
@@ -74,6 +75,7 @@ export default function ProjectsPage() {
             ...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })),
             { label: "DPWH contracts", record: dpwhRecord },
           ]} />
+          <DataLinks files={[{ id: "local-projects", label: "local projects" }, { id: "dpwh-contracts", label: "DPWH contracts" }]} />
         </div>
       </section>
 
