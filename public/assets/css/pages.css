@@ -156,7 +156,8 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .side-nav h2 { font-size: var(--text-lead); margin-bottom: 8px; }
 .side-nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-body); }
 .side-nav a:hover, .side-nav a[aria-current] { font-weight: 600; }
-.sitemap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 48px; }
+.sitemap { columns: 4 220px; column-gap: 48px; }
+.sitemap > nav { break-inside: avoid; margin-bottom: 40px; }
 /* Barangay profile */
 .brgy-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
 .brgy-hero .where { margin-bottom: 28px; }
@@ -486,7 +487,6 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .deck-asks button[aria-current]::before { background: var(--color-accent); }
   .deck-asks span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .split, .directory, .faq { grid-template-columns: minmax(0, 1fr); }
-  .sitemap { grid-template-columns: 1fr 1fr; }
   .weather-widget, .weather-loading { grid-template-columns: 1fr 1fr; }
   .weather-daily, .weather-gale ~ .weather-daily { grid-column: 1 / -1; grid-row: auto; }
   .dir-people { grid-template-columns: 1fr 1fr; }
@@ -545,7 +545,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .desk { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 18px; }
   .desk > i { font-size: var(--text-figure); }
   .answer .btn { width: 100%; }
-  .dir-tools, .sitemap { grid-template-columns: minmax(0, 1fr); }
+  .dir-tools { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Town rules: one night, one week, then road-sign pictures */
@@ -616,3 +616,38 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .signs h3 { margin-top: 0; }
   .sign { width: 84px; height: 84px; }
 }
+
+/* Links inside lines and lists that lead on */
+.ticks a, .brgy-visit a { text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.entry .text-link { display: flex; width: fit-content; max-width: 100%; white-space: normal; }
+.directory > div > .text-link { margin-top: 12px; }
+.answer .desk + .desk, .entry[id], .sights li[id] { scroll-margin-top: 96px; }
+.faq-answer a[href^="tel:"] { display: inline-block; margin: -10px -6px; padding: 10px 6px; }
+.empty .btn { margin-inline: auto; }
+
+/* Names on a map that jump to their card. The wider hit area gives a finger 44px. */
+a.map-label::before { content: ""; position: absolute; inset: -11px -4px; }
+a.map-label:hover { text-decoration: underline; }
+
+/* 404 */
+.lost .search { max-width: 640px; }
+.lost-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; max-width: none; }
+
+/* Projects */
+.works-place { max-width: 320px; margin-bottom: 12px; }
+@media (scripting: none) { .works-place { display: none; } }
+.gallery figcaption a, .checklist a { display: inline-block; min-height: 44px; text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* Rain by month, inside the dark storm panel */
+.rain-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0 32px; }
+.rain-list li { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--color-line); }
+.rain-list strong { font-variant-numeric: tabular-nums; }
+
+/* What follows a button inside a card needs air. */
+.cards .btn + .price { margin-top: 14px; }
+
+/* What the site supports, on the accessibility page */
+.themes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 48px; }
+
+/* A "more" row that follows a checklist inside a card needs air above it */
+.cards .ticks + .disclose { margin-top: 12px; }

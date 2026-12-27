@@ -7,6 +7,7 @@ import { Fact, MapLink, Sources, telHref, type SourceRow } from "@/components/se
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy, lineWords } from "@/lib/contact-copy";
 import { longDate, serviceCopy } from "@/lib/service-copy";
+import { slugify } from "@/lib/slugify";
 
 export interface Entry { office: string; details: string; address?: string }
 export interface Group { entries: Entry[]; retrievedOn: string; sources: SourceRow[] }
@@ -29,7 +30,7 @@ function Line({ text }: { text: string }) {
   );
 }
 
-function Directory({ id, title, note, group, mapLinks = {}, children }: { id?: string; title: string; note: string; group: Group; mapLinks?: Record<string, string>; children?: ReactNode }) {
+function Directory({ id, title, note, group, mapLinks = {}, pageLinks = {}, children }: { id?: string; title: string; note: string; group: Group; mapLinks?: Record<string, string>; pageLinks?: Record<string, { href: string; label: string }>; children?: ReactNode }) {
   const heading = useId();
   const { language } = useLanguage();
   return (
@@ -42,12 +43,13 @@ function Directory({ id, title, note, group, mapLinks = {}, children }: { id?: s
       <div>
         <dl>
           {group.entries.map((entry) => (
-            <div className="entry" key={entry.office}>
+            <div className="entry" id={slugify(entry.office)} key={entry.office}>
               <dt><Fact>{entry.office}</Fact></dt>
               <dd>
                 {entry.details.split("; ").map((line) => <Line key={line} text={line} />)}
                 {entry.address && <span className="entry-line">{entry.address}</span>}
                 {mapLinks[entry.office] && <MapLink href={mapLinks[entry.office]}>{serviceCopy[language].place.map}</MapLink>}
+                {pageLinks[entry.office] && <Link className="text-link" href={pageLinks[entry.office].href}>{pageLinks[entry.office].label} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>}
               </dd>
             </div>
           ))}
@@ -58,8 +60,8 @@ function Directory({ id, title, note, group, mapLinks = {}, children }: { id?: s
   );
 }
 
-export function ContactView({ emergency, municipal, power, provincial, national, map, mapLinks, links }: {
-  emergency: SourceRow[]; municipal: Group; power: Group; provincial: Group; national: Group; map: ReactNode; mapLinks: Record<string, string>; links: { psa: string; zip: string };
+export function ContactView({ emergency, municipal, power, provincial, national, map, mapLinks, dswd, links }: {
+  emergency: SourceRow[]; municipal: Group; power: Group; provincial: Group; national: Group; map: ReactNode; mapLinks: Record<string, string>; dswd: string; links: { psa: string; zip: string };
 }) {
   const { language } = useLanguage();
   const t = contactCopy[language];
@@ -88,7 +90,9 @@ export function ContactView({ emergency, municipal, power, provincial, national,
           <Directory id="municipal" title={t.town} note={t.townNote} group={municipal}>{map}</Directory>
           <Directory id="power" title={t.power} note={t.powerNote} group={power} />
           <Directory id="province" title={t.province} note={t.provinceNote(longDate(provincial.retrievedOn, language))} group={provincial} mapLinks={mapLinks} />
-          <Directory title={t.national} note={t.nationalNote(longDate(national.retrievedOn, language))} group={national} />
+          <Directory title={t.national} note={t.nationalNote(longDate(national.retrievedOn, language))} group={national} pageLinks={{ [dswd]: { href: "/services/social-services#cash", label: t.cashBring } }}>
+            <Link className="text-link" href="/services/social-services#insurance">{serviceCopy[language].social.insurance} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </Directory>
         </div>
       </section>
 

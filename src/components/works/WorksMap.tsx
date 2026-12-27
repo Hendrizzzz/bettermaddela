@@ -27,8 +27,9 @@ function peso(value: number) {
  * cost, and the years can be played or dragged. The list under the map holds every work, with the same filter, so
  * nothing depends on being able to use the map.
  */
-export function WorksMap({ works, outlines, width, height, photos, start }: {
+export function WorksMap({ works, barangays, outlines, width, height, photos, start }: {
   works: MapWork[];
+  barangays: { slug: string; name: string }[];
   outlines: { slug: string; d: string }[];
   width: number;
   height: number;
@@ -45,6 +46,17 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
   const [playing, setPlaying] = useState(false);
   const clock = useRef<gsap.core.Tween | null>(null);
   useEffect(() => () => { clock.current?.kill(); }, []);
+  // A barangay page sends its readers here with ?barangay=, so the map opens on that barangay alone.
+  const [place, setPlace] = useState("");
+  useEffect(() => {
+    const wanted = new URLSearchParams(window.location.search).get("barangay") ?? "";
+    if (barangays.some(({ slug }) => slug === wanted)) setPlace(wanted);
+  }, [barangays]);
+  function choosePlace(slug: string) {
+    setPlace(slug);
+    window.history.replaceState(null, "", slug ? `?barangay=${slug}` : window.location.pathname);
+  }
+  const here = useMemo(() => (place ? works.filter((work) => work.barangay === place) : works), [works, place]);
 
   function stop() {
     clock.current?.kill();
@@ -79,7 +91,7 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
     return () => observer.disconnect();
   }, [frame]);
 
-  const shown = useMemo(() => works.filter((work) => (kind === "all" || work.kind === kind) && work.year <= year), [works, kind, year]);
+  const shown = useMemo(() => here.filter((work) => (kind === "all" || work.kind === kind) && work.year <= year), [here, kind, year]);
   // Large dots first, so small ones stay on top and reachable.
   const mapped = useMemo(() => shown.filter((work) => work.point).sort((a, b) => (b.amount ?? 0) - (a.amount ?? 0)), [shown]);
   // The card follows the clock: while the years play, it shows the largest work of each year.
@@ -108,12 +120,19 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
   return (
     <div className="works-map">
       <link rel="preload" as="image" href="/assets/images/satellite/maddela.webp" fetchPriority="high" />
+      <div className="field works-place">
+        <select value={place} aria-label="Show one barangay" onChange={(event) => choosePlace(event.target.value)}>
+          <option value="">All barangays</option>
+          {barangays.map((entry) => <option key={entry.slug} value={entry.slug}>{entry.name}</option>)}
+        </select>
+      </div>
+
       <div className="filters" role="group" aria-label="Show one kind of work">
-        <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>All {works.length}</button>
+        <button type="button" aria-pressed={kind === "all"} onClick={() => setKind("all")}>All {here.length}</button>
         {KINDS.map((entry) => (
           <button type="button" key={entry.key} aria-pressed={kind === entry.key} onClick={() => setKind(entry.key)}>
             <i className={`kind-${entry.key}`} aria-hidden="true" />
-            {entry.label} {works.filter((item) => item.kind === entry.key).length}
+            {entry.label} {here.filter((item) => item.kind === entry.key).length}
           </button>
         ))}
       </div>
@@ -134,7 +153,7 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
         >
           <defs><clipPath id="works-clip">{outlines.map((entry) => <path key={entry.slug} d={entry.d} />)}</clipPath></defs>
           <image href="/assets/images/satellite/maddela.webp" width={width} height={height} clipPath="url(#works-clip)" preserveAspectRatio="none" className="works-photo" />
-          <g className="works-land">{outlines.map((entry) => <path key={entry.slug} d={entry.d} className={entry.slug === work?.barangay ? "is-current" : undefined} />)}</g>
+          <g className="works-land">{outlines.map((entry) => <path key={entry.slug} d={entry.d} className={entry.slug === (place || work?.barangay) ? "is-current" : undefined} />)}</g>
           {mapped.map((entry) => (
             <circle key={entry.code} cx={entry.point![0]} cy={entry.point![1]} r={radius(entry.amount)} strokeWidth={scale} className={`kind-${entry.kind}`} />
           ))}
@@ -162,11 +181,12 @@ export function WorksMap({ works, outlines, width, height, photos, start }: {
           </dl>
         </aside>}
       </div>
-      <p className="fig-note">Bigger dots cost more. {mapped.length} of these {shown.length} have a published location; the rest are in the list. DPWH reports the status of its own works, and local governments report theirs to DILG. The DPWH list ends in 2025.</p>
+      <p className="fig-note">Tap a dot to see the project. Bigger dots cost more. {mapped.length} of these {shown.length} have a published location; the rest are in the list. DPWH reports the status of its own works, and local governments report theirs to DILG. The DPWH list ends in 2025.</p>
 
       <details className="disclose disclose--inline fig-more">
         <summary>See the list</summary>
         <div className="disclose-body">
+          {shown.length === 0 && <p>No works on record match.</p>}
           <ul className="works">
             {shown.map((entry) => (
               <li key={entry.code}>

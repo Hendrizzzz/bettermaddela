@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EnglishOnly } from "@/components/layout/EnglishOnly";
 
 interface PageHeaderProps {
   title: string;
@@ -30,6 +31,7 @@ export default function PageHeader({
           })}
         </nav>
         <h1>{title}</h1>
+        <EnglishOnly />
         {description && <p className="page-header-desc">{description}</p>}
       </div>
     </section>

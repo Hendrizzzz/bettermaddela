@@ -177,6 +177,12 @@ export default function StatisticsPage() {
             />
           </div>
           <details className="disclose disclose--inline fig-more">
+            <summary>See monthly rainfall</summary>
+            <ul className="rain-list disclose-body">
+              {months.map((_, index) => <li key={index}><span>{new Intl.DateTimeFormat("en-PH", { month: "long" }).format(new Date(2026, index, 15))}</span><strong>{Math.round(rainMonths[index])} mm</strong></li>)}
+            </ul>
+          </details>
+          <details className="disclose disclose--inline fig-more">
             <summary>See the families each storm drove from home</summary>
             <div className="disclose-body">
               <Bars

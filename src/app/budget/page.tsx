@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
 import { BudgetCoins } from "@/components/viz/BudgetCoins";
@@ -377,7 +378,7 @@ export default function BudgetPage() {
             wide
             sources={<RecordMeta record={plan2026} />}
             title="Roads top the town’s 2026 shopping list"
-            note="The six largest lines in the 2026 buying plan. A bigger block costs more. A plan is a ceiling, not money already spent. The photos show finished town projects of the same kind."
+            note={<>The six largest lines in the 2026 buying plan. A bigger block costs more. A plan is a ceiling, not money already spent. The photos show finished town projects of the same kind. <Link href="/projects">See roads and other works on record</Link>.</>}
           >
             <Blocks
               label={`Largest lines in the 2026 buying plan: ${plan.map(({ name, amount }) => `${PLAN_NAMES[name]?.label ?? name}, ${formatMillions(amount)}`).join("; ")}`}
@@ -431,7 +432,7 @@ export default function BudgetPage() {
           <Figure
             wide
             sources={<RecordMetaGroup records={[{ label: "2020 to 2026 budgets", record: enactedBudget }, { label: "2027 draft", record: nextBudget }]} />}
-            title={<>The national budget set aside <span className="text-forest">₱{(setAside / 1e9).toFixed(1)} billion</span> for Maddela since {enactedLines[0].year}</>}
+            title={<>The national budget set aside <span className="text-forest">₱{(setAside / 1e9).toFixed(1)} billion</span> for Maddela from {enactedLines[0].year} to {Math.max(...enactedLines.map(({ year }) => year))}</>}
             note="This money is on top of the town’s own budget. Set aside does not mean spent or built. Repairs on long national roads that only carry Maddela’s name are left out, because the spot may be in another town."
           >
             <BudgetCoins lines={enactedLines} next={nextLines} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />

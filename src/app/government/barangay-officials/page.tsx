@@ -131,7 +131,7 @@ export default function BarangayOfficialsPage() {
           />
           <p className="record-meta">
             Names are as listed in the DILG Barangay Officials Profiling System (Region 2 masterlist,
-            August 2026). Some phone numbers are shared by several officials, others are listed for one official only. Seats missing from the source are left out, not shown as vacant.
+            December 2026). Some phone numbers are shared by several officials, others are listed for one official only. Seats missing from the source are left out, not shown as vacant.
           </p>
           <RecordMeta record={officialsRecord} />
         </div>

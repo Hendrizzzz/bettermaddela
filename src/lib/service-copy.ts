@@ -26,6 +26,7 @@ export const serviceCopy = {
       others: "Other papers", barangay: "Barangay papers", barangayFor: "Go to your barangay hall.",
       id: "National ID", idUnknown: "The list does not say what to bring.", idList: "See the official list",
       nbi: "NBI clearance", nbiGo: "Apply online, choose a branch and day, then pay. Then go to", nbiHours: "NBI does not list its opening hours.", firstJob: "First job? The clearance is free", firstJobGo: "Use NBI’s page for first-time job seekers. Also bring:", firstJobButton: "Apply for free", nbiButton: "Apply online",
+      nbiQuiet: (date: string) => `NBI starts a new system on ${date}. Its online application is closed for now, and the steps and fee may change.`, nbiNotice: "Read NBI’s notice", nbiNew: "NBI has a new system. Check the steps and fee there first.",
     },
     business: {
       first: "First, your barangay hall", firstFor: "Get the barangay clearance.", then: "Then, the mayor’s office", thenFor: "Get the business permit.",
@@ -52,12 +53,13 @@ export const serviceCopy = {
       pictureAlt: (name: string) => `Barangay ${name} seen from space, with its boundary drawn in white`,
       pictures: "Pictures from above, November 17, 2026.",
       notOpen: "We could not confirm this center is still open. Check before you travel.",
+      askPhilHealth: "Ask PhilHealth",
     },
     social: {
       danger: "In danger? Free call", dswd: "DSWD office in Quirino", jumps: { seniors: "Seniors", pwd: "PWD", cash: "Cash help", insurance: "PhilHealth and SSS" },
       go: "Go to the social welfare office", for: "For families, children, seniors and persons with disability.",
       seniors: "Money for seniors", monthly: "a month from DSWD, if all of these are true:", gift: "for your birthday at", ask: "Ask the social welfare office or the senior citizens office (OSCA).",
-      monthBring: "Bring for the monthly money", giftBring: "Bring for the birthday gift",
+      monthBring: "Bring for the monthly money", whereFile: "Ask the municipal social welfare office where to file.", giftBring: "Bring for the birthday gift",
       pwd: "Persons with disability", pwdFor: "Ask the social welfare office about the PWD ID and benefits. The steps and papers are not confirmed yet.",
       cash: "Cash help from DSWD", cashFor: "The office is in Cabarroguis. A social worker decides who gets help and how much.", takes: "Allow",
       pick: "What is it for?", always: "Always bring",
@@ -67,15 +69,15 @@ export const serviceCopy = {
       unknown: "The municipal office’s hours and phone number are not confirmed yet. Call DSWD before you travel to Cabarroguis.",
     },
     education: {
-      go: "Ask at your school", for: "For enrollment, papers and scholarships.", dates: "School dates", back: "Classes start again",
+      go: "Ask at your school", for: "For enrollment, papers and scholarships.", dates: (years: string) => `School dates, ${years}`, back: "Classes start again",
       over: "Dates for the next school year are not here yet.", note: "A private school may follow its own dates. A storm or a local holiday can stop classes.",
       help: "Help with school costs", helpNote: "DSWD cash help and what to bring",
       unknown: "We have not confirmed a town scholarship. Ask at the municipal hall.",
     },
     agriculture: {
-      go: "Go to the agriculture office", insurance: "Free crop insurance", farm: (small: string, big: number) => `Covers ${small} square meters to ${big} hectares for each farmer or household`, registry: "On the farmer registry (RSBSA)",
-      covers: "It covers:", ask: "Ask the agriculture office first. The insurance office, PCIC, has a branch in Santiago City.",
-      asOf: (date: string) => `Rules as of ${date}.`, over: "These were the 2026 rules. Ask if they are still the same.",
+      go: "Go to the agriculture office", insurance: "Free crop insurance", farm: (small: string, big: number) => `Covers ${small} square meters to ${big} hectares for each farmer or household`, registry: "Listed in the government’s farmer registry (RSBSA)",
+      covers: "It covers:", ask: "Ask the agriculture office how to join. The insurance office, PCIC, has a branch in Santiago City.",
+      rules: (year: number) => `${year} rules. Ask about ${year + 1}.`, over: "These were the 2026 rules. Ask if they are still the same.",
       prices: "Rice and food prices", pricesNote: "What food costs in Quirino now and a year ago", rain: "Storms and rain by month", rainNote: "When the wet months usually come",
       unknown: "Free seeds, fertilizer and office hours are not confirmed yet.",
     },
@@ -86,7 +88,7 @@ export const serviceCopy = {
     },
     roads: {
       barangay: "Barangay road or water line", barangayFor: "Tell your barangay hall.", town: "Town road, bridge or building permit", townFor: "Go to the municipal engineer.",
-      power: "No electricity", powerFor: "Call the QUIRELCO Maddela branch.", works: "Map of public works", worksNote: "Find a road or building, its cost and which office it belongs to",
+      power: "No electricity", powerFor: "Call the QUIRELCO Maddela branch.", works: "Not sure which office? See listed projects", worksNote: "Only projects in our records are listed",
       unknown: "Building permit fees, papers and office hours are not confirmed yet.",
     },
     waste: {
@@ -120,6 +122,7 @@ export const serviceCopy = {
       others: "Iba pang papeles", barangay: "Papeles mula sa barangay", barangayFor: "Pumunta sa barangay hall ninyo.",
       id: "National ID", idUnknown: "Hindi nakasulat sa listahan kung ano ang dadalhin.", idList: "Tingnan ang opisyal na listahan",
       nbi: "NBI clearance", nbiGo: "Mag-apply online, pumili ng branch at araw, saka magbayad. Tapos pumunta sa", nbiHours: "Walang nakasulat na oras sa listahan ng NBI.", firstJob: "Unang trabaho? Libre ang clearance", firstJobGo: "Gamitin ang page ng NBI para sa first-time job seeker. Dalhin din ang:", firstJobButton: "Mag-apply nang libre", nbiButton: "Mag-apply online",
+      nbiQuiet: (date: string) => `May bagong sistema ang NBI simula ${date}. Sarado muna ang online application nito, at puwedeng magbago ang mga hakbang at bayad.`, nbiNotice: "Basahin ang paunawa ng NBI", nbiNew: "May bagong sistema ang NBI. Tingnan muna roon ang mga hakbang at bayad.",
     },
     business: {
       first: "Una, sa barangay hall ninyo", firstFor: "Kumuha ng barangay clearance.", then: "Sunod, sa opisina ng mayor", thenFor: "Kumuha ng business permit.",
@@ -146,12 +149,13 @@ export const serviceCopy = {
       pictureAlt: (name: string) => `Barangay ${name} mula sa kalawakan, may puting guhit ang hangganan`,
       pictures: "Mga larawan mula sa itaas, Nobyembre 17, 2026.",
       notOpen: "Hindi namin tiyak kung bukas pa ang center na ito. Alamin muna bago bumiyahe.",
+      askPhilHealth: "Magtanong sa PhilHealth",
     },
     social: {
       danger: "Nasa panganib? Libreng tawag", dswd: "Opisina ng DSWD sa Quirino", jumps: { seniors: "Senior", pwd: "PWD", cash: "Tulong na pera", insurance: "PhilHealth at SSS" },
       go: "Pumunta sa social welfare office", for: "Para sa pamilya, bata, senior at may kapansanan.",
       seniors: "Pera para sa senior", monthly: "bawat buwan mula sa DSWD, kung totoo ang lahat ng ito:", gift: "sa kaarawan mo sa edad na", ask: "Magtanong sa social welfare office o sa opisina ng senior citizens (OSCA).",
-      monthBring: "Dalhin para sa buwanang pera", giftBring: "Dalhin para sa regalo sa kaarawan",
+      monthBring: "Dalhin para sa buwanang pera", whereFile: "Itanong sa social welfare office ng munisipyo kung saan mag-a-apply.", giftBring: "Dalhin para sa regalo sa kaarawan",
       pwd: "May kapansanan", pwdFor: "Magtanong sa social welfare office tungkol sa PWD ID at mga benepisyo. Hindi pa namin nakukumpirma ang mga hakbang at papeles.",
       cash: "Tulong na pera mula sa DSWD", cashFor: "Nasa Cabarroguis ang opisina. Social worker ang nagpapasya kung sino ang tutulungan at kung magkano.", takes: "Maglaan ng",
       pick: "Para saan ito?", always: "Laging dalhin",
@@ -161,15 +165,15 @@ export const serviceCopy = {
       unknown: "Hindi pa namin nakukumpirma ang oras at telepono ng opisina sa munisipyo. Tawagan muna ang DSWD bago bumiyahe sa Cabarroguis.",
     },
     education: {
-      go: "Magtanong sa paaralan ninyo", for: "Para sa enrollment, papeles at scholarship.", dates: "Mga petsa sa paaralan", back: "Balik klase",
+      go: "Magtanong sa paaralan ninyo", for: "Para sa enrollment, papeles at scholarship.", dates: (years: string) => `Mga petsa sa paaralan, ${years}`, back: "Balik klase",
       over: "Wala pa rito ang mga petsa ng susunod na school year.", note: "Puwedeng iba ang petsa sa pribadong paaralan. Puwede ring walang pasok dahil sa bagyo o lokal na holiday.",
       help: "Tulong sa gastos sa pag-aaral", helpNote: "Tulong na pera mula sa DSWD at ang mga dadalhin",
       unknown: "Hindi pa namin nakukumpirma kung may scholarship ang bayan. Magtanong sa munisipyo.",
     },
     agriculture: {
-      go: "Pumunta sa agriculture office", insurance: "Libreng crop insurance", farm: (small: string, big: number) => `Sakop ang ${small} metro kuwadrado hanggang ${big} ektarya sa bawat magsasaka o pamilya`, registry: "Nasa listahan ng mga magsasaka (RSBSA)",
-      covers: "Sakop nito:", ask: "Magtanong muna sa agriculture office. May opisina sa Santiago City ang PCIC, ang nagbibigay ng insurance.",
-      asOf: (date: string) => `Patakaran noong ${date}.`, over: "Patakaran ito noong 2026. Itanong kung ganito pa rin.",
+      go: "Pumunta sa agriculture office", insurance: "Libreng crop insurance", farm: (small: string, big: number) => `Sakop ang ${small} metro kuwadrado hanggang ${big} ektarya sa bawat magsasaka o pamilya`, registry: "Nakalista sa rehistro ng gobyerno ng mga magsasaka (RSBSA)",
+      covers: "Sakop nito:", ask: "Itanong sa agriculture office kung paano sumali. May opisina sa Santiago City ang PCIC, ang nagbibigay ng insurance.",
+      rules: (year: number) => `Patakaran ng ${year}. Itanong ang para sa ${year + 1}.`, over: "Patakaran ito noong 2026. Itanong kung ganito pa rin.",
       prices: "Presyo ng bigas at pagkain", pricesNote: "Presyo sa Quirino ngayon at noong isang taon", rain: "Bagyo at ulan bawat buwan", rainNote: "Kung kailan karaniwang maulan",
       unknown: "Hindi pa namin nakukumpirma ang tungkol sa libreng binhi, abono at oras ng opisina.",
     },
@@ -180,7 +184,7 @@ export const serviceCopy = {
     },
     roads: {
       barangay: "Kalsada o linya ng tubig ng barangay", barangayFor: "Sabihin sa barangay hall ninyo.", town: "Kalsada o tulay ng bayan, o building permit", townFor: "Pumunta sa municipal engineer.",
-      power: "Walang kuryente", powerFor: "Tumawag sa QUIRELCO Maddela branch.", works: "Mapa ng mga proyekto", worksNote: "Hanapin ang kalsada o gusali, magkano ito at kung aling opisina ang may hawak",
+      power: "Walang kuryente", powerFor: "Tumawag sa QUIRELCO Maddela branch.", works: "Hindi sigurado sa opisina? Tingnan ang mga proyekto", worksNote: "Mga proyektong nasa aming talaan lang ang nakalista",
       unknown: "Hindi pa namin nakukumpirma ang bayad at papeles sa building permit at ang oras ng opisina.",
     },
     waste: {

@@ -49,7 +49,7 @@ const homeCopy = {
     title: "Find what you need in Maddela",
     intro: "Services, officials, money and projects of Maddela, Quirino, in plain words and pictures.",
     tryLabel: "Try",
-    tries: [["Birth certificate", "/services/certificates"], ["My barangay", "/barangays"], ["Emergency numbers", "/contact"]],
+    tries: [["Birth certificate", "/services/certificates"], ["My barangay", "/barangays"], ["Emergency and office numbers", "/contact"]],
     map: {
       pick: "Pick your barangay", open: "See {name}", people: "people", homes: "homes", children: "of every 10 are children", works: ["public work on record", "public works on record"], barangays: "barangays",
       town: "Tap the map or pick your barangay.", kept: "This device will remember your barangay.", forget: "Forget it", above: "{name} seen from above",
@@ -95,7 +95,7 @@ const homeCopy = {
     title: "Hanapin ang kailangan mo sa Maddela",
     intro: "Mga serbisyo, opisyal, pondo at proyekto ng Maddela, Quirino, sa simpleng salita at larawan.",
     tryLabel: "Subukan",
-    tries: [["Birth certificate", "/services/certificates"], ["Ang barangay ko", "/barangays"], ["Mga numerong pang-emergency", "/contact"]],
+    tries: [["Birth certificate", "/services/certificates"], ["Ang barangay ko", "/barangays"], ["Numero ng emergency at opisina", "/contact"]],
     map: {
       pick: "Piliin ang barangay mo", open: "Tingnan ang {name}", people: "tao", homes: "bahay", children: "sa bawat 10 ay bata", works: ["proyektong nakatala", "proyektong nakatala"], barangays: "barangay",
       town: "Pindutin ang mapa o piliin ang barangay mo.", kept: "Tatandaan ng device na ito ang barangay mo.", forget: "Kalimutan", above: "Ang {name} mula sa itaas",

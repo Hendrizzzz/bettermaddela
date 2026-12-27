@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
 export interface SourceListRecord {
@@ -54,6 +54,7 @@ function RecordLine({ record }: { record: SourceListRecord }) {
 /** Records sit in topics that open. Links from other pages open their topic and their record. */
 export function SourcesList({ records, topics }: { records: SourceListRecord[]; topics: string[] }) {
   const [query, setQuery] = useState("");
+  const field = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     function openTarget() {
@@ -89,6 +90,7 @@ export function SourcesList({ records, topics }: { records: SourceListRecord[]; 
       <div className="field">
         <i className="bi bi-search" aria-hidden="true" />
         <input
+          ref={field}
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
@@ -114,7 +116,12 @@ export function SourcesList({ records, topics }: { records: SourceListRecord[]; 
             })}
           </div>
         )}
-      {words.length > 0 && found.length === 0 && <p className="empty">No record matches that search.</p>}
+      {words.length > 0 && found.length === 0 && (
+        <div className="empty">
+          <p>No record matches that search.</p>
+          <button type="button" className="btn btn-secondary" onClick={() => { setQuery(""); field.current?.focus(); }}>Clear search</button>
+        </div>
+      )}
     </>
   );
 }

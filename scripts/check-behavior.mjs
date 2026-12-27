@@ -114,6 +114,48 @@ await story("site search sends urgent and everyday words to the right page", "/"
   }
 });
 
+await story("a health word in either language opens the list already narrowed to it", "/", {}, async (page) => {
+  const needs = { ngipin: "dental-care", "kagat ng aso": "animal-bites" };
+  for (const [words, need] of Object.entries(needs)) {
+    // The second search starts on the health page itself, where only the part after "#" changes.
+    const form = page.getByRole("search").first();
+    if (!(await form.isVisible())) await page.locator('header button[aria-haspopup="dialog"]').click();
+    const field = page.getByRole("combobox", { name: /BetterMaddela/ }).first();
+    await field.fill(words);
+    await page.getByRole("option").first().waitFor();
+    await field.press("Enter");
+    await page.waitForURL(`**/services/health/#${need}`);
+    await until(page, `"${words}" did not pick ${need}`, (want) => {
+      const pressed = document.querySelector('main [role="group"] button[aria-pressed="true"]');
+      return pressed?.textContent.toLowerCase().replace(/ /g, "-") === want && document.querySelectorAll("main li.place-card").length < 5;
+    }, need);
+  }
+});
+
+await story("a barangay page's works link opens the map on that barangay", "/government/barangays/dipintin/", {}, async (page) => {
+  const said = await page.getByRole("heading", { level: 2, name: /public works? on record/i }).innerText(), count = Number(said.match(/\d+/)?.[0] ?? 0);
+  await page.locator('main a[href="/projects/?barangay=dipintin"]').click();
+  await page.waitForURL("**/projects/?barangay=dipintin");
+  await until(page, `the map is not on Dipintin with ${count} works`, (want) =>
+    document.querySelector("main select")?.value === "dipintin" && document.querySelectorAll("main details ul.works > li").length === want, count);
+});
+
+const applyLinks = 'main a[href="https://clearance.nbi.gov.ph"], main a[href="https://firsttimejobseekers.nbi.gov.ph"]';
+for (const [day, clock, count] of [["before NBI's new system starts", "2026-12-28T09:00:00+08:00", 0], ["after it starts", "2027-01-05T09:00:00+08:00", 2]]) {
+  await story(`NBI application links ${count ? "show" : "stay away"} ${day}`, "/services/certificates/", { clock }, async (page) => {
+    await page.waitForTimeout(300);
+    await until(page, `expected ${count} NBI application links`, ([selector, want]) => document.querySelectorAll(selector).length === want, [applyLinks, count]);
+  });
+}
+
+await story("the questions page reads in Filipino after switching", "/faq/", {}, async (page) => {
+  await page.getByRole("button", { name: /Filipino/ }).first().click();
+  await until(page, "the page is still in English", () => {
+    const main = document.querySelector("main");
+    return main.querySelector('[lang="fil"] h1') !== null && !/official government website|Something wrong here/.test(main.textContent) && main.querySelector('a[href="tel:911"]') !== null;
+  });
+});
+
 await story("ordinance search shows only what matches", "/legislative/", {}, async (page) => {
   const field = page.getByRole("main").getByRole("searchbox");
   const shown = () => page.locator("main details li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));

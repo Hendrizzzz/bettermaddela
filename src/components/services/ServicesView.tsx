@@ -64,7 +64,7 @@ export function ServicesView({ townHall, barangays, barangay, municipal, sources
               icon="bi-signpost-split"
               name={t.elsewhere}
               where={<p>{t.elsewhereFor}</p>}
-              tasks={[other(t.vote, "#vote"), other(t.cash, "/services/social-services#cash"), other(t.insurance, "/services/social-services#insurance"), other(t.id, "/services/certificates#papers"), other(t.doctor, "/services/health")]}
+              tasks={[other(t.vote, "#vote"), other(t.cash, "/services/social-services#cash"), other(t.insurance, "/services/social-services#insurance"), other(t.id, "/services/certificates#national-id"), other(t.doctor, "/services/health")]}
             />
           </ul>
           <p className="fine">{t.law}</p>

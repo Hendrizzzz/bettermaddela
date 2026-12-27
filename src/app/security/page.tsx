@@ -12,7 +12,7 @@ export default function SecurityPage() {
   return (
     <>
       <PageHeader
-        title="Security Policy"
+        title="Report a security problem"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Security" }]}
       />
 
@@ -35,7 +35,7 @@ export default function SecurityPage() {
                 <h2>Report a Vulnerability</h2>
                 <p className="legal-highlight">BetterMaddela is an independent, open-source civic-information project. Please disclose suspected vulnerabilities privately, not in a public issue, discussion, pull request, or chat.</p>
                 <p>
-                  Use <a href="https://github.com/Hendrizzzz/bettermaddela/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private vulnerability reporting</a>. If that form is unavailable, open a public issue asking the maintainer to enable a private reporting channel, and include no vulnerability details in that issue.
+                  Reports go through GitHub, and you need a free GitHub account. Use <a href="https://github.com/Hendrizzzz/bettermaddela/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub private vulnerability reporting</a>. If that form is unavailable, open a public issue asking the maintainer to enable a private reporting channel, and include no vulnerability details in that issue.
                 </p>
               </section>
 

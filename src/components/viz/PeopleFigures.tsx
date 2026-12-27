@@ -46,7 +46,7 @@ export function PeopleFigures() {
       </Figure>
       <Figure
         title={`${Math.round((ages.data.broadAges.under15 / ages.data.total) * 10)} in 10 people were children under 15 in 2020`}
-        note="Everyone counted in the census, by age."
+        note={`${format(ages.data.broadAges.under15)} of ${format(ages.data.total)} people in the 2020 census were under 15.`}
       >
         <Pyramid
           rows={decades}

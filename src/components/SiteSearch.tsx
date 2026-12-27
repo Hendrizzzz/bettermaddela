@@ -17,20 +17,29 @@ const searchCopy = {
     browse: "Browse all services",
     person: "Looking for a barangay official?",
     lookup: "Search their names",
+    choose: "Choose a result",
     results: (count: number) => `${count} ${count === 1 ? "result" : "results"}`,
     kinds: { service: "Service", page: "Page", barangay: "Barangay" },
   },
   fil: {
     label: "Maghanap sa BetterMaddela",
-    placeholder: "Maghanap ng serbisyo, tanggapan o barangay",
+    placeholder: "Maghanap ng serbisyo o barangay",
     empty: "Wala pang tumutugma.",
     browse: "Tingnan ang lahat ng serbisyo",
     person: "May hinahanap na opisyal ng barangay?",
     lookup: "Hanapin ang pangalan",
+    choose: "Pumili ng resulta",
     results: (count: number) => `${count} resulta`,
     kinds: { service: "Serbisyo", page: "Pahina", barangay: "Barangay" },
   },
 } as const;
+
+/** Words that show the reader is asking something, not typing a person's name. */
+const NOT_A_NAME = new Set("ang ng sa mga may walang wala paano saan ano sino kailan magkano how where what who when the is for my cedula sedula".split(" "));
+const couldBeName = (query: string) => {
+  const words = query.trim().split(/\s+/);
+  return words.length <= 4 && words.every((word) => /^\p{L}[\p{L}.'’-]+$/u.test(word) && !NOT_A_NAME.has(word.toLowerCase()));
+};
 
 /** `guess`: nothing has every word. `sure`: Enter may open the first answer without asking. */
 function findMatches(index: SearchEntry[], query: string) {
@@ -71,7 +80,10 @@ export function SiteSearch({
     if (!entry) return;
     setOpen(false);
     onDone?.();
-    router.push(entry.href);
+    const [path, hash] = entry.href.split("#");
+    // On the page already open, only a real change of address tells the page which part was chosen.
+    if (hash && window.location.pathname.replace(/\/$/, "") === path.replace(/\/$/, "")) window.location.hash = hash;
+    else router.push(entry.href);
   }
 
   function handleSubmit(event: FormEvent) {
@@ -131,6 +143,7 @@ export function SiteSearch({
       </div>
       <p className="sr-only" role="status">{showPanel ? copy.results(matches.length) : ""}</p>
       <div className="search-results" hidden={!showPanel}>
+        {!sure && matches.length > 0 && <p className="search-empty">{copy.choose}</p>}
         <ul id={listId} role="listbox" aria-label={copy.label}>
           {matches.map((entry, position) => (
             <li
@@ -152,7 +165,7 @@ export function SiteSearch({
             {copy.empty} <Link className="text-link" href="/services" onClick={onDone}>{copy.browse}</Link>
           </p>
         )}
-        {guess && (
+        {guess && couldBeName(query) && (
           <p className="search-empty">
             {copy.person} <a className="text-link" href={`/government/barangay-officials/?name=${encodeURIComponent(query.trim())}`}>{copy.lookup}</a>
           </p>

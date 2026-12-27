@@ -49,10 +49,10 @@ export const serviceData = {
   certificates: () => {
     const psa = getRecord<{ services: { id: string; name: string; url: string; deliveredPesos: Fees; viewOnlinePesos?: Fees; deliveryOutsideManila: string }[] }>("psa-certificates-online-2026").data;
     const id = getRecord<{ place: string; days: string; hours: string; url: string }>("national-id-center-cabarroguis-2026").data;
-    const nbi = getRecord<{ latitude: number; longitude: number; address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string; firstTimeJobSeekers: { url: string; alsoBring: string[] } }>("nbi-clearance-santiago-2026").data;
+    const nbi = getRecord<{ latitude: number; longitude: number; address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string; firstTimeJobSeekers: { url: string; alsoBring: string[] }; newSystem: { startsOn: string; noticeUrl: string } }>("nbi-clearance-santiago-2026").data;
     return {
       townHall: townHall.spot, psa: psa.services, id: { place: id.place, days: id.days, hours: id.hours, url: id.url },
-      nbi: { lat: nbi.latitude, lng: nbi.longitude, address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl, firstJob: nbi.firstTimeJobSeekers },
+      nbi: { lat: nbi.latitude, lng: nbi.longitude, address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl, firstJob: nbi.firstTimeJobSeekers, startsOn: nbi.newSystem.startsOn, quietThrough: dayBefore(nbi.newSystem.startsOn), noticeUrl: nbi.newSystem.noticeUrl },
       sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI"), pointsRow],
     };
   },
