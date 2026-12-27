@@ -4,7 +4,8 @@ import { extname, join, resolve, sep } from "node:path";
 
 export const outputRoot = resolve(process.env.SITE_DIR ?? "out");
 const types = {
-  ".css": "text/css", ".geojson": "application/json", ".html": "text/html; charset=utf-8", ".jpg": "image/jpeg",
+  ".css": "text/css", ".csv": "text/csv; charset=utf-8", ".geojson": "application/json", ".html": "text/html; charset=utf-8",
+  ".ics": "text/calendar; charset=utf-8", ".jpg": "image/jpeg",
   ".js": "text/javascript", ".json": "application/json", ".pdf": "application/pdf", ".png": "image/png",
   ".svg": "image/svg+xml", ".txt": "text/plain; charset=utf-8", ".webp": "image/webp", ".woff2": "font/woff2", ".xml": "application/xml",
 };
