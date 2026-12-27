@@ -24,16 +24,17 @@ const CARE_WORDS: Record<string, string> = {
   "Hospital, Level 1": "Hospital care", "Animal bite package": "Animal bites", "GAMOT outpatient medicines": "Medicines", "YAKAP clinic": "Check-ups",
   "Maternity care (birthing center)": "Giving birth", "Maternity care": "Giving birth", "Oral health package": "Dental care", "Malaria package": "Malaria", "TB treatment (DOTS)": "TB treatment",
 };
+const careWord = ({ name }: { name: string }) => CARE_WORDS[name] ?? name;
 
 export const serviceData = {
   mayorEmail,
   certificates: () => {
     const psa = getRecord<{ services: { id: string; name: string; url: string; deliveredPesos: Fees; viewOnlinePesos?: Fees; deliveryOutsideManila: string }[] }>("psa-certificates-online-2026").data;
     const id = getRecord<{ place: string; days: string; hours: string }>("national-id-center-cabarroguis-2026").data;
-    const nbi = getRecord<{ address: string; hours: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string }>("nbi-clearance-santiago-2026").data;
+    const nbi = getRecord<{ address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string }>("nbi-clearance-santiago-2026").data;
     return {
       psa: psa.services, id: { place: id.place, days: id.days, hours: id.hours },
-      nbi: { address: nbi.address, hours: nbi.hours, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl },
+      nbi: { address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl },
       sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI")],
     };
   },
@@ -41,14 +42,17 @@ export const serviceData = {
   "tax-payments": () => ({ ...taxes, sources: [officesRow, taxRow] }),
   health: () => {
     const care = getRecord<{
-      facilities: { name: string; ownership: string; address: string; packages: { name: string }[]; accreditedBeds?: number; accreditedUntil: string }[];
+      facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string }[];
       list: { year: number; checkedOn: string };
     }>("maddela-philhealth-facilities-2026").data;
     return {
       list: { year: care.list.year, checkedOn: care.list.checkedOn },
       places: care.facilities.map(({ name, ownership, address, packages, accreditedBeds, accreditedUntil }) => ({
         name, address, beds: accreditedBeds, until: accreditedUntil, isPublic: ownership === "Government",
-        care: [...new Set(packages.map((item) => CARE_WORDS[item.name] ?? item.name))],
+        care: [...new Set(packages.map(careWord))],
+        // Some packages end on another day than the place itself, or have no current date at all.
+        laterCare: packages.filter(({ listedUntil }) => listedUntil && listedUntil !== accreditedUntil).map((item) => ({ name: careWord(item), until: item.listedUntil! })),
+        undatedCare: packages.filter(({ listedUntil }) => !listedUntil).map(careWord),
       })),
       freeCheckupsFrom: getRecord<{ startsOn: string }>("philhealth-changes-january-2027").data.startsOn,
       sources: [row("maddela-philhealth-facilities-2026", "PhilHealth lists", "mga listahan ng PhilHealth"), row("philhealth-changes-january-2027", "check-up rule", "patakaran sa check-up")],
@@ -97,7 +101,7 @@ const dayBefore = (value: string) => new Date(Date.parse(`${value}T00:00:00Z`) -
 
 export function servicesHome() {
   const duties = getRecord<{ barangay: Task[]; municipal: Task[] }>("local-office-duties-ra-7160").data;
-  const vote = getRecord<{ registrationEnd: string; hours: string; localOffice: { email: string }; holidayClosure: { lastDay: string; nextHearingCountsFrom: string } }>("national-voter-registration-2026-2027").data;
+  const vote = getRecord<{ registrationEnd: string; hours: string; localOffice: { email: string }; hearings: { applicationsTo: string; boardHearing: string }[]; holidayClosure: { firstDay: string; lastDay: string; notStated: string[]; nextHearingCountsFrom: string } }>("national-voter-registration-2026-2027").data;
   const only = ({ task, office, href }: Task): Task => ({ task, office, href });
   return {
     barangay: duties.barangay.map(only),
@@ -106,7 +110,9 @@ export function servicesHome() {
     voting: {
       until: vote.registrationEnd, email: vote.localOffice.email,
       hours: `${vote.hours.replace(" at local COMELEC offices and selected malls", "").replace(/\.$/, "")}.`,
-      closedThrough: vote.holidayClosure.lastDay, countsFrom: vote.holidayClosure.nextHearingCountsFrom, dayBefore: dayBefore(vote.holidayClosure.nextHearingCountsFrom),
+      closedFrom: vote.holidayClosure.firstDay, closedThrough: vote.holidayClosure.lastDay, unsureDay: vote.holidayClosure.notStated[0],
+      unsureHearing: vote.hearings.find(({ applicationsTo }) => applicationsTo === vote.holidayClosure.notStated[0])!.boardHearing,
+      countsFrom: vote.holidayClosure.nextHearingCountsFrom, dayBefore: dayBefore(vote.holidayClosure.nextHearingCountsFrom),
       sources: [row("national-voter-registration-2026-2027", "voter registration", "pagpaparehistro ng botante")],
     },
   };

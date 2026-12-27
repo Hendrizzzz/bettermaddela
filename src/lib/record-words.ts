@@ -38,6 +38,7 @@ const words: Record<string, string> = {
   // Papers
   "About ₱25 to ₱30 more to pay online": "Dagdag na mga ₱25 hanggang ₱30 kung online magbabayad",
   "Reference number or QR code from your online application": "Reference number o QR code mula sa online application mo",
+  "Proof of payment or receipt": "Patunay ng bayad o resibo",
   "2 valid government IDs, original and not expired": "2 valid ID mula sa gobyerno, original at hindi expired",
   // What the PhilHealth packages mean
   "Hospital care": "Pagpapaospital",

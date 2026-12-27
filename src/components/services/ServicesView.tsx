@@ -10,7 +10,7 @@ import { serviceCategories } from "@/lib/service-categories";
 import { longDate, serviceCopy } from "@/lib/service-copy";
 import type { Task } from "@/lib/service-data";
 
-export interface Voting { until: string; hours: string; email: string; closedThrough: string; countsFrom: string; dayBefore: string; sources: SourceRow[] }
+export interface Voting { until: string; hours: string; email: string; closedFrom: string; closedThrough: string; unsureDay: string; unsureHearing: string; countsFrom: string; dayBefore: string; sources: SourceRow[] }
 
 function Hall({ icon, name, where, tasks }: { icon: string; name: string; where: ReactNode; tasks: { key: string; task: ReactNode; office?: ReactNode; href?: string }[] }) {
   return (
@@ -78,7 +78,11 @@ export function ServicesView({ barangay, municipal, sources, voting }: { baranga
             <Until date={voting.until} after={<h2>{t.ended(longDate(voting.until, language))}</h2>}>
               <h2>{t.register} <span className="text-coral">{longDate(voting.until, language)}</span></h2>
               <Until date={voting.dayBefore} after={<p>{t.registerGo} <Fact>{voting.hours}</Fact></p>}>
-                <p><strong>{t.closed(longDate(voting.closedThrough, language), longDate(voting.countsFrom, language))}</strong></p>
+                <p><strong>
+                  <Until date={voting.unsureDay} after={t.closed(longDate(voting.closedThrough, language), longDate(voting.countsFrom, language))}>
+                    {t.unsure(longDate(voting.closedFrom, language), longDate(voting.closedThrough, language), longDate(voting.unsureDay, language), longDate(voting.unsureHearing, language))}
+                  </Until>
+                </strong></p>
                 <p>{t.registerGo} <Fact>{voting.hours}</Fact></p>
               </Until>
             </Until>

@@ -50,7 +50,7 @@ function Certificates({ data, copy, map, mayorEmail }: Shared & { data: ServiceD
       <section id="papers">
         <h2>{t.others}</h2>
         <ul className="cards">
-          <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}, <Fact>{data.nbi.hours}</Fact></p><Ticks items={data.nbi.bring} />
+          <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}. {t.nbiHours}</p><Ticks items={data.nbi.bring} />
             <a className="btn btn-secondary" href={data.nbi.url} target="_blank" rel="noreferrer">{t.nbiButton} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></li>
           <li><h3>{t.id}</h3><p>{data.id.place}</p><p><Fact>{data.id.days}</Fact>, <Fact>{data.id.hours}</Fact></p><p>{t.idUnknown}</p></li>
           <li><h3>{t.barangay}</h3><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></li>
@@ -135,7 +135,9 @@ function Health({ data, copy, language, map }: Shared & { data: ServiceData["hea
               <p>{place.address}</p>
               <p className="fine">
                 {place.isPublic ? t.public : t.private}{place.beds && `, ${t.beds(place.beds)}`}.{" "}
-                <Until date={place.until} after={t.ended(data.list.year, longDate(data.list.checkedOn, language))}>{t.until(longDate(place.until, language))}</Until>
+                <Until date={place.until} after={t.ended(data.list.year, longDate(data.list.checkedOn, language))}>{t.until(longDate(place.until, language))}</Until>{"."}
+                {place.laterCare.map(({ name, until }) => <span key={name}> <Fact>{name}</Fact>: {t.until(longDate(until, language)).replace(/^./, (first) => first.toLowerCase())}.</span>)}
+                {place.undatedCare.map((name) => <span key={name}> <Fact>{name}</Fact>: {t.undated}.</span>)}
               </p>
             </li>
           ))}

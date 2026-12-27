@@ -21,7 +21,7 @@ export const serviceCopy = {
       note: "Price of one birth, marriage or death certificate. Before you buy the online copy, ask if the office accepts one.",
       others: "Other papers", barangay: "Barangay papers", barangayFor: "Go to your barangay hall.",
       id: "National ID", idUnknown: "The list does not say what to bring.",
-      nbi: "NBI clearance", nbiGo: "Apply and pay online first. Then go to", nbiButton: "Apply online",
+      nbi: "NBI clearance", nbiGo: "Apply and pay online first. Then go to", nbiHours: "NBI does not list its opening hours.", nbiButton: "Apply online",
     },
     business: {
       first: "First, your barangay hall", firstFor: "Get the barangay clearance.", then: "Then, the mayor’s office", thenFor: "Get the business permit.",
@@ -37,7 +37,7 @@ export const serviceCopy = {
     },
     health: {
       danger: "Life in danger? Call 911", places: "Places on the PhilHealth list", beds: (count: number) => `${count} beds`, public: "Government", private: "Private",
-      until: (date: string) => `Listed until ${date}`,
+      until: (date: string) => `Listed until ${date}`, undated: "no current end date",
       ended: (year: number, checked: string) => `On PhilHealth’s ${year} list. The next list was not out when we checked on ${checked}.`,
       note: "An end date does not mean a place has closed. Ask before you go.",
       checkups: (date: string) => `From ${date}, a public YAKAP clinic may not add a charge to your check-up if you are registered there.`,
@@ -90,6 +90,7 @@ export const serviceCopy = {
       vote: ["Register to vote", "Comelec office in Maddela"], insurance: ["PhilHealth or SSS", "Santiago City"], cash: ["DSWD cash help", "Cabarroguis"], id: ["National ID", "Cabarroguis"], doctor: ["See a doctor", "Hospital or clinic"],
       law: "The law gives the first two lists to these offices.",
       register: "Register to vote until", registerGo: "Go to the Comelec office in Maddela,",
+      unsure: (first: string, last: string, day: string, hearing: string) => `Closed for the holidays from ${first} to ${last}, but reports disagree on ${day}. That is the last day to apply for the ${hearing} hearing. Email first.`,
       closed: (last: string, next: string) => `Closed for the holidays through ${last}. Applications for the next hearing count from ${next}.`,
       ended: (date: string) => `Voter registration ended on ${date}`, questions: "Questions:",
     },
@@ -105,7 +106,7 @@ export const serviceCopy = {
       note: "Presyo ng isang birth, marriage o death certificate. Bago bumili ng online na kopya, itanong kung tinatanggap ito ng opisina.",
       others: "Iba pang papeles", barangay: "Papeles mula sa barangay", barangayFor: "Pumunta sa barangay hall ninyo.",
       id: "National ID", idUnknown: "Hindi nakasulat sa listahan kung ano ang dadalhin.",
-      nbi: "NBI clearance", nbiGo: "Mag-apply at magbayad muna online. Tapos pumunta sa", nbiButton: "Mag-apply online",
+      nbi: "NBI clearance", nbiGo: "Mag-apply at magbayad muna online. Tapos pumunta sa", nbiHours: "Walang nakasulat na oras sa listahan ng NBI.", nbiButton: "Mag-apply online",
     },
     business: {
       first: "Una, sa barangay hall ninyo", firstFor: "Kumuha ng barangay clearance.", then: "Sunod, sa opisina ng mayor", thenFor: "Kumuha ng business permit.",
@@ -121,7 +122,7 @@ export const serviceCopy = {
     },
     health: {
       danger: "Nanganganib ang buhay? Tumawag sa 911", places: "Mga nasa listahan ng PhilHealth", beds: (count: number) => `${count} kama`, public: "Sa gobyerno", private: "Pribado",
-      until: (date: string) => `Nasa listahan hanggang ${date}`,
+      until: (date: string) => `Nasa listahan hanggang ${date}`, undated: "walang bagong petsa",
       ended: (year: number, checked: string) => `Nasa listahan ng PhilHealth para sa ${year}. Wala pa ang susunod na listahan nang tingnan namin noong ${checked}.`,
       note: "Hindi ibig sabihin ng petsa na sarado na ang lugar. Magtanong muna bago pumunta.",
       checkups: (date: string) => `Mula ${date}, bawal nang magdagdag ng singil sa check-up mo ang pampublikong YAKAP clinic kung doon ka nakarehistro.`,
@@ -174,6 +175,7 @@ export const serviceCopy = {
       vote: ["Magparehistro para bumoto", "Comelec sa Maddela"], insurance: ["PhilHealth o SSS", "Santiago City"], cash: ["Tulong na pera ng DSWD", "Cabarroguis"], id: ["National ID", "Cabarroguis"], doctor: ["Magpatingin sa doktor", "Ospital o klinika"],
       law: "Ang batas ang nagbigay ng unang dalawang listahan sa mga opisinang ito.",
       register: "Magparehistro para bumoto hanggang", registerGo: "Pumunta sa Comelec sa Maddela,",
+      unsure: (first: string, last: string, day: string, hearing: string) => `Sarado dahil sa holiday mula ${first} hanggang ${last}, pero magkaiba ang mga balita tungkol sa ${day}. Iyon ang huling araw para masama sa pag-apruba ng Comelec sa ${hearing}. Mag-email muna.`,
       closed: (last: string, next: string) => `Sarado dahil sa holiday hanggang ${last}. Ang mag-a-apply mula ${next} ay isasama sa susunod na pag-apruba ng Comelec.`,
       ended: (date: string) => `Natapos ang pagpaparehistro ng botante noong ${date}`, questions: "May tanong?",
     },

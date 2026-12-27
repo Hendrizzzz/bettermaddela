@@ -188,6 +188,24 @@ for (const [kind, options] of [["a computer", {}], ["a phone", phone]]) {
   });
 }
 
+await story("home slides still answer after a visitor starts at the bottom of the page", "/", {}, async (page) => {
+  for (const arrive of ["reload", "back"]) {
+    await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
+    await until(page, "the page did not reach its end", () => scrollY > innerHeight);
+    if (arrive === "reload") await page.reload();
+    else {
+      await page.locator('footer a[href="/faq/"]').first().click();
+      await page.waitForURL(/faq/);
+      await page.goBack();
+      await page.waitForURL((url) => url.pathname === "/");
+    }
+    await asks(page).first().waitFor();
+    await asks(page).nth(1).scrollIntoViewIfNeeded();
+    await asks(page).nth(1).click();
+    await until(page, `the slides did not answer after ${arrive}`, shows, 1);
+  }
+});
+
 await story("a source link opens the right record", "/projects/", {}, async (page) => {
   const link = page.locator('main a[href*="/sources"][href*="#record-"]').first(), id = (await link.getAttribute("href")).split("#")[1];
   const opened = (want) => { const record = document.getElementById(want); return Boolean(record?.open) && record.querySelector("a, p").checkVisibility(); };
