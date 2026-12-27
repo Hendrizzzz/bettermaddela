@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { WhereMap } from "@/components/maps/WhereMap";
 import { ContactView, type Entry, type Group } from "@/components/services/ContactView";
+import { TownHall } from "@/components/services/Parts";
 import { getRecord, getSource } from "@/data/civic";
-import { row } from "@/lib/service-data";
+import { provinceMap, row, townHall } from "@/lib/service-data";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -17,20 +17,22 @@ const group = (id: string, entries: Entry[], retrievedOn = ""): Group => ({ entr
 
 export default function ContactPage() {
   const municipal = getRecord<{ offices: Entry[] }>("maddela-lgu-office-contacts-2023").data;
+  const town = group("maddela-lgu-office-contacts-2023", municipal.offices);
   const power = getRecord<{ office: string; phone: string; email: string; headOffice: string; headOfficePhone: string }>("quirelco-maddela-branch-contact-2026").data;
   const provincial = getRecord<{ entries: Entry[]; retrievedOn: string }>("quirino-provincial-contacts-2026").data;
   const national = getRecord<{ entries: Entry[]; retrievedOn: string }>("national-agency-contacts-2026").data;
   return (
     <ContactView
       emergency={[row("national-emergency-hotlines-2026", "hotlines", "mga hotline")]}
-      municipal={group("maddela-lgu-office-contacts-2023", municipal.offices)}
+      municipal={{ ...town, sources: [...town.sources, townHall.source] }}
       power={group("quirelco-maddela-branch-contact-2026", [
         { office: power.office, details: `${power.phone}; ${power.email}` },
         { office: "QUIRELCO head office", details: power.headOfficePhone, address: power.headOffice },
       ])}
       provincial={group("quirino-provincial-contacts-2026", provincial.entries, provincial.retrievedOn)}
       national={group("national-agency-contacts-2026", national.entries, national.retrievedOn)}
-      map={<WhereMap near label="Poblacion Norte, Maddela" spots={[{ slug: "poblacion-norte", text: "Poblacion Norte" }]} />}
+      map={<TownHall spot={townHall.spot} />}
+      mapLinks={{ "Provincial address": provinceMap }}
       links={{ psa: getSource("psa-psgc-maddela").url!, zip: getSource("phlpost-zip-code-locator").url! }}
     />
   );

@@ -13,6 +13,10 @@ export const serviceCopy = {
   en: {
     home: "Home", services: "Services", hall: "Municipal hall, Poblacion Norte", free: "Free",
     other: "Something else?", officials: "Find your barangay officials", mayorEmail: "Mayor’s office email:", from: "to",
+    place: {
+      directions: "Get directions", map: "See on map", hallName: "Municipal hall", mapAlt: (name: string) => `Street map showing where ${name} is. Opens directions.`,
+      mine: "Your barangay", choose: "Choose your barangay", see: (name: string) => `See ${name}`,
+    },
     certificates: {
       go: "Go to the civil registrar", for: "For births, marriages and deaths recorded in Maddela.",
       unknown: "The town’s fee, papers to bring and office hours are not confirmed yet.",
@@ -20,12 +24,12 @@ export const serviceCopy = {
       view: (price: string) => `${price} to view online only`, order: (name: string) => `Order at ${name}`,
       note: "Price of one birth, marriage or death certificate. Before you buy the online copy, ask if the office accepts one.",
       others: "Other papers", barangay: "Barangay papers", barangayFor: "Go to your barangay hall.",
-      id: "National ID", idUnknown: "The list does not say what to bring.",
+      id: "National ID", idUnknown: "The list does not say what to bring.", idList: "See the official list",
       nbi: "NBI clearance", nbiGo: "Apply online, choose a branch and day, then pay. Then go to", nbiHours: "NBI does not list its opening hours.", firstJob: "First job? The clearance is free", firstJobGo: "Use NBI’s page for first-time job seekers. Also bring:", firstJobButton: "Apply for free", nbiButton: "Apply online",
     },
     business: {
       first: "First, your barangay hall", firstFor: "Get the barangay clearance.", then: "Then, the mayor’s office", thenFor: "Get the business permit.",
-      tax: "Pay business tax by", next: "Next business tax date:", parts: "Paying in four parts?", ask: "Ask the municipal treasurer.",
+      tax: "Pay business tax by", next: "Next business tax date:", parts: "Paying in four parts?", ask: "Ask the municipal treasurer.", allDates: "See all tax dates",
       over: "The next tax dates are not here yet. Ask the municipal treasurer.",
       unknown: "Fees, the full list of papers and office hours are not confirmed yet.",
     },
@@ -43,6 +47,11 @@ export const serviceCopy = {
       checkups: (date: string) => `From ${date}, a public YAKAP clinic may not add a charge to your check-up if you are registered there.`,
       checkupsNow: "A public YAKAP clinic may not add a charge to your check-up if you are registered there.",
       unknown: "Phone numbers and opening hours are not confirmed yet.",
+      need: "What do you need?", all: "All", count: (count: number) => `${count} ${count === 1 ? "place" : "places"}`,
+      fromAbove: (name: string) => `Barangay ${name} from above. The exact spot is not confirmed.`,
+      pictureAlt: (name: string) => `Barangay ${name} seen from space, with its boundary drawn in white`,
+      pictures: "Pictures from above, November 17, 2026.",
+      notOpen: "We could not confirm this center is still open. Check before you travel.",
     },
     social: {
       danger: "In danger? Free call", dswd: "DSWD office in Quirino", jumps: { seniors: "Seniors", pwd: "PWD", cash: "Cash help", insurance: "PhilHealth and SSS" },
@@ -98,6 +107,10 @@ export const serviceCopy = {
   fil: {
     home: "Home", services: "Mga serbisyo", hall: "Munisipyo, Poblacion Norte", free: "Libre",
     other: "Iba ba ang kailangan mo?", officials: "Hanapin ang mga opisyal ng barangay mo", mayorEmail: "Email ng opisina ng mayor:", from: "hanggang",
+    place: {
+      directions: "Paano pumunta", map: "Tingnan sa mapa", hallName: "Munisipyo", mapAlt: (name: string) => `Mapa ng kalye kung nasaan ang ${name}. Bubukas ang direksyon.`,
+      mine: "Barangay mo", choose: "Piliin ang barangay mo", see: (name: string) => `Tingnan ang ${name}`,
+    },
     certificates: {
       go: "Pumunta sa civil registrar", for: "Para sa kapanganakan, kasal at kamatayan na nakarehistro sa Maddela.",
       unknown: "Hindi pa namin nakukumpirma ang bayad sa munisipyo, ang mga dadalhin at ang oras ng opisina.",
@@ -105,12 +118,12 @@ export const serviceCopy = {
       view: (price: string) => `${price} kung online lang titingnan`, order: (name: string) => `Umorder sa ${name}`,
       note: "Presyo ng isang birth, marriage o death certificate. Bago bumili ng online na kopya, itanong kung tinatanggap ito ng opisina.",
       others: "Iba pang papeles", barangay: "Papeles mula sa barangay", barangayFor: "Pumunta sa barangay hall ninyo.",
-      id: "National ID", idUnknown: "Hindi nakasulat sa listahan kung ano ang dadalhin.",
+      id: "National ID", idUnknown: "Hindi nakasulat sa listahan kung ano ang dadalhin.", idList: "Tingnan ang opisyal na listahan",
       nbi: "NBI clearance", nbiGo: "Mag-apply online, pumili ng branch at araw, saka magbayad. Tapos pumunta sa", nbiHours: "Walang nakasulat na oras sa listahan ng NBI.", firstJob: "Unang trabaho? Libre ang clearance", firstJobGo: "Gamitin ang page ng NBI para sa first-time job seeker. Dalhin din ang:", firstJobButton: "Mag-apply nang libre", nbiButton: "Mag-apply online",
     },
     business: {
       first: "Una, sa barangay hall ninyo", firstFor: "Kumuha ng barangay clearance.", then: "Sunod, sa opisina ng mayor", thenFor: "Kumuha ng business permit.",
-      tax: "Bayaran ang business tax hanggang", next: "Susunod na petsa ng business tax:", parts: "Hahatiin sa apat?", ask: "Magtanong sa municipal treasurer.",
+      tax: "Bayaran ang business tax hanggang", next: "Susunod na petsa ng business tax:", parts: "Hahatiin sa apat?", ask: "Magtanong sa municipal treasurer.", allDates: "Tingnan ang lahat ng petsa ng buwis",
       over: "Wala pa rito ang mga susunod na petsa. Magtanong sa municipal treasurer.",
       unknown: "Hindi pa namin nakukumpirma ang mga bayad, ang buong listahan ng papeles at ang oras ng opisina.",
     },
@@ -128,6 +141,11 @@ export const serviceCopy = {
       checkups: (date: string) => `Mula ${date}, bawal nang magdagdag ng singil sa check-up mo ang pampublikong YAKAP clinic kung doon ka nakarehistro.`,
       checkupsNow: "Bawal magdagdag ng singil sa check-up mo ang pampublikong YAKAP clinic kung doon ka nakarehistro.",
       unknown: "Hindi pa namin nakukumpirma ang mga numero ng telepono at ang oras na bukas sila.",
+      need: "Ano ang kailangan mo?", all: "Lahat", count: (count: number) => `${count} lugar`,
+      fromAbove: (name: string) => `Barangay ${name} mula sa itaas. Hindi pa tiyak ang eksaktong puwesto.`,
+      pictureAlt: (name: string) => `Barangay ${name} mula sa kalawakan, may puting guhit ang hangganan`,
+      pictures: "Mga larawan mula sa itaas, Nobyembre 17, 2026.",
+      notOpen: "Hindi namin tiyak kung bukas pa ang center na ito. Alamin muna bago bumiyahe.",
     },
     social: {
       danger: "Nasa panganib? Libreng tawag", dswd: "Opisina ng DSWD sa Quirino", jumps: { seniors: "Senior", pwd: "PWD", cash: "Tulong na pera", insurance: "PhilHealth at SSS" },

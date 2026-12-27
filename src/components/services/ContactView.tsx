@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useId, type ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
-import { Fact, Sources, telHref, type SourceRow } from "@/components/services/Parts";
+import { Fact, MapLink, Sources, telHref, type SourceRow } from "@/components/services/Parts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy, lineWords } from "@/lib/contact-copy";
 import { longDate, serviceCopy } from "@/lib/service-copy";
@@ -29,8 +29,9 @@ function Line({ text }: { text: string }) {
   );
 }
 
-function Directory({ id, title, note, group, children }: { id?: string; title: string; note: string; group: Group; children?: ReactNode }) {
+function Directory({ id, title, note, group, mapLinks = {}, children }: { id?: string; title: string; note: string; group: Group; mapLinks?: Record<string, string>; children?: ReactNode }) {
   const heading = useId();
+  const { language } = useLanguage();
   return (
     <section className="directory" id={id} aria-labelledby={heading}>
       <div className="directory-intro">
@@ -46,6 +47,7 @@ function Directory({ id, title, note, group, children }: { id?: string; title: s
               <dd>
                 {entry.details.split("; ").map((line) => <Line key={line} text={line} />)}
                 {entry.address && <span className="entry-line">{entry.address}</span>}
+                {mapLinks[entry.office] && <MapLink href={mapLinks[entry.office]}>{serviceCopy[language].place.map}</MapLink>}
               </dd>
             </div>
           ))}
@@ -56,8 +58,8 @@ function Directory({ id, title, note, group, children }: { id?: string; title: s
   );
 }
 
-export function ContactView({ emergency, municipal, power, provincial, national, map, links }: {
-  emergency: SourceRow[]; municipal: Group; power: Group; provincial: Group; national: Group; map: ReactNode; links: { psa: string; zip: string };
+export function ContactView({ emergency, municipal, power, provincial, national, map, mapLinks, links }: {
+  emergency: SourceRow[]; municipal: Group; power: Group; provincial: Group; national: Group; map: ReactNode; mapLinks: Record<string, string>; links: { psa: string; zip: string };
 }) {
   const { language } = useLanguage();
   const t = contactCopy[language];
@@ -85,7 +87,7 @@ export function ContactView({ emergency, municipal, power, provincial, national,
         <div className="container">
           <Directory id="municipal" title={t.town} note={t.townNote} group={municipal}>{map}</Directory>
           <Directory id="power" title={t.power} note={t.powerNote} group={power} />
-          <Directory id="province" title={t.province} note={t.provinceNote(longDate(provincial.retrievedOn, language))} group={provincial} />
+          <Directory id="province" title={t.province} note={t.provinceNote(longDate(provincial.retrievedOn, language))} group={provincial} mapLinks={mapLinks} />
           <Directory title={t.national} note={t.nationalNote(longDate(national.retrievedOn, language))} group={national} />
         </div>
       </section>

@@ -1,5 +1,7 @@
 import { getRecord } from "@/data/civic";
-import type { SourceRow } from "@/components/services/Parts";
+import type { SourceRow, Spot } from "@/components/services/Parts";
+import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
+import { places } from "@/lib/barangays";
 
 export interface Task { task: string; office?: string; href?: string }
 interface Fees { birthMarriageDeath: number; cenomarCenodeath: number }
@@ -24,48 +26,75 @@ const CARE_WORDS: Record<string, string> = {
   "Hospital, Level 1": "Hospital care", "Animal bite package": "Animal bites", "GAMOT outpatient medicines": "Medicines", "YAKAP clinic": "Check-ups",
   "Maternity care (birthing center)": "Giving birth", "Maternity care": "Giving birth", "Oral health package": "Dental care", "Malaria package": "Malaria", "TB treatment (DOTS)": "TB treatment",
 };
+const points = getRecord<{ places: Spot[] }>("maddela-place-points").data.places;
+const spot = (wanted: string): Spot => {
+  const { id, lat, lng } = points.find((point) => point.id === wanted)!;
+  return { id, lat, lng };
+};
+const pointsRow = row("maddela-place-points", "map points", "mga punto sa mapa");
+// Which places on the health list have a checked point. The others get their barangay from above.
+const AT_POINT: Record<string, string> = { "Maddela District Hospital": "hospital", "Maddela Rural Health Unit": "health-unit" };
+
+/** A search that was checked by hand to open the right place. */
+const mapSearch = (words: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(words)}`;
+
 const careWord = ({ name }: { name: string }) => CARE_WORDS[name] ?? name;
+
+export const townHall = { spot: spot("town-hall"), source: pointsRow };
+export const provinceMap = mapSearch("Quirino Provincial Capitol, Cabarroguis, Quirino");
 
 export const serviceData = {
   mayorEmail,
+  barangays: places.map(({ name, slug }) => ({ name, slug })).sort((a, b) => a.name.localeCompare(b.name)),
   certificates: () => {
     const psa = getRecord<{ services: { id: string; name: string; url: string; deliveredPesos: Fees; viewOnlinePesos?: Fees; deliveryOutsideManila: string }[] }>("psa-certificates-online-2026").data;
-    const id = getRecord<{ place: string; days: string; hours: string }>("national-id-center-cabarroguis-2026").data;
-    const nbi = getRecord<{ address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string; firstTimeJobSeekers: { url: string; alsoBring: string[] } }>("nbi-clearance-santiago-2026").data;
+    const id = getRecord<{ place: string; days: string; hours: string; url: string }>("national-id-center-cabarroguis-2026").data;
+    const nbi = getRecord<{ latitude: number; longitude: number; address: string; basicFeePesos: number; serviceCharge: string; bring: string[]; applyUrl: string; firstTimeJobSeekers: { url: string; alsoBring: string[] } }>("nbi-clearance-santiago-2026").data;
     return {
-      psa: psa.services, id: { place: id.place, days: id.days, hours: id.hours },
-      nbi: { address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl, firstJob: nbi.firstTimeJobSeekers },
-      sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI")],
+      townHall: townHall.spot, psa: psa.services, id: { place: id.place, days: id.days, hours: id.hours, url: id.url },
+      nbi: { lat: nbi.latitude, lng: nbi.longitude, address: nbi.address, fee: nbi.basicFeePesos, charge: nbi.serviceCharge, bring: nbi.bring, url: nbi.applyUrl, firstJob: nbi.firstTimeJobSeekers },
+      sources: [officesRow, row("psa-certificates-online-2026", "PSA prices", "presyo ng PSA"), row("national-id-center-cabarroguis-2026", "National ID", "National ID"), row("nbi-clearance-santiago-2026", "NBI", "NBI"), pointsRow],
     };
   },
-  business: () => ({ dates: taxes.businessTax.dueDates, mayChange: taxes.businessTax.mayChange, sources: [officesRow, taxRow] }),
-  "tax-payments": () => ({ ...taxes, sources: [officesRow, taxRow] }),
+  business: () => ({ townHall: townHall.spot, dates: taxes.businessTax.dueDates, mayChange: taxes.businessTax.mayChange, sources: [officesRow, taxRow, pointsRow] }),
+  "tax-payments": () => ({ ...taxes, townHall: townHall.spot, sources: [officesRow, taxRow, pointsRow] }),
   health: () => {
     const care = getRecord<{
-      facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string }[];
+      facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string; openNotConfirmed?: boolean }[];
       list: { year: number; checkedOn: string };
     }>("maddela-philhealth-facilities-2026").data;
     return {
       list: { year: care.list.year, checkedOn: care.list.checkedOn },
-      places: care.facilities.map(({ name, ownership, address, packages, accreditedBeds, accreditedUntil }) => ({
-        name, address, beds: accreditedBeds, until: accreditedUntil, isPublic: ownership === "Government",
-        care: [...new Set(packages.map(careWord))],
-        // Some packages end on another day than the place itself, or have no current date at all.
-        laterCare: packages.filter(({ listedUntil }) => listedUntil && listedUntil !== accreditedUntil).map((item) => ({ name: careWord(item), until: item.listedUntil! })),
-        undatedCare: packages.filter(({ listedUntil }) => !listedUntil).map(careWord),
-      })),
+      credit: SATELLITE_CREDIT,
+      places: care.facilities.map(({ name, ownership, address, packages, accreditedBeds, accreditedUntil, openNotConfirmed }) => {
+        const barangay = places.find((place) => address.includes(`${place.name},`))!;
+        return {
+          name, address, beds: accreditedBeds, until: accreditedUntil, isPublic: ownership === "Government", notOpen: openNotConfirmed === true,
+          spot: AT_POINT[name] ? spot(AT_POINT[name]) : null,
+          barangay: { name: barangay.name, slug: barangay.slug, frame: satelliteFrame(barangay.slug), d: atlas.barangays.find(({ slug }) => slug === barangay.slug)!.d },
+          care: [...new Set(packages.map(careWord))],
+          // Some packages end on another day than the place itself, or have no current date at all.
+          laterCare: packages.filter(({ listedUntil }) => listedUntil && listedUntil !== accreditedUntil).map((item) => ({ name: careWord(item), until: item.listedUntil! })),
+          undatedCare: packages.filter(({ listedUntil }) => !listedUntil).map(careWord),
+        };
+      }),
       freeCheckupsFrom: getRecord<{ startsOn: string }>("philhealth-changes-january-2027").data.startsOn,
-      sources: [row("maddela-philhealth-facilities-2026", "PhilHealth lists", "mga listahan ng PhilHealth"), row("philhealth-changes-january-2027", "check-up rule", "patakaran sa check-up")],
+      sources: [row("maddela-philhealth-facilities-2026", "PhilHealth lists", "mga listahan ng PhilHealth"), row("philhealth-changes-january-2027", "check-up rule", "patakaran sa check-up"), pointsRow, row("maddela-satellite-image-2026-11-17", "satellite picture", "larawan mula sa itaas")],
     };
   },
   "social-services": () => {
     const pension = getRecord<{ monthlyPesos: number; who: string[]; bring: string[] }>("dswd-social-pension-seniors-2026").data;
     const gifts = getRecord<{ gifts: { age: number; pesos: number }[]; bring: string[]; withoutPrimaryId: string }>("senior-birthday-cash-gifts-ra-11982").data;
-    const branches = getRecord<{ offices: { agency: string; address: string; details: string }[] }>("national-branch-offices-near-quirino-2026").data;
+    const branches = getRecord<{ offices: { agency: string; address: string; details: string; latitude?: number; longitude?: number }[] }>("national-branch-offices-near-quirino-2026").data;
     return {
+      townHall: townHall.spot, cashMap: mapSearch("PSWDO Quirino Province, Capitol Hills, Cabarroguis"),
       cash, pension: { pesos: pension.monthlyPesos, who: pension.who, bring: pension.bring }, gifts: gifts.gifts, giftBring: [...gifts.bring, gifts.withoutPrimaryId],
-      branches: branches.offices.map(({ agency, address, details }) => ({ agency, address, details })),
-      sources: [officesRow, cashRow, row("dswd-social-pension-seniors-2026", "senior pension", "pensyon ng senior"), row("senior-birthday-cash-gifts-ra-11982", "birthday gifts", "regalo sa kaarawan"), row("national-branch-offices-near-quirino-2026", "PhilHealth and SSS", "PhilHealth at SSS"), row("national-emergency-hotlines-2026", "911", "911")],
+      branches: branches.offices.map(({ agency, address, details, latitude, longitude }) => ({
+        agency, address, details,
+        point: latitude && longitude ? { lat: latitude, lng: longitude } : null,
+        search: agency === "PhilHealth" ? mapSearch("PhilHealth, MECC Bldg., National Highway, Villasis, Santiago City, Isabela") : null,
+      })),
+      sources: [officesRow, cashRow, row("dswd-social-pension-seniors-2026", "senior pension", "pensyon ng senior"), row("senior-birthday-cash-gifts-ra-11982", "birthday gifts", "regalo sa kaarawan"), row("national-branch-offices-near-quirino-2026", "PhilHealth and SSS", "PhilHealth at SSS"), row("national-emergency-hotlines-2026", "911", "911"), pointsRow],
     };
   },
   education: () => {
@@ -76,8 +105,8 @@ export const serviceData = {
   agriculture: () => {
     const crop = getRecord<{ asOf: string; minimumSquareMeters: number; maximumHectares: number; covers: string[] }>("free-crop-insurance-pcic-2026");
     return {
-      asOf: crop.data.asOf, until: crop.effectiveTo!, small: crop.data.minimumSquareMeters.toLocaleString("en-PH"), big: crop.data.maximumHectares, covers: crop.data.covers,
-      sources: [officesRow, row("free-crop-insurance-pcic-2026", "crop insurance", "crop insurance")],
+      townHall: townHall.spot, asOf: crop.data.asOf, until: crop.effectiveTo!, small: crop.data.minimumSquareMeters.toLocaleString("en-PH"), big: crop.data.maximumHectares, covers: crop.data.covers,
+      sources: [officesRow, row("free-crop-insurance-pcic-2026", "crop insurance", "crop insurance"), pointsRow],
     };
   },
   "public-safety": () => {
@@ -89,12 +118,12 @@ export const serviceData = {
   },
   infrastructure: () => {
     const power = getRecord<{ phone: string }>("quirelco-maddela-branch-contact-2026").data;
-    return { phone: power.phone, sources: [officesRow, row("quirelco-maddela-branch-contact-2026", "QUIRELCO", "QUIRELCO")] };
+    return { townHall: townHall.spot, phone: power.phone, sources: [officesRow, row("quirelco-maddela-branch-contact-2026", "QUIRELCO", "QUIRELCO"), pointsRow] };
   },
   environment: () => ({ sources: [officesRow] }),
 };
 
-export type ServiceData = { [Slug in Exclude<keyof typeof serviceData, "mayorEmail">]: ReturnType<(typeof serviceData)[Slug]> };
+export type ServiceData = { [Slug in Exclude<keyof typeof serviceData, "mayorEmail" | "barangays">]: ReturnType<(typeof serviceData)[Slug]> };
 
 /** The day before a date, for wording that is true until that date comes. */
 const dayBefore = (value: string) => new Date(Date.parse(`${value}T00:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
@@ -104,9 +133,11 @@ export function servicesHome() {
   const vote = getRecord<{ registrationEnd: string; hours: string; localOffice: { email: string }; hearings: { applicationsTo: string; boardHearing: string }[]; holidayClosure: { firstDay: string; lastDay: string; notStated: string[]; nextHearingCountsFrom: string } }>("national-voter-registration-2026-2027").data;
   const only = ({ task, office, href }: Task): Task => ({ task, office, href });
   return {
+    townHall: townHall.spot,
+    barangays: serviceData.barangays,
     barangay: duties.barangay.map(only),
     municipal: duties.municipal.map(only),
-    sources: [officesRow],
+    sources: [officesRow, pointsRow],
     voting: {
       until: vote.registrationEnd, email: vote.localOffice.email,
       hours: `${vote.hours.replace(" at local COMELEC offices and selected malls", "").replace(/\.$/, "")}.`,
