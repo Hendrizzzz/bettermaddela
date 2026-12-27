@@ -14,7 +14,7 @@ export const serviceCategories = {
     description: "Which hall to visit first for a business permit in Maddela, and when business tax is due.",
   },
   "tax-payments": {
-    title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at iba pang buwis" },
+    title: { en: "Pay property tax and fees", fil: "Magbayad ng amilyar at iba pang singil" },
     icon: "bi bi-cash-coin",
     label: { en: "Taxes", fil: "Buwis" },
     description: "Who takes property and business tax in Maddela, and the four dates to pay by.",

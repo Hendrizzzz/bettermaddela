@@ -51,6 +51,7 @@ function Certificates({ data, copy, map, mayorEmail }: Shared & { data: ServiceD
         <h2>{t.others}</h2>
         <ul className="cards">
           <li><h3>{t.nbi}</h3><p className="price"><strong>{peso(data.nbi.fee)}</strong></p><p><Fact>{data.nbi.charge}</Fact></p><p>{t.nbiGo} {data.nbi.address}. {t.nbiHours}</p><Ticks items={data.nbi.bring} />
+            <details className="disclose need"><summary>{t.firstJob}</summary><div className="disclose-body"><p>{t.firstJobGo}</p><Ticks items={data.nbi.firstJob.alsoBring} /><p><a href={data.nbi.firstJob.url} target="_blank" rel="noreferrer">{t.firstJobButton}</a></p></div></details>
             <a className="btn btn-secondary" href={data.nbi.url} target="_blank" rel="noreferrer">{t.nbiButton} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></li>
           <li><h3>{t.id}</h3><p>{data.id.place}</p><p><Fact>{data.id.days}</Fact>, <Fact>{data.id.hours}</Fact></p><p>{t.idUnknown}</p></li>
           <li><h3>{t.barangay}</h3><p>{t.barangayFor}</p><p><Link href={OFFICIALS}>{copy.officials}</Link></p></li>

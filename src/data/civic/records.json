@@ -28381,12 +28381,20 @@
           "2 valid government IDs, original and not expired"
         ],
         "steps": [
-          "Apply and choose a branch at clearance.nbi.gov.ph",
+          "Apply, then choose a branch and day at clearance.nbi.gov.ph",
           "Pay, then wait until your status says PAID",
           "Go to the branch with your IDs, reference number and proof of payment"
         ],
         "applyUrl": "https://clearance.nbi.gov.ph",
-        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not show the branch's opening days or hours."
+        "limitations": "Apply online before you travel. NBI lists no clearance office in Quirino. If your name matches someone in its files, NBI asks you to come back, usually after 5 to 10 working days. The list does not show the branch's opening days or hours.",
+        "firstTimeJobSeekers": {
+          "fee": "Free",
+          "url": "https://firsttimejobseekers.nbi.gov.ph",
+          "alsoBring": [
+            "Barangay certificate saying you are a first-time job seeker",
+            "Signed oath of undertaking"
+          ]
+        }
       },
       "sourceIds": [
         "nbi-clearance-page-2026-12"
@@ -28415,6 +28423,9 @@
         ],
         "limitations": [
           "nbi-clearance-page-2026-12"
+        ],
+        "firstTimeJobSeekers": [
+          "nbi-clearance-page-2026-12"
         ]
       },
       "status": "verified",
@@ -28423,7 +28434,7 @@
       "nextReviewOn": "2027-03-16",
       "owner": "BetterMaddela services steward",
       "acceptedBy": "bettermaddela-review-2026-12-27",
-      "acceptedAt": "2026-12-27T11:45:00+08:00"
+      "acceptedAt": "2026-12-27T12:40:00+08:00"
     },
     {
       "id": "dswd-social-pension-seniors-2026",
@@ -28502,10 +28513,10 @@
         "where": "Office for Senior Citizens Affairs or the municipal social welfare office",
         "bring": [
           "Grantee claim form",
-          "PSA birth certificate, or a photocopy of the National ID with the original to show",
+          "Original or certified true copy of the PSA birth certificate, or a photocopy of the National ID with the original to show",
           "Full body photo printed on A4 paper"
         ],
-        "withoutPrimaryId": "Two other IDs from the list on the NCSC page",
+        "withoutPrimaryId": "No birth certificate or National ID? Photocopies of 2 other IDs, checked against the originals and signed by the municipal or NCSC staff",
         "payout": [
           "Bank account",
           "LandBank account",
@@ -28545,13 +28556,13 @@
         ]
       },
       "status": "verified",
-      "lastVerified": "2026-12-23",
+      "lastVerified": "2026-12-27",
       "updateCadence": "quarterly",
       "nextReviewOn": "2027-03-18",
       "owner": "BetterMaddela services steward",
       "notes": "Under Republic Act No. 11982, the Expanded Centenarians Act.",
-      "acceptedBy": "bettermaddela-review-2026-12-23-c",
-      "acceptedAt": "2026-12-23T10:15:00+08:00"
+      "acceptedBy": "bettermaddela-review-2026-12-27",
+      "acceptedAt": "2026-12-27T12:40:00+08:00"
     },
     {
       "id": "free-crop-insurance-pcic-2026",

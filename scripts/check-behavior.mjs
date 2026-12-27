@@ -100,7 +100,7 @@ await story("site search opens a barangay, and says so when nothing matches", "/
 });
 
 await story("site search sends urgent and everyday words to the right page", "/", {}, async (page) => {
-  const answers = { asawa: "/contact", "sinasaktan ako": "/contact", binubugbog: "/contact", hospital: "/services/health", "history of maddela": "/legal-history", patay: "/services/certificates", lindol: "/services/public-safety", cabuaan: "/government/barangays/cabua-an" };
+  const answers = { asawa: "/contact", "sinasaktan ako": "/contact", binubugbog: "/contact", nahimatay: "/contact", ginahasa: "/contact", bakwit: "/services/public-safety", gamot: "/services/health", hospital: "/services/health", "history of maddela": "/legal-history", patay: "/services/certificates", lindol: "/services/public-safety", cabuaan: "/government/barangays/cabua-an" };
   const home = page.url();
   for (const [words, path] of Object.entries(answers)) {
     if (page.url() !== home) await page.goto(home);
