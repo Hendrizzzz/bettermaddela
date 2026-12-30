@@ -51,6 +51,8 @@ const allowedPublicAttribution = new Map([
     "Adapted from BetterAurora. Attribution does not imply endorsement.",
     "Hinango mula sa BetterAurora. Ang attribution ay hindi nangangahulugang pag-endorso.",
   ]],
+  // A real neighbouring town of Nueva Vizcaya, named on the home map like the others.
+  ["src/data/atlas/home-map-outlines.json", ['["Solano","Nueva Vizcaya"']],
 ]);
 
 function readText(path) {

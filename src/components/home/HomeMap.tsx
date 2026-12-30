@@ -29,6 +29,8 @@ export interface HomeMapCopy {
   toast: string;
   people: (count: string) => string;
   open: string;
+  /** On a touch screen the first tap names a barangay. */
+  tapAgain: string;
   credit: string;
   creditTitle: string;
   hall: string;
@@ -131,8 +133,13 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       }
     };
     let last: ViewKey | null = null, flying = false;
+    /** The barangay a finger has named but not yet opened. */
+    let named: string | null = null;
+    const hideTip = () => { named = null; tip.style.opacity = "0"; };
     const render = () => {
       vb = fit(vb);
+      // The map moved under the label, so what it names may no longer be there.
+      hideTip();
       map.setAttribute("viewBox", `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
       const w = vb.w;
       // Everything outside Maddela softens as you come closer, so the town stands out without a fill.
@@ -192,12 +199,13 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     const hideHint = () => { if (!hinted) { hinted = true; hint.style.opacity = "0"; } };
     const fmt = new Intl.NumberFormat("en-PH");
     const onHover = (e: PointerEvent) => {
+      if (flying) return;
       const t = e.target as SVGElement, k = t.classList;
-      if (!k || !(k.contains("p") || k.contains("m") || k.contains("b"))) { tip.style.opacity = "0"; return; }
+      if (!k || !(k.contains("p") || k.contains("m") || k.contains("b"))) { hideTip(); return; }
       const [name, sub, more] = tip.children as unknown as HTMLElement[];
       name.textContent = t.dataset.name ?? "";
       sub.textContent = k.contains("b") ? (t.dataset.pop ? words.current.people(fmt.format(Number(t.dataset.pop))) : "") : (t.dataset.prov ?? "");
-      more.textContent = k.contains("b") ? words.current.open : "";
+      more.textContent = !k.contains("b") ? "" : e.pointerType === "touch" ? words.current.tapAgain : words.current.open;
       const r = box.getBoundingClientRect();
       tip.style.left = e.clientX - r.left + "px";
       tip.style.top = e.clientY - r.top + "px";
@@ -245,10 +253,15 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       if (!pointers.size) { drag = null; box.classList.remove("dragging"); }
       // A tap on a barangay opens its page; a drag that ends on one does not.
       if (was && e.type === "pointerup" && !moved && !pointers.size && down?.classList.contains("b") && down === e.target) {
-        router.push(`/government/barangays/${(down as SVGElement).dataset.slug}/`);
-      }
+        const slug = (down as SVGElement).dataset.slug ?? null;
+        // A finger covers small barangays and cannot hover, so the first tap names it and the second opens it.
+        if (e.pointerType === "touch" && named !== slug) { onHover(e); named = slug; }
+        else router.push(`/government/barangays/${slug}/`);
+      } else if (was && e.type === "pointerup" && !moved && !pointers.size && e.pointerType === "touch") onHover(e);
     };
-    const onLeave = () => { engaged = false; tip.style.opacity = "0"; };
+    // Lifting a finger also leaves the map; the name it asked for stays until the next move.
+    const onLeave = (e: PointerEvent) => { engaged = false; if (e.pointerType !== "touch") hideTip(); };
+    const onMapLeave = (e: PointerEvent) => { if (e.pointerType !== "touch") hideTip(); };
 
     // Scroll moves the page until the visitor has engaged the map, or holds Ctrl.
     let toastTimer = 0;
@@ -284,6 +297,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     map.addEventListener("wheel", onWheel, { passive: false });
     map.addEventListener("dblclick", onDouble);
     map.addEventListener("keydown", onKey);
+    map.addEventListener("pointerleave", onMapLeave);
     box.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", render);
     render();
@@ -298,6 +312,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       map.removeEventListener("wheel", onWheel);
       map.removeEventListener("dblclick", onDouble);
       map.removeEventListener("keydown", onKey);
+      map.removeEventListener("pointerleave", onMapLeave);
       box.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("resize", render);
     };
