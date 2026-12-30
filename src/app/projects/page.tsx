@@ -1,146 +1,133 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { DataLinks } from "@/components/DataLinks";
 import { RecordMetaGroup } from "@/components/RecordMeta";
-import { Bars } from "@/components/viz/charts";
-import { Figure } from "@/components/viz/Figure";
-import { Checklist, ManyOf } from "@/components/viz/scenes";
+import { Columns, SectionHead, type Fill } from "@/components/viz/money";
+import { KINDS } from "@/components/works/kinds";
 import { WorksMap } from "@/components/works/WorksMap";
 import { records, type CivicRecord } from "@/data/civic";
-import { atlas } from "@/lib/atlas";
+import { atlas, SATELLITE_CREDIT } from "@/lib/atlas";
 import { places } from "@/lib/barangays";
 import { photoByCode } from "@/lib/photos";
-import { allWorks, dpwhRecord, KIND_LABEL, localWorks, municipalRecords, shortPeso, statusLine, type WorkKind } from "@/lib/works";
+import { allWorks, dpwhRecord, municipalRecords, shortPeso, statusLine, type WorkKind } from "@/lib/works";
 
-interface MediaData { file: string; alt: string; caption: string; projectCode?: string; sourcePage: string }
+interface MediaData { file: string; alt: string; caption: string; projectCode?: string; capturedAt?: string; sourcePage: string }
 
-const photos = records.filter((record): record is CivicRecord<MediaData> =>
-  record.type === "media-item" && Boolean((record.data as MediaData).projectCode));
-const GALLERY = ["dpwh-photo-villa-hermosa-norte-dike-2026-04", "dpwh-photo-kimmalugong-road-1-2026-07", "subaybayan-photo-16704", "subaybayan-photo-3204", "subaybayan-photo-3236", "subaybayan-photo-3225"];
+const photos = records.filter((record): record is CivicRecord<MediaData> => record.type === "media-item");
+
+/**
+ * Completion photos published by DPWH, each tied to a finished work. Most records carry the work's code;
+ * the Governor's Rapids photo names its contract only in the caption, so the code and a short title are given here.
+ */
+const COMPLETED: { id: string; code?: string; title?: string }[] = [
+  { id: "dpwh-photo-governors-rapids-2026-03", code: "25BK0001", title: "Access road to Governor’s Rapids" },
+  { id: "dpwh-photo-villa-hermosa-norte-dike-2026-04" },
+  { id: "dpwh-photo-kimmalugong-road-1-2026-07", title: "Road to Kimmalugong Falls" },
+];
+
+/** Same colours as the map: rust roads, green buildings, light green water, dark bridges. */
+const FILL: Record<WorkKind, Fill> = { road: "coral", building: "river", water: "sky", bridge: "ink" };
+
+const monthYear = (date: string) => new Intl.DateTimeFormat("en-PH", { month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${date}T00:00:00+08:00`));
 
 export const metadata: Metadata = {
   title: "Projects",
-  description: "Roads, buildings, flood control and bridges in Maddela, on one map with their cost and status.",
+  description: "Roads, buildings, water works and bridges in Maddela, on one map with their cost and status.",
 };
-
-// Contract titles are long program names. These are the same six works in a few words.
-const SHORT: Record<string, string> = {
-  "19B00043": "San Pedro Bridge",
-  "24BK0101": "Dumabato Bridge, phase 2",
-  "23BK0064": "Dumabato Bridge",
-  "20BK0130": "Water system",
-  "18BK0024": "Echague-Jones-Maddela road, wider",
-  "23BK0065": "Maldanum Bridge, wider",
-};
-const shortTitle = (work: { code: string; title: string }) => SHORT[work.code] ?? work.title;
-
-const KIND_ICON: Record<WorkKind, string> = { road: "bi-signpost-2-fill", building: "bi-building-fill", water: "bi-droplet-fill", bridge: "bi-bricks" };
-// Some titles name no place. Add the barangay when the same record gives one.
-const placed = (title: string, place: string | null) => (place && !title.toLowerCase().includes(place.toLowerCase()) ? `${title}, ${place}` : title);
-const checkTitle = (title: string) => title.replace(/\bSto\./gi, "Santo").replace(/\bSta\./gi, "Santa").replace(/Hermoza/gi, "Hermosa").replace(/^Concreting of farm-to-market road,?/i, "Paved farm road,").replace(/^Opening of farm-to-market road/i, "New farm road").replace(/,\s*(\(|at\b)/, " $1").replace(/,$/, "").trim();
-const CLASSROOMS = "LIME-25-02-57-04-000-2";
 
 export default function ProjectsPage() {
-  const kinds = (Object.keys(KIND_LABEL) as WorkKind[])
-    .map((kind) => ({ kind, count: allWorks.filter((work) => work.kind === kind).length }))
-    .sort((a, b) => b.count - a.count);
-  const classrooms = allWorks.find((work) => work.code === CLASSROOMS)!;
-  const roads = kinds.find((entry) => entry.kind === "road")!.count;
-  const dearest = allWorks.filter((work) => work.amount).sort((a, b) => b.amount! - a.amount!).slice(0, 6);
+  const count = (kind: WorkKind) => allWorks.filter((work) => work.kind === kind).length;
+  const years = [...new Set(allWorks.map((work) => work.year))].sort((a, b) => a - b);
+  const first = years[0], last = years[years.length - 1];
+  const located = allWorks.filter((work) => work.point).length;
 
-  const latest = Math.max(...localWorks.map((work) => work.year));
-  const thisYear = localWorks.filter((work) => work.year === latest);
-  const fits = Math.floor(dearest[0].amount! / classrooms.amount!);
-  const provincial = thisYear.filter((work) => work.office === "province").length;
-  const checked = new Intl.DateTimeFormat("en-PH", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${municipalRecords[0].data.stageAsOf}T00:00:00+08:00`));
-  const done = thisYear.filter((work) => work.status === "Completed").length;
+  const gallery = COMPLETED.map(({ id, code, title }) => {
+    const record = photos.find((entry) => entry.id === id);
+    if (!record) throw new Error(`No reviewed photo ${id}`);
+    const work = allWorks.find((entry) => entry.code === (code ?? record.data.projectCode));
+    if (work?.status !== "Completed") throw new Error(`${id} does not show a finished work`);
+    const name = title ?? record.data.caption;
+    const where = work.barangayName && !name.includes(work.barangayName) ? `, ${work.barangayName}` : "";
+    return { id, work, file: record.data.file, alt: record.data.alt, caption: `${name}${where}`, taken: record.data.capturedAt ? monthYear(record.data.capturedAt) : null };
+  });
 
   return (
     <>
-      <PageHeader title="Watch Maddela get built" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]} />
+      <PageHeader
+        title="Infrastructure projects"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
+        kpis={[
+          { value: <span data-count={allWorks.length}>{allWorks.length}</span>, label: `Public works on record, ${first} to ${last}` },
+          { value: <span data-count={count("road")}>{count("road")}</span>, label: "Roads" },
+          { value: <span data-count={count("building")}>{count("building")}</span>, label: "Buildings" },
+          { value: <span data-count={count("water") + count("bridge")}>{count("water") + count("bridge")}</span>, label: "Water works and bridges" },
+        ]}
+      />
 
-      <section className="section section--lead">
+      <section className="mn-band" data-r="">
         <div className="container">
-          <h2 className="sr-only">Map of public works</h2>
+          <SectionHead title="Every mapped project, year by year" sub={`${located} of ${allWorks.length} works have a published location.`} />
           <WorksMap
             works={allWorks.map((work) => ({ ...work, statusLine: statusLine(work) }))}
             barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))}
             outlines={atlas.barangays.map(({ slug, d }) => ({ slug, d }))}
+            outline={atlas.outline}
             width={atlas.width}
             height={atlas.height}
             photos={photoByCode}
-            start={photos.find((record) => record.id === GALLERY[0])!.data.projectCode!}
+            start={gallery[1].work.code}
+            credit={SATELLITE_CREDIT}
           />
+          <p className="fine">DPWH contracts {Math.min(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} to {Math.max(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} and municipal works from the DPWH transparency portal and DILG SubayBAYAN.</p>
+          <DataLinks files={[{ id: "local-projects", label: "local projects" }, { id: "dpwh-contracts", label: "DPWH contracts" }]} />
           <RecordMetaGroup records={[
             ...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })),
             { label: "DPWH contracts", record: dpwhRecord },
           ]} />
-          <DataLinks files={[{ id: "local-projects", label: "local projects" }, { id: "dpwh-contracts", label: "DPWH contracts" }]} />
         </div>
       </section>
 
-      <section className="section section--wash">
-        <div className="container figs">
-          <Figure
-            wide
-            title={<>{shortTitle(dearest[0])} had the budget of <span className="text-coral">{fits} two-classroom buildings</span></>}
-            note={`${shortPeso(dearest[0].amount!)} was the DPWH budget for the bridge in ${dearest[0].year}. ${shortPeso(classrooms.amount!)} was committed for the building in the photo in ${classrooms.year}. Prices were not the same in those years.`}
-            moreLabel="See the six largest DPWH budgets"
-            more={
-              <Bars
-                label="Largest DPWH budgets"
-                rows={dearest.map((work, index) => ({ key: work.code, label: `${shortTitle(work)}, ${work.year}`, value: work.amount!, text: shortPeso(work.amount!), tone: index ? "tint" : "coral" }))}
-              />
-            }
-          >
-            <ManyOf count={fits} photo="/assets/images/works-two-classroom-building-small.jpg" label={`The same photo of the two-classroom building, repeated ${fits} times.`} />
-          </Figure>
-          <Figure
-            wide
-            title={`${done} of ${thisYear.length} local projects for ${latest} are finished`}
-            note={`As local governments reported to DILG by ${checked}. ${provincial === 1 ? "One is" : `${provincial} are`} the province’s. Some projects may be missing.`}
-          >
-            <Checklist
-              label={`Local projects for ${latest}`}
-              items={[...thisYear].sort((a, b) => Number(b.status === "Completed") - Number(a.status === "Completed")).map((work) => ({ key: work.code, label: placed(checkTitle(work.title), work.barangayName), icon: KIND_ICON[work.kind], status: work.status, photo: photoByCode[work.code], url: work.url }))}
-            />
-          </Figure>
-          <Figure
-            wide
-            title={<>{Math.round((roads / allWorks.length) * 10)} in 10 works are roads</>}
-            note={`A full bar would be all ${allWorks.length} works we have records for.`}
-          >
-            <Bars
-              label={`Public works by kind, out of ${allWorks.length}`}
-              max={allWorks.length}
-              rows={kinds.map(({ kind, count }) => ({ key: kind, label: KIND_LABEL[kind], icon: KIND_ICON[kind], value: count, text: String(count), tone: kind === "road" ? "river" : "tint" }))}
-            />
-          </Figure>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="mn-band section--wash" data-r="">
         <div className="container">
-          <div className="section-head"><h2>What the money built</h2></div>
-          <div className="gallery">
-            {GALLERY.map((id) => {
-              const { data } = photos.find((record) => record.id === id)!;
-              const work = allWorks.find((entry) => entry.code === data.projectCode);
-              if (work?.status !== "Completed") throw new Error(`${id} does not show a finished work`);
-              return (
-                <figure className="photo" key={id}>
-                  <img src={data.file} alt={data.alt} loading="lazy" />
-                  <figcaption>
-                    <strong>{work.url ? <a href={work.url} target="_blank" rel="noopener noreferrer">{data.caption} <i className="bi bi-arrow-up-right" aria-hidden="true" /><span className="sr-only"> (opens in a new tab)</span></a> : data.caption}</strong>
-                    <span>{[work.amount ? shortPeso(work.amount) : null, work.year].filter(Boolean).join(", ")}</span>
-                  </figcaption>
-                </figure>
-              );
-            })}
+          <SectionHead title="Works per funding year" sub="Every work on record, by the year its money was set aside." />
+          <div className="mn-panel">
+            <Columns
+              height={300}
+              label={`Public works per funding year by kind: ${years.map((year) => `${year}: ${KINDS.map(({ key, label }) => `${allWorks.filter((work) => work.year === year && work.kind === key).length} ${label.toLowerCase()}`).join(", ")}`).join("; ")}`}
+              columns={years.map((year) => {
+                const those = allWorks.filter((work) => work.year === year);
+                return { key: String(year), tick: String(year), text: String(those.length), parts: KINDS.map(({ key }) => ({ value: those.filter((work) => work.kind === key).length, fill: FILL[key] })) };
+              })}
+            />
+            <p className="mn-legend mn-after" aria-hidden="true">{KINDS.map(({ key, label }) => <span key={key}><i className={`tone-${FILL[key]}`} />{label}</span>)}</p>
           </div>
-          <p className="fine">Photos from DPWH and DILG project records, cropped to remove camera stamps.</p>
         </div>
       </section>
+
+      <section className="mn-band" data-r="">
+        <div className="container">
+          <SectionHead title="Completed works" sub="Completion photos published by DPWH." />
+          <div className="mn-grid3">
+            {gallery.map(({ id, work, file, alt, caption, taken }, index) => (
+              <figure className="mn-photo rise" style={{ "--i": index } as React.CSSProperties} key={id}>
+                <img src={file} alt={alt} loading="lazy" />
+                <figcaption>
+                  {work.url ? <a href={work.url} target="_blank" rel="noopener noreferrer">{caption}<span className="sr-only"> (opens in a new tab)</span></a> : caption}{taken && `, ${taken}`}
+                  <span>{[work.amount ? `${shortPeso(work.amount)} DPWH budget` : null, `funding year ${work.year}`].filter(Boolean).join(", ")}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+          <p className="fine mn-after">Photos cropped to remove camera stamps. Each shows the place on the day it was taken, not today.</p>
+        </div>
+      </section>
+
+      <NextSteps items={[
+        { href: "/barangays", title: "Works in your barangay", text: "Open a barangay to see its own list" },
+        { href: "/budget", title: "How works are paid for", text: "The 2025 budget, from source to spending" },
+        { href: "/contact", title: "Report a road or building problem", text: "Town office contacts, and who to tell" },
+      ]} />
     </>
   );
 }
