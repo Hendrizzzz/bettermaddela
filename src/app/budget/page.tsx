@@ -44,9 +44,23 @@ export const metadata: Metadata = {
 };
 
 const audited = getRecord<{ series: { year: number; assets: number; liabilities: number; revenue: number; expenses: number; opinion: string }[] }>("maddela-coa-accounts-2014-2025");
+const barangayBooks = getRecord<{
+  barangayCount: number;
+  series: {
+    year: number;
+    barangayCount: number;
+    submittedCount: number;
+    assets: number;
+    liabilities: number;
+    equity: number;
+    revenue: number;
+    expenses: number;
+    netIncome: number;
+  }[];
+}>("maddela-coa-barangay-finances-2014-2025");
 
 // These have their own picture on this page.
-const DRAWN = new Set([enactedBudget.id, nextBudget.id, audited.id]);
+const DRAWN = new Set([enactedBudget.id, nextBudget.id, audited.id, barangayBooks.id]);
 const disclosureRecords = records
   .filter((record): record is CivicRecord<Record<string, unknown>> => record.type === "transparency-document" && !DRAWN.has(record.id))
   .sort((a, b) => a.label.localeCompare(b.label));
@@ -314,6 +328,13 @@ const books = audited.data.series.map((entry) => ({ year: entry.year, owns: entr
 const audit = audited.data.series[audited.data.series.length - 1];
 const beforeLoans = audited.data.series.find(({ year }) => year === 2023)!;
 const inMillions = (thousands: number) => `₱${Math.round(thousands / 1000).toLocaleString("en-PH")}`;
+const inTenthsMillions = (thousands: number) =>
+  `₱${new Intl.NumberFormat("en-PH", { maximumFractionDigits: 1, minimumFractionDigits: 1 }).format(thousands / 1000)}`;
+const latestBarangayBooks = barangayBooks.data.series[barangayBooks.data.series.length - 1];
+const partialBarangayYears = barangayBooks.data.series
+  .filter((entry) => entry.submittedCount < entry.barangayCount)
+  .map((entry, index) => `${entry.year} counts ${entry.submittedCount} of ${entry.barangayCount}${index === 0 ? " barangays" : ""}`)
+  .join(" and ");
 
 export default function BudgetPage() {
   const now = year2025.data;
@@ -431,6 +452,63 @@ export default function BudgetPage() {
           >
             <TownBooks years={books} />
             <DataLinks files={[{ id: "town-accounts", label: "town accounts" }]} />
+          </Figure>
+
+          <Figure
+            wide
+            id="barangay-books"
+            sources={<RecordMeta record={barangayBooks} />}
+            title={<>Maddela’s {latestBarangayBooks.barangayCount} barangays combined took in <span className="text-forest">{inTenthsMillions(latestBarangayBooks.revenue)} million</span> and spent {inTenthsMillions(latestBarangayBooks.expenses)} million in {latestBarangayBooks.year}</>}
+            note={`Combined totals for all ${barangayBooks.data.barangayCount} barangays from Commission on Audit reports, separate from the town hall accounts above and not individual barangay budgets. ${partialBarangayYears}; 2019 uses the commission’s March 2021 errata.`}
+            moreLabel={`See all ${barangayBooks.data.series.length} years`}
+            more={
+              <>
+                <div className="table-scroll table-scroll--year" role="region" aria-label="Combined barangay accounts by year, scrolls sideways" tabIndex={0}>
+                  <table>
+                    <caption className="sr-only">Combined Commission on Audit accounts of Maddela’s {barangayBooks.data.barangayCount} barangays from {barangayBooks.data.series[0].year} to {latestBarangayBooks.year}, in million pesos</caption>
+                    <thead>
+                      <tr>
+                        <th scope="col">Year</th>
+                        <th scope="col" className="numeric">Barangays</th>
+                        <th scope="col" className="numeric">Assets</th>
+                        <th scope="col" className="numeric">Liabilities</th>
+                        <th scope="col" className="numeric">Income</th>
+                        <th scope="col" className="numeric">Spending</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[...barangayBooks.data.series].reverse().map((entry) => (
+                        <tr key={entry.year}>
+                          <th scope="row">{entry.year}</th>
+                          <td className="numeric">{entry.submittedCount}/{entry.barangayCount}</td>
+                          <td className="numeric">{inTenthsMillions(entry.assets)}M</td>
+                          <td className="numeric">{inTenthsMillions(entry.liabilities)}M</td>
+                          <td className="numeric">{inTenthsMillions(entry.revenue)}M</td>
+                          <td className="numeric">{inTenthsMillions(entry.expenses)}M</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="fine">Amounts are in million pesos, rounded from the Commission on Audit’s printed thousand-peso totals. Assets and liabilities are counted on December 31 of each year.</p>
+              </>
+            }
+          >
+            <p className="key" aria-hidden="true">
+              <span><i className="tone-forest" />Combined income of all {barangayBooks.data.barangayCount} barangays</span>
+              <span>In million pesos</span>
+            </p>
+            <Trend
+              tone="forest"
+              points={barangayBooks.data.series.map((entry) => ({
+                x: entry.year,
+                y: entry.revenue * 1000,
+                label: String(entry.year),
+                text: `${inTenthsMillions(entry.revenue)}M`,
+              }))}
+              label={`Combined income of Maddela’s ${barangayBooks.data.barangayCount} barangays by year: ${barangayBooks.data.series.map((entry) => `${entry.year}, ${inTenthsMillions(entry.revenue)} million${entry.submittedCount < entry.barangayCount ? ` (${entry.submittedCount} of ${entry.barangayCount} barangays)` : ""}`).join("; ")}`}
+            />
+            <DataLinks files={[{ id: "barangay-accounts", label: "combined barangay accounts" }]} />
           </Figure>
         </div>
       </section>

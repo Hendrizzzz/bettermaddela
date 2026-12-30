@@ -8,6 +8,9 @@ export type DataExportId =
   | "dpwh-contracts"
   | "local-projects"
   | "town-accounts"
+  | "barangay-accounts"
+  | "bir-zonal-values"
+  | "schools"
   | "sources";
 
 export type DataExportFormat = "csv" | "json";
@@ -157,6 +160,61 @@ export interface TownAccountExportRow extends ExportRow {
   last_checked: string;
 }
 
+export interface BarangayAccountExportRow extends ExportRow {
+  calendar_year: number;
+  barangay_count: number;
+  submitted_count: number;
+  assets_thousand_php: number;
+  liabilities_thousand_php: number;
+  equity_thousand_php: number;
+  revenue_thousand_php: number;
+  expenses_thousand_php: number;
+  net_income_thousand_php: number;
+  record_id: string;
+  source_ids: string[];
+  last_checked: string;
+}
+
+export interface BirZonalValueExportRow extends ExportRow {
+  barangay: string;
+  barangay_printed: string;
+  street: string | null;
+  vicinity: string | null;
+  classification_code: string;
+  classification_label: string;
+  value_php_per_sqm: number;
+  department_order: string;
+  effectivity_date: string;
+  sheet: string;
+  sheet_row: number;
+  record_id: string;
+  source_ids: string[];
+  last_checked: string;
+}
+
+export interface SchoolExportRow extends ExportRow {
+  school_id: string;
+  school_name: string;
+  sector: string;
+  school_management: string;
+  district: string;
+  barangay: string;
+  barangay_psgc_code: string;
+  street_address: string | null;
+  level: string;
+  curricular_offering: string;
+  school_year: string;
+  enrollment_total: number;
+  enrollment_male: number;
+  enrollment_female: number;
+  enrollment_elementary: number;
+  enrollment_junior_high: number;
+  enrollment_senior_high: number;
+  record_id: string;
+  source_ids: string[];
+  last_checked: string;
+}
+
 export interface SourceExportRow extends ExportRow {
   source_id: string;
   title: string;
@@ -176,6 +234,9 @@ export const DATA_EXPORT_IDS: readonly DataExportId[] = [
   "dpwh-contracts",
   "local-projects",
   "town-accounts",
+  "barangay-accounts",
+  "bir-zonal-values",
+  "schools",
   "sources",
 ] as const;
 
@@ -388,9 +449,75 @@ interface RawCoaAccountsData {
   limitations: string;
 }
 
+interface RawCoaBarangayAccountsData {
+  unit: string;
+  barangayCount: number;
+  series: {
+    year: number;
+    barangayCount: number;
+    submittedCount: number;
+    assets: number;
+    liabilities: number;
+    equity: number;
+    revenue: number;
+    expenses: number;
+    netIncome: number;
+  }[];
+  limitations: string;
+}
+
+interface RawBirZonalValuesData {
+  departmentOrder: string;
+  effectivityDate: string;
+  unit: string;
+  legend: Record<string, string>;
+  barangays: {
+    barangaySlug: string;
+    name: string;
+    barangayPrinted: string;
+  }[];
+  rows: {
+    barangayPrinted: string;
+    barangaySlug: string;
+    street: string | null;
+    vicinity: string | null;
+    classification: string;
+    valuePerSqm: number;
+    sheet: string;
+    row: number;
+  }[];
+  limitations: string;
+}
+
+interface RawSchoolsData {
+  schoolYear: string;
+  schools: {
+    schoolId: string;
+    name: string;
+    sector: string;
+    schoolManagement: string;
+    district: string;
+    barangay: string;
+    barangayPsgcCode: string;
+    streetAddress?: string | null;
+    level: string;
+    curricularOffering: string;
+    enrollment: {
+      total: number;
+      male: number;
+      female: number;
+      elementary: number;
+      juniorHigh: number;
+      seniorHigh: number;
+    };
+  }[];
+  limitations: string;
+}
+
 interface BuiltDataset<TRow extends ExportRow = ExportRow> {
   id: DataExportId;
   temporalCoverage: string;
+  termsUrl?: string;
   catalog: DataExportCatalogEntry;
   document: DataExportDocument<TRow>;
   csv: string;
@@ -478,6 +605,61 @@ const TOWN_ACCOUNTS_COLUMNS: DataExportColumn[] = [
   { name: "last_checked", description: "Reviewer verification date (YYYY-MM-DD)" },
 ];
 
+const BARANGAY_ACCOUNTS_COLUMNS: DataExportColumn[] = [
+  { name: "calendar_year", description: "Calendar year covered by the COA Annual Financial Report (2014 to 2025)" },
+  { name: "barangay_count", unit: "barangays", description: "Total barangays in Maddela (32)" },
+  { name: "submitted_count", unit: "barangays", description: "Maddela barangays that submitted financial statements for the year" },
+  { name: "assets_thousand_php", unit: "thousand PHP", description: "Combined barangay assets as of December 31 in thousand PHP" },
+  { name: "liabilities_thousand_php", unit: "thousand PHP", description: "Combined barangay liabilities as of December 31 in thousand PHP" },
+  { name: "equity_thousand_php", unit: "thousand PHP", description: "Combined barangay net assets/equity as of December 31 in thousand PHP" },
+  { name: "revenue_thousand_php", unit: "thousand PHP", description: "Combined barangay accrual-basis revenue in thousand PHP" },
+  { name: "expenses_thousand_php", unit: "thousand PHP", description: "Combined barangay accrual-basis expenses in thousand PHP" },
+  { name: "net_income_thousand_php", unit: "thousand PHP", description: "Combined barangay net surplus/income in thousand PHP" },
+  { name: "record_id", description: "Reviewed BetterMaddela civic record ID" },
+  { name: "source_ids", description: "COA Volume I or 2019 Errata source ID for this year (semicolon-separated in CSV)" },
+  { name: "last_checked", description: "Reviewer verification date (YYYY-MM-DD)" },
+];
+
+const BIR_ZONAL_VALUES_COLUMNS: DataExportColumn[] = [
+  { name: "barangay", description: "Official barangay name (PSA PSGC 2Q 2026)" },
+  { name: "barangay_printed", description: "Barangay heading printed in the BIR workbook" },
+  { name: "street", description: "Street or subdivision printed in the BIR schedule, empty when blank" },
+  { name: "vicinity", description: "Vicinity or land-use qualifier printed in the BIR schedule, empty when blank" },
+  { name: "classification_code", description: "BIR land classification code (RR, CR, I, X, A1 to A50)" },
+  { name: "classification_label", description: "Normalized BIR classification label (workbook typo for CR corrected to Commercial Regular)" },
+  { name: "value_php_per_sqm", unit: "PHP/sqm", description: "BIR zonal value in Philippine pesos per square metre" },
+  { name: "department_order", description: "Governing BIR Department Order number (030-2022)" },
+  { name: "effectivity_date", description: "Department Order effectivity date (YYYY-MM-DD)" },
+  { name: "sheet", description: "Workbook sheet name in the BIR RDO No. 16 file" },
+  { name: "sheet_row", description: "1-based row number in the BIR workbook sheet" },
+  { name: "record_id", description: "Reviewed BetterMaddela civic record ID" },
+  { name: "source_ids", description: "Source registry IDs supporting this row (semicolon-separated in CSV)" },
+  { name: "last_checked", description: "Reviewer verification date (YYYY-MM-DD)" },
+];
+
+const SCHOOLS_COLUMNS: DataExportColumn[] = [
+  { name: "school_id", description: "Official 6-digit DepEd school identifier" },
+  { name: "school_name", description: "School name from DepEd SY 2025 to 2026 LIS enrollment file" },
+  { name: "sector", description: "Public or Private sector" },
+  { name: "school_management", description: "DepEd school management category" },
+  { name: "district", description: "DepEd school district as published in the LIS file" },
+  { name: "barangay", description: "Official barangay name (PSA PSGC 2Q 2026)" },
+  { name: "barangay_psgc_code", description: "10-digit PSA PSGC barangay code" },
+  { name: "street_address", description: "Street or purok address from DepEd LIS, empty when blank" },
+  { name: "level", description: "Grouped school level (Elementary, Integrated, or JHS and SHS)" },
+  { name: "curricular_offering", description: "DepEd Modified Curricular Offering Classification" },
+  { name: "school_year", description: "School year covered by enrollment counts (2025-2026)" },
+  { name: "enrollment_total", unit: "learners", description: "Total enrolled learners for SY 2025 to 2026" },
+  { name: "enrollment_male", unit: "learners", description: "Enrolled male learners" },
+  { name: "enrollment_female", unit: "learners", description: "Enrolled female learners" },
+  { name: "enrollment_elementary", unit: "learners", description: "Elementary learners, including non-graded SPED" },
+  { name: "enrollment_junior_high", unit: "learners", description: "Junior High School learners, including non-graded SPED" },
+  { name: "enrollment_senior_high", unit: "learners", description: "Senior High School learners" },
+  { name: "record_id", description: "Reviewed BetterMaddela civic record ID" },
+  { name: "source_ids", description: "Source registry IDs supporting this row (semicolon-separated in CSV)" },
+  { name: "last_checked", description: "Reviewer verification date (YYYY-MM-DD)" },
+];
+
 const SOURCES_COLUMNS: DataExportColumn[] = [
   { name: "source_id", description: "Stable BetterMaddela source registry identifier" },
   { name: "title", description: "Document, webpage, or dataset title" },
@@ -496,6 +678,7 @@ function buildDataset<TRow extends ExportRow>(spec: {
   title: string;
   description: string;
   temporalCoverage: string;
+  termsUrl?: string;
   license: string;
   credit: string;
   limitations: string[];
@@ -544,6 +727,7 @@ function buildDataset<TRow extends ExportRow>(spec: {
   return {
     id: spec.id,
     temporalCoverage: spec.temporalCoverage,
+    termsUrl: spec.termsUrl,
     catalog,
     document,
     csv,
@@ -874,6 +1058,188 @@ function buildTownAccountsDataset(): BuiltDataset<TownAccountExportRow> {
   });
 }
 
+function buildBarangayAccountsDataset(): BuiltDataset<BarangayAccountExportRow> {
+  const record = getRecord<RawCoaBarangayAccountsData>("maddela-coa-barangay-finances-2014-2025");
+  if (record.data.unit !== "thousand Philippine pesos") {
+    throw new Error(`Unexpected COA barangay accounts unit: ${record.data.unit}`);
+  }
+
+  const rows: BarangayAccountExportRow[] = [...record.data.series]
+    .sort((a, b) => a.year - b.year)
+    .map((entry) => {
+      const yearSource =
+        entry.year === 2019
+          ? "coa-afr-lgu-2019-errata-1"
+          : `coa-afr-lgu-${entry.year}-volume-1`;
+      if (!record.sourceIds.includes(yearSource)) {
+        throw new Error(`Missing COA barangay source ${yearSource} in ${record.id}`);
+      }
+      return {
+        calendar_year: entry.year,
+        barangay_count: entry.barangayCount,
+        submitted_count: entry.submittedCount,
+        assets_thousand_php: entry.assets,
+        liabilities_thousand_php: entry.liabilities,
+        equity_thousand_php: entry.equity,
+        revenue_thousand_php: entry.revenue,
+        expenses_thousand_php: entry.expenses,
+        net_income_thousand_php: entry.netIncome,
+        record_id: record.id,
+        source_ids: [yearSource],
+        last_checked: record.lastVerified,
+      };
+    });
+
+  return buildDataset({
+    id: "barangay-accounts",
+    title: "Maddela combined barangay financial accounts (2014 to 2025)",
+    description:
+      "Combined annual assets, liabilities, equity, revenue, expenses, and net income in thousand Philippine pesos for Maddela's 32 barangays from Commission on Audit Annual Financial Reports (CY 2014 to 2025, including 2019 Errata).",
+    temporalCoverage: "2014/2025",
+    license:
+      "Government source, no license stated for COA reports; BetterGov.PH archive copy published under CC0 1.0",
+    credit:
+      "Commission on Audit Annual Financial Reports for Local Government Units (CY 2014 to 2025, including 2019 Errata), archived by BetterGov.PH",
+    limitations: [record.data.limitations],
+    lastChecked: record.lastVerified,
+    nextReviewOn: record.nextReviewOn,
+    columns: BARANGAY_ACCOUNTS_COLUMNS,
+    rows,
+  });
+}
+
+// BIR's RDO No. 16 workbook legend prints "Comemrcial Regular" for CR.
+// Normalize the display label cleanly while preserving the printed CR code.
+const BIR_CLASSIFICATION_LABEL_OVERRIDES: Readonly<Record<string, string>> = {
+  CR: "Commercial Regular",
+};
+
+function buildBirZonalValuesDataset(): BuiltDataset<BirZonalValueExportRow> {
+  const record = getRecord<RawBirZonalValuesData>("bir-zonal-values-maddela");
+  if (record.data.unit !== "PHP per square metre") {
+    throw new Error(`Unexpected BIR zonal values unit: ${record.data.unit}`);
+  }
+
+  const barangayBySlug = new Map(
+    record.data.barangays.map((entry) => [entry.barangaySlug, entry.name]),
+  );
+  const recordSourceIds = uniqueSorted(record.sourceIds);
+
+  const rows: BirZonalValueExportRow[] = record.data.rows.map((item) => {
+    const barangay = barangayBySlug.get(item.barangaySlug);
+    if (!barangay) {
+      throw new Error(`Missing PSA barangay match for BIR slug "${item.barangaySlug}"`);
+    }
+    const classificationLabel =
+      BIR_CLASSIFICATION_LABEL_OVERRIDES[item.classification] ??
+      record.data.legend[item.classification];
+    if (!classificationLabel) {
+      throw new Error(`Missing BIR legend label for classification "${item.classification}"`);
+    }
+    return {
+      barangay,
+      barangay_printed: item.barangayPrinted,
+      street: item.street ?? null,
+      vicinity: item.vicinity ?? null,
+      classification_code: item.classification,
+      classification_label: classificationLabel,
+      value_php_per_sqm: item.valuePerSqm,
+      department_order: record.data.departmentOrder,
+      effectivity_date: record.data.effectivityDate,
+      sheet: item.sheet,
+      sheet_row: item.row,
+      record_id: record.id,
+      source_ids: [...recordSourceIds],
+      last_checked: record.lastVerified,
+    };
+  });
+
+  rows.sort(
+    (a, b) =>
+      compareAscii(a.barangay, b.barangay) ||
+      a.sheet_row - b.sheet_row,
+  );
+
+  return buildDataset({
+    id: "bir-zonal-values",
+    title: "BIR zonal values in Maddela, Quirino (DO 030-2022)",
+    description:
+      "Schedule of Bureau of Internal Revenue zonal values per square metre across all 32 barangays of Maddela under RDO No. 16 Cabarroguis Department Order No. 030-2022 (effective 2022-06-24).",
+    temporalCoverage: "2022/2026",
+    license: "Government source, no license stated",
+    credit:
+      "Bureau of Internal Revenue, RDO No. 16 Cabarroguis, Department Order No. 030-2022",
+    limitations: [record.data.limitations],
+    lastChecked: record.lastVerified,
+    nextReviewOn: record.nextReviewOn,
+    columns: BIR_ZONAL_VALUES_COLUMNS,
+    rows,
+  });
+}
+
+function buildSchoolsDataset(): BuiltDataset<SchoolExportRow> {
+  const record = getRecord<RawSchoolsData>("maddela-deped-schools-sy2025-2026");
+  const rowSourceIds = uniqueSorted([
+    "deped-enrollment-sy2025-2026-zip",
+    "deped-school-characteristics-tech-notes-2025",
+    "deped-machine-ready-files-index",
+    "psa-psgc-2026q2-xlsx",
+  ]);
+  for (const sourceId of rowSourceIds) {
+    if (!record.sourceIds.includes(sourceId)) {
+      throw new Error(`Missing DepEd school source ${sourceId} in ${record.id}`);
+    }
+  }
+
+  const rows: SchoolExportRow[] = record.data.schools.map((school) => ({
+    school_id: school.schoolId,
+    school_name: school.name,
+    sector: school.sector,
+    school_management: school.schoolManagement,
+    district: school.district,
+    barangay: school.barangay,
+    barangay_psgc_code: school.barangayPsgcCode,
+    street_address: school.streetAddress ?? null,
+    level: school.level,
+    curricular_offering: school.curricularOffering,
+    school_year: record.data.schoolYear,
+    enrollment_total: school.enrollment.total,
+    enrollment_male: school.enrollment.male,
+    enrollment_female: school.enrollment.female,
+    enrollment_elementary: school.enrollment.elementary,
+    enrollment_junior_high: school.enrollment.juniorHigh,
+    enrollment_senior_high: school.enrollment.seniorHigh,
+    record_id: record.id,
+    source_ids: [...rowSourceIds],
+    last_checked: record.lastVerified,
+  }));
+
+  rows.sort(
+    (a, b) =>
+      compareAscii(a.barangay, b.barangay) ||
+      compareAscii(a.school_name, b.school_name) ||
+      compareAscii(a.school_id, b.school_id),
+  );
+
+  return buildDataset({
+    id: "schools",
+    title: "Basic education schools in Maddela, Quirino (SY 2025 to 2026)",
+    description:
+      "All 41 formal basic education schools (36 public and 5 private) in Maddela from DepEd Project Bukas LIS enrollment data for SY 2025 to 2026, linked to PSA PSGC barangay codes.",
+    temporalCoverage: "2025/2026",
+    termsUrl: "https://www.deped.gov.ph/machine-ready-files/",
+    license:
+      "DepEd Project Bukas Terms of Use and Fair Use Policy (attribution to DepEd, editorial changes only, redistribution under the same terms, no DepEd endorsement, no school ranking; https://www.deped.gov.ph/machine-ready-files/)",
+    credit:
+      "Department of Education, Project Bukas Machine-Ready Files (SY 2025 to 2026)",
+    limitations: [record.data.limitations],
+    lastChecked: record.lastVerified,
+    nextReviewOn: record.nextReviewOn,
+    columns: SCHOOLS_COLUMNS,
+    rows,
+  });
+}
+
 function buildSourcesDataset(
   referencedSourceIds: readonly string[],
   nextReviewOn: string,
@@ -902,14 +1268,14 @@ function buildSourcesDataset(
     id: "sources",
     title: "Source registry for BetterMaddela public data exports",
     description:
-      "Public source citations, URLs, verification dates, and evidence file checksums referenced by the five curated civic data tables under /data/.",
+      "Public source citations, URLs, verification dates, and evidence file checksums referenced by the eight curated civic data tables under /data/.",
     temporalCoverage: "2014/2026",
     license:
       "Metadata index compiled by BetterMaddela (CC BY 4.0); linked government and third-party documents remain subject to their respective publishers' terms",
     credit:
-      "BetterMaddela source registry citing PSA, DBM, DPWH, DILG SubayBAYAN, Commission on Audit, OCHA Philippines HDX, People's Budget Coalition, and BetterGov.PH",
+      "BetterMaddela source registry citing PSA, DBM, DPWH, DILG SubayBAYAN, Commission on Audit, BIR, DepEd, OCHA Philippines HDX, People's Budget Coalition, and BetterGov.PH",
     limitations: [
-      "Lists only sources cited by the five public data tables in /data/index.json. Internal reviewer notes, verifier identifiers, and non-exported site records are omitted.",
+      "Lists only the public sources cited by the eight data tables in /data/index.json. Sources for other site pages are listed on /sources/.",
     ],
     lastChecked,
     nextReviewOn,
@@ -932,6 +1298,9 @@ function buildAllExports(): ExportBundle {
   const dpwhContracts = buildDpwhContractsDataset();
   const localProjects = buildLocalProjectsDataset();
   const townAccounts = buildTownAccountsDataset();
+  const barangayAccounts = buildBarangayAccountsDataset();
+  const birZonalValues = buildBirZonalValuesDataset();
+  const schools = buildSchoolsDataset();
 
   const dataTables: BuiltDataset[] = [
     barangays,
@@ -939,6 +1308,9 @@ function buildAllExports(): ExportBundle {
     dpwhContracts,
     localProjects,
     townAccounts,
+    barangayAccounts,
+    birZonalValues,
+    schools,
   ];
 
   const referencedSourceIds: string[] = [];
@@ -1050,7 +1422,7 @@ export function getDownloadCatalog(): DataExportCatalogEntry[] {
 
 /**
  * Compact per-dataset summary for contextual download links on `/budget`,
- * `/projects`, and `/barangays`.
+ * `/projects`, `/barangays`, `/services/tax-payments`, and `/services/education`.
  */
 export function getDatasetSummary(id: DataExportId): DatasetSummary {
   const dataset = getBundle().datasets.get(id);
@@ -1122,7 +1494,7 @@ export function buildSourcesJsonLd(): Record<string, unknown> {
         "@type": "CreativeWork",
         name: "Licensing and reuse terms",
         text: entry.license,
-        url: `${SITE_URL}/sources/#download`,
+        url: built.termsUrl ?? `${SITE_URL}/sources/#download`,
       },
       variableMeasured: entry.columns.map((column) =>
         column.unit ? `${column.name} (${column.unit})` : column.name,
