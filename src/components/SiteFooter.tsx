@@ -45,7 +45,7 @@ export function SiteFooter() {
               {to("/projects", t("footer-projects"))}
               {to("/statistics", t("footer-statistics"))}
               {to("/population", t("footer-population"))}
-              {to("/sources#download", t("footer-data"))}
+              {to("/open-data", t("footer-data"))}
               {to("/sources", t("footer-sources"))}
               {away("https://www.foi.gov.ph/", t("footer-foi"))}
             </ul>

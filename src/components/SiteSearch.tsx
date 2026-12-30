@@ -89,9 +89,16 @@ export function SiteSearch({
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (query.trim() === "") return;
+    // Nothing to suggest: the results page says so and offers the next places to look.
+    if (matches.length === 0) {
+      setOpen(false);
+      onDone?.();
+      router.push(`/search/?q=${encodeURIComponent(query.trim())}`);
+      return;
+    }
     setOpen(true);
     // A guess is shown first and opened only when it is chosen.
-    if (active < 0) setPicked(matches.length > 0 ? 0 : null);
+    if (active < 0) setPicked(0);
     else go(matches[active]);
   }
 
