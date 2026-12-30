@@ -18,7 +18,7 @@ export function SiteFooter() {
   return (
     <footer className="site-footer" lang={language === "fil" ? "fil" : "en"}>
       <div className="container">
-        <div className="footer-main">
+        <nav className="footer-main" aria-label="Footer">
           <div className="footer-brand">
             <Link href="/" aria-label="BetterMaddela home">
               <Logo dark />
@@ -26,7 +26,7 @@ export function SiteFooter() {
             <p>{t("footer-tagline")} {t("footer-attribution-note")}</p>
           </div>
 
-          <nav className="footer-column" aria-label={t("footer-government")}>
+          <div className="footer-column">
             <h2 className="footer-heading">{t("footer-government")}</h2>
             <ul>
               {to("/government", t("footer-town-officials"))}
@@ -36,9 +36,9 @@ export function SiteFooter() {
               {to("/legal-history", t("footer-history"))}
               {to("/news", t("footer-news"))}
             </ul>
-          </nav>
+          </div>
 
-          <nav className="footer-column" aria-label={t("footer-transparency")}>
+          <div className="footer-column">
             <h2 className="footer-heading">{t("footer-transparency")}</h2>
             <ul>
               {to("/budget", t("footer-budget"))}
@@ -49,9 +49,9 @@ export function SiteFooter() {
               {to("/sources", t("footer-sources"))}
               {away("https://www.foi.gov.ph/", t("footer-foi"))}
             </ul>
-          </nav>
+          </div>
 
-          <nav className="footer-column" aria-label={t("footer-about")}>
+          <div className="footer-column">
             <h2 className="footer-heading">{t("footer-about")}</h2>
             <ul>
               {to("/faq#wrong", t("footer-wrong"))}
@@ -65,8 +65,8 @@ export function SiteFooter() {
               {away("https://github.com/Hendrizzzz/bettermaddela", t("footer-contribute"))}
               {away("https://github.com/Jayke770/betteraurora", t("footer-foundation"))}
             </ul>
-          </nav>
-        </div>
+          </div>
+        </nav>
 
         <div className="footer-bottom">
           <strong>{t("footer-disclaimer")}</strong>
