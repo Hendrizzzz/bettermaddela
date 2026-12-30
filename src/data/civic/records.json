@@ -32070,6 +32070,68 @@
       "owner": "BetterMaddela contacts data steward",
       "acceptedBy": "bettermaddela-review-2026-12-27",
       "acceptedAt": "2026-12-27T13:20:00+08:00"
+    },
+    {
+      "id": "maddela-officials-exofficio-2026-report",
+      "type": "official-snapshot",
+      "label": "Added council seats, community-reported",
+      "data": {
+        "seats": [
+          {
+            "role": "Head of the barangay captains",
+            "formalTitle": "ABC President (ex-officio council member)",
+            "name": "Reynaldo Ramos",
+            "asOf": "2026-12-30",
+            "evidenceContext": "Community-reported as ABC president. The DILG barangay officials masterlist lists Reynald Garma Ramos as Punong Barangay of San Pedro on a third term; the given-name spelling difference (Reynaldo vs Reynald) is unresolved and shown as reported."
+          },
+          {
+            "role": "Head of the youth councils",
+            "formalTitle": "SK Federation President (ex-officio council member)",
+            "name": "Roxanne Valdez",
+            "asOf": "2026-12-30",
+            "evidenceContext": "Community-reported as SK federation president. The DILG barangay officials masterlist lists Roxanne Grace Declarador Valdez as SK Chairperson of Cofcaville on a first term."
+          },
+          {
+            "role": "Indigenous peoples’ representative",
+            "formalTitle": "Indigenous Peoples Mandatory Representative (ex-officio council member)",
+            "name": "Rudy Rafael",
+            "asOf": "2026-12-30",
+            "evidenceContext": "Community-reported as Indigenous Peoples Mandatory Representative (IPMR). IPMRs are not listed in the DILG barangay officials masterlist; reproduced as reported."
+          }
+        ],
+        "limitations": "Community-reported, awaiting official confirmation. Relayed through the project owner without an official proclamation, appointment paper or signed roster. Names are shown as reported and will be updated or replaced when an official document is available."
+      },
+      "sourceIds": [
+        "community-report-exofficio-2026-12",
+        "dilg-bops-region2-masterlist-2026-08"
+      ],
+      "claimSources": {
+        "seats": [
+          "community-report-exofficio-2026-12"
+        ],
+        "seats.0": [
+          "community-report-exofficio-2026-12",
+          "dilg-bops-region2-masterlist-2026-08"
+        ],
+        "seats.1": [
+          "community-report-exofficio-2026-12",
+          "dilg-bops-region2-masterlist-2026-08"
+        ],
+        "seats.2": [
+          "community-report-exofficio-2026-12"
+        ],
+        "limitations": [
+          "community-report-exofficio-2026-12"
+        ]
+      },
+      "status": "reported",
+      "lastVerified": "2026-12-30",
+      "updateCadence": "monthly",
+      "nextReviewOn": "2027-01-29",
+      "owner": "BetterMaddela governance data steward",
+      "notes": "Owner-attested community report under the scoped officials exception in docs/data/DATA_CONTRACT.md. Must display 'Community-reported, awaiting official confirmation' wherever shown and be replaced once an official roster or proclamation is obtained.",
+      "acceptedBy": "owner-override-2026-12-30",
+      "acceptedAt": "2026-12-30T09:30:00+08:00"
     }
   ]
 }
