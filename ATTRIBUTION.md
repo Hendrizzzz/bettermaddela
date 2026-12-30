@@ -43,9 +43,9 @@ basis must be removed before release.
 
 The public interface serves the Public Sans and Source Serif 4 fonts from this site,
 both under the SIL Open Font License 1.1 (licence texts in `public/assets/fonts/`). The
-logo letters and the generated share cards and street maps still use Bricolage Grotesque
-and Onest, also under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
-under the MIT License. Each photo, food picture, and satellite image has its creator,
+logo name and the share cards use Public Sans and Source Serif 4 too. The generated street
+maps still use Onest, also under the SIL Open Font License 1.1. The icons are a subset of
+Bootstrap Icons 1.11.1 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in
 `public/assets/images/`. The home page map in `public/assets/images/map/` joins NASA Blue
 Marble Next Generation (NASA imagery, reused with credit), EOX Sentinel-2 cloudless 2016

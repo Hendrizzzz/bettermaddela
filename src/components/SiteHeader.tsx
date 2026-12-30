@@ -130,7 +130,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
     <header className="site-header" lang={language === "fil" ? "fil" : "en"}>
       <div className="container header-inner">
         <div className="logo-container">
-          <Link href="/" aria-label="BetterMaddela home">
+          <Link href="/">
             <Logo />
           </Link>
         </div>

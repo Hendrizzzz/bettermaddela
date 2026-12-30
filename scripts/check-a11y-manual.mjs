@@ -36,6 +36,8 @@ const REPRESENTATIVE_ROUTES = [
   "/news",
   "/contact",
   "/faq",
+  "/search",
+  "/open-data",
   "/sources",
   "/privacy",
   "/accessibility",
@@ -340,7 +342,8 @@ try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
 
   for (const route of REPRESENTATIVE_ROUTES) {
-    const context = await browser.newContext({ viewport: SCAN_WIDTHS[1].viewport });
+    // Scan the finished page: axe would read half-faded text as low contrast. Motion itself is reviewed separately below.
+    const context = await browser.newContext({ viewport: SCAN_WIDTHS[1].viewport, reducedMotion: "reduce" });
     const page = await context.newPage();
 
     try {

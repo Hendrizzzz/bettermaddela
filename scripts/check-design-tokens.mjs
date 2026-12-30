@@ -10,6 +10,8 @@ const approvedHex = new Set([
   "1f4d43", "2a6a5d", "9cc7bb", "dfeae6",
   // the one accent, Maddela rust, with a darker version for small text
   "a8480f", "8a3a0b",
+  // the sea in the NASA picture on the home map, so its edge does not show; not for the interface
+  "020619",
 ]);
 const approvedRgbaChannels = new Set(["12", "255"]);
 

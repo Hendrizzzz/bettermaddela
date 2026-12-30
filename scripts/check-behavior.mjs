@@ -465,6 +465,17 @@ await story("the home map still answers after a visitor starts at the bottom of 
   }
 });
 
+await story("printing shows every part finished, with no number caught while it counts up", "/government/", {}, async (page) => {
+  await page.emulateMedia({ media: "print" });
+  const left = await page.evaluate(() => {
+    window.dispatchEvent(new Event("beforeprint"));
+    const hidden = [...document.querySelectorAll("[data-r] :is(.rise, .fade)")].filter((part) => getComputedStyle(part).opacity !== "1").length;
+    const wrong = [...document.querySelectorAll("[data-count]")].filter((part) => Number(part.textContent.replace(/[^0-9.]/g, "")) !== Number(part.dataset.count)).length;
+    return { hidden, wrong };
+  });
+  if (left.hidden || left.wrong) throw new Error(`${left.hidden} parts would print blank and ${left.wrong} numbers would print wrong`);
+});
+
 await story("a source link opens the right record", "/projects/", {}, async (page) => {
   const link = page.locator('main a[href*="/sources"][href*="#record-"]').first(), id = (await link.getAttribute("href")).split("#")[1];
   const opened = (want) => { const record = document.getElementById(want); return Boolean(record?.open) && record.querySelector("a, p").checkVisibility(); };

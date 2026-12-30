@@ -116,8 +116,9 @@ export default function SourcesPage() {
               <li>Boundaries: UN OCHA Philippines COD-AB, <a href="https://creativecommons.org/licenses/by/3.0/igo/legalcode" target="_blank" rel="noopener noreferrer">CC BY-IGO 3.0</a>, simplified</li>
               <li>Satellite pictures: contains modified Copernicus Sentinel data 2026, and 2021 to 2026 for the wide picture on the history page</li>
               <li>1950 border on the history page: drawn by BetterMaddela from the directions in Executive Order No. 368, approximate</li>
+              <li>Home page map: NASA Blue Marble Next Generation, then <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer">Sentinel-2 cloudless</a> 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, then Copernicus Sentinel data 2026</li>
               <li>Storm paths: NOAA IBTrACS</li>
-              <li>Logo: drawn by BetterMaddela. The letters are Bricolage Grotesque, © 2022 The Bricolage Grotesque Project Authors, <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer">SIL Open Font License</a></li>
+              <li>Logo: drawn by BetterMaddela. An independent project mark, not an official seal.</li>
               <li>Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
               <li>Project photos: Department of Public Works and Highways, and local governments through DILG SubayBAYAN</li>
               <li>Icons: Bootstrap Icons, © The Bootstrap Authors, <a href="https://github.com/twbs/icons/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>

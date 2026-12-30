@@ -20,7 +20,7 @@ export function SiteFooter() {
       <div className="container">
         <nav className="footer-main" aria-label="Footer">
           <div className="footer-brand">
-            <Link href="/" aria-label="BetterMaddela home">
+            <Link href="/">
               <Logo dark />
             </Link>
             <p>{t("footer-tagline")} {t("footer-attribution-note")}</p>

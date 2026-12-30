@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { SearchEntry } from "@/lib/search-index";
@@ -119,7 +119,6 @@ export function SearchView({ index, mayor }: { index: SearchEntry[]; mayor?: { e
   const [ready, setReady] = useState(false);
   const [query, setQuery] = useState("");
   const [field, setField] = useState("");
-  const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const sync = () => {
@@ -129,7 +128,6 @@ export function SearchView({ index, mayor }: { index: SearchEntry[]; mayor?: { e
     };
     sync();
     setReady(true);
-    if (!readQuery()) input.current?.focus();
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
@@ -161,7 +159,6 @@ export function SearchView({ index, mayor }: { index: SearchEntry[]; mayor?: { e
             <i className="bi bi-search" aria-hidden="true" />
             <label className="sr-only" htmlFor="search-page-q">{t.label}</label>
             <input
-              ref={input}
               id="search-page-q"
               name="q"
               type="search"

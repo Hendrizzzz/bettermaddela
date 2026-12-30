@@ -14,6 +14,8 @@ export function Reveal() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
     const root = document.documentElement;
     const format = new Intl.NumberFormat("en-PH");
+    // Numbers still counting, with what they end on.
+    const counting = new Map<HTMLElement, string>();
     const count = (el: HTMLElement) => {
       const end = Number(el.dataset.count);
       if (!Number.isFinite(end)) return;
@@ -21,11 +23,13 @@ export function Reveal() {
       const before = text.match(/^[^0-9]*/)?.[0] ?? "";
       const after = text.match(/[^0-9]*$/)?.[0] ?? "";
       const start = performance.now();
+      counting.set(el, text);
       const step = (now: number) => {
+        if (!counting.has(el)) return;
         const t = Math.min(1, (now - start) / 1100);
         el.textContent = before + format.format(Math.round(end * (1 - Math.pow(1 - t, 3)))) + after;
         if (t < 1) requestAnimationFrame(step);
-        else el.textContent = text;
+        else { counting.delete(el); el.textContent = text; }
       };
       requestAnimationFrame(step);
     };
@@ -36,10 +40,18 @@ export function Reveal() {
       entry.target.classList.add("in");
       entry.target.querySelectorAll<HTMLElement>("[data-count]").forEach(count);
       io.unobserve(entry.target);
-    }), { threshold: 0.18 });
+    }), { rootMargin: "0px 0px -12% 0px" });
     parts.forEach((part) => io.observe(part));
     root.classList.add("anim");
-    return () => io.disconnect();
+    // Paper gets every part finished, and never a number caught halfway.
+    const finish = () => {
+      io.disconnect();
+      counting.forEach((text, el) => { el.textContent = text; });
+      counting.clear();
+      root.classList.remove("anim");
+    };
+    window.addEventListener("beforeprint", finish);
+    return () => { finish(); window.removeEventListener("beforeprint", finish); };
   }, [pathname]);
   return null;
 }

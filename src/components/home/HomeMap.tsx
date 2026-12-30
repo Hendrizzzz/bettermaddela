@@ -70,8 +70,8 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
   const H: [number, number] = [X(hall[1]), Y(hall[0])];
   const view = (cx: number, cy: number, w: number, anchor: [number, number]): View => ({ x: cx - w / 2, y: cy - w / 2, w, h: w, anchor });
   const VIEWS: Record<ViewKey, View> = {
-    // Narrow enough that the whole view stays on the Blue Marble picture.
-    philippines: view(X(121.6), Y(12.9), 1000, Mc),
+    // The whole country, Batanes to Tawi-Tawi. The sea beyond the picture is painted the same colour.
+    philippines: view(X(121.6), Y(12.9), Y(4.4) - Y(21.2), Mc),
     quirino: view((q[0] + q[2]) / 2 + 4, (q[1] + q[3]) / 2, (q[2] - q[0]) * 1.45, Mc),
     maddela: view(Mc[0], Mc[1] + 2, (mx1 - mx0) * 1.12, Mc),
     town: view(H[0], H[1], 7, H),
@@ -108,8 +108,8 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     // One screen pixel may stretch a picture pixel by at most 1.5 times.
     const resAt = (x: number, y: number) => { for (const l of layers) if (x > l.box[0] && x < l.box[2] && y > l.box[1] && y < l.box[3]) return l.res; return layers[layers.length - 1].res; };
     const minW = (cx: number, cy: number) => size().width * dpr() * resAt(cx, cy) / 1.5;
-    // Zooming out stops at the width of the Philippines picture.
-    const maxW = () => X(127.2) - X(116);
+    // Zooming out stops where the whole country fits, top to bottom.
+    const maxW = () => { const r = size(); return VIEWS.philippines.w * Math.max(0.75, r.width / r.height || 1); };
     let vb: View = { ...(reduced() ? VIEWS.maddela : v0) };
     const fit = (v: View): View => {
       const r = size(), aspect = r.height / r.width || 1;
@@ -186,7 +186,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       };
       anim = requestAnimationFrame(step);
     };
-    fly.current = (key) => { hideHint(); flyTo(VIEWS[key], 1500); };
+    fly.current = (key) => { hideHint(); flyTo(key === "philippines" ? { ...VIEWS[key], x: VIEWS[key].x - (maxW() - VIEWS[key].w) / 2, w: maxW() } : VIEWS[key], 1500); };
 
     // For anyone who cannot pinch, scroll or double-click.
     zoom.current = (factor) => { hideHint(); flyTo({ ...vb, x: vb.x + (vb.w * (1 - factor)) / 2, y: vb.y + (vb.h * (1 - factor)) / 2, w: vb.w * factor, h: vb.h * factor }, 350); };

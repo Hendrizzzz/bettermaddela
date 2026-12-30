@@ -21,7 +21,7 @@ export interface MapLayer {
 const DIR = "/assets/images/map/";
 
 export const MAP_LAYERS: MapLayer[] = [
-  { id: "philippines", b: [116, 4.3, 127.2, 21.3], px: 1680, feather: 0, eager: true, tiles: [{ file: `${DIR}philippines.webp`, b: [116, 4.3, 127.2, 21.3] }] },
+  { id: "philippines", b: [116, 4.3, 127.2, 21.3], px: 1680, feather: 0.06, eager: true, tiles: [{ file: `${DIR}philippines.webp`, b: [116, 4.3, 127.2, 21.3] }] },
   {
     id: "luzon", b: [119.8, 14.8, 123, 18.7], px: 2000, feather: 0.02, land: true,
     tiles: [

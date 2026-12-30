@@ -287,8 +287,14 @@ rules supersede earlier rounds where they conflict.
    zoom and pan never jump to a different spot, and the satellite look holds at every
    level. Hover names the province, then the municipality, then the barangay with its
    population; a barangay click opens its page. Scroll zooms only after a click or with
-   Ctrl, so the page still scrolls. Zoom stops where the finest picture would blur. Every
+   Ctrl, so the page still scrolls. Plus and minus buttons zoom for everyone else. On a
+   touch screen the first tap names a barangay and the second opens it. Zoom stops where the finest picture would blur. Every
    picture layer is credited on the map.
+
+8. **Readable at every size.** Chart words are drawn at 11px or more on every screen. Names
+   wrap; they are never cut with dots. A caption on a photo stands on a dark shade.
+9. **Kinds differ without colour.** Roads are rust and buildings green on every page, and
+   buildings are also squares in the budget piles.
 
 ## Technology decisions (owner-approved 2026-08-26)
 

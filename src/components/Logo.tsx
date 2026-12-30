@@ -23,7 +23,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
     <span className={dark ? "logo logo--dark" : "logo"}>
       <LogoMark />
       <span className="logo-word">
-        <span className="logo-name">Better<b>Maddela</b></span>
+        <span className="logo-name">Better<b>Maddela</b><span className="sr-only"> home. </span></span>
         <span className="logo-desc">Civic information for Maddela, Quirino</span>
       </span>
     </span>

@@ -50,6 +50,7 @@
   --color-ink-soft: #163a32;
   --color-success: #2a6a5d;
   --color-brand-900: #0f241f; /* top bar, footer, map tips */
+  --map-sea: #020619; /* the exact sea colour of the NASA picture, home map only */
   --color-ink-2: #33443f; /* secondary text on white */
 
   --font-display: "Source Serif 4", Georgia, serif;
@@ -132,8 +133,6 @@ code { font-size: 0.9375em; }
 .container { width: 100%; max-width: calc(var(--max-width) + var(--gutter) * 2); margin: 0 auto; padding: 0 var(--gutter); }
 .section { padding: var(--section) 0; }
 .section--wash { background: var(--color-wash); border-block: 1px solid var(--color-line); }
-.section--tight { padding-top: 0; }
-.section--lead { padding-top: clamp(20px, 2.5vw, 36px); }
 .section-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end;
   gap: 12px 32px; margin-bottom: 32px;
