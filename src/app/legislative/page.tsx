@@ -46,8 +46,7 @@ for (const year of years) perYear.set(year, (perYear.get(year) ?? 0) + 1);
 const span = Array.from({ length: chartEnd - first + 1 }, (_, index) => first + index);
 const peak = Math.max(...perYear.values());
 const peakYear = span.find((year) => perYear.get(year) === peak)!;
-const W = 1100;
-const bw = W / span.length;
+const at = (year: number) => `${((year - first) / span.length) * 100}%`;
 const decadeTicks = span.filter((year) => year % 10 === 0 && year <= last);
 
 const lawYears = records
@@ -90,36 +89,24 @@ export default function LegislativePage() {
             </div>
           </div>
           <div className="gov-panel">
-            <svg
-              className="gov-viz"
-              viewBox={`0 0 ${W} 260`}
+            <div
+              className="gov-years"
               role="img"
               aria-label={`Ordinances on the town's list by year, ${first} to ${last}: ${span.filter((year) => year <= last).map((year) => `${year}, ${perYear.get(year) ?? 0}`).join("; ")}. Nothing after ${newest} is on the list.`}
             >
-              <defs>
-                <pattern id="gov-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                  <rect className="gov-hatch-bg" width="6" height="6" />
-                  <line className="gov-hatch-line" x1="0" y1="0" x2="0" y2="6" />
-                </pattern>
-              </defs>
-              <line className="gov-axis" x1="0" x2={W} y1="214" y2="214" />
-              {span.map((year, index) => {
-                const x = index * bw;
-                if (year > last) return <rect key={year} x={x + 1} y="44" width={bw - 2} height="170" fill="url(#gov-hatch)" />;
-                const n = perYear.get(year) ?? 0;
-                const h = (n / peak) * 170;
-                return (
-                  <rect key={year} className="grow-y gov-bar" style={{ "--i": index % 20 } as CSSProperties} x={x + 2} y={214 - h} width={bw - 4} height={h} rx="1.5">
-                    <title>{`${year}: ${n}`}</title>
-                  </rect>
-                );
-              })}
-              {decadeTicks.map((year) => <text key={year} x={(year - first) * bw + bw / 2} y="238" textAnchor="middle">{year}</text>)}
-              {chartEnd > last && (
-                <text className="gov-viz-strong" x={W - 4} y="34" textAnchor="end">Not online after {newest}</text>
-              )}
-              <text className="gov-val" x={(peakYear - first) * bw + bw / 2} y={214 - 170 - 8} textAnchor="middle">{peak}</text>
-            </svg>
+              {span.filter((year) => perYear.has(year)).map((year) => (
+                <i
+                  key={year}
+                  className="grow-y"
+                  title={`${year}: ${perYear.get(year)}`}
+                  style={{ "--i": (year - first) % 20, left: at(year), width: `calc(${100 / span.length}% - 1px)`, height: `${(perYear.get(year)! / peak) * 100}%` } as CSSProperties}
+                />
+              ))}
+              {chartEnd > last && <i className="gov-none" style={{ left: at(last + 1), right: 0 }} />}
+              {chartEnd > last && <b className="gov-none-label">Not online after {newest}</b>}
+              {decadeTicks.map((year) => <span key={year} style={{ left: at(year + 0.5) }}>{year}</span>)}
+              <b style={{ left: at(peakYear + 0.5) }}>{peak}</b>
+            </div>
           </div>
           <p className="gov-alert">
             <i className="bi bi-exclamation-triangle" aria-hidden="true" />

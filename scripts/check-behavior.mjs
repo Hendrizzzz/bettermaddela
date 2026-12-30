@@ -101,6 +101,28 @@ await story("the home map scrolls the page until it is clicked, then zooms, and 
   await until(page, "the minus key did not zoom out", (old) => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number)[2] > old, width);
 });
 
+await story("the home map zooms with its buttons, without a wheel or a pinch", "/", { reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the map did not start on Maddela", pressed, "Maddela", 3000);
+  const width = async () => (await page.evaluate(mapBox))[2], start = await width();
+  await page.locator("main .hm-zoom button").first().click();
+  if ((await width()) >= start) throw new Error("the plus button did not zoom in");
+  await page.locator("main .hm-zoom button").last().click();
+  await page.locator("main .hm-zoom button").last().click();
+  if ((await width()) <= start) throw new Error("the minus button did not zoom out");
+});
+
+if (name !== "firefox") await story("on a touch screen the first tap names a barangay and the second opens it", "/", { ...phone, reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the barangay outlines did not load", () => document.querySelectorAll("main svg [data-slug]").length === 32);
+  await page.locator('main svg[role="application"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const box = await page.locator('main svg [data-slug="villa-gracia"]').boundingBox(), spot = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.touchscreen.tap(...spot);
+  await until(page, "the first tap did not name Villa Gracia", () => { const tip = document.querySelector("main .hm-tip"); return /Villa Gracia/.test(tip.innerText) && getComputedStyle(tip).opacity === "1"; });
+  if (!page.url().endsWith("/") || page.url().includes("villa-gracia")) throw new Error("the first tap already left the page");
+  await page.touchscreen.tap(...spot);
+  await page.waitForURL("**/government/barangays/villa-gracia/**");
+});
+
 await story("the home map skips its opening flight for people who ask for less motion", "/", { reducedMotion: "reduce" }, async (page) => {
   await until(page, "the map did not start on Maddela", pressed, "Maddela", 3000);
 });

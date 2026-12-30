@@ -34,6 +34,8 @@ export interface HomeMapCopy {
   credit: string;
   creditTitle: string;
   hall: string;
+  zoomIn: string;
+  zoomOut: string;
 }
 interface Outlines { provinces: [string, string][]; munis: [string, string, string][]; barangays: [string, string][] }
 
@@ -56,6 +58,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
   const [ready, setReady] = useState<Set<string>>(() => new Set(MAP_LAYERS.filter((layer) => layer.eager).flatMap((layer) => layer.tiles.map((tile) => tile.file))));
   const [active, setActive] = useState<ViewKey>("philippines");
   const fly = useRef<(key: ViewKey) => void>(() => {});
+  const zoom = useRef<(factor: number) => void>(() => {});
   // The map is set up once; hover words follow the language through this.
   const words = useRef(copy);
   words.current = copy;
@@ -185,6 +188,9 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     };
     fly.current = (key) => { hideHint(); flyTo(VIEWS[key], 1500); };
 
+    // For anyone who cannot pinch, scroll or double-click.
+    zoom.current = (factor) => { hideHint(); flyTo({ ...vb, x: vb.x + (vb.w * (1 - factor)) / 2, y: vb.y + (vb.h * (1 - factor)) / 2, w: vb.w * factor, h: vb.h * factor }, 350); };
+
     const zoomAt = (factor: number, clientX: number, clientY: number) => {
       stop();
       tip.style.opacity = "0";
@@ -207,8 +213,10 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       sub.textContent = k.contains("b") ? (t.dataset.pop ? words.current.people(fmt.format(Number(t.dataset.pop))) : "") : (t.dataset.prov ?? "");
       more.textContent = !k.contains("b") ? "" : e.pointerType === "touch" ? words.current.tapAgain : words.current.open;
       const r = box.getBoundingClientRect();
-      tip.style.left = e.clientX - r.left + "px";
-      tip.style.top = e.clientY - r.top + "px";
+      // Kept inside the card, and under the finger or pointer when there is no room above.
+      const x = e.clientX - r.left, y = e.clientY - r.top, half = tip.offsetWidth / 2 + 8;
+      tip.style.left = Math.min(Math.max(x, half), Math.max(half, r.width - half)) + "px";
+      tip.style.top = (y < tip.offsetHeight + 24 ? y + tip.offsetHeight + 40 : y) + "px";
       tip.style.opacity = "1";
     };
 
@@ -375,6 +383,10 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       <Link className="hm-pin" href="/contact/"><i aria-hidden="true" />{copy.hall}</Link>
       <div className="hm-tip" aria-hidden="true"><b /><span /><em /></div>
       <div className="hm-toast" aria-hidden="true">{copy.toast}</div>
+      <div className="hm-zoom">
+        <button type="button" aria-label={copy.zoomIn} onClick={() => zoom.current(0.55)}><i className="bi bi-plus-lg" aria-hidden="true" /></button>
+        <button type="button" aria-label={copy.zoomOut} onClick={() => zoom.current(1 / 0.55)}><i className="bi bi-dash-lg" aria-hidden="true" /></button>
+      </div>
       <div className="hm-bar">
         <div className="hm-places" role="group" aria-label={copy.goTo}>
           {VIEW_KEYS.map((key) => (

@@ -104,6 +104,8 @@ const homeCopy = {
       open: "Click to open this barangay",
       tapAgain: "Tap again to open this barangay",
       hall: "Municipal hall",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
     },
   },
   fil: {
@@ -164,6 +166,8 @@ const homeCopy = {
       open: "Pindutin para buksan ang barangay na ito",
       tapAgain: "Pindutin ulit para buksan ang barangay na ito",
       hall: "Munisipyo",
+      zoomIn: "Palakihin ang mapa",
+      zoomOut: "Paliitin ang mapa",
     },
   },
 } as const;

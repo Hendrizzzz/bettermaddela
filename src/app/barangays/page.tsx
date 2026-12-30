@@ -86,7 +86,7 @@ export default function BarangaysPage() {
           <div className="section-head">
             <div>
               <h2>Where people live</h2>
-              <p>Point at a barangay to compare. Click to open its page.</p>
+              <p>Darker means more people. Choose a barangay on the map to open its page.</p>
             </div>
             <BarangayPicker places={rows.map(({ slug, name }) => ({ slug, name }))} />
           </div>

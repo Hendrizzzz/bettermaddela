@@ -32,6 +32,7 @@ export function BarangayChoropleth({ places, outline, viewBox, labels, label }: 
   const router = useRouter();
   const box = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<{ place: ChoroplethPlace; x: number; y: number } | null>(null);
+  const [left, top, width, height] = viewBox.split(" ").map(Number);
   const move = (event: PointerEvent<SVGSVGElement>) => {
     const slug = (event.target as SVGElement).dataset?.slug;
     const place = slug && places.find((entry) => entry.slug === slug);
@@ -63,15 +64,15 @@ export function BarangayChoropleth({ places, outline, viewBox, labels, label }: 
           />
         ))}
         <path className="choro-outline" d={outline} />
-        {labels.map((entry) => (
-          <text key={entry.slug} x={entry.x} y={entry.y} textAnchor="middle" fontSize={7} className="choro-label">{entry.name}</text>
-        ))}
       </svg>
+      {labels.map((entry) => (
+        <span key={entry.slug} className="choro-label" aria-hidden="true" style={{ left: `${((entry.x - left) / width) * 100}%`, top: `${((entry.y - top) / height) * 100}%` }}>{entry.name}</span>
+      ))}
       <div className="choro-tip" aria-hidden="true" style={tip ? { left: tip.x, top: tip.y, opacity: 1 } : undefined}>
         {tip && (
           <>
             <b>{tip.place.name}</b>
-            <span>{format(tip.place.population)} people, {format(tip.place.homes)} households, 2024. Click to open</span>
+            <span>{format(tip.place.population)} people, {format(tip.place.homes)} households, 2024</span>
           </>
         )}
       </div>

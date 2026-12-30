@@ -91,6 +91,7 @@ export function MoneyFlow({ into, out, centre, label }: { into: Stream[]; out: S
   return (
     <Sizes
       label={label}
+      className="mn-viz--flow"
       wide={draw(1100, 460, 230, 120, true)}
       narrow={<>{draw(340, 300, 4, 76, false)}<div className="mn-flow-key">{list("Money in", into)}{list("Money out", out)}</div></>}
     />

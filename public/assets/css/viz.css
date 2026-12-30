@@ -438,14 +438,14 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 3px s
 .pile-sum small { display: block; font-size: var(--text-meta); font-weight: 400; line-height: 1.25; }
 .pile-year small { display: block; margin-top: 4px; color: var(--color-text-light); font-family: var(--font-main); font-size: var(--text-meta); font-weight: 400; }
 .coin { flex: none; width: 19px; height: 19px; border-radius: 50%; background: var(--color-line); }
-.coin--road { background: var(--color-accent); }
-/* Roads are blue and buildings green, as on the projects map. */
+.coin--road { background: var(--color-coral); }
+/* Colours as on the projects map. Buildings are square, so the kinds differ without colour. */
 .coin--flood { background: var(--color-text); }
 .coin--water { background: var(--color-sky); box-shadow: inset 0 0 0 2px var(--color-accent); }
-.coin--building { background: var(--color-forest); }
+.coin--building { border-radius: 0; background: var(--color-primary); }
 .is-draft .coin:not([class*="--"]) { opacity: 0.6; }
 .is-draft [class*="--"] { background: none; border: 3px solid var(--color-accent); }
-.is-draft .coin--building { border-color: var(--color-forest); }
+.is-draft .coin--building { border-color: var(--color-primary); }
 .key .coin { width: 16px; height: 16px; }
 .budget-open { margin-top: 32px; }
 .budget-open > p { margin-top: 8px; color: var(--color-text-light); }
@@ -471,6 +471,8 @@ input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border: 3px s
   .is-draft [class*="--"] { border-width: 2px; }
   .budget-lines { grid-template-columns: minmax(0, 1fr); }
   .budget-lines li { grid-template-columns: 26px 104px minmax(0, 1fr); gap: 0 8px; }
+  .text-large .budget-lines li { grid-template-columns: 26px minmax(0, 1fr); }
+  .text-large .budget-lines li > :nth-child(n + 3) { grid-column: 2; }
 }
 
 /* Forced colors (Windows contrast themes) take away every background and most fills.

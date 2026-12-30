@@ -119,20 +119,15 @@ export default function GovernmentPage() {
               <VoteBars rows={mayorRows} tall />
               <h3 className="rise gov-panel-next">Voter turnout</h3>
               <p className="gov-sub">{format(votersWhoVoted)} of {format(registeredVoters)} registered voters voted in {electionDate.slice(0, 4)}.</p>
-              <svg className="gov-viz" viewBox="0 0 560 230" role="img" aria-label={`Share of registered voters who voted: ${turnout.map((point) => `${point.year}, ${point.percent.toFixed(1)}%`).join("; ")}.`}>
-                <line className="gov-axis" x1="0" x2="560" y1="196" y2="196" />
-                {turnout.map((point, index) => {
-                  const height = (point.percent / 100) * 160;
-                  const x = 30 + index * 135;
-                  return (
-                    <g key={point.year}>
-                      <rect className={`grow-y${index === turnout.length - 1 ? " is-now" : ""}`} style={style(index)} x={x} y={196 - height} width="90" height={height} rx="2" />
-                      <text className="gov-val fade" style={style(index + 3)} x={x + 45} y={196 - height - 10} textAnchor="middle">{point.percent.toFixed(1)}%</text>
-                      <text x={x + 45} y="220" textAnchor="middle">{point.year}</text>
-                    </g>
-                  );
-                })}
-              </svg>
+              <div className="gov-cols" role="img" aria-label={`Share of registered voters who voted: ${turnout.map((point) => `${point.year}, ${point.percent.toFixed(1)}%`).join("; ")}.`}>
+                {turnout.map((point, index) => (
+                  <div key={point.year} className={index === turnout.length - 1 ? "is-now" : undefined}>
+                    <b className="fade" style={style(index + 3)}>{point.percent.toFixed(1)}%</b>
+                    <i className="grow-y" style={{ ...style(index), height: Math.round(point.percent * 1.6) }} />
+                    <span>{point.year}</span>
+                  </div>
+                ))}
+              </div>
             </div>
             <div className="gov-panel" data-r="">
               <h3 className="rise">Sangguniang Bayan</h3>
