@@ -494,6 +494,8 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .table-scroll { max-width: 100%; overflow-x: auto; }
 .table-scroll table { min-width: 40rem; }
 .table-scroll th:first-child { position: sticky; left: 0; min-width: 10rem; max-width: 16rem; background: var(--color-white); }
+.section--wash .table-scroll th:first-child { background: var(--color-wash); }
+.table-scroll--year th:first-child { min-width: 4.5rem; }
 .table-scroll td { white-space: nowrap; }
 .table-scroll .numeric { padding-left: 16px; }
 .credits { margin-top: 48px; }

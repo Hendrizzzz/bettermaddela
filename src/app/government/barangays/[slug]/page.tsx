@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { DataLinks } from "@/components/DataLinks";
+import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
 import { BarangayPeople, type ListedOfficial } from "@/components/government/BarangayPeople";
 import { DotStrip, Trend } from "@/components/viz/charts";
 import { Figure } from "@/components/viz/Figure";
@@ -19,6 +20,37 @@ import { spots } from "@/lib/visit";
 import { allWorks, dpwhRecord, municipalRecords, shortPeso, statusLine } from "@/lib/works";
 
 type Row = { psgcCode: string };
+interface SchoolEntry {
+  schoolId: string;
+  name: string;
+  sector: "Public" | "Private";
+  district: string;
+  barangay: string;
+  barangayPsgcCode: string;
+  level: string;
+  curricularOffering: string;
+  enrollment: { total: number };
+  districtNote?: string;
+}
+interface ZonalBarangaySummary {
+  barangaySlug: string;
+  name: string;
+  psgcCode: string;
+  minValuePerSqm: number;
+  maxValuePerSqm: number;
+  rowCount: number;
+}
+interface ZonalRow {
+  barangaySlug: string;
+  street: string | null;
+  vicinity: string | null;
+  classification: string;
+  valuePerSqm: number;
+  row: number;
+  streetPrinted?: string;
+  locationUnclear?: boolean;
+}
+
 const barangayRecord = getRecord<{ barangays: (Row & { name: string; classification: string; population: number })[] }>("barangay-dataset-2026q2");
 const landRecord = getRecord<{ barangays: (Row & { sharePct: Record<string, number> })[] }>("maddela-land-cover-2021");
 const officeDuties = getRecord("local-office-duties-ra-7160");
@@ -26,9 +58,52 @@ const officialsRecord = getRecord<{ officials: (ListedOfficial & { barangay: str
 const landMapRecord = getRecord("maddela-land-cover-maps-2021");
 const boundariesRecord = getRecord("maddela-barangay-boundaries-codab-2026-08");
 const satelliteRecord = getRecord("maddela-satellite-image-2026-11-17");
+const schoolsRecord = getRecord<{ schoolYear: string; schools: SchoolEntry[] }>("maddela-deped-schools-sy2025-2026");
+const zonalRecord = getRecord<{
+  departmentOrder: string;
+  effectivityDate: string;
+  legend: Record<string, string>;
+  barangays: ZonalBarangaySummary[];
+  rows: ZonalRow[];
+}>("bir-zonal-values-maddela");
 
 const ranked = [...barangayRecord.data.barangays].sort((a, b) => b.population - a.population);
 const format = (value: number) => value.toLocaleString("en-PH");
+const SCHOOL_YEAR = schoolsRecord.data.schoolYear.replace("-", "–");
+const OFFERING_LABELS: Record<string, string> = {
+  "Purely ES": "Elementary",
+  "ES and JHS": "Elementary and junior high",
+  "JHS with SHS": "Junior and senior high",
+  "All Offering": "Elementary to senior high",
+};
+const ZONAL_LEGEND_FIXES: Record<string, string> = {
+  "Comemrcial Regular": "Commercial Regular",
+  "Governmenrt Land": "Government Land",
+};
+const zonalEffectivityDate = new Intl.DateTimeFormat("en-PH", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "Asia/Manila",
+}).format(new Date(`${zonalRecord.data.effectivityDate}T00:00:00+08:00`));
+
+function offeringLabel(offering: string, level: string) {
+  return OFFERING_LABELS[offering] ?? level;
+}
+
+function zonalLandType(code: string) {
+  const raw = zonalRecord.data.legend[code];
+  const label = raw ? (ZONAL_LEGEND_FIXES[raw] ?? raw) : code;
+  return `${label} (${code})`;
+}
+
+function zonalPlace(row: ZonalRow) {
+  if (row.street && row.vicinity) return `${row.street}, ${row.vicinity}`;
+  if (row.street) return row.street;
+  if (row.vicinity) return row.vicinity;
+  if (row.streetPrinted) return `Unspecified street (printed "${row.streetPrinted}", row ${row.row})`;
+  return `Unspecified street (row ${row.row})`;
+}
 
 export function generateStaticParams() {
   return barangayRecord.data.barangays.map((barangay) => ({ slug: slugify(barangay.name) }));
@@ -75,6 +150,11 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
   const works = allWorks.filter((work) => work.barangay === slug).sort((a, b) => Number(Boolean(photoByCode[b.code])) - Number(Boolean(photoByCode[a.code])));
   const seen = works.filter((work) => photoByCode[work.code]).length;
   const officials = officialsRecord.data.officials.filter((entry) => slugify(entry.barangay) === slug);
+  const schools = schoolsRecord.data.schools
+    .filter((entry) => entry.barangayPsgcCode === psgcCode)
+    .sort((a, b) => (a.sector === b.sector ? 0 : a.sector === "Public" ? -1 : 1) || a.name.localeCompare(b.name));
+  const zonalBarangay = zonalRecord.data.barangays.find((entry) => entry.barangaySlug === slug)!;
+  const zonalRows = zonalRecord.data.rows.filter((entry) => entry.barangaySlug === slug);
 
   const here = spots.filter((spot) => spot.slug === slug);
   const outline = places.find((entry) => entry.slug === slug)!;
@@ -214,6 +294,76 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
           {works.length > 0 && <p className="fine">DPWH amounts are budgets. For local projects, they are the money committed.{seen > 0 && " Photos from DPWH and DILG project records, cropped to remove camera stamps."}</p>}
           <p className="built-ask">You can ask about this at your barangay assembly, held at least twice a year.</p>
           <RecordMetaGroup records={[...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord }, { label: "barangay assembly", record: officeDuties }]} />
+        </div>
+      </section>
+
+      <section className="section" id="schools">
+        <div className="container">
+          <div className="section-head">
+            <h2>
+              {schools.length > 0
+                ? `${schools.length} ${schools.length === 1 ? "school" : "schools"} in ${name}, SY ${SCHOOL_YEAR}`
+                : `No DepEd school listed in ${name}, SY ${SCHOOL_YEAR}`}
+            </h2>
+            <Link className="text-link" href="/services/education#schools">See all Maddela schools <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          {schools.length > 0 ? (
+            <ul className="works">
+              {schools.map((school) => (
+                <li key={school.schoolId}>
+                  <div className="works-head">
+                    <h3>{school.name}</h3>
+                    <span>{format(school.enrollment.total)} {school.enrollment.total === 1 ? "learner" : "learners"}</span>
+                  </div>
+                  <p>{school.sector}, {offeringLabel(school.curricularOffering, school.level)}, {school.district}</p>
+                  {school.districtNote && <p className="fine">{school.districtNote}</p>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>DepEd’s SY {SCHOOL_YEAR} list of formal basic education schools records none in {name}.</p>
+          )}
+          <RecordMeta record={schoolsRecord} />
+        </div>
+      </section>
+
+      <section className="section section--wash" id="zonal-values">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2>BIR land tax values in {name}: ₱{format(zonalBarangay.minValuePerSqm)} to ₱{format(zonalBarangay.maxValuePerSqm)} per square meter</h2>
+              <p>Department Order {zonalRecord.data.departmentOrder}, effective {zonalEffectivityDate}. Tax floor for national BIR transfer taxes (capital gains, estate and donor’s tax), not a market selling price and not the municipal property tax (amilyar) assessment. Confirm with BIR RDO No. 16 in Cabarroguis before filing.</p>
+            </div>
+            <Link className="text-link" href="/services/tax-payments#zonal-values">Town-wide tax values <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          <details className="disclose disclose--inline fig-more">
+            <summary>See all {zonalRows.length} street and land tax values</summary>
+            <div className="disclose-body">
+              <div className="table-scroll" role="region" aria-label={`BIR land tax values in ${name}, scrolls sideways`} tabIndex={0}>
+                <table>
+                  <caption className="sr-only">BIR Department Order {zonalRecord.data.departmentOrder} land tax values in Barangay {name}</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Street or area</th>
+                      <th scope="col">Land type</th>
+                      <th scope="col" className="numeric">Value per sq m</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {zonalRows.map((entry) => (
+                      <tr key={entry.row}>
+                        <th scope="row">{zonalPlace(entry)}</th>
+                        <td>{zonalLandType(entry.classification)}</td>
+                        <td className="numeric">₱{format(entry.valuePerSqm)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+          <DataLinks files={[{ id: "bir-zonal-values", label: "BIR land tax values" }]} />
+          <RecordMeta record={zonalRecord} />
         </div>
       </section>
     </>

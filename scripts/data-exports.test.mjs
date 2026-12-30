@@ -146,7 +146,10 @@ test("deterministic exports reconcile against records.json with strict allowlist
   assert.equal(byId["dpwh-contracts"].rowCount, 303);
   assert.equal(byId["local-projects"].rowCount, 63);
   assert.equal(byId["town-accounts"].rowCount, 12);
-  assert.equal(byId.sources.rowCount, 108);
+  assert.equal(byId["barangay-accounts"].rowCount, 12);
+  assert.equal(byId["bir-zonal-values"].rowCount, 583);
+  assert.equal(byId.schools.rowCount, 41);
+  assert.equal(byId.sources.rowCount, 116);
 
   // National budget excludes 2027 draft entirely.
   const nbDoc = JSON.parse(getDataExportFile("national-budget", "json").content);
@@ -189,6 +192,84 @@ test("deterministic exports reconcile against records.json with strict allowlist
     assert.deepEqual(billboards, [expectedBillboard], `Unexpected billboard citations for ${code}`);
   }
 
+  // Barangay accounts reconcile all 12 years (2014 to 2025) including the 2019 Errata
+  // and preserve non-full submission counts in 2022 and 2023.
+  const brgyAcctDoc = JSON.parse(getDataExportFile("barangay-accounts", "json").content);
+  const brgyAcctRecord = records.find((r) => r.id === "maddela-coa-barangay-finances-2014-2025");
+  assert.deepEqual(
+    brgyAcctDoc.rows.map((r) => r.calendar_year),
+    [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025],
+  );
+  assert.deepEqual(
+    brgyAcctDoc.rows.find((r) => r.calendar_year === 2019).source_ids,
+    ["coa-afr-lgu-2019-errata-1"],
+  );
+  assert.equal(brgyAcctDoc.rows.find((r) => r.calendar_year === 2022).submitted_count, 26);
+  assert.equal(brgyAcctDoc.rows.find((r) => r.calendar_year === 2023).submitted_count, 31);
+  const brgy2025 = brgyAcctDoc.rows.find((r) => r.calendar_year === 2025);
+  const rawBrgy2025 = brgyAcctRecord.data.series.find((r) => r.year === 2025);
+  assert.equal(brgy2025.assets_thousand_php, rawBrgy2025.assets);
+  assert.equal(brgy2025.liabilities_thousand_php, rawBrgy2025.liabilities);
+  assert.equal(brgy2025.equity_thousand_php, rawBrgy2025.equity);
+  assert.equal(brgy2025.revenue_thousand_php, rawBrgy2025.revenue);
+  assert.equal(brgy2025.expenses_thousand_php, rawBrgy2025.expenses);
+  assert.equal(brgy2025.net_income_thousand_php, rawBrgy2025.netIncome);
+
+  // BIR zonal values cover all 32 barangays (583 rows), preserve CR code, and normalize
+  // the BIR workbook's "Comemrcial Regular" typo to "Commercial Regular".
+  const birDoc = JSON.parse(getDataExportFile("bir-zonal-values", "json").content);
+  const birRecord = records.find((r) => r.id === "bir-zonal-values-maddela");
+  assert.equal(birDoc.rows.length, 583);
+  assert.equal(new Set(birDoc.rows.map((r) => r.barangay)).size, 32);
+  assert.equal(Math.min(...birDoc.rows.map((r) => r.value_php_per_sqm)), birRecord.data.summary.minValuePerSqm);
+  assert.equal(Math.max(...birDoc.rows.map((r) => r.value_php_per_sqm)), birRecord.data.summary.maxValuePerSqm);
+  const crRows = birDoc.rows.filter((r) => r.classification_code === "CR");
+  assert.ok(crRows.length > 0);
+  assert.ok(crRows.every((r) => r.classification_label === "Commercial Regular"));
+  assert.ok(birDoc.rows.every((r) => !/comemrcial/i.test(r.classification_label)));
+  for (let i = 1; i < birDoc.rows.length; i += 1) {
+    const prev = birDoc.rows[i - 1];
+    const curr = birDoc.rows[i];
+    assert.ok(
+      prev.barangay < curr.barangay || (prev.barangay === curr.barangay && prev.sheet_row < curr.sheet_row),
+      "bir-zonal-values rows must be deterministically sorted by barangay, sheet_row",
+    );
+  }
+
+  // DepEd schools export reconciles all 41 schools and 9,901 learners for SY 2025-2026
+  // while preserving official district labels verbatim and citing SY 2025-2026 sources only.
+  const schoolsDoc = JSON.parse(getDataExportFile("schools", "json").content);
+  assert.match(schoolsDoc.license, /DepEd Project Bukas Terms of Use/i);
+  assert.match(schoolsDoc.license, /attribution/i);
+  assert.match(schoolsDoc.license, /same terms/i);
+  assert.match(schoolsDoc.license, /https:\/\/www\.deped\.gov\.ph\/machine-ready-files\//);
+  assert.doesNotMatch(schoolsDoc.license, /no license stated/i);
+  assert.equal(schoolsDoc.rows.length, 41);
+  assert.equal(schoolsDoc.rows.filter((r) => r.sector === "Public").length, 36);
+  assert.equal(schoolsDoc.rows.filter((r) => r.sector === "Private").length, 5);
+  assert.equal(schoolsDoc.rows.reduce((sum, r) => sum + r.enrollment_total, 0), 9901);
+  for (const row of schoolsDoc.rows) {
+    assert.equal(row.enrollment_male + row.enrollment_female, row.enrollment_total);
+    assert.equal(
+      row.enrollment_elementary + row.enrollment_junior_high + row.enrollment_senior_high,
+      row.enrollment_total,
+    );
+    assert.equal(row.school_year, "2025-2026");
+    assert.equal(row.source_ids.includes("deped-enrollment-sy2023-2024-zip"), false);
+  }
+  assert.equal(schoolsDoc.rows.find((r) => r.school_id === "400545")?.district, "Aglipay");
+  for (let i = 1; i < schoolsDoc.rows.length; i += 1) {
+    const prev = schoolsDoc.rows[i - 1];
+    const curr = schoolsDoc.rows[i];
+    assert.ok(
+      prev.barangay < curr.barangay ||
+        (prev.barangay === curr.barangay &&
+          (prev.school_name < curr.school_name ||
+            (prev.school_name === curr.school_name && prev.school_id < curr.school_id))),
+      "schools rows must be deterministically sorted by barangay, school_name, school_id",
+    );
+  }
+
   // Sources table strictly excludes banned internal metadata and non-exported site sources.
   const sourcesDoc = JSON.parse(getDataExportFile("sources", "json").content);
   assert.deepEqual(sourcesDoc.columns.map((c) => c.name), EXPECTED_COLUMNS.sources);
@@ -201,9 +282,9 @@ test("deterministic exports reconcile against records.json with strict allowlist
 
 test("lightweight UI helpers and schema.org JSON-LD stay compact, accurate, and non-official", () => {
   const catalog = getDownloadCatalog();
-  assert.equal(catalog.length, 6);
+  assert.equal(catalog.length, 9);
   // Catalog must omit row arrays and stay compact for /sources page weight budget.
-  assert.ok(Buffer.byteLength(JSON.stringify(catalog), "utf8") < 25_000);
+  assert.ok(Buffer.byteLength(JSON.stringify(catalog), "utf8") < 30_000);
   for (const entry of catalog) {
     assert.equal(Object.hasOwn(entry, "rows"), false);
   }
@@ -223,6 +304,10 @@ test("lightweight UI helpers and schema.org JSON-LD stay compact, accurate, and 
   assert.equal(summary.csvUrl, "/data/national-budget.csv");
   assert.equal(summary.jsonUrl, "/data/national-budget.json");
 
+  assert.equal(getDatasetSummary("bir-zonal-values").rowCount, 583);
+  assert.equal(getDatasetSummary("schools").rowCount, 41);
+  assert.equal(getDatasetSummary("barangay-accounts").rowCount, 12);
+
   const orgLd = buildOrganizationJsonLd();
   assert.equal(orgLd["@type"], "Organization");
   assert.notEqual(orgLd["@type"], "GovernmentOrganization");
@@ -231,7 +316,7 @@ test("lightweight UI helpers and schema.org JSON-LD stay compact, accurate, and 
   const sourcesLd = buildSourcesJsonLd();
   assert.equal(sourcesLd["@type"], "DataCatalog");
   assert.equal(sourcesLd.publisher["@type"], "Organization");
-  assert.equal(sourcesLd.dataset.length, 6);
+  assert.equal(sourcesLd.dataset.length, 9);
   for (const ds of sourcesLd.dataset) {
     assert.equal(ds["@type"], "Dataset");
     assert.equal(ds.distribution.length, 2);
@@ -239,9 +324,23 @@ test("lightweight UI helpers and schema.org JSON-LD stay compact, accurate, and 
     assert.equal(ds.usageInfo?.["@type"], "CreativeWork");
     assert.equal(typeof ds.usageInfo?.text, "string");
     assert.ok(ds.usageInfo.text.length > 0);
-    assert.equal(ds.usageInfo.url, "https://bettermaddela.vercel.app/sources/#download");
+    assert.equal(
+      ds.usageInfo.url,
+      ds.identifier === "schools"
+        ? "https://www.deped.gov.ph/machine-ready-files/"
+        : "https://bettermaddela.vercel.app/sources/#download",
+    );
     assert.equal(ds.spatialCoverage.name, "Maddela, Quirino, Philippines");
   }
+
+  const schoolsLd = sourcesLd.dataset.find((ds) => ds.identifier === "schools");
+  assert.ok(schoolsLd);
+  assert.match(String(schoolsLd.usageInfo?.text), /DepEd Project Bukas Terms of Use/i);
+  assert.match(String(schoolsLd.usageInfo?.text), /same terms/i);
+  const schoolsCatalog = catalog.find((entry) => entry.id === "schools");
+  assert.ok(schoolsCatalog);
+  assert.match(schoolsCatalog.license, /DepEd Project Bukas Terms of Use/i);
+  assert.doesNotMatch(schoolsCatalog.license, /no license stated/i);
 
   assert.equal(serializeJsonLd({ a: "</script>" }), '{"a":"\\u003c/script>"}');
 });
@@ -257,7 +356,7 @@ test("check-data-exports passes on full materialized exports and fails hard on t
 
     const clean = verifyDataExportsDir(dir, path.join(repoRoot, "src/data/civic/records.json"));
     assert.equal(clean.ok, true, clean.errors.join("\n"));
-    assert.equal(clean.summary.filesChecked, 13);
+    assert.equal(clean.summary.filesChecked, 19);
 
     // 1. Fails on missing BOM
     const origBarangaysCsv = readFileSync(path.join(dir, "barangays.csv"));

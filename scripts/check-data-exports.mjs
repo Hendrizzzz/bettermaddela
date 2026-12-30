@@ -105,6 +105,58 @@ export const EXPECTED_COLUMNS = {
     "source_ids",
     "last_checked",
   ],
+  "barangay-accounts": [
+    "calendar_year",
+    "barangay_count",
+    "submitted_count",
+    "assets_thousand_php",
+    "liabilities_thousand_php",
+    "equity_thousand_php",
+    "revenue_thousand_php",
+    "expenses_thousand_php",
+    "net_income_thousand_php",
+    "record_id",
+    "source_ids",
+    "last_checked",
+  ],
+  "bir-zonal-values": [
+    "barangay",
+    "barangay_printed",
+    "street",
+    "vicinity",
+    "classification_code",
+    "classification_label",
+    "value_php_per_sqm",
+    "department_order",
+    "effectivity_date",
+    "sheet",
+    "sheet_row",
+    "record_id",
+    "source_ids",
+    "last_checked",
+  ],
+  schools: [
+    "school_id",
+    "school_name",
+    "sector",
+    "school_management",
+    "district",
+    "barangay",
+    "barangay_psgc_code",
+    "street_address",
+    "level",
+    "curricular_offering",
+    "school_year",
+    "enrollment_total",
+    "enrollment_male",
+    "enrollment_female",
+    "enrollment_elementary",
+    "enrollment_junior_high",
+    "enrollment_senior_high",
+    "record_id",
+    "source_ids",
+    "last_checked",
+  ],
   sources: [
     "source_id",
     "title",
@@ -148,6 +200,29 @@ const NUMERIC_COLUMNS = {
     "liabilities_thousand_php",
     "revenue_thousand_php",
     "expenses_thousand_php",
+  ]),
+  "barangay-accounts": new Set([
+    "calendar_year",
+    "barangay_count",
+    "submitted_count",
+    "assets_thousand_php",
+    "liabilities_thousand_php",
+    "equity_thousand_php",
+    "revenue_thousand_php",
+    "expenses_thousand_php",
+    "net_income_thousand_php",
+  ]),
+  "bir-zonal-values": new Set([
+    "value_php_per_sqm",
+    "sheet_row",
+  ]),
+  schools: new Set([
+    "enrollment_total",
+    "enrollment_male",
+    "enrollment_female",
+    "enrollment_elementary",
+    "enrollment_junior_high",
+    "enrollment_senior_high",
   ]),
   sources: new Set(),
 };
@@ -259,7 +334,7 @@ function findRecord(records, id) {
 }
 
 /**
- * Verifies a directory containing built `index.json` and 6 dataset `.csv`/`.json`
+ * Verifies a directory containing built `index.json` and 9 dataset `.csv`/`.json`
  * twins against `src/data/civic/records.json`. Returns `{ ok, errors, summary }`.
  */
 export function verifyDataExportsDir(
@@ -573,10 +648,118 @@ export function verifyDataExportsDir(
     }
   }
 
+  const coaBrgyRec = findRecord(civicRecords, "maddela-coa-barangay-finances-2014-2025");
+  const coaBrgyDoc = loadedDocs.get("barangay-accounts");
+  if (coaBrgyDoc) {
+    if (coaBrgyDoc.rows.length !== coaBrgyRec.data.series.length) {
+      errors.push(`barangay-accounts row count ${coaBrgyDoc.rows.length} != ${coaBrgyRec.data.series.length}`);
+    }
+    for (const [exportKey, rawKey] of [
+      ["barangay_count", "barangayCount"],
+      ["submitted_count", "submittedCount"],
+      ["assets_thousand_php", "assets"],
+      ["liabilities_thousand_php", "liabilities"],
+      ["equity_thousand_php", "equity"],
+      ["revenue_thousand_php", "revenue"],
+      ["expenses_thousand_php", "expenses"],
+      ["net_income_thousand_php", "netIncome"],
+    ]) {
+      const exportedSum = coaBrgyDoc.rows.reduce((s, r) => s + r[exportKey], 0);
+      const recordSum = coaBrgyRec.data.series.reduce((s, r) => s + r[rawKey], 0);
+      if (exportedSum !== recordSum) {
+        errors.push(`barangay-accounts ${exportKey} sum ${exportedSum} != records.json (${recordSum})`);
+      }
+    }
+    const raw2025 = coaBrgyRec.data.series.find((r) => r.year === 2025);
+    const exp2025 = coaBrgyDoc.rows.find((r) => r.calendar_year === 2025);
+    if (!raw2025 || !exp2025) {
+      errors.push("barangay-accounts missing CY 2025 row");
+    } else if (
+      exp2025.barangay_count !== raw2025.barangayCount ||
+      exp2025.submitted_count !== raw2025.submittedCount ||
+      exp2025.assets_thousand_php !== raw2025.assets ||
+      exp2025.liabilities_thousand_php !== raw2025.liabilities ||
+      exp2025.equity_thousand_php !== raw2025.equity ||
+      exp2025.revenue_thousand_php !== raw2025.revenue ||
+      exp2025.expenses_thousand_php !== raw2025.expenses ||
+      exp2025.net_income_thousand_php !== raw2025.netIncome
+    ) {
+      errors.push("barangay-accounts CY 2025 totals do not match records.json");
+    }
+    const exp2019 = coaBrgyDoc.rows.find((r) => r.calendar_year === 2019);
+    if (!exp2019 || !exp2019.source_ids.includes("coa-afr-lgu-2019-errata-1")) {
+      errors.push("barangay-accounts CY 2019 row must cite coa-afr-lgu-2019-errata-1");
+    }
+  }
+
+  const birRec = findRecord(civicRecords, "bir-zonal-values-maddela");
+  const birDoc = loadedDocs.get("bir-zonal-values");
+  if (birDoc) {
+    if (birDoc.rows.length !== birRec.data.rows.length || birDoc.rows.length !== birRec.data.summary.rowCount) {
+      errors.push(`bir-zonal-values row count ${birDoc.rows.length} != ${birRec.data.rows.length}`);
+    }
+    const values = birDoc.rows.map((r) => r.value_php_per_sqm);
+    const minVal = Math.min(...values);
+    const maxVal = Math.max(...values);
+    if (minVal !== birRec.data.summary.minValuePerSqm) {
+      errors.push(`bir-zonal-values min value ${minVal} != records.json (${birRec.data.summary.minValuePerSqm})`);
+    }
+    if (maxVal !== birRec.data.summary.maxValuePerSqm) {
+      errors.push(`bir-zonal-values max value ${maxVal} != records.json (${birRec.data.summary.maxValuePerSqm})`);
+    }
+    const exportedSum = values.reduce((s, v) => s + v, 0);
+    const recordSum = birRec.data.rows.reduce((s, r) => s + r.valuePerSqm, 0);
+    if (exportedSum !== recordSum) {
+      errors.push(`bir-zonal-values value sum ${exportedSum} != records.json (${recordSum})`);
+    }
+    const distinctBarangays = new Set(birDoc.rows.map((r) => r.barangay)).size;
+    if (distinctBarangays !== birRec.data.barangays.length) {
+      errors.push(`bir-zonal-values distinct barangays ${distinctBarangays} != ${birRec.data.barangays.length}`);
+    }
+    if (birDoc.rows.some((r) => /comemrcial/i.test(r.classification_label))) {
+      errors.push('bir-zonal-values contains unnormalized "Comemrcial" typo in classification_label');
+    }
+    if (birDoc.rows.some((r) => r.classification_code === "CR" && r.classification_label !== "Commercial Regular")) {
+      errors.push('bir-zonal-values CR rows must normalize classification_label to "Commercial Regular"');
+    }
+  }
+
+  const schoolsRec = findRecord(civicRecords, "maddela-deped-schools-sy2025-2026");
+  const schoolsDoc = loadedDocs.get("schools");
+  if (schoolsDoc) {
+    if (
+      !/DepEd Project Bukas Terms of Use/i.test(schoolsDoc.license ?? "") ||
+      !/same terms/i.test(schoolsDoc.license ?? "") ||
+      !/https:\/\/www\.deped\.gov\.ph\/machine-ready-files\//.test(schoolsDoc.license ?? "")
+    ) {
+      errors.push("schools.json license must carry DepEd Project Bukas Terms of Use and redistribution terms");
+    }
+    if (
+      schoolsDoc.rows.length !== schoolsRec.data.schools.length ||
+      schoolsDoc.rows.length !== schoolsRec.data.summary.totalSchools
+    ) {
+      errors.push(`schools row count ${schoolsDoc.rows.length} != ${schoolsRec.data.schools.length}`);
+    }
+    for (const [exportKey, summaryKey] of [
+      ["enrollment_total", "totalLearners"],
+      ["enrollment_male", "maleLearners"],
+      ["enrollment_female", "femaleLearners"],
+      ["enrollment_elementary", "elementaryLearners"],
+      ["enrollment_junior_high", "juniorHighLearners"],
+      ["enrollment_senior_high", "seniorHighLearners"],
+    ]) {
+      const exportedSum = schoolsDoc.rows.reduce((s, r) => s + r[exportKey], 0);
+      const expectedSum = schoolsRec.data.summary[summaryKey];
+      if (exportedSum !== expectedSum) {
+        errors.push(`schools ${exportKey} sum ${exportedSum} != records.json (${expectedSum})`);
+      }
+    }
+  }
+
   const sourcesDoc = loadedDocs.get("sources");
   if (sourcesDoc) {
     const referenced = new Set();
-    for (const id of ["barangays", "national-budget", "dpwh-contracts", "local-projects", "town-accounts"]) {
+    for (const id of Object.keys(EXPECTED_COLUMNS).filter((name) => name !== "sources")) {
       const doc = loadedDocs.get(id);
       if (!doc) continue;
       for (const row of doc.rows) {

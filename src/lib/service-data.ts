@@ -3,6 +3,7 @@ import type { SourceRow, Spot } from "@/components/services/Parts";
 import { CALENDAR_FILES } from "@/lib/calendar-ics";
 import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
 import { places } from "@/lib/barangays";
+import { slugify } from "@/lib/slugify";
 
 export interface Task { task: string; office?: string; href?: string }
 interface Fees { birthMarriageDeath: number; cenomarCenodeath: number }
@@ -58,7 +59,28 @@ export const serviceData = {
     };
   },
   business: () => ({ townHall: townHall.spot, dates: taxes.businessTax.dueDates, mayChange: taxes.businessTax.mayChange, calendar: CALENDAR_FILES.taxDates2027, sources: [officesRow, taxRow, pointsRow] }),
-  "tax-payments": () => ({ ...taxes, calendar: CALENDAR_FILES.taxDates2027, townHall: townHall.spot, sources: [officesRow, taxRow, pointsRow] }),
+  "tax-payments": () => {
+    const bir = getRecord<{
+      departmentOrder: string;
+      effectivityDate: string;
+      summary: { minValuePerSqm: number; maxValuePerSqm: number; rowCount: number };
+      barangays: { barangaySlug: string }[];
+    }>("bir-zonal-values-maddela").data;
+    return {
+      ...taxes,
+      calendar: CALENDAR_FILES.taxDates2027,
+      townHall: townHall.spot,
+      zonal: {
+        minValuePerSqm: bir.summary.minValuePerSqm,
+        maxValuePerSqm: bir.summary.maxValuePerSqm,
+        rowCount: bir.summary.rowCount,
+        departmentOrder: bir.departmentOrder,
+        effectivityDate: bir.effectivityDate,
+        barangayCount: bir.barangays.length,
+      },
+      sources: [officesRow, taxRow, row("bir-zonal-values-maddela", "BIR land tax values", "halaga ng lupa ng BIR"), pointsRow],
+    };
+  },
   health: () => {
     const care = getRecord<{
       facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string; openNotConfirmed?: boolean }[];
@@ -101,7 +123,55 @@ export const serviceData = {
   education: () => {
     const calendar = getRecord<{ events: { id: string; name: string; start: string; end: string; who?: string[] }[] }>("deped-school-calendar-2026-2027").data;
     const shown = ["term-3", "early-registration", "school-break", "enrollment"];
-    return { events: calendar.events.filter(({ id }) => shown.includes(id)), sources: [row("deped-school-calendar-2026-2027", "school dates", "petsa sa paaralan"), cashRow] };
+    const deped = getRecord<{
+      schoolYear: string;
+      summary: { totalSchools: number; publicSchools: number; privateSchools: number; barangaysWithAnySchool: number; totalLearners: number };
+      enrollmentTrend: { schoolYear: string; totalLearners: number }[];
+      schools: {
+        schoolId: string;
+        name: string;
+        sector: "Public" | "Private";
+        barangay: string;
+        level: string;
+        curricularOffering: string;
+        district: string;
+        districtNote?: string;
+        enrollment: { total: number };
+      }[];
+    }>("maddela-deped-schools-sy2025-2026").data;
+    const earliest = deped.enrollmentTrend[0];
+    return {
+      events: calendar.events.filter(({ id }) => shown.includes(id)),
+      schoolsSummary: {
+        schoolYear: deped.schoolYear,
+        totalSchools: deped.summary.totalSchools,
+        publicSchools: deped.summary.publicSchools,
+        privateSchools: deped.summary.privateSchools,
+        barangaysWithAnySchool: deped.summary.barangaysWithAnySchool,
+        totalLearners: deped.summary.totalLearners,
+        prevSchoolYear: earliest.schoolYear,
+        prevLearners2023: earliest.totalLearners,
+      },
+      schools: [...deped.schools]
+        .sort((a, b) => a.barangay.localeCompare(b.barangay) || (a.sector === b.sector ? 0 : a.sector === "Public" ? -1 : 1) || a.name.localeCompare(b.name))
+        .map(({ schoolId, name, sector, barangay, level, curricularOffering, district, districtNote, enrollment }) => ({
+          schoolId,
+          name,
+          sector,
+          barangay,
+          barangaySlug: slugify(barangay),
+          level,
+          offering: curricularOffering,
+          district,
+          hasDistrictNote: Boolean(districtNote),
+          learners: enrollment.total,
+        })),
+      sources: [
+        row("deped-school-calendar-2026-2027", "school dates", "petsa sa paaralan"),
+        row("maddela-deped-schools-sy2025-2026", "Maddela schools", "mga paaralan sa Maddela"),
+        cashRow,
+      ],
+    };
   },
   agriculture: () => {
     const crop = getRecord<{ asOf: string; minimumSquareMeters: number; maximumHectares: number; covers: string[] }>("free-crop-insurance-pcic-2026");

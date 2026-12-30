@@ -12,12 +12,12 @@ export const metadata: Metadata = {
   description: "Where every fact on BetterMaddela comes from, when we checked it, and what it cannot tell you.",
 };
 
-const SERVICE = /postal-code|philhealth|aics|national-id|nbi-clearance|psa-certificates|social-pension|cash-gifts|crop-insurance|school-calendar|minimum-wage|tax-due-dates|office-duties/;
+const SERVICE = /postal-code|philhealth|aics|national-id|nbi-clearance|psa-certificates|social-pension|cash-gifts|crop-insurance|school-calendar|deped-schools|minimum-wage|tax-due-dates|office-duties/;
 
 // Topics in the order people ask about them. A record goes to the first test it passes.
 const TOPICS: { title: string; test: (record: CivicRecord) => boolean }[] = [
   { title: "Officials and elections", test: ({ id, type }) => type === "official-snapshot" || (type === "office-observation" && !SERVICE.test(id)) || /election|voter-turnout/.test(id) },
-  { title: "Money", test: ({ id, type }) => type === "transparency-document" || /procurement-register|ira-share/.test(id) },
+  { title: "Money", test: ({ id, type }) => type === "transparency-document" || /procurement-register|ira-share|zonal-values/.test(id) },
   { title: "Projects", test: ({ type }) => type === "procurement-register" },
   { title: "Prices, power and farming", test: ({ id }) => /food-prices|residential-rate|crop-production/.test(id) },
   { title: "Storms, weather and land", test: ({ id, type }) => type === "weather-config" || (/storm|climate|land-cover-2021|boundaries/.test(id) && type !== "contact") },

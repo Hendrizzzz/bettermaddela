@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, type ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
 import { BarangayPick, CalendarLink, DateStrip, Desk, directionsTo, Fact, MapCredit, MapLink, More, Place, Sources, telHref, Ticks, TownHall, type BarangayChoice } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy } from "@/lib/contact-copy";
+import { useMyBarangay } from "@/lib/my-barangay";
 import { serviceCategories } from "@/lib/service-categories";
 import { longDate, peso, serviceCopy, shortDate, type Language, type ServiceCopy } from "@/lib/service-copy";
 import type { ServiceData } from "@/lib/service-data";
@@ -21,6 +22,52 @@ function Missing({ children, copy, email }: { children: string; copy: ServiceCop
     <div className="note">
       <p>{children}</p>
       {email && <p>{copy.mayorEmail} <a href={`mailto:${email}`}>{email}</a></p>}
+    </div>
+  );
+}
+
+/** Remembered barangay selector that opens a specific section of that barangay's page. */
+function BarangayHashPick({ barangays, hash, label, seeLabel, fallbackLabel, copy }: {
+  barangays: BarangayChoice[];
+  hash: string;
+  label: string;
+  seeLabel: (name: string) => string;
+  fallbackLabel: string;
+  copy: ServiceCopy;
+}) {
+  const id = useId();
+  const { slug, choose } = useMyBarangay(barangays.map((entry) => entry.slug));
+  const chosen = barangays.find((entry) => entry.slug === slug);
+  return (
+    <div className="pick">
+      <label htmlFor={id}>{label}</label>
+      <span className="field">
+        <select id={id} value={slug} onChange={(event) => choose(event.target.value)}>
+          <option value="">{copy.place.choose}</option>
+          {barangays.map((entry) => <option key={entry.slug} value={entry.slug}>{entry.name}</option>)}
+        </select>
+      </span>
+      {chosen && (
+        <Link className="btn btn-secondary" href={`/government/barangays/${chosen.slug}#${hash}`}>
+          {seeLabel(chosen.name)} <i className="bi bi-arrow-right" aria-hidden="true" />
+        </Link>
+      )}
+      <noscript><p><a href="/barangays/">{fallbackLabel}</a></p></noscript>
+    </div>
+  );
+}
+
+/** Quiet CSV/JSON download links for client-rendered service pages. */
+function DownloadFiles({ csvUrl, jsonUrl, label, copy }: { csvUrl: string; jsonUrl: string; label: string; copy: ServiceCopy }) {
+  return (
+    <div className="data-links">
+      <p>
+        <span>{copy.download(label)}</span>
+        {/* Plain links, so no slash is added after the file name. */}
+        <a href={csvUrl} download>CSV<span className="sr-only">, {label}</span></a>
+        <a href={jsonUrl} download>JSON<span className="sr-only">, {label}</span></a>
+      </p>
+      <p><Link href="/sources#download">{copy.allDownloads}</Link></p>
     </div>
   );
 }
@@ -121,7 +168,7 @@ function Business({ data, copy, language, barangays, mayorEmail }: Shared & { da
   );
 }
 
-function Taxes({ data, copy, language, mayorEmail }: Shared & { data: ServiceData["tax-payments"] }) {
+function Taxes({ data, copy, language, barangays, mayorEmail }: Shared & { data: ServiceData["tax-payments"] }) {
   const t = copy.tax;
   return (
     <>
@@ -142,6 +189,21 @@ function Taxes({ data, copy, language, mayorEmail }: Shared & { data: ServiceDat
         </section>
         <CalendarLink file={data.calendar} note={copy.calendarNote} />
       </Until>
+      <section id="zonal-values">
+        <h2>{t.zonalTitle}</h2>
+        <p className="price"><strong>{t.zonalRange(peso(data.zonal.minValuePerSqm), peso(data.zonal.maxValuePerSqm))}</strong></p>
+        <p>{t.zonalSummary(data.zonal.rowCount.toLocaleString("en-PH"), data.zonal.barangayCount, data.zonal.departmentOrder, longDate(data.zonal.effectivityDate, language))}</p>
+        <p className="fine">{t.zonalNote}</p>
+        <BarangayHashPick
+          barangays={barangays}
+          hash="zonal-values"
+          label={t.zonalPickLabel}
+          seeLabel={t.zonalSee}
+          fallbackLabel={t.zonalAllBarangays}
+          copy={copy}
+        />
+        <DownloadFiles csvUrl="/data/bir-zonal-values.csv" jsonUrl="/data/bir-zonal-values.json" label={t.zonalDownloadLabel} copy={copy} />
+      </section>
       <Missing copy={copy} email={mayorEmail}>{t.unknown}</Missing>
       <More links={[{ href: "/budget", title: t.money, note: t.moneyNote }]} />
     </>
@@ -320,6 +382,8 @@ function Education({ data, copy, language }: Shared & { data: ServiceData["educa
   const t = copy.education;
   const last = data.events[data.events.length - 1].end;
   const years = [...new Set([data.events[0].start, last].map((date) => date.slice(0, 4)))].join(` ${copy.from} `);
+  const schoolYear = data.schoolsSummary.schoolYear.replace("-", "–");
+  const prevSchoolYear = data.schoolsSummary.prevSchoolYear.replace("-", "–");
   return (
     <>
       <Desk icon="bi-mortarboard" title={t.go}><p>{t.for}</p></Desk>
@@ -339,6 +403,41 @@ function Education({ data, copy, language }: Shared & { data: ServiceData["educa
           </ul>
         </Until>
         <p className="fine">{t.note}</p>
+      </section>
+      <section id="schools">
+        <h2>{t.schoolsHeading(data.schoolsSummary.totalSchools, data.schoolsSummary.totalLearners.toLocaleString("en-PH"), schoolYear)}</h2>
+        <p>
+          {t.schoolsSummary(
+            data.schoolsSummary.publicSchools,
+            data.schoolsSummary.privateSchools,
+            data.schoolsSummary.barangaysWithAnySchool,
+            data.schoolsSummary.prevLearners2023.toLocaleString("en-PH"),
+            prevSchoolYear,
+          )}
+        </p>
+        <details className="disclose disclose--inline">
+          <summary>{t.schoolsList(data.schoolsSummary.totalSchools)}</summary>
+          <div className="disclose-body">
+            <ul className="works">
+              {data.schools.map((school) => (
+                <li key={school.schoolId}>
+                  <div className="works-head">
+                    <h3>{school.name}</h3>
+                    <span>{t.learners(school.learners)}</span>
+                  </div>
+                  <p>
+                    <Link href={`/government/barangays/${school.barangaySlug}#schools`}>{school.barangay}</Link>,{" "}
+                    {school.sector === "Public" ? t.public : t.private},{" "}
+                    {t.offerings[school.offering] ?? school.level},{" "}
+                    {school.district}
+                  </p>
+                  {school.hasDistrictNote && <p className="fine">{t.districtNote(school.barangay, school.district)}</p>}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+        <DownloadFiles csvUrl="/data/schools.csv" jsonUrl="/data/schools.json" label={t.schoolsDownloadLabel} copy={copy} />
       </section>
       <More links={[{ href: "/services/social-services#cash-school", title: t.help, note: t.helpNote }]} />
       <Missing copy={copy}>{t.unknown}</Missing>

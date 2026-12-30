@@ -243,11 +243,50 @@ await story("the chosen language holds on the next page", "/", {}, async (page) 
   await until(page, "the next page forgot the language", () => [...document.querySelectorAll('button[aria-pressed="true"]')].some((button) => /Filipino/.test(button.getAttribute("aria-label") ?? "")));
 });
 
-await story("the data downloads list six tables, a manifest and the files", "/sources/#download", {}, async (page) => {
+await story("the data downloads list nine tables, a manifest and the files", "/sources/#download", {}, async (page) => {
   const section = page.locator("#download");
-  if ((await section.locator("li").count()) !== 6) throw new Error("it does not list six tables");
+  if ((await section.locator("li").count()) !== 9) throw new Error("it does not list nine tables");
   await section.locator('a[href="/data/index.json"]').waitFor();
   await section.locator('a[href="/data/national-budget.csv"][download]').waitFor();
+  await section.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
+});
+
+await story("a barangay page shows its schools and BIR land tax values, and the tax page links there", "/government/barangays/poblacion-norte/", {}, async (page) => {
+  const schools = page.locator("#schools");
+  await schools.getByRole("heading", { level: 2 }).waitFor();
+  if (!(await schools.locator("ul li").count())) throw new Error("Poblacion Norte lists no schools");
+  const zonal = page.locator("#zonal-values");
+  const zonalText = await zonal.innerText();
+  if (!zonalText.includes("030-2022")) throw new Error("BIR zonal values do not cite Department Order 030-2022");
+  await zonal.locator("details > summary").click();
+  if (!(await zonal.locator("tbody tr").count())) throw new Error("BIR zonal values table has no rows");
+  await zonal.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
+  await open(page, "/services/tax-payments/");
+  const taxZonal = page.locator("#zonal-values");
+  await taxZonal.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
+  await taxZonal.getByRole("combobox").selectOption("poblacion-norte");
+  await taxZonal.locator('a[href="/government/barangays/poblacion-norte/#zonal-values"]').waitFor();
+});
+
+await story("the education page lists Maddela's 41 schools and opens a barangay's schools", "/services/education/", {}, async (page) => {
+  const section = page.locator("#schools");
+  const text = await section.innerText();
+  if (!text.includes("41") || !text.includes("9,901")) throw new Error("the education page does not show 41 schools and 9,901 learners");
+  await section.locator("details > summary").click();
+  if ((await section.locator("details ul li").count()) !== 41) throw new Error("the schools list does not show all 41 schools");
+  await section.locator('a[href="/data/schools.csv"][download]').waitFor();
+  await section.locator('a[href="/government/barangays/poblacion-norte/#schools"]').first().waitFor();
+});
+
+await story("the budget page shows combined barangay accounts and their download links", "/budget/#barangay-books", {}, async (page) => {
+  const section = page.locator("#barangay-books");
+  const text = await section.innerText();
+  if (!text.includes("32 barangays") || !text.includes("123.4")) throw new Error("combined barangay accounts are missing 2025 totals");
+  if (await page.locator("#disclosure-maddela-coa-barangay-finances-2014-2025").count()) throw new Error("combined barangay accounts leaked into disclosures");
+  await section.locator("details > summary").click();
+  if ((await section.locator("tbody tr").count()) !== 12) throw new Error("combined barangay accounts table does not list 12 years");
+  await section.locator('a[href="/data/barangay-accounts.csv"][download]').waitFor();
+  await section.locator('a[href="/data/barangay-accounts.json"][download]').waitFor();
 });
 
 await story("the 2027 budget compares four versions and lists what was left out", "/budget/#national", {}, async (page) => {
