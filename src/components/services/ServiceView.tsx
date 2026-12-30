@@ -301,6 +301,46 @@ function Health({ data, copy, language }: Shared & { data: ServiceData["health"]
         <Until from={data.freeCheckupsFrom} date="9999-12-31" before={t.checkups(longDate(data.freeCheckupsFrom, language))}>{t.checkupsNow}</Until>
         {" "}<Link href="/services/social-services#insurance">{t.askPhilHealth}</Link>
       </p>
+      <section id="nhfr-facilities">
+        <h2>{t.nhfrHeading(data.nhfr.total, data.nhfr.bhsCount)}</h2>
+        <p>{t.nhfrNote}</p>
+        <p><strong>{t.labsHeading}</strong></p>
+        <ul className="works">
+          {data.nhfr.clinics.map((clinic) => (
+            <li key={clinic.nhfrCode}>
+              <div className="works-head">
+                <h3><Fact>{clinic.name}</Fact></h3>
+                <span>{t.private}</span>
+              </div>
+              <p>
+                {t.labMeta},{" "}
+                {clinic.streetAddress && <><Fact>{clinic.streetAddress}</Fact>, </>}
+                <Link href={`/government/barangays/${clinic.barangaySlug}#health-facilities`}>{clinic.barangay}</Link>
+                {clinic.licenseValidityDate && `. ${t.licensedUntil(longDate(clinic.licenseValidityDate, language))}.`}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <details className="disclose disclose--inline">
+          <summary>{t.stationsToggle(data.nhfr.stations.length)}</summary>
+          <div className="disclose-body">
+            <ul className="works">
+              {data.nhfr.stations.map((station) => (
+                <li key={station.nhfrCode}>
+                  <div className="works-head">
+                    <h3><Fact>{station.name}</Fact></h3>
+                    <span>{t.public}</span>
+                  </div>
+                  <p>
+                    {t.stationMeta},{" "}
+                    <Link href={`/government/barangays/${station.barangaySlug}#health-facilities`}>{station.barangay}</Link>
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </details>
+      </section>
       <Missing copy={copy}>{t.unknown}</Missing>
     </>
   );

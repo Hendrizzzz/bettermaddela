@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Where every fact on BetterMaddela comes from, when we checked it, and what it cannot tell you.",
 };
 
-const SERVICE = /postal-code|philhealth|aics|national-id|nbi-clearance|psa-certificates|social-pension|cash-gifts|crop-insurance|school-calendar|deped-schools|minimum-wage|tax-due-dates|office-duties/;
+const SERVICE = /postal-code|philhealth|doh-nhfr|aics|national-id|nbi-clearance|psa-certificates|social-pension|cash-gifts|crop-insurance|school-calendar|deped-schools|minimum-wage|tax-due-dates|office-duties/;
 
 // Topics in the order people ask about them. A record goes to the first test it passes.
 const TOPICS: { title: string; test: (record: CivicRecord) => boolean }[] = [

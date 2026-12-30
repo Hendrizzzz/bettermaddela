@@ -86,6 +86,19 @@ export const serviceData = {
       facilities: { name: string; ownership: string; address: string; packages: { name: string; listedUntil?: string }[]; accreditedBeds?: number; accreditedUntil: string; openNotConfirmed?: boolean }[];
       list: { year: number; checkedOn: string };
     }>("maddela-philhealth-facilities-2026").data;
+    const nhfr = getRecord<{
+      asOf: string;
+      summary: { totalFacilities: number; barangayHealthStations: number };
+      facilities: {
+        nhfrCode: string;
+        name: string;
+        facilityType: string;
+        ownership: "Government" | "Private";
+        barangay: string;
+        streetAddress?: string;
+        licenseValidityDate?: string;
+      }[];
+    }>("maddela-doh-nhfr-health-facilities-2026").data;
     return {
       list: { year: care.list.year, checkedOn: care.list.checkedOn },
       credit: SATELLITE_CREDIT,
@@ -101,8 +114,38 @@ export const serviceData = {
           undatedCare: packages.filter(({ listedUntil }) => !listedUntil).map(careWord),
         };
       }),
+      nhfr: {
+        asOf: nhfr.asOf,
+        total: nhfr.summary.totalFacilities,
+        bhsCount: nhfr.summary.barangayHealthStations,
+        clinics: nhfr.facilities
+          .filter((item) => item.facilityType === "Clinical Laboratory")
+          .map(({ nhfrCode, name, barangay, streetAddress, licenseValidityDate }) => ({
+            nhfrCode,
+            name,
+            barangay,
+            barangaySlug: slugify(barangay),
+            streetAddress: streetAddress ?? null,
+            licenseValidityDate: licenseValidityDate ?? null,
+          })),
+        stations: nhfr.facilities
+          .filter((item) => item.facilityType === "Barangay Health Station")
+          .sort((a, b) => a.barangay.localeCompare(b.barangay))
+          .map(({ nhfrCode, name, barangay }) => ({
+            nhfrCode,
+            name,
+            barangay,
+            barangaySlug: slugify(barangay),
+          })),
+      },
       freeCheckupsFrom: getRecord<{ startsOn: string }>("philhealth-changes-january-2027").data.startsOn,
-      sources: [row("maddela-philhealth-facilities-2026", "PhilHealth lists", "mga listahan ng PhilHealth"), row("philhealth-changes-january-2027", "check-up rule", "patakaran sa check-up"), pointsRow, row("maddela-satellite-image-2026-11-17", "satellite picture", "larawan mula sa itaas")],
+      sources: [
+        row("maddela-philhealth-facilities-2026", "PhilHealth lists", "mga listahan ng PhilHealth"),
+        row("maddela-doh-nhfr-health-facilities-2026", "DOH health facility registry", "listahan ng mga health facility ng DOH"),
+        row("philhealth-changes-january-2027", "check-up rule", "patakaran sa check-up"),
+        pointsRow,
+        row("maddela-satellite-image-2026-11-17", "satellite picture", "larawan mula sa itaas"),
+      ],
     };
   },
   "social-services": () => {

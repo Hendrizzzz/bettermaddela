@@ -354,6 +354,19 @@ await story("a source link opens the right record", "/projects/", {}, async (pag
   await until(page, `${id} is open but not on screen from its address`, inView, id);
 });
 
+await story("health page and barangay pages show DOH NHFR laboratories and all 32 barangay health stations", "/services/health/", {}, async (page) => {
+  const nhfr = page.locator("#nhfr-facilities");
+  await nhfr.waitFor();
+  const labs = await nhfr.locator("> ul.works > li").count();
+  if (labs !== 2) throw new Error(`expected 2 private clinical laboratories, got ${labs}`);
+  await nhfr.locator("details > summary").click();
+  const stations = await nhfr.locator("details ul.works > li").count();
+  if (stations !== 32) throw new Error(`expected 32 barangay health stations, got ${stations}`);
+  await open(page, "/government/barangays/poblacion-sur/");
+  const localCount = await page.locator("#health-facilities ul.works > li").count();
+  if (localCount !== 3) throw new Error(`expected 3 health facilities in Poblacion Sur, got ${localCount}`);
+});
+
 await story("facts inside their check date carry no warning", "/contact/", {}, async (page) => {
   await page.waitForTimeout(300);
   if (await page.locator(".record-due").count()) throw new Error("a fresh fact is marked as old");

@@ -50,6 +50,17 @@ interface ZonalRow {
   streetPrinted?: string;
   locationUnclear?: boolean;
 }
+interface HealthFacilityEntry {
+  nhfrCode: string;
+  name: string;
+  facilityType: string;
+  ownership: "Government" | "Private";
+  barangayPsgcCode: string;
+  streetAddress?: string;
+  serviceCapability?: string;
+  bedCapacity?: number;
+  licenseValidityDate?: string;
+}
 
 const barangayRecord = getRecord<{ barangays: (Row & { name: string; classification: string; population: number })[] }>("barangay-dataset-2026q2");
 const landRecord = getRecord<{ barangays: (Row & { sharePct: Record<string, number> })[] }>("maddela-land-cover-2021");
@@ -59,6 +70,7 @@ const landMapRecord = getRecord("maddela-land-cover-maps-2021");
 const boundariesRecord = getRecord("maddela-barangay-boundaries-codab-2026-08");
 const satelliteRecord = getRecord("maddela-satellite-image-2026-11-17");
 const schoolsRecord = getRecord<{ schoolYear: string; schools: SchoolEntry[] }>("maddela-deped-schools-sy2025-2026");
+const healthRecord = getRecord<{ asOf: string; facilities: HealthFacilityEntry[] }>("maddela-doh-nhfr-health-facilities-2026");
 const zonalRecord = getRecord<{
   departmentOrder: string;
   effectivityDate: string;
@@ -103,6 +115,26 @@ function zonalPlace(row: ZonalRow) {
   if (row.vicinity) return row.vicinity;
   if (row.streetPrinted) return `Unspecified street (printed "${row.streetPrinted}", row ${row.row})`;
   return `Unspecified street (row ${row.row})`;
+}
+
+function formatLongDate(value: string) {
+  return new Intl.DateTimeFormat("en-PH", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "Asia/Manila",
+  }).format(new Date(`${value}T00:00:00+08:00`));
+}
+
+function healthFacilitySummary(item: HealthFacilityEntry) {
+  const parts = [
+    item.serviceCapability ? `${item.facilityType} (${item.serviceCapability})` : item.facilityType,
+  ];
+  if (item.bedCapacity) parts.push(`${item.bedCapacity} ${item.bedCapacity === 1 ? "bed" : "beds"}`);
+  if (item.streetAddress) parts.push(item.streetAddress);
+  const head = parts.join(", ");
+  if (!item.licenseValidityDate) return head;
+  return `${head}. DOH license valid until ${formatLongDate(item.licenseValidityDate)}.`;
 }
 
 export function generateStaticParams() {
@@ -153,6 +185,14 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
   const schools = schoolsRecord.data.schools
     .filter((entry) => entry.barangayPsgcCode === psgcCode)
     .sort((a, b) => (a.sector === b.sector ? 0 : a.sector === "Public" ? -1 : 1) || a.name.localeCompare(b.name));
+  const healthFacilities = healthRecord.data.facilities
+    .filter((entry) => entry.barangayPsgcCode === psgcCode)
+    .sort(
+      (a, b) =>
+        (a.facilityType === "Barangay Health Station" ? 1 : 0) -
+          (b.facilityType === "Barangay Health Station" ? 1 : 0) ||
+        a.name.localeCompare(b.name),
+    );
   const zonalBarangay = zonalRecord.data.barangays.find((entry) => entry.barangaySlug === slug)!;
   const zonalRows = zonalRecord.data.rows.filter((entry) => entry.barangaySlug === slug);
 
@@ -364,6 +404,35 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
           </details>
           <DataLinks files={[{ id: "bir-zonal-values", label: "BIR land tax values" }]} />
           <RecordMeta record={zonalRecord} />
+        </div>
+      </section>
+
+      <section className="section" id="health-facilities">
+        <div className="container">
+          <div className="section-head">
+            <h2>
+              {healthFacilities.length === 1
+                ? `1 health facility in ${name} on DOH’s registry`
+                : `${healthFacilities.length} health facilities in ${name} on DOH’s registry`}
+            </h2>
+            <Link className="text-link" href="/services/health#nhfr-facilities">See all Maddela health facilities <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </div>
+          <ul className="works">
+            {healthFacilities.map((facility) => (
+              <li key={facility.nhfrCode}>
+                <div className="works-head">
+                  <h3>{facility.name}</h3>
+                  <span>{facility.ownership}</span>
+                </div>
+                <p>{healthFacilitySummary(facility)}</p>
+                {facility.licenseValidityDate && facility.licenseValidityDate < healthRecord.data.asOf && (
+                  <p className="fine">DOH’s registry still lists this facility as active with an earlier license date. Check if it is open before traveling.</p>
+                )}
+              </li>
+            ))}
+          </ul>
+          <p className="fine">From the Department of Health National Health Facility Registry (NHFR). Phone numbers, opening hours and exact map points are not confirmed from this list.</p>
+          <RecordMeta record={healthRecord} />
         </div>
       </section>
     </>
