@@ -34,8 +34,9 @@ is partial.
   outdated, or missing a source, or if a page has a layout or accessibility issue.
   Accessibility release checks and their recorded results are in
   [docs/ACCESSIBILITY.md](docs/ACCESSIBILITY.md).
-- **Research missing data.** The largest gaps are service requirements, projects, and
-  transparency documents. Submissions are evidence inputs and must pass
+- **Research missing data.** See [what data is missing and how you can help](docs/data/MISSING_DATA.md).
+  The largest gaps are service requirements, local contacts, post-2020 ordinances, and
+  municipal budget documents. Submissions are evidence inputs and must pass
   [the civic-data publication gate](docs/data/DATA_CONTRACT.md) before publication.
 
 ## For developers

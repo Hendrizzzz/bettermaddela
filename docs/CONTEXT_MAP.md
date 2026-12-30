@@ -6,7 +6,7 @@ current task, and the exact files being changed are always required.
 | Task | Read first | Read when the boundary is crossed |
 | --- | --- | --- |
 | Product purpose, MVP, or non-goals | `docs/PROJECT_SCOPE.md` | Applicable public behavior and affected source files |
-| Civic research handoff, data modeling, import, or publication | `docs/data/DATA_CONTRACT.md` | Exact submitted evidence; affected content/schema files; source-specific primary material |
+| Civic research handoff, data modeling, import, or publication | `docs/data/DATA_CONTRACT.md`; `docs/data/MISSING_DATA.md` | Exact submitted evidence; affected content/schema files; source-specific primary material |
 | Branding, routes, content, or inherited-data purge | `docs/PROJECT_SCOPE.md`; affected `src/` and `public/` files | `docs/data/DATA_CONTRACT.md` before adding any civic record; `LICENSE` and attribution material when reuse is involved |
 | Identity, creative direction, or locality-focused design | `research/2026-08-identity-brief-bettergov-aligned.md` (research input, not production data) | `docs/PROJECT_SCOPE.md`; affected `src/` and `public/` files; `docs/data/DATA_CONTRACT.md` before importing any record it proposes |
 | Wording, labels, or names of pages and people | `docs/content/VOCABULARY.md` | Affected `src/` files; `src/lib/search-index.ts` when a page name changes |
