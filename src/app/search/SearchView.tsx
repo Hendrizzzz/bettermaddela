@@ -35,8 +35,7 @@ const copy = {
     placeholder: "Search services, offices or barangays",
     button: "Search",
     groups: { service: "Services", page: "Pages", barangay: "Barangays" } as Record<Kind, string>,
-    kinds: { service: "Service", page: "Page", barangay: "Barangay page" } as Record<Kind, string>,
-    part: "one part of the page",
+    barangay: "Map, officials, schools and health facilities", part: "goes to one part of the page",
     count: (n: number, q: string) => `${n} ${n === 1 ? "result" : "results"} for “${q}”`,
     close: (q: string) => `No page has every word of “${q}”. These come closest.`,
     none: (q: string) => `Nothing on this site matches “${q}”`,
@@ -62,8 +61,7 @@ const copy = {
     placeholder: "Maghanap ng serbisyo, opisina o barangay",
     button: "Hanapin",
     groups: { service: "Mga serbisyo", page: "Mga pahina", barangay: "Mga barangay" } as Record<Kind, string>,
-    kinds: { service: "Serbisyo", page: "Pahina", barangay: "Pahina ng barangay" } as Record<Kind, string>,
-    part: "isang bahagi ng pahina",
+    barangay: "Mapa, mga opisyal, paaralan at pasilidad pangkalusugan", part: "sa isang bahagi ng pahina",
     count: (n: number, q: string) => `${n} resulta para sa “${q}”`,
     close: (q: string) => `Walang pahinang may lahat ng salita sa “${q}”. Ito ang pinakamalapit.`,
     none: (q: string) => `Walang tumutugma sa “${q}”`,
@@ -148,8 +146,10 @@ export function SearchView({ index, mayor }: { index: SearchEntry[]; mayor?: { e
 
   const where = (entry: SearchEntry) => {
     const [path, hash] = entry.href.split("#");
-    const section = SECTIONS[path.split("/")[1] ?? ""];
-    return [t.kinds[entry.kind], section && entry.kind !== "barangay" ? section[language] : null, hash ? t.part : null].filter(Boolean).join(" · ");
+    if (entry.kind === "barangay") return t.barangay;
+    const [, first = "", second] = path.split("/");
+    const topic = first === "services" && second ? second[0].toUpperCase() + second.slice(1).replace(/-/g, " ") : null;
+    return [SECTIONS[first]?.[language], topic, hash ? t.part : null].filter(Boolean).join(", ");
   };
 
   return (

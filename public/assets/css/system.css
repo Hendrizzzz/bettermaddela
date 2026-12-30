@@ -160,7 +160,7 @@ code { font-size: 0.9375em; }
   min-height: 48px; padding: 0 22px; border: 1px solid transparent; border-radius: var(--radius-sm);
   font-weight: 600; transition: background-color var(--motion-fast), border-color var(--motion-fast);
 }
-.btn-primary { background: var(--color-text); color: var(--color-white); }
+.btn-primary { background: var(--color-primary); color: var(--color-white); }
 .btn-primary:hover { background: var(--color-ink-soft); }
 .btn-secondary { background: var(--color-white); border-color: var(--color-line); }
 .btn-secondary:hover { border-color: var(--color-text); }
