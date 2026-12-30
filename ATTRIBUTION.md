@@ -41,8 +41,10 @@ non-code asset must have a documented source, rights holder, license or permissi
 required attribution, and modification status. Material without a demonstrable reuse
 basis must be removed before release.
 
-The public interface serves the Bricolage Grotesque and Onest fonts from this site,
-both under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
+The public interface serves the Public Sans and Source Serif 4 fonts from this site,
+both under the SIL Open Font License 1.1 (licence texts in `public/assets/fonts/`). The
+logo letters and the generated share cards and street maps still use Bricolage Grotesque
+and Onest, also under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in
 `public/assets/images/`. The barangay and municipal borders are from UN OCHA Philippines

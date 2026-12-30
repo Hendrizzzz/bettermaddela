@@ -20,7 +20,7 @@ const barangayOfficialsRecord = getRecord<{ officials: { barangay: string; name:
 
 export const metadata: Metadata = {
   title: "Government",
-  description: "Who runs Maddela: the mayor, the vice mayor and the eight elected council members, and how voters chose them in May 2025.",
+  description: "Who runs Maddela: the mayor, the vice mayor and the eight elected Sangguniang Bayan members, and how voters chose them in May 2025.",
 };
 
 const format = (value: number) => value.toLocaleString("en-PH");
@@ -57,10 +57,10 @@ export default function GovernmentPage() {
             <div className="town-vice">
               <p>Vice mayor</p>
               <h2>{viceMayor}</h2>
-              <p>Leads the council meetings</p>
+              <p>Presiding officer, Sangguniang Bayan</p>
             </div>
             <div className="town-council">
-              <h3>Elected to the council in May 2025</h3>
+              <h3>Sangguniang Bayan members elected May 12, 2025</h3>
               <ul>
                 {council.map((name) => <li key={name}><strong>{name}</strong></li>)}
               </ul>
@@ -74,7 +74,7 @@ export default function GovernmentPage() {
             </div>
           </div>
           <p className="fine">
-            The council writes local laws and approves the budget. These are the winners of the May 12, 2025 election; we have not seen a newer
+            The Sangguniang Bayan is the town council: it writes local laws and approves the budget. These are the winners of the May 12, 2025 election; we have not seen a newer
             official list. <Link href="/government/officials">See the votes</Link>
           </p>
           <Link className="text-link" href="/legislative">See town ordinances <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
@@ -95,7 +95,7 @@ export default function GovernmentPage() {
           <Figure title={`${Math.round(turnoutPercent / 10)} in 10 registered voters voted`} note={`${format(votersWhoVoted)} of ${format(registeredVoters)} registered voters, May 2025.`}>
             <PeopleGrid filled={Math.round(turnoutPercent)} tone="forest" label={`${turnoutPercent} percent of registered voters voted in May 2025.`} />
           </Figure>
-          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "added council seats", record: exOfficioRecord }, { label: "2025 election", record: electionRecord }, { label: "mayor’s photo", record: oathRecord }]} />
+          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "added Sangguniang Bayan seats", record: exOfficioRecord }, { label: "2025 election", record: electionRecord }, { label: "mayor’s photo", record: oathRecord }]} />
         </div>
       </section>
 

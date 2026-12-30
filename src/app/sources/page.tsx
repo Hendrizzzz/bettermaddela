@@ -74,7 +74,7 @@ export default function SourcesPage() {
           <div className="note">
             <h2>Not published yet</h2>
             <p>
-              We are still looking for official papers naming the full council, a current municipal phone list, local
+              We are still looking for official papers naming the full Sangguniang Bayan, a current municipal phone list, local
               emergency numbers, service fees and steps, ordinances after July 2020 and the approved municipal budget.
             </p>
           </div>

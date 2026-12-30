@@ -51,10 +51,10 @@ const dial = (number: string) => `tel:${number.replace(/[^\d+]/g, "").replace(/^
 const SEATS: Record<string, string> = {
   "Punong Barangay": "Captain",
   "Sangguniang Barangay Member": "Kagawad",
-  "SK Chairperson": "Youth chairperson",
-  "SK Member": "Youth council member",
-  "SK Secretary": "Youth council secretary",
-  "SK Treasurer": "Youth council treasurer",
+  "SK Chairperson": "SK Chairperson",
+  "SK Member": "SK member",
+  "SK Secretary": "SK secretary",
+  "SK Treasurer": "SK treasurer",
 };
 const seat = (entry: DirectoryEntry) =>
   `${SEATS[entry.position] ?? entry.position}${entry.termOrdinal ? `, ${entry.termOrdinal} term` : ""}`;

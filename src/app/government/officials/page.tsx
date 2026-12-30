@@ -11,8 +11,8 @@ const termRecord = getRecord<{ leaders: { name: string; title: string; evidenceC
 const electionRecord = getRecord<{ councilors: Vote[] }>("maddela-election-results-2025");
 
 export const metadata: Metadata = {
-  title: "Council votes, May 2025",
-  description: "How many votes each elected member of the Maddela council received in May 2025, and how the names were checked.",
+  title: "Sangguniang Bayan votes, May 2025",
+  description: "How many votes each elected member of the Maddela Sangguniang Bayan received in May 2025, and how the names were checked.",
 };
 
 export default function OfficialsPage() {
@@ -24,16 +24,16 @@ export default function OfficialsPage() {
   return (
     <>
       <PageHeader
-        title="How the council was elected"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Council votes" }]}
+        title="How the Sangguniang Bayan was elected"
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Sangguniang Bayan votes" }]}
       />
       <section className="section section--lead">
         <div className="container figs">
           <section className="fig">
-            <h2>{plainName(members[0].name)} got the most votes for council</h2>
+            <h2>{plainName(members[0].name)} got the most votes for the Sangguniang Bayan</h2>
             <div className="fig-body">
               <Bars
-                label="Votes for the eight elected council members"
+                label="Votes for the eight elected Sangguniang Bayan members"
                 rows={winners.map((entry, index) => ({
                   key: entry.ballotName,
                   label: plainName(members[index].name),

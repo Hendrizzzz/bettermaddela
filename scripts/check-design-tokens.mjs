@@ -5,11 +5,11 @@ import { join } from "node:path";
 // Anything outside them fails the build so stray values cannot return.
 const approvedHex = new Set([
   // ink, text, surfaces
-  "0c2b2a", "17403f", "4d6364", "ffffff", "f5fafa", "eaf4f4", "d3e3e3", "bcd9dd",
-  // the mark: river and forest, with their light versions for dark surfaces
-  "0b7285", "1b6b45", "4fc3d9", "7bd3a4",
-  // the one highlight, with a darker version for text
-  "e4572e", "c23f16",
+  "12201c", "163a32", "5d6d68", "ffffff", "f5f7f6", "edf1f0", "dbe2e0", "c6d0cd",
+  // the brand: Maddela forest green, with its light versions for dark surfaces
+  "1f4d43", "2a6a5d", "9cc7bb", "dfeae6",
+  // the one accent, Maddela rust, with a darker version for small text
+  "a8480f", "8a3a0b",
 ]);
 const approvedRgbaChannels = new Set(["12", "255"]);
 

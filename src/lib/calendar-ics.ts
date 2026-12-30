@@ -320,7 +320,7 @@ export function buildTaxDatesIcs(): string {
         description: [
           `${ensureSentence(businessTax.rule)} ${ensureSentence(businessTax.mayChange)}`,
           `Basis: Republic Act No. 7160 (Local Government Code of 1991), ${businessTax.section}.`,
-          "Important: The town council may extend or change local tax dates, so confirm with the Municipal Treasurer before paying.",
+          "Important: The Sangguniang Bayan may extend or change local tax dates, so confirm with the Municipal Treasurer before paying.",
           `Limits: ${ensureSentence(limitations)}`,
           `BetterMaddela is an independent volunteer civic-information project, not an official government system. Last checked: ${record.lastVerified}.`,
           `Service guide: ${serviceUrl}`,
@@ -340,7 +340,7 @@ export function buildTaxDatesIcs(): string {
         description: [
           `${ensureSentence(propertyTax.rule)} ${ensureSentence(propertyTax.discount)}`,
           `Basis: Republic Act No. 7160 (Local Government Code of 1991), ${propertyTax.section}.`,
-          "Important: The town council may extend or change local tax dates, so confirm with the Municipal Treasurer before paying.",
+          "Important: The Sangguniang Bayan may extend or change local tax dates, so confirm with the Municipal Treasurer before paying.",
           `Limits: ${ensureSentence(limitations)}`,
           `BetterMaddela is an independent volunteer civic-information project, not an official government system. Last checked: ${record.lastVerified}.`,
           `Service guide: ${serviceUrl}`,
@@ -354,7 +354,7 @@ export function buildTaxDatesIcs(): string {
   return buildIcsCalendar({
     name: `Maddela ${year} Local Tax Due Dates (BetterMaddela)`,
     description:
-      `Statutory ${year} business and real property tax dates under Republic Act No. 7160. The town council may extend or change local tax dates; confirm with the Municipal Treasurer before paying.`,
+      `Statutory ${year} business and real property tax dates under Republic Act No. 7160. The Sangguniang Bayan may extend or change local tax dates; confirm with the Municipal Treasurer before paying.`,
     events,
   });
 }

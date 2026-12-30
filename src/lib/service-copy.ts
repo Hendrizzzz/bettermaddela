@@ -12,7 +12,7 @@ export const peso = (value: number) => `₱${value.toLocaleString("en-PH")}`;
 export const serviceCopy = {
   en: {
     home: "Home", services: "Services", hall: "Municipal hall, Poblacion Norte", free: "Free",
-    calendarNote: "The town council may change these dates.",
+    calendarNote: "The Sangguniang Bayan may change these dates.",
     other: "Something else?", officials: "Find your barangay officials", mayorEmail: "Mayor’s office email:", from: "to",
     download: (label: string) => `Download ${label}:`, allDownloads: "All data downloads",
     place: {

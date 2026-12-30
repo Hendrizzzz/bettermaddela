@@ -82,7 +82,7 @@ const homeCopy = {
     photos: "Around Maddela", photosLink: "Places to see",
     photosCredit: "Photos by DPWH and the Municipality of Maddela, taken for public projects.",
     government: "Who runs the town",
-    governmentLink: "See the council",
+    governmentLink: "See the Sangguniang Bayan",
     mayor: "Mayor",
     viceMayor: "Vice mayor",
     barangayLeaders: "Your barangay officials",

@@ -49,7 +49,7 @@ export function BarangayPeople({ officials, place, contacts = "office" }: { offi
   const of = (position: string) => officials.filter((entry) => entry.position === position).sort(byName);
   const staff = (position: string, role: string) => of(position).map((person) => ({ person, role }));
   const [captain] = of("Punong Barangay");
-  const youthLead = of("SK Chairperson").map((person) => ({ person, role: words("Youth chairperson", term(person)), youthLead: true }));
+  const youthLead = of("SK Chairperson").map((person) => ({ person, role: words("SK Chairperson", term(person)), youthLead: true }));
   const council = of("Sangguniang Barangay Member");
   // DILG lists one youth chairperson as a kagawad too. He is one person, so he is shown once.
   const twice = (person: ListedOfficial) => council.some((entry) => entry.name === person.name);
@@ -60,7 +60,7 @@ export function BarangayPeople({ officials, place, contacts = "office" }: { offi
   const lead = captain && (
     <div>
       <p className="leader-name">{plainName(captain.name)}</p>
-      <p>{words("Punong barangay (captain)", term(captain))}</p>
+      <p>{words("Punong Barangay (barangay captain)", term(captain))}</p>
     </div>
   );
   const reach = (
@@ -91,18 +91,18 @@ export function BarangayPeople({ officials, place, contacts = "office" }: { offi
       {contacts === "office" && reach}
       <div className="leader-lists">
         <Names
-          title="Barangay council"
+          title="Sangguniang Barangay"
           listed={[
-            ...council.filter((person) => !youthLead.some((entry) => entry.person.name === person.name)).map((person) => ({ person, role: words("Kagawad", term(person)) })),
-            ...youthLead.map((entry) => (twice(entry.person) ? { ...entry, role: "Youth chairperson, also listed as kagawad" } : entry)),
+            ...council.filter((person) => !youthLead.some((entry) => entry.person.name === person.name)).map((person) => ({ person, role: words("Member", term(person)) })),
+            ...youthLead.map((entry) => (twice(entry.person) ? { ...entry, role: "SK Chairperson, also listed as a member" } : entry)),
             ...staff("Barangay Secretary", "Secretary"), ...staff("Barangay Treasurer", "Treasurer")]}
         />
         <Names
-          title="Youth council (SK)"
+          title="Sangguniang Kabataan (SK)"
           listed={[...youthLead, ...of("SK Member").map((person) => ({ person, role: words("Member", term(person)) })), ...staff("SK Secretary", "Secretary"), ...staff("SK Treasurer", "Treasurer")]}
         />
       </div>
-      {council.length === 6 && <p className="fine">DILG lists six of the seven kagawad.</p>}
+      {council.length === 6 && <p className="fine">DILG lists six of the seven Sangguniang Barangay members.</p>}
       {contacts === "all" && reach}
     </div>
   );

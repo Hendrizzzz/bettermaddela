@@ -248,12 +248,12 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
           <div className="section-head">
             <div>
               <h2>Who leads {name}</h2>
-              <p>The captain, kagawad and SK members were elected in October 2023. A 2026 law moved the next election to November 13, 2028.</p>
+              <p>The Punong Barangay, Sangguniang Barangay members and SK were elected in October 2023. A 2026 law moved the next election to November 13, 2028.</p>
             </div>
             <Link className="text-link" href="/government/barangay-officials">Search all officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           <BarangayPeople officials={officials} />
-          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, December 2026", record: officialsRecord }, { label: "who sits in a barangay council", record: officeDuties }]} />
+          <RecordMetaGroup records={[{ label: "DILG list of barangay officials, December 2026", record: officialsRecord }, { label: "who sits in a Sangguniang Barangay", record: officeDuties }]} />
         </div>
       </section>
 

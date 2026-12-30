@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const sections = [
   { title: "Find help", links: [["Home", "/"], ["Services", "/services"], ["Contact", "/contact"], ["Questions and answers", "/faq"]] },
   { title: "Services", links: Object.entries(serviceCategories).map(([slug, { title }]) => [title.en, `/services/${slug}`] as const) },
-  { title: "Government", links: [["Who runs Maddela", "/government"], ["Council votes, May 2025", "/government/officials"], ["Barangay officials", "/government/barangay-officials"], ["Budget and spending", "/budget"], ["Public works map", "/projects"], ["Ordinances", "/legislative"]] },
+  { title: "Government", links: [["Who runs Maddela", "/government"], ["Sangguniang Bayan votes, May 2025", "/government/officials"], ["Barangay officials", "/government/barangay-officials"], ["Budget and spending", "/budget"], ["Public works map", "/projects"], ["Ordinances", "/legislative"]] },
   { title: "Maddela", links: [["Barangays", "/barangays"], ["Statistics", "/statistics"], ["Population", "/population"], ["Places to see", "/visit"], ["History", "/legal-history"], ["News and updates", "/news"]] },
   { title: "This project", links: [["Check our sources", "/sources"], ["Accessibility", "/accessibility"], ["Privacy", "/privacy"], ["Report a security problem", "/security"], ["Terms of use", "/terms"]] },
 ] as const;

@@ -256,6 +256,40 @@ freshness, upkeep and blind spots. These rules came out of the fixes.
 9. **Anyone named here can find out how to ask for a change** from the footer, the contact
    page and the privacy page.
 
+## Round 13: a public-record site, not an explainer (2026-12-31)
+
+The owner rejected the earlier look as childish and approved a redesign on a Claude
+Design canvas (round 3, 19 screens: home, phone home, brand, services, one service,
+government, officials, Sangguniang Bayan ordinances, barangays, one barangay, budget,
+projects, statistics, history, news, open data, search, contact, page not found). These
+rules supersede earlier rounds where they conflict.
+
+1. **Look like a serious public-record site, yet stay independent.** Restrained layout,
+   hairline rules, Public Sans for text and Source Serif 4 for headings, one brand green
+   (`#1f4d43`) and one rust accent (`#a8480f`). Never a seal, a `.gov.ph` look or the
+   words "Official Portal"; the independent-project line stays at the top of every page.
+2. **Official titles.** Write Sangguniang Bayan, Punong Barangay, Sangguniang Barangay and
+   SK Chairperson, each explained once in a short line (`docs/content/VOCABULARY.md`).
+3. **No tinted filler.** No coloured icon squares, no pale tinted section backgrounds, no
+   decorative blobs or emoji. Structure comes from type, white space and hairlines.
+4. **Real pictures only, sharp at every size.** Photos and satellite images must be real,
+   credited and sharp at the size shown. No illustrations standing in for a real place.
+   A picture whose reuse basis is not recorded is not used (Google Street View is not).
+5. **No dead ends and no "huh?" moments.** Every unknown, limit or empty state names the
+   next action (who to ask, where to look, what to download). Every page ends with a
+   "Where to next" row of links. A label a resident would not understand is replaced or
+   explained in the same place; a number never appears without what it counts and when.
+6. **Fewer words, more moving pictures.** Lead with one figure, chart or map; words are a
+   caption. Motion (rise, draw, grow, count-up) explains change and order, runs once on
+   scroll, and is off for reduced motion.
+7. **One continuous map.** The home map is a single satellite view from the whole
+   Philippines down to the town centre: it opens on the Philippines and flies to Maddela,
+   zoom and pan never jump to a different spot, and the satellite look holds at every
+   level. Hover names the province, then the municipality, then the barangay with its
+   population; a barangay click opens its page. Scroll zooms only after a click or with
+   Ctrl, so the page still scrolls. Zoom stops where the finest picture would blur. Every
+   picture layer is credited on the map.
+
 ## Technology decisions (owner-approved 2026-08-26)
 
 - **Motion: GSAP only.** The repo already ships GSAP. All
