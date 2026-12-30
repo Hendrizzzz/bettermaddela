@@ -157,10 +157,6 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
 .side-nav a { display: block; padding: 10px 0; border-bottom: 1px solid var(--color-line); font-size: var(--text-body); }
 .side-nav a:hover, .side-nav a[aria-current] { font-weight: 600; }
 /* Barangay profile */
-.brgy-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px 64px; align-items: center; }
-.brgy-hero .where { margin-bottom: 28px; }
-.brgy-pop { font-family: var(--font-display); font-size: var(--text-giant); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
-.brgy-pop + p { margin-top: 12px; font-size: var(--text-lead); }
 .found { padding: 9px 0; min-width: 0; line-height: 1.35; }
 .found strong, .found .fine { display: block; }
 
@@ -497,8 +493,7 @@ a.who:hover h3 { text-decoration: underline; text-decoration-color: var(--color-
   .hist-steps { grid-template-columns: 1fr 1fr; }
   .hist-steps button { grid-template-columns: minmax(0, 1fr); height: 100%; align-content: start; gap: 6px; }
   .hist-steps svg { grid-row: auto; }
-  .hero-grid, .brgy-hero { grid-template-columns: minmax(0, 1fr); }
-  .doors { grid-template-columns: minmax(0, 1fr); }
+  .hero-grid,   .doors { grid-template-columns: minmax(0, 1fr); }
   .dir-tools { grid-template-columns: 1fr 1fr; }
   .dir-tools > :first-child { grid-column: 1 / -1; }
   .dir-group-head { grid-template-columns: 56px minmax(0, 1fr); }
@@ -798,6 +793,150 @@ a.map-label:hover { text-decoration: underline; }
 
 /* ===== Redesign: barangays (Barangays map and one barangay page). Owned by that slice; keep rules for these pages inside this block. ===== */
 /* (start barangays) */
+/* Barangays: the key figures show at once. Text mid-fade fails the contrast scan; see the redesign handoff. */
+main:has(.brgys-map) .page-header .kpis > .rise { animation: none; opacity: 1; }
+/* Barangays: the shaded map and the bars */
+.choro-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; }
+.choro-box { position: relative; }
+.choro { width: 100%; height: auto; }
+.choro path[data-slug] { fill: var(--color-primary); stroke: var(--color-white); stroke-width: 1; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity var(--motion-fast); }
+.choro path.is-on { stroke: var(--color-text); stroke-width: 2; }
+.choro .choro-outline { fill: none; stroke: var(--color-text); stroke-width: 1.2; vector-effect: non-scaling-stroke; pointer-events: none; }
+.choro-step-0 { fill-opacity: 0.14; opacity: 0.14; }
+.choro-step-1 { fill-opacity: 0.32; opacity: 0.32; }
+.choro-step-2 { fill-opacity: 0.55; opacity: 0.55; }
+.choro-step-3 { fill-opacity: 0.78; opacity: 0.78; }
+.choro-step-4 { fill-opacity: 1; opacity: 1; }
+.choro path[data-slug] { opacity: 1; }
+.choro path.is-on { fill-opacity: 1; }
+.choro-label { font-family: var(--font-main); font-weight: 600; fill: var(--color-white); paint-order: stroke; stroke: var(--color-text); stroke-width: 2px; pointer-events: none; }
+.choro-tip { position: absolute; z-index: 3; padding: 8px 10px; border-radius: var(--radius); background: var(--color-brand-900); color: var(--color-white); font-size: var(--text-small); line-height: 1.35; white-space: nowrap; pointer-events: none; opacity: 0; transform: translate(-50%, calc(-100% - 12px)); transition: opacity var(--motion-fast); }
+.choro-tip b { display: block; font-weight: 600; }
+.choro-tip span { color: var(--color-sky); }
+.choro-key-title { font-weight: 600; font-size: var(--text-meta); }
+.choro-steps { display: grid; gap: 8px; margin: 12px 0 16px; }
+.choro-steps li { display: flex; align-items: center; gap: 10px; color: var(--color-ink-2); font-size: var(--text-meta); }
+.choro-steps i { width: 28px; height: 16px; border-radius: 4px; background: var(--color-primary); }
+.choro-pick { display: grid; gap: 6px; font-size: var(--text-meta); }
+.choro-pick label { color: var(--color-text-light); font-weight: 600; }
+.choro-pick > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; }
+.choro-pick select { min-height: 44px; padding: 0 12px; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-white); }
+.brgys-key { display: flex; gap: 20px; color: var(--color-ink-2); font-size: var(--text-meta); }
+.brgys-key span { display: inline-flex; align-items: center; gap: 7px; }
+.brgys-key-fill { width: 10px; height: 10px; border-radius: 4px; background: var(--color-primary); }
+.brgys-key-tick { width: 2px; height: 14px; background: var(--color-text); }
+.brgys-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+.brgys-bar { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px; align-items: center; gap: 12px; min-height: 37px; }
+.brgys-bar a { overflow: hidden; color: var(--color-ink-2); font-size: var(--text-meta); white-space: nowrap; text-overflow: ellipsis; }
+.brgys-bar a:hover { color: var(--color-text); text-decoration: underline; text-underline-offset: 4px; }
+.brgys-track { position: relative; height: 14px; border-radius: 4px; background: var(--color-bg-alt); }
+.brgys-fill { position: absolute; inset: 0 auto 0 0; border-radius: 4px; background: var(--color-primary); }
+.brgys-tick { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--color-text); }
+.brgys-num { font-size: var(--text-meta); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.brgys-cols + .fine { margin-top: 20px; }
+@media (max-width: 900px) {
+  .choro-wrap, .brgys-cols { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+  .brgys-bar { grid-template-columns: 116px minmax(0, 1fr) 52px; gap: 8px; }
+}
+
+/* One barangay: header with the picture from space */
+.brgy-head { padding-bottom: 48px; }
+.brgy-head-grid { display: grid; grid-template-columns: 5fr 6fr; gap: 48px; align-items: start; }
+.brgy-head .page-header-desc { margin-top: 6px; }
+.brgy-head .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.brgy-locator { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+.brgy-locator svg { flex: none; width: 240px; height: auto; }
+.brgy-locator p { color: var(--color-text-light); font-size: var(--text-meta); }
+.brgy-locator a { display: inline-block; padding: 12px 0; margin: -12px 0; color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.loc-town { fill: var(--color-bg-alt); stroke: var(--color-tint); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.loc-line { fill: none; stroke: var(--color-tint); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+.loc-here { fill: var(--color-coral); stroke: var(--color-white); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.loc-ring { fill: none; stroke: var(--color-coral); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.brgy-photo { position: relative; margin: 0; overflow: hidden; border-radius: var(--radius-lg); background: var(--color-text); }
+.brgy-photo > div { position: relative; }
+.brgy-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.brgy-photo svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.brgy-photo path { fill: none; stroke: var(--color-white); stroke-width: 2; stroke-linejoin: round; }
+.brgy-photo figcaption { position: absolute; right: 0; bottom: 0; left: 0; padding: 24px 14px 10px; background: linear-gradient(transparent, rgba(12, 32, 28, 0.66)); color: var(--color-white); font-size: var(--text-small); }
+.brgy-head .brgy-visit { margin: 24px 0 0; }
+
+/* One barangay: officials, drawn as the code arranges them */
+.council-top { display: flex; justify-content: center; }
+.council-top .brgy-person { min-width: 320px; padding: 18px 24px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); text-align: center; }
+.council-top .brgy-person b { font-size: var(--text-title); }
+.council-lines { width: 100%; height: 40px; }
+.council-lines path { fill: none; stroke: var(--color-tint); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.council-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.council-row > section { display: grid; align-content: start; gap: 10px; padding: 16px 18px; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-white); }
+.council-row h3 { color: var(--color-text-light); font-family: var(--font-main); font-size: var(--text-meta); font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+.brgy-person { display: grid; gap: 2px; }
+.brgy-person > span:first-child { color: var(--color-ink-2); }
+.brgy-person b { font-weight: 600; }
+.brgy-person em { color: var(--color-text-light); font-style: normal; }
+.brgy-term { color: var(--color-ink-2); }
+.council-names { display: grid; gap: 6px; }
+.council-names li { font-weight: 500; }
+.council-names span { color: var(--color-text-light); font-weight: 400; }
+.council-missing { color: var(--color-text-light); }
+.council-more > summary { min-height: 44px; color: var(--color-text-light); font-size: var(--text-meta); }
+.council-more .council-names { padding: 4px 0 8px; }
+.council-row .fine { margin: 0; }
+.brgy-alert { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 12px; max-width: none; margin-top: 20px; padding: 16px 18px; border: 1px solid var(--color-line); border-radius: var(--radius); background: var(--color-white); font-size: var(--text-meta); }
+.brgy-alert svg { flex: none; margin-top: 2px; color: var(--color-coral); }
+.brgy-alert span { flex: 1 1 0; }
+.brgy-alert a { color: var(--color-text); text-decoration: underline; text-underline-offset: 0.2em; }
+.brgy-alert--reach { flex-direction: column; }
+
+/* One barangay: panels for clinics, schools, land, works, tax values and money */
+.brgy-panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.brgy-panel { padding: 28px; border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-white); }
+.brgy-panel h2 { font-size: var(--text-figure); color: var(--color-brand-900); }
+.brgy-panel .brgy-panel-next { margin-top: 40px; }
+.brgy-sub { margin-top: 6px; color: var(--color-text-light); font-size: var(--text-meta); }
+.brgy-figure { margin-top: 14px; font-size: var(--text-figure); font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; font-variant-numeric: tabular-nums; }
+.brgy-figure span { display: block; color: var(--color-text-light); font-size: var(--text-meta); font-weight: 400; letter-spacing: 0; }
+.brgy-panel .text-link { margin-top: 8px; }
+.brgy-panel .fig-more { margin-top: 8px; }
+.brgy-panel .record-meta { margin-top: 16px; }
+.brgy-btn { margin-top: 14px; }
+.facil { margin: 16px 0 0; }
+.facil li, .works.facil li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 0; border-bottom: 1px solid var(--color-line); }
+.facil li > i { color: var(--color-primary); font-size: var(--text-lead); line-height: 1.3; }
+.facil b { display: block; font-weight: 600; }
+.facil span { display: block; color: var(--color-text-light); font-size: var(--text-meta); }
+.facil .facil-warn { margin-top: 4px; color: var(--color-coral-text); }
+.facil-schools { margin-top: 0; }
+.facil-none { padding: 12px 0; border-bottom: 1px solid var(--color-line); color: var(--color-ink-2); }
+.facil-none a, .brgy-sub a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.brgy-panel > .fine { margin-top: 14px; }
+.lcbar { display: flex; gap: 2px; height: 26px; margin-top: 16px; overflow: hidden; border-radius: 4px; }
+.lcbar i { flex-basis: 0; }
+.lckeys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin-top: 14px; }
+.lckeys li { display: flex; align-items: center; gap: 8px; font-size: var(--text-meta); }
+.lckeys i { flex: none; width: 12px; height: 12px; border-radius: 4px; }
+.lckeys .tone-mint, .lcbar .tone-mint { box-shadow: inset 0 0 0 1px var(--color-tint); }
+.lckeys b { min-width: 36px; font-variant-numeric: tabular-nums; }
+@media (max-width: 980px) {
+  .brgy-head-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}
+@media (max-width: 900px) {
+  .council-row, .brgy-panels { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .brgy-head .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .brgy-head .kpis > div { padding-right: 10px; }
+  .brgy-head .kpis > div + div { padding-left: 10px; border-left: 1px solid var(--color-line); }
+  .brgy-head .kpis b { font-size: var(--text-large); }
+  .brgy-locator svg { width: 50%; }
+  .council-top .brgy-person { min-width: 0; width: 100%; }
+  .brgy-panel { padding: 22px 18px; }
+  .brgy-photo figcaption { position: static; padding: 10px 14px; background: var(--color-brand-900); }
+}
+@media (max-width: 480px) {
+  .lckeys { grid-template-columns: minmax(0, 1fr); }
+}
 /* (end barangays) */
 
 

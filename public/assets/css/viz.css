@@ -153,20 +153,6 @@
 .where--near svg { border-radius: var(--radius); background: var(--color-text); }
 .where--near path { fill: rgba(12, 43, 42, 0.36); }
 
-/* One question on the map */
-.spots { position: relative; }
-.spots-list { position: absolute; top: 0; left: 0; width: 280px; }
-.spots-map { position: relative; }
-.spots-map svg { width: 100%; height: auto; overflow: visible; }
-.spots-map image { opacity: 0.62; }
-.spots-map path { fill: none; stroke: rgba(255, 255, 255, 0.24); stroke-width: 0.8; }
-.spots-map circle { r: calc(var(--r) * 1px); fill: var(--color-sky); fill-opacity: 0.82; stroke: var(--color-text); stroke-width: 0.6; cursor: pointer; transition: r 420ms var(--ease-out-soft), fill 220ms; }
-.spots-map .is-top { fill: var(--color-coral); fill-opacity: 0.92; }
-.spots .map-label { background: var(--color-white); color: var(--color-text); }
-.spots .map-label::after { border-top-color: var(--color-white); }
-.spots-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.22); }
-.spots-list a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-.spots-list strong { font-family: var(--font-display); font-size: var(--text-title); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 
 /* Storms passing by, one after another */
 .storms { display: grid; grid-template-columns: minmax(0, 1fr) 330px; grid-template-rows: auto auto 1fr; gap: 20px 32px; margin-top: 28px; }
@@ -279,7 +265,6 @@
 .sat-crop > div { position: relative; }
 .sat-crop svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .sat-crop path { fill: none; stroke: var(--color-white); stroke-width: 3; stroke-linejoin: round; }
-.brgy-rank { margin: 28px 0 14px; font-family: var(--font-display); font-size: var(--text-title); font-weight: 700; }
 
 /* Town from above, with place names */
 .above > div { position: relative; }
@@ -320,8 +305,6 @@
 .built li { border-top: 3px solid var(--color-accent); padding-top: 14px; }
 .built img { width: 100%; aspect-ratio: 16 / 9; margin-bottom: 14px; border-radius: var(--radius); object-fit: cover; }
 .built + .fine { margin-top: 24px; }
-.built-ask { margin-top: 16px; }
-.built--seen li { border-top: 0; padding-top: 0; }
 .built strong { font-family: var(--font-display); font-size: var(--text-large); letter-spacing: -0.02em; }
 .built h3 { margin: 6px 0; font-family: var(--font-main); font-size: var(--text-body); font-weight: 600; line-height: 1.35; letter-spacing: 0; }
 .built p { color: var(--color-text-light); }
@@ -489,7 +472,6 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
 
 @media (max-width: 1024px) {
   .checklist { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .spots-list { position: static; width: auto; margin-top: 20px; }
 }
 @media (min-width: 721px) and (max-width: 1000px) {
   .crowd--many { column-gap: 14px; }
@@ -536,7 +518,6 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   /* One letter wide: the white square marks the month, and the word would cover the next letter. */
   .sky-month { position: relative; }
   .sky-month b { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .spots-map circle { r: calc(var(--r) * 1.6px); }
   .story .shelf-row span { width: calc((100% - 30px) / 6); max-width: none; }
   .checklist { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
   .works-play { min-height: 48px; padding: 0 16px 0 12px; }
@@ -626,8 +607,3 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
   .deck-asks button[aria-current] { outline: 2px solid Highlight; }
 }
 
-/* Ten names would cover the dots, so they get their own column. */
-@media (min-width: 1025px) {
-  .spots--long { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; align-items: start; }
-  .spots--long .spots-list { position: static; grid-column: 1; grid-row: 1; width: auto; }
-}

@@ -243,6 +243,24 @@ await story("picking a need leaves the places that offer it, with the way there"
   if (!(await way.getAttribute("href")).endsWith("destination=16.3286384,121.6587085")) throw new Error("the directions do not go to the hospital");
 });
 
+await story("the barangays map names a barangay under the pointer and opens it on a click", "/barangays/", {}, async (page) => {
+  const shape = page.locator('main svg path[data-slug="balligui"]');
+  await shape.scrollIntoViewIfNeeded();
+  await shape.hover();
+  await until(page, "pointing at Balligui did not name it with its people", () => /Balligui/.test(document.querySelector(".choro-tip")?.textContent ?? "") && /\d people/.test(document.querySelector(".choro-tip").textContent));
+  await shape.click();
+  await page.waitForURL("**/government/barangays/balligui/**");
+  await page.getByRole("heading", { level: 1, name: /balligui/i }).waitFor();
+});
+
+await story("the barangays page lists all 32 by people and its picker opens the chosen one", "/barangays/", {}, async (page) => {
+  const main = page.getByRole("main");
+  if ((await main.locator('ol a[href^="/government/barangays/"]').count()) !== 32) throw new Error("the list does not link all 32 barangays");
+  await main.getByRole("combobox", { name: /barangay/i }).selectOption("dipintin");
+  await main.locator('a[href="/government/barangays/dipintin/"]').filter({ hasText: /open/i }).click();
+  await page.waitForURL("**/government/barangays/dipintin/**");
+});
+
 await story("choosing a barangay offers that barangay's page", "/services/environment/", {}, async (page) => {
   const main = page.getByRole("main");
   await main.getByRole("combobox", { name: /barangay/i }).selectOption("dipintin");
@@ -308,7 +326,7 @@ await story("a missing page searches without leaving a dead end", "/404.html", {
 await story("a barangay page shows its schools and BIR land tax values, and the tax page links there", "/government/barangays/poblacion-norte/", {}, async (page) => {
   const schools = page.locator("#schools");
   await schools.getByRole("heading", { level: 2 }).waitFor();
-  if (!(await schools.locator("ul li").count())) throw new Error("Poblacion Norte lists no schools");
+  if (!(await schools.locator("ul.facil-schools li").count())) throw new Error("Poblacion Norte lists no schools");
   const zonal = page.locator("#zonal-values");
   const zonalText = await zonal.innerText();
   if (!zonalText.includes("030-2022")) throw new Error("BIR zonal values do not cite Department Order 030-2022");
