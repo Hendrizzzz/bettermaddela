@@ -1,0 +1,8 @@
+The Philippines seen from space, for the home map
+Picture: NASA Blue Marble Next Generation, a cloud-free mosaic of the Earth's surface made from Terra and Aqua MODIS images.
+Credit: NASA Earth Observatory, Blue Marble Next Generation (Reto Stöckli, NASA Goddard Space Flight Center).
+Source: https://visibleearth.nasa.gov/collection/1484/blue-marble
+Rights: NASA imagery is not protected by copyright in the United States and may be reused with credit (https://www.nasa.gov/nasa-brand-center/images-and-media/).
+Changes: Cut to 116 to 127.2 degrees east and 4.3 to 21.3 degrees north, drawn on the map used on this site (one degree of longitude is 0.9595 of one degree of latitude) and saved at 1680 by 2550 pixels. Nothing was added.
+Original SHA-256: 65bb34399c94fc10781a5f8df901082e2e6c6a462da401ff6a8f6718d44d363d
+Retrieved: 2026-12-31

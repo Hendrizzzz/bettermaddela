@@ -51,40 +51,71 @@ async function story(title, path, { clock, ...options }, run) {
 }
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(name === "firefox" ? {} : { isMobile: true }) };
 
-// The home slides: a group of questions, one marked as current, and a sideways list with one slide for each.
-const shows = (index) => {
-  const asks = [...document.querySelectorAll('[role="group"] button')].filter((button) => button.parentElement.querySelector("[aria-current]"));
-  const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === asks.length && list.scrollWidth > list.clientWidth);
-  if (!track) return false;
-  const want = index < 0 ? asks.length + index : index, left = track.getBoundingClientRect().left;
-  const near = [...track.children].map((slide) => Math.abs(slide.getBoundingClientRect().left - left));
-  return asks[want].getAttribute("aria-current") === "true" && near[want] < track.clientWidth * 0.15;
-};
-const asks = (page) => page.locator('main [role="group"]:has(> button[aria-current]) > button');
-
-await story("home slides follow the page's scroll on a computer", "/", {}, async (page) => {
-  await asks(page).first().scrollIntoViewIfNeeded();
-  await until(page, "the first slide is not up at the start", shows, 0);
-  let reached = false;
-  for (let step = 0; step < 80 && !reached; step += 1) {
-    await page.evaluate(() => scrollBy({ top: 250, behavior: "instant" }));
-    await page.waitForTimeout(60);
-    reached = await asks(page).last().getAttribute("aria-current") === "true";
+// The home map: a group of view buttons, one pressed, over a satellite map whose barangays open their pages.
+const views = (page) => page.locator('main [role="group"]:has(> button[aria-pressed]) > button');
+const pressed = (name) => [...document.querySelectorAll('main [role="group"] > button[aria-pressed="true"]')].some((button) => button.textContent === name);
+const mapBox = () => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number);
+/** A point on screen where the given barangay outline is the topmost thing. */
+const spotOn = (slug) => {
+  const shape = document.querySelector(`main svg [data-slug="${slug}"]`);
+  if (!shape) return null;
+  const box = shape.getBoundingClientRect();
+  for (let row = 1; row < 12; row += 1) for (let column = 1; column < 12; column += 1) {
+    const x = box.left + (box.width * column) / 12, y = box.top + (box.height * row) / 12;
+    if (document.elementFromPoint(x, y) === shape) return [x, y];
   }
-  await until(page, "scrolling down did not bring the last slide", shows, -1);
-  await asks(page).nth(1).click();
-  await until(page, "picking the second question did not show its slide", shows, 1);
+  return null;
+};
+
+await story("the home map flies to Maddela, names a barangay with its 2024 population, and opens it", "/", {}, async (page) => {
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await until(page, "the barangay outlines did not load", () => document.querySelectorAll("main svg [data-slug]").length === 32);
+  await page.waitForTimeout(3500);
+  const spot = await page.evaluate(spotOn, "dipintin");
+  if (!spot) throw new Error("Dipintin cannot be pointed at on the map");
+  await page.mouse.move(...spot);
+  await until(page, "hovering Dipintin did not show its people in 2024", () => /Dipintin[\s\S]*\d[\d,]* \D+ 2024/.test(document.querySelector("main .hm-tip")?.innerText ?? ""));
+  await page.mouse.click(...spot);
+  await page.waitForURL("**/government/barangays/dipintin/**");
 });
 
-await story("home slides follow a tap and a swipe on a phone", "/", phone, async (page) => {
-  await asks(page).nth(2).tap();
-  await until(page, "tapping the third question did not show its slide", shows, 2);
-  await page.evaluate(() => {
-    const count = document.querySelectorAll('main [role="group"]:has(> button[aria-current]) > button').length;
-    const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === count && list.scrollWidth > list.clientWidth);
-    track.scrollTo({ left: track.children[1].offsetLeft - track.children[0].offsetLeft, behavior: "instant" });
-  });
-  await until(page, "swiping to the second slide did not mark its question", shows, 1);
+await story("the home map scrolls the page until it is clicked, then zooms, and the view buttons fly there", "/", {}, async (page) => {
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await page.waitForTimeout(3500);
+  const map = page.locator('main svg[role="application"]'), area = await map.boundingBox();
+  const before = await page.evaluate(mapBox);
+  await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+  await page.mouse.wheel(0, 300);
+  await until(page, "scrolling over the map did not move the page", () => scrollY > 0);
+  if ((await page.evaluate(mapBox))[2] !== before[2]) throw new Error("scrolling zoomed the map before it was clicked");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  const box = await map.boundingBox();
+  await page.mouse.click(box.x + 8, box.y + box.height / 2);
+  await page.mouse.wheel(0, -300);
+  await until(page, "scrolling after a click did not zoom in", (width) => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number)[2] < width, before[2]);
+  await views(page).last().click();
+  await until(page, "the last view button did not fly there", () => document.querySelector('main [role="group"] > button:last-child').getAttribute("aria-pressed") === "true");
+  await map.focus();
+  const width = (await page.evaluate(mapBox))[2];
+  await page.keyboard.press("-");
+  await until(page, "the minus key did not zoom out", (old) => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number)[2] > old, width);
+});
+
+await story("the home map skips its opening flight for people who ask for less motion", "/", { reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the map did not start on Maddela", pressed, "Maddela", 3000);
+});
+
+await story("the home map on a phone loads light, and its view buttons scroll sideways", "/", phone, async (page) => {
+  const pictures = [];
+  page.on("request", (request) => /\/images\/map\/(maddela|town)-/.test(request.url()) && pictures.push(request.url()));
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await page.waitForTimeout(3500);
+  if (pictures.length) throw new Error(`a first visit fetched the close-up pictures: ${pictures.join(", ")}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error("the page is wider than the phone");
+  const group = page.locator('main [role="group"]:has(> button[aria-pressed])');
+  if (!(await group.evaluate((element) => element.scrollWidth >= element.clientWidth && getComputedStyle(element).overflowX === "auto"))) throw new Error("the view buttons cannot scroll sideways");
+  await views(page).last().tap();
+  await until(page, "tapping the last view button did not fly there", () => document.querySelector('main [role="group"] > button:last-child').getAttribute("aria-pressed") === "true");
 });
 
 await story("site search opens a barangay, and says so when nothing matches", "/", {}, async (page) => {
@@ -323,7 +354,7 @@ for (const [kind, options] of [["a computer", {}], ["a phone", phone]]) {
   });
 }
 
-await story("home slides still answer after a visitor starts at the bottom of the page", "/", {}, async (page) => {
+await story("the home map still answers after a visitor starts at the bottom of the page", "/", {}, async (page) => {
   for (const arrive of ["reload", "back"]) {
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
     await until(page, "the page did not reach its end", () => scrollY > innerHeight);
@@ -334,10 +365,9 @@ await story("home slides still answer after a visitor starts at the bottom of th
       await page.goBack();
       await page.waitForURL((url) => url.pathname === "/");
     }
-    await asks(page).first().waitFor();
-    await asks(page).nth(1).scrollIntoViewIfNeeded();
-    await asks(page).nth(1).click();
-    await until(page, `the slides did not answer after ${arrive}`, shows, 1);
+    await views(page).first().scrollIntoViewIfNeeded();
+    await views(page).nth(1).click();
+    await until(page, `the view buttons did not answer after ${arrive}`, () => document.querySelector('main [role="group"] > button:nth-child(2)').getAttribute("aria-pressed") === "true");
   }
 });
 
