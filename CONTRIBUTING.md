@@ -47,6 +47,9 @@ Only repository maintainers or reviewers authorized by the code owners may appro
 
 ## Civic data and content
 
+See [Missing data and how you can help](docs/data/MISSING_DATA.md) for the current list
+of missing local documents, withheld records, and public datasets ready for research.
+
 Do not guess or infer officials, barangay officers, hotlines, contacts, fees, requirements, processing times, coordinates, ordinances, project status, or other changing facts.
 
 For each factual change, provide enough evidence for a reviewer to verify it:
