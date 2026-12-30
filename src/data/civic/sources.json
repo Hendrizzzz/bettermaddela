@@ -4257,7 +4257,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "9c9e3679c738f346c9c6762f1480d89861f156d256c555b48fda3c729792eaf5",
-      "notes": "PDF page 111. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 111. Row \"Maddela\", in thousand pesos. PDF page 111 (municipality) and PDF page 159 (barangays, printed page 141). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2014-volume-2",
@@ -4285,7 +4285,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "6f4a81ab029df86e2b43b80015be7cfcb73cc4a9c5ce9895e1d6590ac4a21164",
-      "notes": "PDF page 169. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 169. Row \"Maddela\", in thousand pesos. PDF page 169 (municipality) and PDF page 227 (barangays, printed page 213). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2015-volume-2",
@@ -4313,7 +4313,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "0afec2bdc3d6c85261318739c498f929fda2e428c8ad0d584b521ee497e7328f",
-      "notes": "PDF page 140. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 140. Row \"Maddela\", in thousand pesos. PDF page 140 (municipality) and PDF page 196 (barangays, printed page 179). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2016-volume-2",
@@ -4341,7 +4341,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "4a7fdd20c407d1f890610f0d0b91ff3bb9eeb676a23b9624856ea048180cd9b4",
-      "notes": "PDF page 143. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 143. Row \"Maddela\", in thousand pesos. PDF page 143 (municipality) and PDF page 199 (barangays, printed page 175). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2017-volume-2",
@@ -4369,7 +4369,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "6718e7e5f4f858bc7d110007317914e5acfa12886dc64daeda40aac5ad7195db",
-      "notes": "PDF page 144. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 144. Row \"Maddela\", in thousand pesos. PDF page 144 (municipality) and PDF page 195 (barangays, printed page 172). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2018-volume-2",
@@ -4397,7 +4397,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "4ecba0f2a6257fe54dca9fe7448cdec82373f903733dca546d4b9bd870beddb2",
-      "notes": "PDF page 128. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 128. Row \"Maddela\", in thousand pesos. PDF page 128 (municipality). Row \"Maddela\", in thousand pesos. Barangay table on PDF page 177 had a row-shift error superseded by coa-afr-lgu-2019-errata-1 (PDF page 12, printed page 155)."
     },
     {
       "id": "coa-afr-lgu-2019-volume-2",
@@ -4425,7 +4425,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "599e0947c48e065f2716d7536996807a57ef18980928044ddd5554e276205022",
-      "notes": "PDF page 144. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 144. Row \"Maddela\", in thousand pesos. PDF page 144 (municipality) and PDF page 192 (barangays, printed page 169). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2020-volume-2",
@@ -4453,7 +4453,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "e86b69a9d2b03c656cb952f97000699add9da8cb34c1447b39e15b7932c5f70e",
-      "notes": "PDF page 131. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 131. Row \"Maddela\", in thousand pesos. PDF page 131 (municipality) and PDF page 180 (barangays, printed page 158). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2021-volume-2",
@@ -4481,7 +4481,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "fc6064b38eac016bac2722d2e5f0ac5ebbd96826f1b95e9daecd9b38fc3c19c9",
-      "notes": "PDF page 136. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 136. Row \"Maddela\", in thousand pesos. PDF page 136 (municipality) and PDF page 196 (barangays, printed page 178). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2022-volume-2",
@@ -4509,7 +4509,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "7f0835b6f6e247cadc0dc488b212bbd076ffeeff0dfbb97724a71d63f5b809d6",
-      "notes": "PDF page 189. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 189. Row \"Maddela\", in thousand pesos. PDF page 189 (municipality) and PDF page 239 (barangays, printed page 216). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2023-volume-2",
@@ -4537,7 +4537,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "838f6f813ec95e27563d3ff9905462ed6da2f51e745c7c2a36b8d571f9ac8696",
-      "notes": "PDF page 195. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 195. Row \"Maddela\", in thousand pesos. PDF page 195 (municipality) and PDF page 245 (barangays, printed page 223). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2024-volume-2",
@@ -4565,7 +4565,7 @@
       "verifier": "bettermaddela-review-2026-12-23-c",
       "sourceState": "active",
       "sha256": "1e73e710c781f0101e17bc42c0a24ee4dca900a6b8b4ffef53031d8bdf2b3d53",
-      "notes": "PDF page 222. Row \"Maddela\", in thousand pesos."
+      "notes": "PDF page 222. Row \"Maddela\", in thousand pesos. PDF page 222 (municipality) and PDF page 270 (barangays, printed page 245). Row \"Maddela\", in thousand pesos."
     },
     {
       "id": "coa-afr-lgu-2025-volume-2",
@@ -4801,6 +4801,141 @@
       "verifier": "project owner (attested credible on 2026-12-30)",
       "sourceState": "active",
       "notes": "Received on 2026-12-30 and attested by the project owner. No URL exists. A community report is evidence of a claim, never verification of it, and supports only reported status."
+    },
+    {
+      "id": "bir-zonal-values",
+      "title": "Zonal Values",
+      "publisher": "Bureau of Internal Revenue",
+      "url": "https://www.bir.gov.ph/zonal-values",
+      "documentType": "webpage",
+      "effectivePeriod": "Listing checked on 2026-12-30",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "bettermaddela-bir-research-2026-12",
+      "sourceState": "active",
+      "notes": "Revenue Region 3 - Tuguegarao, Cagayan. Public dataset 178, active record 795 lists Maddela under RDO No. 16-Cabarroguis, Quirino and Department Order 030-2022. The listing alone does not settle which values apply to a filing."
+    },
+    {
+      "id": "bir-rdo16-do-030-2022",
+      "title": "RDO No. 16 - Cabarroguis, Quirino.xls",
+      "publisher": "Bureau of Internal Revenue",
+      "url": "https://bir-cdn.bir.gov.ph/local/pdf/RDO%20No.%2016%20-%20Cabarroguis%20Quirino_copy_copy.zip",
+      "documentType": "dataset",
+      "effectivePeriod": "Third revision from 2022-06-24. Notice gives no end date.",
+      "sha256": "e1db8a97b3227a6ddad41eb3b3dc8c178fa01bc2d58bb0882206ae76c5270e91",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "bettermaddela-bir-research-2026-12",
+      "sourceState": "active",
+      "notes": "Department of Finance order dated 2022-05-24. SHA-256 covers the ZIP. Its sole XLS member has SHA-256 40800c6d8fd9311adc506a8343e27480322d441daf6120c80907b1435c47df39. Notice row 8, Sheet 4 (DO 30-22) rows 6-35, 68-101 and 2191-3027. Source spells the CR and GL labels Comemrcial Regular and Governmenrt Land."
+    },
+    {
+      "id": "ra-8424",
+      "title": "Republic Act No. 8424",
+      "publisher": "Congress of the Philippines (Lawphil, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra1997/ra_8424_1997.html",
+      "documentType": "law",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "bettermaddela-bir-research-2026-12",
+      "sourceState": "active",
+      "notes": "Tax Reform Act of 1997, approved 1997-12-11. National Internal Revenue Code sections 24(D)(1), 88(B) and 102. Read with later amendments and RA 12001. No rate or liability is asserted."
+    },
+    {
+      "id": "ra-12001",
+      "title": "Republic Act No. 12001",
+      "publisher": "Congress of the Philippines (Lawphil, Arellano Law Foundation)",
+      "url": "https://lawphil.net/statutes/repacts/ra2024/ra_12001_2024.html",
+      "documentType": "law",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "bettermaddela-bir-research-2026-12",
+      "sourceState": "active",
+      "notes": "Real Property Valuation and Assessment Reform Act, approved 2024-06-13. Sections 16, 18(a)(3), 29 and 31 distinguish approved schedules of market values from the transitional rule."
+    },
+    {
+      "id": "deped-machine-ready-files-index",
+      "title": "Machine-Ready Files (Project Bukas) | Department of Education",
+      "publisher": "Department of Education (DepEd)",
+      "url": "https://www.deped.gov.ph/machine-ready-files/",
+      "documentType": "webpage",
+      "effectivePeriod": "Official Project Bukas proactive-disclosure portal as accessed 2026-12-30; publishes Terms of Use and Fair Use Policy and links to SY 2017-2018 through SY 2025-2026 enrollment archives and SY 2023-2024 school-characteristics modules",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:schools-health-2026-12",
+      "sourceState": "active",
+      "notes": "Publishes DepEd Terms of Use and Fair Use Policy under Executive Order No. 2, s. 2016: permits sharing and adaptation with attribution to DepEd, no indication of DepEd involvement/endorsement, no modification beyond editorial changes, and redistribution under the same terms."
+    },
+    {
+      "id": "deped-enrollment-sy2025-2026-zip",
+      "title": "Enrollment in SY 2025-2026 (DepEd Project Bukas Machine-Ready Files)",
+      "publisher": "Department of Education - Policy and Planning Service (Learner Information System)",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/Enrollment-in-SY-2025-2026.zip",
+      "documentType": "dataset",
+      "effectivePeriod": "School Year 2025-2026 (ZIP Last-Modified 2026-07-23T01:57:17Z)",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:schools-health-2026-12",
+      "sourceState": "active",
+      "sha256": "ab4d7e24b3a46a99db2c76dee5279a976e4c3a76062e79f7217e70dc6dd1b450",
+      "notes": "Downloaded directly from deped.gov.ph (2981421 bytes). Contains Enrollment-in-SY-2025-2026/enrollment_2025-26.csv (60,204 nationwide school rows; inner CSV SHA-256 8c80173a7fc29eb3dd7b9e018d603022c731713d794945a8c9c2a2f0f190ee9e; CP1252-encoded so school ID 104340 decodes as 'Sto. Niño ES') and README.md. Exact Quirino/Maddela filter yields 41 schools (36 public, 5 private) and 9,901 learners (8,852 public, 1,049 private)."
+    },
+    {
+      "id": "deped-enrollment-sy2024-2025-zip",
+      "title": "Enrollment in SY 2024-2025 (DepEd Project Bukas Machine-Ready Files)",
+      "publisher": "Department of Education - Policy and Planning Service (Learner Information System)",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/Enrollment-in-SY-2024-2025.zip",
+      "documentType": "dataset",
+      "effectivePeriod": "School Year 2024-2025 (ZIP Last-Modified 2025-10-15T01:34:40Z)",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:schools-health-2026-12",
+      "sourceState": "active",
+      "sha256": "fd5dd74a62b828608c62335b7c324ddf05be58e3f05465fee68854795f5b1a92",
+      "notes": "Downloaded directly from deped.gov.ph (2962042 bytes). Contains Enrollment in SY 2024-2025/enrollment_2024-25.csv (60,129 nationwide school rows; inner CSV SHA-256 dd14e211bb32d8b80450c1e061397f6d7d3c819cef2070f204ddf33395ff5dac). Exact Quirino/Maddela filter yields the same 41 school IDs (36 public, 5 private) and 10,081 learners (9,029 public, 1,052 private)."
+    },
+    {
+      "id": "deped-enrollment-sy2023-2024-zip",
+      "title": "Enrollment in SY 2023-2024 (DepEd Project Bukas Machine-Ready Files)",
+      "publisher": "Department of Education - Policy and Planning Service (Learner Information System)",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/Enrollment-in-SY-2023-2024.zip",
+      "documentType": "dataset",
+      "effectivePeriod": "School Year 2023-2024 (ZIP Last-Modified 2025-10-15T01:24:58Z)",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:schools-health-2026-12",
+      "sourceState": "active",
+      "sha256": "a10f4d0f9082919c13b3a091774c8231c99c95b1b1872310714107013b77dbbb",
+      "notes": "Downloaded directly from deped.gov.ph (2969709 bytes). Contains Enrollment in SY 2023-2024/enrollment_2023-24.csv (60,167 nationwide school rows; inner CSV SHA-256 cb9457d1dd12cccde880e0d8065212f16a4a5970ac525d5e2f8c90069f1c3657). Exact Quirino/Maddela filter yields the same 41 school IDs (36 public, 5 private) and 10,556 learners (9,507 public, 1,049 private)."
+    },
+    {
+      "id": "deped-school-characteristics-tech-notes-2025",
+      "title": "Technical Notes on the School Characteristics Data",
+      "publisher": "Department of Education - Policy and Planning Service",
+      "url": "https://www.deped.gov.ph/wp-content/uploads/School-Characteristics-Technical-Notes.pdf",
+      "documentType": "pdf",
+      "effectivePeriod": "Doc. Ref. Code PAWIM-CO-PPS-F__ Rev 00 (Effectivity 2024-09-10; PDF Last-Modified 2025-09-30T07:27:09Z)",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:schools-health-2026-12",
+      "sourceState": "active",
+      "sha256": "a0cb8728a4b175e6eba493fa0d06146c10db9064bc3c71807162fd9266f39cbc",
+      "notes": "Downloaded directly from deped.gov.ph (649887 bytes, 12 pages) and read in full. Confirms LIS is DepEd's official source for both enrollment counts and the official count of schools, and documents limitations across LIS, BEIS, and NSBI datasets."
+    },
+    {
+      "id": "coa-afr-lgu-2019-errata-1",
+      "title": "2019 Annual Financial Report, Local Government, Volume I, Errata",
+      "publisher": "Commission on Audit; copy hosted by BetterGov.PH",
+      "url": "https://huggingface.co/datasets/bettergovph/coa-audits/resolve/main/pdfs/lgu/2019_Errata_I.pdf",
+      "documentType": "pdf",
+      "publishedAt": "2021-03-02",
+      "effectivePeriod": "Calendar year 2019 (corrects CY 2019 AFR Volume I published 2021-01-12, Executive Summary Table 4 p. v and Part III Financial Profile of Barangays pp. 146 to 196)",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:coa-barangay-2026-12",
+      "sourceState": "active",
+      "sha256": "dbf1c56cbd005470acd914be5e5bd14b30399462fdaf171668d0fbf756e28177",
+      "notes": "Signed ITO Form No. 04 errata dated March 2, 2021 (105 scanned pages, no embedded text layer). PDF page 12 (printed page 155, As Corrected), Quirino row 4 Maddela: 32 of 32 barangays with FS, Assets 150,884, Liabilities 9,401, Equity 141,483, Income 69,706, Expenses 53,934, Net Income 15,772 (in thousand pesos). Supersedes the row-shifted barangay table on PDF page 177 of coa-afr-lgu-2019-volume-1; municipal accounts on PDF page 128 of Volume I are unaffected."
     }
   ]
 }
