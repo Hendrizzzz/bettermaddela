@@ -37,10 +37,10 @@ because their portals went offline, blocked automated visits, or had unresolved 
 
 These do not require visiting Town Hall and can be submitted as research handoffs under
 [DATA_CONTRACT.md](DATA_CONTRACT.md). *(BIR Zonal Values under DO 030-2022, DepEd basic
-education schools for SY 2025–2026, and COA 32-barangay combined finances for CY 2014–2025
-were verified and published on the site in December 2026.)*
+education schools for SY 2025–2026, COA 32-barangay combined finances for CY 2014–2025,
+and DOH NHFR active health facilities including all 32 Barangay Health Stations and 2
+private clinical laboratories were verified and published on the site in December 2026.)*
 
-- **DOH health facilities (Barangay Health Stations and non-PhilHealth clinics)** — verified blocked on December 30, 2026: `nhfr.doh.gov.ph`, `doh.gov.ph`, `ro2.doh.gov.ph`, and `hfsrb.doh.gov.ph` all return HTTP 403 (Cloudflare / Azure WAF) to automated requests, and live `data.gov.ph` has no NHFR/BHS dataset. Needs a manual browser export from `https://nhfr.doh.gov.ph/VActivefacilitiesList` (with retrieval date and SHA-256) or a signed current BHS masterlist from Maddela RHU or the Quirino Provincial Health Office.
 - **DTI CMCI competitiveness scores (2015–2024)** and **Quirino 6-town comparison** (Maddela alongside Diffun, Cabarroguis, Aglipay, Saguday, and Nagtipunan on BLGF, CMCI, and SGLG).
 - **COA 2002–2013 municipal accounts** (`audits.bettergov.ph/api/v1/lgus/mun-maddela-quirino`, verified against COA PDFs).
 - **UP Project NOAH flood and landslide susceptibility maps** — only after direct confirmation with local disaster officials and clear labeling as modeled susceptibility, not live warnings.
