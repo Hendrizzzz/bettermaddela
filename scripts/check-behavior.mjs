@@ -236,6 +236,21 @@ await story("choosing a barangay offers that barangay's page", "/services/enviro
   await page.waitForURL("**/government/barangays/dipintin/**");
 });
 
+await story("the mayor's office has no phone number, so the contact page offers its email instead", "/contact/", {}, async (page) => {
+  const office = page.locator("#municipal");
+  if ((await office.locator('a[href^="mailto:"]').count()) < 2) throw new Error("the unpublished phone line does not offer the email");
+  if (await office.locator('a[href^="tel:"]').count()) throw new Error("the mayor's office shows a phone number no record gives");
+  await office.locator('a[href*="/maps/dir/"]').waitFor();
+});
+
+await story("every service page and the contact page end with where to go next", "/services/", {}, async (page) => {
+  const paths = ["/services/", "/contact/", ...["certificates", "business", "tax-payments", "social-services", "health", "agriculture", "infrastructure", "education", "public-safety", "environment"].map((slug) => `/services/${slug}/`)];
+  for (const path of paths) {
+    if (path !== "/services/") await open(page, path);
+    if ((await page.locator("main nav.next-steps li a").count()) < 3) throw new Error(`${path} does not end with three next steps`);
+  }
+});
+
 await story("the chosen language holds on the next page", "/", {}, async (page) => {
   const filipino = page.getByRole("button", { name: /Filipino/ }).first();
   await filipino.click();
