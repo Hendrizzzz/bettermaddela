@@ -41025,6 +41025,544 @@
       "nextReviewOn": "2027-12-15",
       "acceptedBy": "owner-approval-2026-12-30",
       "acceptedAt": "2026-12-30T10:15:00+08:00"
+    },
+    {
+      "id": "maddela-doh-nhfr-health-facilities-2026",
+      "type": "place",
+      "label": "Active health facilities in Maddela (DOH National Health Facility Registry), December 2026",
+      "data": {
+        "asOf": "2026-12-30",
+        "municipality": "Maddela",
+        "province": "Quirino",
+        "region": "Region II (Cagayan Valley)",
+        "municipalityPsgcCode": "0205704000",
+        "summary": {
+          "totalFacilities": 40,
+          "governmentFacilities": 35,
+          "privateFacilities": 5,
+          "barangayHealthStations": 32,
+          "barangaysWithHealthStation": 32,
+          "byType": {
+            "Hospital": 1,
+            "Dialysis Clinic": 1,
+            "Birthing Home": 3,
+            "Rural Health Unit": 1,
+            "Clinical Laboratory": 2,
+            "Barangay Health Station": 32
+          }
+        },
+        "facilities": [
+          {
+            "nhfrCode": "DOH000000000001771",
+            "shortCode": "1771",
+            "name": "Maddela District Hospital",
+            "sourceName": "MADDELA DISTRICT HOSPITAL",
+            "facilityType": "Hospital",
+            "ownership": "Government",
+            "barangay": "Diduyon",
+            "barangayPsgcCode": "0205704009",
+            "ownershipSubClass": "Local Government Unit",
+            "oldName": "MADDELA MUNICIPAL HOSPITAL",
+            "streetAddress": "Provincial Road",
+            "serviceCapability": "Level 1",
+            "bedCapacity": 39,
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2027-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000050386",
+            "shortCode": "50386",
+            "name": "Ukare Advance Dialysis Center",
+            "sourceName": "UKARE ADVANCE DIALYSIS CENTER",
+            "facilityType": "Dialysis Clinic",
+            "ownership": "Private",
+            "barangay": "Dumabato Norte",
+            "barangayPsgcCode": "0205704012",
+            "bedCapacity": 15,
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2025-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000052957",
+            "shortCode": "52957",
+            "name": "Corpuz-Salvador Wellness Center",
+            "sourceName": "CORPUZ-SALVADOR WELLNESS CENTER",
+            "facilityType": "Birthing Home",
+            "ownership": "Private",
+            "barangay": "Poblacion Norte",
+            "barangayPsgcCode": "0205704017",
+            "streetAddress": "Purok Namnama",
+            "bedCapacity": 2,
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2027-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000050252",
+            "shortCode": "50252",
+            "name": "Hearts and Minds Birthing Home Inc.",
+            "sourceName": "HEARTS AND MINDS BIRTHING HOME INC.",
+            "facilityType": "Birthing Home",
+            "ownership": "Private",
+            "barangay": "Poblacion Norte",
+            "barangayPsgcCode": "0205704017",
+            "streetAddress": "151 Rubia Street",
+            "bedCapacity": 1,
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2027-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000000025",
+            "shortCode": "25",
+            "name": "Maddela Rural Health Unit",
+            "sourceName": "MADDELA RURAL HEALTH UNIT",
+            "facilityType": "Rural Health Unit",
+            "ownership": "Government",
+            "barangay": "Poblacion Norte",
+            "barangayPsgcCode": "0205704017",
+            "ownershipSubClass": "Local Government Unit",
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2029-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000032170",
+            "shortCode": "32170",
+            "name": "Maddela Rural Health Unit - Birthing Center",
+            "sourceName": "MADDELA RURAL HEALTH UNIT- BIRTHING CENTER",
+            "facilityType": "Birthing Home",
+            "ownership": "Government",
+            "barangay": "Poblacion Norte",
+            "barangayPsgcCode": "0205704017",
+            "ownershipSubClass": "Local Government Unit",
+            "oldName": "MADDELA BIRTHING CENTER",
+            "streetAddress": "Magsasay Street",
+            "bedCapacity": 1,
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2026-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000056061",
+            "shortCode": "56061",
+            "name": "Maddela Medical and Diagnostic Clinic",
+            "sourceName": "MADDELA MEDICAL AND DIAGNOSTIC CLINIC",
+            "facilityType": "Clinical Laboratory",
+            "ownership": "Private",
+            "barangay": "Poblacion Sur",
+            "barangayPsgcCode": "0205704036",
+            "streetAddress": "Quezon Street",
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2027-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000052954",
+            "shortCode": "52954",
+            "name": "Precission Diagnostic Laboratory",
+            "sourceName": "PRECISSION DIAGNOSTIC LABORATORY",
+            "facilityType": "Clinical Laboratory",
+            "ownership": "Private",
+            "barangay": "Poblacion Sur",
+            "barangayPsgcCode": "0205704036",
+            "streetAddress": "National Highway",
+            "licensingStatus": "With License",
+            "licenseValidityDate": "2027-12-31"
+          },
+          {
+            "nhfrCode": "DOH000000000033310",
+            "shortCode": "33310",
+            "name": "Abbag Barangay Health Station",
+            "sourceName": "ABBAG BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Abbag",
+            "barangayPsgcCode": "0205704001",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019387",
+            "shortCode": "19387",
+            "name": "Balligui Barangay Health Station",
+            "sourceName": "BALLIGUI BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Balligui",
+            "barangayPsgcCode": "0205704003",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033311",
+            "shortCode": "33311",
+            "name": "Buenavista Barangay Health Station",
+            "sourceName": "BUENAVISTA BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Buenavista",
+            "barangayPsgcCode": "0205704005",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033312",
+            "shortCode": "33312",
+            "name": "Cabaruan Barangay Health Station",
+            "sourceName": "CABARUAN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Cabaruan",
+            "barangayPsgcCode": "0205704006",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033314",
+            "shortCode": "33314",
+            "name": "Cabua-an Barangay Health Station",
+            "sourceName": "CABUA-AN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Cabua-an",
+            "barangayPsgcCode": "0205704007",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019378",
+            "shortCode": "19378",
+            "name": "Cofcaville Barangay Health Station",
+            "sourceName": "COFCAVILLE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Cofcaville",
+            "barangayPsgcCode": "0205704008",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000026745",
+            "shortCode": "26745",
+            "name": "Diduyon Barangay Health Station",
+            "sourceName": "DIDUYON BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Diduyon",
+            "barangayPsgcCode": "0205704009",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019374",
+            "shortCode": "19374",
+            "name": "Dipintin Barangay Health Station",
+            "sourceName": "DIPINTIN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Dipintin",
+            "barangayPsgcCode": "0205704010",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033316",
+            "shortCode": "33316",
+            "name": "Divisoria Norte Barangay Health Station",
+            "sourceName": "DIVISORIA NORTE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Divisoria Norte",
+            "barangayPsgcCode": "0205704011",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000001764",
+            "shortCode": "1764",
+            "name": "Divisoria Sur Barangay Health Station",
+            "sourceName": "DIVISORIA SUR BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Divisoria Sur",
+            "barangayPsgcCode": "0205704004",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019373",
+            "shortCode": "19373",
+            "name": "Dumabato Norte Barangay Health Station",
+            "sourceName": "DUMABATO NORTE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Dumabato Norte",
+            "barangayPsgcCode": "0205704012",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033318",
+            "shortCode": "33318",
+            "name": "Dumabato Sur Barangay Health Station",
+            "sourceName": "DUMABATO SUR BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Dumabato Sur",
+            "barangayPsgcCode": "0205704013",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033569",
+            "shortCode": "33569",
+            "name": "Jose Ancheta Barangay Health Station",
+            "sourceName": "JOSE ANCHETA BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Jose Ancheta",
+            "barangayPsgcCode": "0205704038",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019390",
+            "shortCode": "19390",
+            "name": "Lusod Barangay Health Station",
+            "sourceName": "LUSOD BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Lusod",
+            "barangayPsgcCode": "0205704014",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033319",
+            "shortCode": "33319",
+            "name": "Manglad Barangay Health Station",
+            "sourceName": "MANGLAD BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Manglad",
+            "barangayPsgcCode": "0205704015",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000030217",
+            "shortCode": "30217",
+            "name": "Pedlisan Barangay Health Station",
+            "sourceName": "PEDLISAN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Pedlisan",
+            "barangayPsgcCode": "0205704016",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000026746",
+            "shortCode": "26746",
+            "name": "Poblacion Norte Barangay Health Station",
+            "sourceName": "POBLACION NORTE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Poblacion Norte",
+            "barangayPsgcCode": "0205704017",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033309",
+            "shortCode": "33309",
+            "name": "Poblacion Sur Barangay Health Station",
+            "sourceName": "POBLACION SUR BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Poblacion Sur",
+            "barangayPsgcCode": "0205704036",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033320",
+            "shortCode": "33320",
+            "name": "San Bernabe Barangay Health Station",
+            "sourceName": "SAN BERNABE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "San Bernabe",
+            "barangayPsgcCode": "0205704019",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019388",
+            "shortCode": "19388",
+            "name": "San Dionisio I Barangay Health Station",
+            "sourceName": "SAN DIONISIO I BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "San Dionisio I",
+            "barangayPsgcCode": "0205704021",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033321",
+            "shortCode": "33321",
+            "name": "San Martin Barangay Health Station",
+            "sourceName": "SAN MARTIN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "San Martin",
+            "barangayPsgcCode": "0205704023",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019377",
+            "shortCode": "19377",
+            "name": "San Pedro Barangay Health Station",
+            "sourceName": "SAN PEDRO BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "San Pedro",
+            "barangayPsgcCode": "0205704024",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033313",
+            "shortCode": "33313",
+            "name": "San Salvador Barangay Health Station",
+            "sourceName": "SAN SALVADOR BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "San Salvador",
+            "barangayPsgcCode": "0205704025",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033322",
+            "shortCode": "33322",
+            "name": "Santa Maria Barangay Health Station",
+            "sourceName": "SANTA MARIA BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Santa Maria",
+            "barangayPsgcCode": "0205704039",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019376",
+            "shortCode": "19376",
+            "name": "Santo Niño Barangay Health Station",
+            "sourceName": "SANTO NIÑO BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Santo Niño",
+            "barangayPsgcCode": "0205704026",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033317",
+            "shortCode": "33317",
+            "name": "Santo Tomas Barangay Health Station",
+            "sourceName": "SANTO TOMAS BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Santo Tomas",
+            "barangayPsgcCode": "0205704027",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000030218",
+            "shortCode": "30218",
+            "name": "Villa Agullana Barangay Health Station",
+            "sourceName": "VILLA AGULLANA BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Villa Agullana",
+            "barangayPsgcCode": "0205704034",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000030219",
+            "shortCode": "30219",
+            "name": "Villa Gracia Barangay Health Station",
+            "sourceName": "VILLA GRACIA BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Villa Gracia",
+            "barangayPsgcCode": "0205704028",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000019385",
+            "shortCode": "19385",
+            "name": "Villa Hermosa Norte Barangay Health Station",
+            "sourceName": "VILLA HERMOSA NORTE BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Villa Hermosa Norte",
+            "barangayPsgcCode": "0205704030",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033570",
+            "shortCode": "33570",
+            "name": "Villa Hermosa Sur Barangay Health Station",
+            "sourceName": "VILLA HERMOSA SUR BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Villa Hermosa Sur",
+            "barangayPsgcCode": "0205704029",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033571",
+            "shortCode": "33571",
+            "name": "Villa Jose V Ylanan Barangay Health Station",
+            "sourceName": "VILLA JOSE V YLANAN BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Villa Jose V Ylanan",
+            "barangayPsgcCode": "0205704037",
+            "ownershipSubClass": "Local Government Unit"
+          },
+          {
+            "nhfrCode": "DOH000000000033315",
+            "shortCode": "33315",
+            "name": "Ysmael Barangay Health Station",
+            "sourceName": "YSMAEL BARANGAY HEALTH STATION",
+            "facilityType": "Barangay Health Station",
+            "ownership": "Government",
+            "barangay": "Ysmael",
+            "barangayPsgcCode": "0205704032",
+            "ownershipSubClass": "Local Government Unit"
+          }
+        ],
+        "limitations": "Active facility roster exported from the Department of Health National Health Facility Registry (NHFR v3.0) on December 30, 2026. Being listed as active in NHFR does not confirm current clinic hours, services offered on a given day, or PhilHealth accreditation. Barangay Health Stations do not carry a DOH License to Operate, so their licensing fields are blank in NHFR. NHFR lists Ukare Advance Dialysis Center as active with a license validity date of December 31, 2025, while PhilHealth’s 2026 list showed December 31, 2026; check before traveling. Contact numbers, email addresses, and map coordinates are excluded because NHFR does not publish coordinates and personal emails or unconfirmed phone lines are not published here."
+      },
+      "sourceIds": [
+        "doh-nhfr-active-facilities-maddela-2026-12",
+        "doh-nhfr-faqs-2026-12",
+        "psa-psgc-2026q2-xlsx"
+      ],
+      "claimSources": {
+        "asOf": [
+          "doh-nhfr-active-facilities-maddela-2026-12"
+        ],
+        "municipality": [
+          "doh-nhfr-active-facilities-maddela-2026-12"
+        ],
+        "province": [
+          "doh-nhfr-active-facilities-maddela-2026-12"
+        ],
+        "region": [
+          "doh-nhfr-active-facilities-maddela-2026-12"
+        ],
+        "municipalityPsgcCode": [
+          "doh-nhfr-active-facilities-maddela-2026-12",
+          "psa-psgc-2026q2-xlsx"
+        ],
+        "summary": [
+          "doh-nhfr-active-facilities-maddela-2026-12",
+          "psa-psgc-2026q2-xlsx"
+        ],
+        "facilities": [
+          "doh-nhfr-active-facilities-maddela-2026-12",
+          "psa-psgc-2026q2-xlsx"
+        ],
+        "limitations": [
+          "doh-nhfr-active-facilities-maddela-2026-12",
+          "doh-nhfr-faqs-2026-12"
+        ]
+      },
+      "status": "verified",
+      "updateCadence": "quarterly",
+      "owner": "BetterMaddela health and places data steward",
+      "notes": "Exported directly from nhfr.doh.gov.ph/VActivefacilitiesList on 2026-12-30 (SHA-256 e24703544cae1b23b505fb9df139c4e23376f84b3f2e336212e7447c7238f174). All 40 Barangay PSGC codes match barangay-dataset-2026q2 verbatim. All raw CSV email, landline, fax, and website columns were stripped to keep personal emails and unconfirmed phone numbers out of public records. Spelling in DOH sourceName values (such as PRECISSION DIAGNOSTIC LABORATORY and MAGSASAY STREET) is preserved as published.",
+      "lastVerified": "2026-12-30",
+      "nextReviewOn": "2027-03-30",
+      "acceptedBy": "owner-approval-2026-12-30",
+      "acceptedAt": "2026-12-30T11:26:00+08:00"
     }
   ]
 }

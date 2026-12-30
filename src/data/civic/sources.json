@@ -4936,6 +4936,33 @@
       "sourceState": "active",
       "sha256": "dbf1c56cbd005470acd914be5e5bd14b30399462fdaf171668d0fbf756e28177",
       "notes": "Signed ITO Form No. 04 errata dated March 2, 2021 (105 scanned pages, no embedded text layer). PDF page 12 (printed page 155, As Corrected), Quirino row 4 Maddela: 32 of 32 barangays with FS, Assets 150,884, Liabilities 9,401, Equity 141,483, Income 69,706, Expenses 53,934, Net Income 15,772 (in thousand pesos). Supersedes the row-shifted barangay table on PDF page 177 of coa-afr-lgu-2019-volume-1; municipal accounts on PDF page 128 of Volume I are unaffected."
+    },
+    {
+      "id": "doh-nhfr-active-facilities-maddela-2026-12",
+      "title": "Active Health Facilities in Maddela, Quirino (DOH National Health Facility Registry v3.0)",
+      "publisher": "Department of Health - National Health Facility Registry",
+      "url": "https://nhfr.doh.gov.ph/VActivefacilitiesList?x_regcode=02&z_regcode=LIKE&x_provcode=02057&z_provcode=LIKE&x_ctymuncode=0205704&z_ctymuncode=LIKE&cmd=search",
+      "documentType": "dataset",
+      "effectivePeriod": "Active NHFR v3.0 registry snapshot exported 2026-12-30T03:24:35Z",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:doh-nhfr-2026-12",
+      "sourceState": "active",
+      "sha256": "e24703544cae1b23b505fb9df139c4e23376f84b3f2e336212e7447c7238f174",
+      "notes": "Official CSV export (v_activefacilities.csv, 15,090 bytes, UTF-8 with BOM, 40 active Maddela facilities) downloaded directly from nhfr.doh.gov.ph in an interactive browser session. Reconciled against the full Quirino province export (164 active facilities total, of which exactly 40 belong to Maddela PSGC 0205704000). Personal email addresses and unconfirmed telephone numbers in the raw CSV were omitted."
+    },
+    {
+      "id": "doh-nhfr-faqs-2026-12",
+      "title": "National Health Facility Registry (NHFR) FAQs",
+      "publisher": "Department of Health - National Health Facility Registry",
+      "url": "https://nhfr.doh.gov.ph/Faqs",
+      "documentType": "webpage",
+      "effectivePeriod": "NHFR v3.0 portal documentation as accessed 2026-12-30",
+      "retrievedAt": "2026-12-30",
+      "verifiedAt": "2026-12-30",
+      "verifier": "research-agent:doh-nhfr-2026-12",
+      "sourceState": "active",
+      "notes": "Confirms NHFR is the official masterlist of health facilities in the Philippines and that Barangay Health Stations require a permanent structure, assigned health personnel, and FHSIS reporting to receive an NHFR code."
     }
   ]
 }
