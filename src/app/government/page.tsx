@@ -9,6 +9,7 @@ import { plainName } from "@/lib/names";
 import { photo } from "@/lib/photos";
 
 const termRecord = getRecord<{ leaders: { name: string; title: string }[] }>("maddela-officials-2025-term");
+const exOfficioRecord = getRecord<{ seats: { role: string; name: string }[]; limitations: string }>("maddela-officials-exofficio-2026-report");
 const electionRecord = getRecord<{
   registeredVoters: number; votersWhoVoted: number; turnoutPercent: number;
   mayor: { ballotName: string; votes: number; won: boolean }[];
@@ -16,9 +17,6 @@ const electionRecord = getRecord<{
 const oathRecord = getRecord("maddela-mayor-oath-photo-2020");
 const oath = photo(oathRecord.id);
 const barangayOfficialsRecord = getRecord<{ officials: { barangay: string; name: string }[] }>("maddela-barangay-officials-2026-dilg-bops");
-
-// Seats the Local Government Code adds to every town council.
-const ADDED_SEATS = ["Head of the barangay captains", "Head of the youth councils", "Indigenous peoples' representative"];
 
 export const metadata: Metadata = {
   title: "Government",
@@ -67,8 +65,11 @@ export default function GovernmentPage() {
                 {council.map((name) => <li key={name}><strong>{name}</strong></li>)}
               </ul>
               <h3>Three more seats are added by law</h3>
+              <p className="fine">Community-reported, awaiting official confirmation.</p>
               <ul>
-                {ADDED_SEATS.map((seat) => <li key={seat} className="is-open"><strong>Name not confirmed</strong><span>{seat}</span></li>)}
+                {exOfficioRecord.data.seats.map((seat) => (
+                  <li key={seat.role} className="is-open"><strong>{seat.name}</strong><span>{seat.role}</span></li>
+                ))}
               </ul>
             </div>
           </div>
@@ -94,7 +95,7 @@ export default function GovernmentPage() {
           <Figure title={`${Math.round(turnoutPercent / 10)} in 10 registered voters voted`} note={`${format(votersWhoVoted)} of ${format(registeredVoters)} registered voters, May 2025.`}>
             <PeopleGrid filled={Math.round(turnoutPercent)} tone="forest" label={`${turnoutPercent} percent of registered voters voted in May 2025.`} />
           </Figure>
-          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "2025 election", record: electionRecord }, { label: "mayor’s photo", record: oathRecord }]} />
+          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "added council seats", record: exOfficioRecord }, { label: "2025 election", record: electionRecord }, { label: "mayor’s photo", record: oathRecord }]} />
         </div>
       </section>
 

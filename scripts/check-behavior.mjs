@@ -202,6 +202,14 @@ await story("project filter and year slider agree with the list", "/projects/", 
   if ((await list.count()) >= count) throw new Error("the year slider changed nothing");
 });
 
+await story("the government page labels community-reported added council seats", "/government/", {}, async (page) => {
+  const council = page.locator("main .town-council");
+  const text = await council.innerText();
+  for (const want of ["Reynaldo Ramos", "Roxanne Valdez", "Rudy Rafael", "Community-reported, awaiting official confirmation"]) {
+    if (!text.includes(want)) throw new Error(`/government/ is missing "${want}"`);
+  }
+});
+
 await story("the officials list narrows to one barangay", "/government/barangay-officials/", {}, async (page) => {
   const choice = page.getByRole("main").getByRole("combobox", { name: /barangay/i });
   const barangay = await choice.locator("option").nth(5).getAttribute("value");

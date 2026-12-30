@@ -13,6 +13,9 @@ const leaders = (title: string) =>
   getRecord<{ leaders: { name: string; title: string }[] }>("maddela-officials-2025-term").data.leaders
     .filter((leader) => leader.title.includes(title)).map(({ name }) => name).join(" ");
 
+const exOfficioNames = getRecord<{ seats: { name: string }[] }>("maddela-officials-exofficio-2026-report").data.seats
+  .map(({ name }) => name).join(" ");
+
 /** To add a page or a word, add it here. Use a word only when the page really answers it. The first entry wins a tie, so emergencies stay on top. */
 const entries: SearchEntry[] = [
   { kind: "page", href: "/contact", label: { en: "Who to call, 911 and offices", fil: "Sino ang tatawagan, 911 at mga tanggapan" }, keywords: "help contact phone telephone number hotline emergency emergencies numbers email office telepono numero 911 143 police pulis fire sunog nasusunog bumbero bombero bfp pnp ambulance ambulansya rescue saklolo tulong tulungan agpatulong nahimatay hirap huminga makahinga hinihingal atake puso stroke nalulunod dumudugo nasaksak red cross accident aksidente flood baha disaster sakuna mdrrmo lost missing nawawala abuse abuso inaabuso violence karahasan vawc rape ginahasa ginagahasa panggagahasa hinahalay ginulpi ginugulpi binabantaan bugbog binubugbog sinasaktan saktan pananakit hurt beaten asawa husband wife threat banta pinagbabantaan deaf bingi crime krimen theft thief nakaw magnanakaw dswd pantawid 4ps governor provincial capitol" },
@@ -42,7 +45,7 @@ const entries: SearchEntry[] = [
 
   { kind: "page", href: "/services#vote", label: { en: "Register to vote", fil: "Magparehistro para bumoto" }, keywords: "comelec voter voters voting registration botante rehistro pagpaparehistro boto" },
   { kind: "page", href: "/services", label: { en: "Which hall do you go to?", fil: "Saang hall ka pupunta?" }, keywords: "barangay hall municipal hall munisipyo clearance permit where broken road sirang sira kalsada daan no water walang tubig danum line neighbor kapitbahay away dispute treasurer registrar engineer mayors office" },
-  { kind: "page", href: "/government", label: { en: "Who runs Maddela", fil: "Sino ang namumuno sa Maddela" }, keywords: `government officials mayor vice council sangguniang bayan alkalde bise konsehal councilor ${leaders("Mayor")}` },
+  { kind: "page", href: "/government", label: { en: "Who runs Maddela", fil: "Sino ang namumuno sa Maddela" }, keywords: `government officials mayor vice council sangguniang bayan alkalde bise konsehal councilor abc sk federation ipmr ${leaders("Mayor")} ${exOfficioNames}` },
   { kind: "page", href: "/government/officials", label: { en: "Council votes, May 2025", fil: "Mga boto sa konseho, Mayo 2025" }, keywords: `election results councilor halalan konsehal ${leaders("Member")}` },
   { kind: "page", href: "/government/barangay-officials", label: { en: "Barangay officials", fil: "Mga opisyal ng barangay" }, keywords: "captain kapitan chairman kagawad sk youth kabataan punong barangay secretary treasurer kalihim council members" },
   { kind: "page", href: "/barangays", label: { en: "Barangays", fil: "Mga barangay" }, keywords: "all list atlas map population mapa" },
