@@ -35,10 +35,10 @@ function isMobileNavigation() {
 const navLinks = [
   ["/government", "nav-government"],
   ["/barangays", "nav-barangays"],
-  ["/statistics", "nav-statistics"],
   ["/budget", "nav-budget"],
   ["/projects", "nav-projects"],
   ["/legislative", "nav-legislative"],
+  ["/statistics", "nav-statistics"],
   ["/contact", "nav-contact"],
 ] as const;
 

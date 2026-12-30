@@ -15,8 +15,8 @@ export function TopBar({ lines }: { lines: EmergencyLine[] }) {
     <aside className="topbar" lang={language} aria-label={t("info-bar-label")}>
       <div className="container">
         <p>
-          <span className="topbar-full">{t("footer-disclaimer")}</span>
-          <span className="topbar-short">{t("info-independent")}</span>
+          <strong>{t("info-independent-bold")}</strong>{" "}
+          <span className="topbar-full">{t("info-not-official")}</span>
         </p>
         <div className="topbar-calls">
           {lines.map((line) => (

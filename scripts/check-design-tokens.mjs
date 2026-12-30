@@ -5,7 +5,7 @@ import { join } from "node:path";
 // Anything outside them fails the build so stray values cannot return.
 const approvedHex = new Set([
   // ink, text, surfaces
-  "12201c", "163a32", "5d6d68", "ffffff", "f5f7f6", "edf1f0", "dbe2e0", "c6d0cd",
+  "12201c", "163a32", "33443f", "0f241f", "5d6d68", "ffffff", "f5f7f6", "edf1f0", "dbe2e0", "c6d0cd",
   // the brand: Maddela forest green, with its light versions for dark surfaces
   "1f4d43", "2a6a5d", "9cc7bb", "dfeae6",
   // the one accent, Maddela rust, with a darker version for small text
@@ -40,8 +40,8 @@ for (const file of readdirSync(cssDir)) {
   // Type and corners. The tokens themselves are defined in :root of system.css.
   const rules = content.replace(/:root\s*\{[\s\S]*?\n\}/, "").replace(/@font-face\s*\{[^}]*\}/g, "");
   const closed = [
-    ["font-size", /^(var\(--text-(meta|body|lead|title|large|figure|big|h2|h1|hero|giant)\)|120%|0\.9375em)$/],
-    ["font-weight", /^(400|600|700)$/],
+    ["font-size", /^(var\(--text-(small|meta|body|lead|title|large|figure|big|h2|h1|hero|giant)\)|120%|0\.9375em)$/],
+    ["font-weight", /^(400|500|600|700)$/],
     ["border-radius", /^(0|4px|50%|var\(--radius(-sm|-lg)?\)| )+$/],
   ];
   for (const [property, allowed] of closed) {

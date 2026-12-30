@@ -680,3 +680,40 @@ a.map-label:hover { text-decoration: underline; }
 
 /* A "more" row that follows a checklist inside a card needs air above it */
 .cards .ticks + .disclose { margin-top: 12px; }
+
+/* ===== Redesign: home (Home page and the satellite map). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start home) */
+/* (end home) */
+
+
+
+/* ===== Redesign: government (Government, officials votes, barangay officials directory, ordinances). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start government) */
+/* (end government) */
+
+
+
+/* ===== Redesign: barangays (Barangays map and one barangay page). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start barangays) */
+/* (end barangays) */
+
+
+
+/* ===== Redesign: services (Services, one service, contact). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start services) */
+/* (end services) */
+
+
+
+/* ===== Redesign: money (Budget, projects, statistics, population). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start money) */
+/* (end money) */
+
+
+
+/* ===== Redesign: pages (History, news, search, open data, not found, FAQ, sources, sitemap, visit, privacy, terms, security, accessibility). Owned by that slice; keep rules for these pages inside this block. ===== */
+/* (start pages) */
+/* (end pages) */
+
+
+
