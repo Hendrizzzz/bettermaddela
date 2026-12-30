@@ -250,7 +250,7 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
               <h2>Barangay officials</h2>
               <p>DILG Barangay Officials Profiling System, {officialsMonth}. Elected in October 2023; a 2026 law moved the next election to November 13, 2028.</p>
             </div>
-            <Link className="text-link" href="/government/barangay-officials">All {format(officialsRecord.data.officials.length)} officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+            <Link className="text-link" href="/government/barangay-officials">All barangay officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           <BarangayCouncil officials={officials} name={name} mayor={mayor} />
           <RecordMetaGroup records={[{ label: `DILG list of barangay officials, ${officialsMonth}`, record: officialsRecord }, { label: "who sits in a Sangguniang Barangay", record: officeDuties }, { label: "municipal office email", record: officesRecord }]} />

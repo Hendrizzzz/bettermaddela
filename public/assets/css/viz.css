@@ -598,12 +598,12 @@ input[type="range"]::-moz-range-thumb { width: 26px; height: 26px; border: 4px s
 @media (forced-colors: active) {
   .scene, .story, .works-night, .leader-place, .blocks > div > div, .checklist .is-done > div, .map-label,
   .river, .trend, .versus i, .pyramid, .piles, .hbars-track, .bars-track, .share-track, .dots-line, .ten, .bill li i,
-  .hist-steps svg, .brgy-dir-mini, .key i, .share li i, .land li i, .filters button i, input[type="range"] { forced-color-adjust: none; }
+  .brgy-dir-mini, .key i, .share li i, .land li i, .filters button i, input[type="range"] { forced-color-adjust: none; }
   .river, .trend, .pyramid, .piles, .ten { background: var(--color-white); color: var(--color-text); }
   .pyramid, .ten { padding: 12px; }
   .key .coin--flood { outline: 1px solid var(--color-white); }
   .logo-name, .logo-pole, .logo--dark .logo-name, .logo--dark .logo-pole { color: CanvasText; }
-  .filters button[aria-pressed="true"], .asks button[aria-pressed="true"], .hist-steps button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
+  .filters button[aria-pressed="true"], .asks button[aria-pressed="true"] { forced-color-adjust: none; border-color: Highlight; background: Highlight; color: HighlightText; }
   .deck-asks button[aria-current] { outline: 2px solid Highlight; }
 }
 

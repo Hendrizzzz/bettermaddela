@@ -793,8 +793,6 @@ a.map-label:hover { text-decoration: underline; }
 
 /* ===== Redesign: barangays (Barangays map and one barangay page). Owned by that slice; keep rules for these pages inside this block. ===== */
 /* (start barangays) */
-/* Barangays: the key figures show at once. Text mid-fade fails the contrast scan; see the redesign handoff. */
-main:has(.brgys-map) .page-header .kpis > .rise { animation: none; opacity: 1; }
 /* Barangays: the shaded map and the bars */
 .choro-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 32px; align-items: center; }
 .choro-box { position: relative; }
