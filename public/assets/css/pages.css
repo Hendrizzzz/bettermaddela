@@ -648,6 +648,150 @@ a.map-label:hover { text-decoration: underline; }
 
 /* ===== Redesign: government (Government, officials votes, barangay officials directory, ordinances). Owned by that slice; keep rules for these pages inside this block. ===== */
 /* (start government) */
+/* Government: one org chart, two election panels, vote bars */
+.kpis b > span[data-count] { font: inherit; color: inherit; }
+.gov-org { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: start; }
+.gov-org .town-council { grid-column: auto; background: none; } /* an older rule styled this class as a full-width tinted band */
+.gov-tag { margin-bottom: 14px; font-size: var(--text-meta); font-weight: 600; color: var(--color-text-light); }
+.gov-role { font-size: var(--text-meta); font-weight: 600; color: var(--color-coral-text); }
+.gov-cap { font-size: var(--text-small); line-height: 1.5; color: var(--color-text-light); }
+.gov-cap a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }
+.gov-cap a:hover { color: var(--color-text); }
+.gov-mayor { overflow: hidden; border-radius: var(--radius-lg); background: var(--color-brand-900); color: var(--color-white); }
+.gov-mayor img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gov-mayor figcaption { display: grid; gap: 4px; padding: 20px 22px; }
+.gov-mayor b { font-size: var(--text-figure); font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+.gov-mayor .gov-role { color: var(--color-sky); }
+.gov-mayor .gov-cap { color: var(--color-tint); }
+.gov-vm { display: grid; gap: 4px; max-width: 360px; margin: 0 auto; padding: 18px; text-align: center; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+.gov-vm b { font-size: var(--text-large); font-weight: 600; line-height: 1.25; }
+.gov-lines { width: 100%; height: 48px; }
+.gov-lines path { fill: none; stroke: var(--color-tint); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.gov-sb { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.gov-sb > li { display: grid; align-content: start; gap: 3px; padding: 14px 16px; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius); }
+.gov-sb b { font-size: var(--text-body); font-weight: 600; line-height: 1.3; }
+.gov-exo-head { margin-top: 24px; font-family: var(--font-main); font-size: var(--text-meta); font-weight: 600; letter-spacing: 0; color: var(--color-text-light); }
+.gov-exo-note { margin: 2px 0 12px; }
+.gov-sb.gov-exo { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.gov-exo > li { border-style: dashed; }
+.gov-org-note { margin-top: 28px; }
+.gov-grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+.gov-panel { padding: 28px; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius-lg); }
+.gov-panel h2, .gov-panel h3 { font-size: var(--text-figure); line-height: 1.2; letter-spacing: -0.01em; color: var(--color-brand-900); }
+.gov-panel .gov-panel-next { margin-top: 36px; }
+.gov-sub { margin-top: 6px; color: var(--color-text-light); }
+.gov-big { margin-top: 6px; font-size: var(--text-lead); color: var(--color-ink-2); }
+.gov-big b { margin-right: 6px; font-family: var(--font-main); font-size: var(--text-big); font-weight: 700; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--color-primary); }
+.gov-panel-more { margin-top: 12px; }
+.gov-panel .fine { margin-top: 12px; }
+.gov-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.gov-actions .btn-primary { background: var(--color-primary); }
+.gov-actions .btn-primary:hover { background: var(--color-ink-soft); }
+
+/* Horizontal bars: name, track, number */
+.gov-bars { margin-top: 18px; }
+.gov-bars > li { position: relative; display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 7px 0; }
+.gov-bars > li.has-cut { margin-top: 12px; padding-top: 14px; }
+.gov-bar-name { overflow: hidden; font-size: var(--text-meta); color: var(--color-ink-2); white-space: nowrap; text-overflow: ellipsis; }
+.gov-bar-track { position: relative; height: 14px; background: var(--color-bg-alt); border-radius: var(--radius-sm); }
+.gov-bar-track i { position: absolute; inset: 0 auto 0 0; background: var(--color-tint); border-radius: var(--radius-sm); }
+.is-won .gov-bar-track i { background: var(--color-primary); }
+.gov-bars.is-tall .gov-bar-track { height: 26px; }
+.gov-bar-num { min-width: 4.5em; font-size: var(--text-meta); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.gov-cut { position: absolute; inset: 0 0 auto; border-top: 2px dashed var(--color-tint); }
+.gov-cut span { position: absolute; top: -11px; right: 0; padding-left: 8px; background: var(--color-white); font-size: var(--text-small); font-weight: 600; color: var(--color-text-light); }
+
+/* Charts drawn in SVG */
+.gov-viz { width: 100%; height: auto; margin-top: 18px; overflow: visible; }
+.gov-viz text { font-size: var(--text-small); font-weight: 500; fill: var(--color-text-light); }
+.gov-viz .gov-val { font-weight: 700; fill: var(--color-text); font-variant-numeric: tabular-nums; }
+.gov-viz .gov-viz-strong { font-weight: 600; fill: var(--color-ink-2); }
+.gov-axis { stroke: var(--color-line); stroke-width: 1; }
+.gov-viz rect.grow-y { fill: var(--color-sky); }
+.gov-viz rect.is-now, .gov-viz rect.gov-bar { fill: var(--color-primary); }
+.gov-viz .gov-hatch-bg { fill: var(--color-wash); }
+.gov-hatch-line { stroke: var(--color-line); stroke-width: 2; }
+.gov-panel .gov-viz { margin-top: 18px; }
+.gov-alert { display: flex; align-items: flex-start; gap: 12px; max-width: none; margin-top: 18px; padding: 16px 18px; background: var(--color-white); border: 1px solid var(--color-line); border-radius: var(--radius); }
+.gov-alert i { flex: none; margin-top: 2px; color: var(--color-coral); }
+.gov-alert a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Barangay officials directory: barangays on the left, one table on the right */
+.gov-dir { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 40px; align-items: start; }
+.gov-field-label { display: block; margin: 0 0 6px; font-weight: 500; }
+.gov-input { width: 100%; min-height: 44px; padding: 0 12px; background: var(--color-white); border: 1px solid var(--color-tint); border-radius: var(--radius-sm); }
+.gov-input:focus-visible { outline-offset: 1px; }
+.gov-dir-side .gov-input + .gov-field-label { margin-top: 14px; }
+.gov-dir-check { margin-top: 8px; font-size: var(--text-meta); }
+.gov-dir-pick, .gov-dir-pick-label { display: none; }
+.gov-dir-list { max-height: 640px; margin-top: 14px; overflow: auto; border-top: 1px solid var(--color-line); }
+.gov-dir-list button { display: block; width: 100%; min-height: 44px; padding: 9px 10px; border-bottom: 1px solid var(--color-line); text-align: left; color: var(--color-ink-2); }
+.gov-dir-list button:hover { background: var(--color-wash); color: var(--color-text); }
+.gov-dir-list button[aria-pressed="true"] { font-weight: 700; color: var(--color-primary); box-shadow: inset 3px 0 0 var(--color-primary); }
+.gov-dir-main { min-width: 0; }
+.gov-dir-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 24px; margin-bottom: 12px; }
+.gov-dir-head h2 { font-size: var(--text-figure); }
+.gov-dir-head h2:focus { outline: none; }
+.gov-more { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; color: var(--color-primary); }
+.gov-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+.gov-tbl th { padding: 10px 12px; border-bottom: 2px solid var(--color-tint); font-size: var(--text-small); font-weight: 600; color: var(--color-text-light); }
+.gov-tbl td { padding: 11px 12px; vertical-align: top; }
+.gov-tbl tr.is-lead td { font-weight: 700; }
+.gov-tbl td:last-child { color: var(--color-text-light); font-variant-numeric: tabular-nums; }
+.gov-tbl td a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.gov-dir-contact { display: flex; flex-wrap: wrap; gap: 0 14px; font-size: var(--text-small); font-weight: 400; overflow-wrap: anywhere; }
+.gov-dir-office { margin-top: 14px; font-size: var(--text-meta); }
+.gov-dir-office a { color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+.gov-dir-empty { padding: 24px 0; border-top: 1px solid var(--color-line); }
+.gov-dir-empty .fine { margin-top: 8px; }
+.gov-dir-foot { margin: 24px 0 0 320px; }
+
+/* Ordinances: a hairline list, one ordinance per row */
+.gov-ord-head { align-items: center; }
+.gov-ord-find { max-width: 340px; }
+.gov-ord-list { border-top: 1px solid var(--color-line); }
+.gov-ord { display: grid; grid-template-columns: 140px minmax(0, 1fr) 70px; gap: 20px; align-items: start; padding: 16px 8px; border-bottom: 1px solid var(--color-line); transition: background-color var(--motion-fast); }
+.gov-ord:hover { background: var(--color-white); }
+.gov-ord:hover .gov-ord-t { text-decoration: underline; text-decoration-color: var(--color-tint); text-underline-offset: 4px; }
+.gov-ord-no { font-weight: 700; }
+.gov-ord-no em { display: block; font-size: var(--text-meta); font-style: normal; font-weight: 400; color: var(--color-text-light); }
+.gov-ord-t { line-height: 1.5; }
+.gov-ord-t small { font-size: var(--text-meta); color: var(--color-text-light); }
+.gov-ord-pdf { display: flex; justify-self: end; align-items: center; gap: 6px; font-size: var(--text-meta); font-weight: 600; color: var(--color-primary); }
+.gov-ord-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; margin-top: 14px; }
+.gov-ord-foot .fine { max-width: 70ch; }
+
+/* Lists of short entries: town rules, how each name was checked */
+.gov-rules, .gov-checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 40px; }
+.gov-rules > li, .gov-checks > li { padding: 20px 0 24px; border-top: 1px solid var(--color-line); }
+.gov-rules p, .gov-checks p { margin-top: 6px; }
+.gov-checks .gov-role { margin-top: 2px; }
+.gov-paper { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: var(--text-meta); font-weight: 600; color: var(--color-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+
+@media (max-width: 980px) {
+  .gov-org { grid-template-columns: minmax(0, 1fr); }
+  .gov-mayor { max-width: 520px; }
+}
+@media (max-width: 900px) {
+  .gov-grid2, .gov-dir { grid-template-columns: minmax(0, 1fr); }
+  .gov-dir { gap: 28px; }
+  .gov-dir-list { display: none; }
+  .gov-dir-pick, .gov-dir-pick-label { display: block; }
+  .gov-dir-foot { margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .gov-sb, .gov-sb.gov-exo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gov-panel { padding: 22px 18px; }
+  .gov-bars > li { grid-template-columns: minmax(96px, 128px) minmax(0, 1fr) auto; gap: 10px; }
+  .gov-tbl th, .gov-tbl td { padding-inline: 0 10px; }
+}
+@media (max-width: 640px) {
+  .gov-ord { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; padding-inline: 0; }
+  .gov-ord-t { grid-column: 1 / -1; grid-row: 2; }
+  .gov-ord-pdf { grid-row: 1; grid-column: 2; }
+  .gov-ord-no em { display: inline; margin-left: 8px; }
+  .gov-ord-find { max-width: none; }
+}
 /* (end government) */
 
 
