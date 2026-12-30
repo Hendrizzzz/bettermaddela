@@ -331,8 +331,11 @@ Only curated, non-personal tabular datasets with explicit units and verified pri
 - `national-budget` (enacted FY 2020 to FY 2026 General Appropriations Act lines naming Maddela; un-enacted draft budgets such as FY 2027 are excluded);
 - `dpwh-contracts` (primary DPWH portal contract fields for 2016 to 2025, excluding boundary-derived fields such as `pointBarangay`);
 - `local-projects` (DILG SubayBAYAN LIME-20 works for 2022 to 2026, preserving unfinished statuses, `status_as_of` dates, and billboard- or form-backed implementing offices only);
-- `town-accounts` (Commission on Audit 2014 to 2025 municipal financial series in thousand Philippine pesos and audit opinions); and
-- `sources` (only the source registry entries cited by the five tables above, restricted to public citation and checksum fields).
+- `town-accounts` (Commission on Audit 2014 to 2025 municipal financial series in thousand Philippine pesos and audit opinions);
+- `barangay-accounts` (Commission on Audit 2014 to 2025 combined 32-barangay financial series in thousand Philippine pesos, including barangay and submitted-statement counts);
+- `bir-zonal-values` (Bureau of Internal Revenue RDO 16 Department Order 030-2022 zonal value lines across all 32 barangays in Philippine pesos per square meter, with source sheet and row references);
+- `schools` (Department of Education Project Bukas SY 2025 to 2026 formal basic education school roster and enrollment totals by sex and level across Maddela); and
+- `sources` (only the source registry entries cited by the eight tables above, restricted to public citation and checksum fields).
 
 The following categories are strictly excluded from `/data/` exports:
 
@@ -343,7 +346,7 @@ The following categories are strictly excluded from `/data/` exports:
 ### Per-table licensing and formatting
 
 - **No blanket open license.** Philippine government datasets that state no license must be labeled honestly (for example, “Government source, no license stated”) rather than assigned blanket CC0 or CC BY terms. Where a secondary index or republication carries an explicit license (such as People's Budget Coalition / BetterGov.PH CC BY 4.0 line discovery or BetterGov.ph CC0 1.0 DPWH snapshot), credit and scope that component separately from the underlying government source. Structured data (`schema.org` `Dataset`) omits a `license` URL when no blanket license exists and states the terms in `usageInfo`.
-- **Unambiguous units and status.** Monetary, percentage, and coordinate columns carry explicit unit suffixes (`_php`, `_thousand_php`, `_percent`, `_wgs84`) and keep appropriations, DPWH portal budgets, local obligations, and COA accrual figures distinct. Unfinished projects preserve their exact source status and `status_as_of` date.
+- **Unambiguous units and status.** Monetary, percentage, and coordinate columns carry explicit unit suffixes (`_php`, `_thousand_php`, `_php_per_sqm`, `_percent`, `_wgs84`) and keep appropriations, DPWH portal budgets, local obligations, COA accrual figures, and BIR zonal values distinct. Unfinished projects preserve their exact source status and `status_as_of` date.
 - **Deterministic, spreadsheet-safe files.** CSV files use UTF-8 with BOM (`\uFEFF`), CRLF line endings, RFC 4180 quoting, deterministic sorting, and a formula-injection guard prefixing leading `=`, `+`, `-`, `@`, tab, or CR string cells with `'` while keeping numeric columns as plain numbers. Every exported JSON file and `/data/index.json` carries the independent-project notice and resident-facing `limitations`.
 
 ### Automated export checks
