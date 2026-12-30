@@ -47,8 +47,16 @@ logo letters and the generated share cards and street maps still use Bricolage G
 and Onest, also under the SIL Open Font License 1.1, and a subset of Bootstrap Icons 1.11.1
 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in
-`public/assets/images/`. The barangay and municipal borders are from UN OCHA Philippines
-COD-AB under CC BY 3.0 IGO, simplified for the maps. The street maps in
+`public/assets/images/`. The home page map in `public/assets/images/map/` joins NASA Blue
+Marble Next Generation (NASA imagery, reused with credit), EOX Sentinel-2 cloudless 2016
+(CC BY 4.0: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains
+modified Copernicus Sentinel data 2016)"), the Copernicus Sentinel-2 Nueva Vizcaya and
+Quirino picture, and cuts of Copernicus Sentinel-2 scene S2B_51QUU_20261117 taken from the
+Element 84 Earth Search copy (contains modified Copernicus Sentinel data 2026); the map
+credits all of them on its face. The barangay and municipal borders are from UN OCHA Philippines
+COD-AB under CC BY 3.0 IGO, simplified for the maps, including the province, municipality
+and barangay outlines of the home map in `src/data/atlas/home-map.json` and
+`src/data/atlas/home-map-outlines.json`. The street maps in
 `public/assets/images/streets/` and their extract in `src/data/atlas/streets.json` use
 map data © OpenStreetMap contributors under the Open Database License 1.0.
 
