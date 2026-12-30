@@ -158,14 +158,14 @@ await story("the questions page reads in Filipino after switching", "/faq/", {},
 
 await story("ordinance search shows only what matches", "/legislative/", {}, async (page) => {
   const field = page.getByRole("main").getByRole("searchbox");
-  const shown = () => page.locator("main details li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));
+  const shown = () => page.locator("main .gov-ord-list li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));
   await field.fill("tricycle");
-  await until(page, "nothing opened", () => [...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+  await until(page, "nothing matched", () => { const seen = [...document.querySelectorAll("main .gov-ord-list li")].filter((item) => item.checkVisibility()); return seen.length > 0 && seen.every((item) => item.textContent.toLowerCase().includes("tricycle")) && /found/.test(document.querySelector("main [aria-live]")?.textContent ?? ""); });
   const found = await shown(), said = Number((await page.locator("main [aria-live]").first().innerText()).match(/\d+/)?.[0]);
   if (found.some((text) => !text.includes("tricycle"))) throw new Error("it shows titles without the word");
   if (found.length !== said) throw new Error(`it says ${said} but shows ${found.length}`);
   await field.fill("qqqzzz");
-  await until(page, "nonsense words still show titles", () => ![...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+  await until(page, "nonsense words still show titles", () => ![...document.querySelectorAll("main .gov-ord-list li")].some((item) => item.checkVisibility()));
 });
 
 await story("the storm map starts, pauses, jumps and shows a month", "/statistics/", {}, async (page) => {
@@ -211,13 +211,27 @@ await story("the government page labels community-reported added council seats",
 });
 
 await story("the officials list narrows to one barangay", "/government/barangay-officials/", {}, async (page) => {
-  const choice = page.getByRole("main").getByRole("combobox", { name: /barangay/i });
-  const barangay = await choice.locator("option").nth(5).getAttribute("value");
-  await choice.selectOption(barangay);
-  await until(page, `choosing ${barangay} did not leave only ${barangay}`, (want) => {
-    const groups = [...document.querySelectorAll("main details h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent.trim());
-    return groups.length === 1 && groups[0] === want;
+  const pick = page.getByRole("main").getByRole("list", { name: /barangays/i }).getByRole("button").nth(5);
+  const barangay = (await pick.innerText()).trim();
+  await pick.click();
+  await until(page, `choosing ${barangay} did not show only ${barangay}`, (want) => {
+    const headings = [...document.querySelectorAll("main h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent.trim());
+    const pages = [...document.querySelectorAll('main a[href^="/government/barangays/"]')].filter((link) => link.checkVisibility()).map((link) => link.getAttribute("href"));
+    return headings.includes(want) && new Set(pages).size === 1 && document.querySelector('main button[aria-pressed="true"]')?.textContent.trim() === want;
   }, barangay);
+});
+
+await story("an officials search finds a name across barangays and clears back", "/government/barangay-officials/", {}, async (page) => {
+  const main = page.getByRole("main"), field = main.getByRole("searchbox");
+  await field.fill("kagawad");
+  await until(page, "a seat word finds no Sangguniang Barangay members", () => {
+    const cells = [...document.querySelectorAll("main tbody tr td:nth-child(2)")].map((cell) => cell.textContent);
+    return cells.length > 0 && cells.every((text) => text === "Sangguniang Barangay Member");
+  });
+  await field.fill("qqqzzz");
+  await until(page, "nonsense still lists officials", () => document.querySelectorAll("main tbody tr").length === 0);
+  await main.getByRole("button", { name: /clear/i }).first().click();
+  await until(page, "clearing did not bring a barangay back", () => document.querySelectorAll("main tbody tr").length > 0 && document.querySelector('main button[aria-pressed="true"]') !== null);
 });
 
 await story("picking a need leaves the places that offer it, with the way there", "/services/health/", {}, async (page) => {

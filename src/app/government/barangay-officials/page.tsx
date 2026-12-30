@@ -1,32 +1,13 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { RecordMeta } from "@/components/RecordMeta";
 import { officeNumber } from "@/components/government/BarangayPeople";
-import {
-  OfficialsDirectory,
-  type DirectoryEntry,
-  type DirectoryGroup,
-} from "@/components/government/OfficialsDirectory";
+import { OfficialsDirectory, type DirectoryEntry, type DirectoryGroup } from "@/components/government/OfficialsDirectory";
 import { getRecord } from "@/data/civic";
 import { slugify } from "@/lib/slugify";
-import {
-  BarangayMapSprite,
-  BarangayMiniMap,
-} from "@/components/government/BarangayMapSprite";
-
-interface BarangayEntry {
-  name: string;
-  psgcCode: string;
-  correspondenceCode: string;
-  classification: "Urban" | "Rural";
-  population: number;
-}
-
-interface BarangayDataset {
-  barangayCount: number;
-  barangays: BarangayEntry[];
-}
 
 interface OfficialEntry {
   barangay: string;
@@ -37,15 +18,9 @@ interface OfficialEntry {
   telephone: string | null;
 }
 
-interface OfficialsDataset {
-  listingBasis: string;
-  termBasis: string;
-  officials: OfficialEntry[];
-  limitations: string;
-}
-
-const barangayRecord = getRecord<BarangayDataset>("barangay-dataset-2026q2");
-const officialsRecord = getRecord<OfficialsDataset>("maddela-barangay-officials-2026-dilg-bops");
+const barangayRecord = getRecord<{ barangays: { name: string }[] }>("barangay-dataset-2026q2");
+const officialsRecord = getRecord<{ officials: OfficialEntry[] }>("maddela-barangay-officials-2026-dilg-bops");
+const { officials } = officialsRecord.data;
 
 const POSITION_META: Record<string, { bucket: DirectoryEntry["bucket"]; order: number }> = {
   "Punong Barangay": { bucket: "pb", order: 0 },
@@ -58,84 +33,98 @@ const POSITION_META: Record<string, { bucket: DirectoryEntry["bucket"]; order: n
   "SK Treasurer": { bucket: "officer", order: 7 },
 };
 
-// Groups run A to Z; any position outside
-// the known map still renders (bucketed as an appointed officer) so the
-// directory can never silently drop a listed person.
-const directoryGroups: DirectoryGroup[] = [...barangayRecord.data.barangays].sort((a, b) => a.name.localeCompare(b.name)).flatMap((barangay) => {
-  const entries = officialsRecord.data.officials.filter(
-    (official) => official.barangay === barangay.name,
-  );
+// Groups run A to Z; any position outside the known map still renders (as an appointed
+// officer) so the directory can never silently drop a listed person.
+const groups: DirectoryGroup[] = [...barangayRecord.data.barangays].sort((a, b) => a.name.localeCompare(b.name)).flatMap((barangay) => {
+  const entries = officials.filter((official) => official.barangay === barangay.name);
   if (entries.length === 0) return [];
-  const officeLine = officeNumber(entries);
-  const directoryEntries: DirectoryEntry[] = entries
-    .map((entry) => ({
-      ...entry,
-      ...(POSITION_META[entry.position] ?? { bucket: "officer" as const, order: 8 }),
-    }))
-    .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
-    .map(({ name, position, bucket, termOrdinal, email, telephone }) => ({
-      name,
-      position,
-      bucket,
-      termOrdinal,
-      email,
-      telephone,
-    }));
-  return [
-    {
-      barangay: barangay.name,
-      slug: slugify(barangay.name),
-      entries: directoryEntries,
-      officeLine,
-    },
-  ];
+  return [{
+    barangay: barangay.name,
+    slug: slugify(barangay.name),
+    officeLine: officeNumber(entries),
+    entries: entries
+      .map((entry) => ({ ...entry, ...(POSITION_META[entry.position] ?? { bucket: "officer" as const, order: 8 }) }))
+      .sort((a, b) => a.order - b.order || a.name.localeCompare(b.name))
+      .map(({ name, position, bucket, termOrdinal, email, telephone }) => ({ name, position, bucket, termOrdinal, email, telephone })),
+  }];
 });
 
 // People, not rows: DILG lists one man in two seats.
-const officialCount = new Set(officialsRecord.data.officials.map(({ name, barangay }) => `${name}, ${barangay}`)).size;
-
-// Joined on PSGC: the boundary dataset spells some names differently.
-const miniMapsBySlug: Record<string, ReactNode> = Object.fromEntries(
-  barangayRecord.data.barangays.map((barangay) => [
-    slugify(barangay.name),
-    <BarangayMiniMap key={barangay.psgcCode} psgc={barangay.psgcCode} />,
-  ]),
-);
+const people = new Set(officials.map(({ name, barangay }) => `${name}, ${barangay}`)).size;
+const count = (...positions: string[]) => officials.filter((official) => positions.includes(official.position)).length;
+const captains = officials.filter((official) => official.position === "Punong Barangay");
+const terms = ["1st", "2nd", "3rd"].map((term) => ({ term, count: captains.filter((official) => official.termOrdinal === term).length }));
+// The town centre opens first; any other barangay is one click away.
+const initial = groups.find((group) => group.slug === "poblacion-norte")?.slug ?? groups[0].slug;
+const checked = new Date(`${officialsRecord.lastVerified}T00:00:00+08:00`).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "Asia/Manila" });
 
 export const metadata: Metadata = {
   title: "Barangay officials directory",
-  description:
-    "Search every Maddela barangay official listed by DILG, by name, barangay or position.",
+  description: "Search every Maddela barangay official listed by DILG, by name, barangay or position.",
 };
 
 export default function BarangayOfficialsPage() {
+  const format = (value: number) => value.toLocaleString("en-PH");
   return (
     <>
       <PageHeader
         title="Barangay officials"
-        description="Elected in October 2023. Secretaries and treasurers are appointed. A 2026 law moved the next barangay election to November 13, 2028."
-        breadcrumbs={[
-          { label: "Home", href: "/" },
-          { label: "Government", href: "/government" },
-          { label: "Barangay officials" },
+        description="Elected in October 2023: the Punong Barangay (barangay captain), Sangguniang Barangay members and the Sangguniang Kabataan (SK). Secretaries and treasurers are appointed. A 2026 law moved the next barangay election to November 13, 2028."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Barangay officials" }]}
+        kpis={[
+          { value: <span data-count={people}>{format(people)}</span>, label: `Officials in ${groups.length} barangays, ${checked}` },
+          { value: count("Punong Barangay"), label: "Punong Barangay" },
+          { value: count("Sangguniang Barangay Member"), label: "Sangguniang Barangay members" },
+          { value: count("SK Chairperson", "SK Member"), label: "SK Chairpersons and members" },
         ]}
       />
-      <section className="section section--lead">
+
+      <section className="section" data-r="">
         <div className="container">
-          <BarangayMapSprite />
-          <OfficialsDirectory
-            groups={directoryGroups}
-            totalCount={officialCount}
-            barangayCount={directoryGroups.length}
-            maps={miniMapsBySlug}
-          />
-          <p className="record-meta">
-            Names are as listed in the DILG Barangay Officials Profiling System (Region 2 masterlist,
-            December 2026). Some phone numbers are shared by several officials, others are listed for one official only. Seats missing from the source are left out, not shown as vacant.
-          </p>
-          <RecordMeta record={officialsRecord} />
+          <OfficialsDirectory groups={groups} totalCount={people} initial={initial} />
+          <div className="gov-dir-foot">
+            <p className="fine">
+              Names as printed in the DILG Barangay Officials Profiling System, {checked}. Phone numbers and email addresses are shown only where the system lists them.
+              Seats missing from the source are left out, not shown as vacant.
+            </p>
+            <RecordMeta record={officialsRecord} />
+          </div>
         </div>
       </section>
+
+      <section className="section section--wash" data-r="">
+        <div className="container gov-grid2">
+          <div className="gov-panel">
+            <h2 className="rise">Punong Barangay by term</h2>
+            <p className="gov-sub">How many of the {captains.length} are in their first, second or third term in a row, as DILG lists it.</p>
+            <ol className="gov-bars gov-terms">
+              {terms.map(({ term, count: n }, index) => (
+                <li key={term} className="is-won">
+                  <span className="gov-bar-name">{term} term</span>
+                  <span className="gov-bar-track" aria-hidden="true"><i className="grow-x" style={{ "--i": index, width: `${((n / captains.length) * 100).toFixed(1)}%` } as CSSProperties} /></span>
+                  <span className="gov-bar-num">{n}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="gov-panel">
+            <h2 className="rise">Is a name wrong or out of date?</h2>
+            <p className="gov-sub">We copy names exactly as DILG lists them. Send the correct name and a source, and we check it before changing anything.</p>
+            <p className="gov-actions">
+              <Link className="btn btn-primary" href="/faq#wrong">Report a correction <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+              <Link className="btn btn-secondary" href="/privacy">Ask to remove your name</Link>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <NextSteps
+        items={[
+          { href: "/government", title: "Municipal officials", text: "Municipal Mayor, Municipal Vice Mayor and the Sangguniang Bayan" },
+          { href: "/barangays", title: `All ${groups.length} barangays`, text: "Map and population" },
+          { href: `/sources#record-${officialsRecord.id}`, title: "Where the list comes from", text: "The DILG source, and how we copied it" },
+        ]}
+      />
     </>
   );
 }

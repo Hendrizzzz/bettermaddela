@@ -1,8 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { BarangayPeople } from "@/components/government/BarangayPeople";
 import { plainName } from "@/lib/names";
 import { search, wordsOf } from "@/lib/search-match";
 
@@ -27,9 +26,9 @@ type RoleFilter = "all" | "pb" | "sb" | "sk" | "officer";
 
 const ROLE_FILTERS: { value: RoleFilter; label: string }[] = [
   { value: "all", label: "All positions" },
-  { value: "pb", label: "Captains" },
-  { value: "sb", label: "Barangay councils" },
-  { value: "sk", label: "Youth councils" },
+  { value: "pb", label: "Punong Barangay" },
+  { value: "sb", label: "Sangguniang Barangay members" },
+  { value: "sk", label: "Sangguniang Kabataan (SK)" },
   { value: "officer", label: "Secretaries and treasurers" },
 ];
 
@@ -47,183 +46,171 @@ const SEAT_WORDS: Record<string, string> = {
 
 /** The link needs the country code to work from abroad; the page shows the number as listed. */
 const dial = (number: string) => `tel:${number.replace(/[^\d+]/g, "").replace(/^0/, "+63")}`;
-/** The words people use, the same on every page. */
-const SEATS: Record<string, string> = {
-  "Punong Barangay": "Captain",
-  "Sangguniang Barangay Member": "Kagawad",
-  "SK Chairperson": "SK Chairperson",
-  "SK Member": "SK member",
-  "SK Secretary": "SK secretary",
-  "SK Treasurer": "SK treasurer",
-};
-const seat = (entry: DirectoryEntry) =>
-  `${SEATS[entry.position] ?? entry.position}${entry.termOrdinal ? `, ${entry.termOrdinal} term` : ""}`;
-const peopleIn = (entries: DirectoryEntry[]) => [...new Set(entries.map((entry) => entry.name))];
 
-/** One person, with every seat the list gives them. */
-function DirectoryPerson({ entries, office }: { entries: DirectoryEntry[]; office: boolean }) {
-  const [entry] = entries;
-  const email = entries.find((item) => item.email)?.email;
-  const telephone = office ? null : entries.find((item) => item.telephone)?.telephone;
+interface Row { entry: DirectoryEntry; group: DirectoryGroup }
+
+/** One person's line: the name as listed, and any contact the list gives them. A shared barangay office number is shown once, under the table. */
+function NameCell({ entry, group }: Row) {
+  const telephone = group.officeLine ? null : entry.telephone;
   return (
-    <li className="found">
-        <strong>{plainName(entry.name)}</strong>
-        <span className="fine">{entries.map(seat).join("; ")}</span>
-        {(email || telephone) && (
-          <span className="contact-line">
-            {email && <a href={`mailto:${email}`}>{email}</a>}
-            {telephone && <a href={dial(telephone)}>{telephone}</a>}
-          </span>
-        )}
-    </li>
+    <td>
+      {plainName(entry.name)}
+      {(entry.email || telephone) && (
+        <span className="gov-dir-contact">
+          {entry.email && <a href={`mailto:${entry.email}`}>{entry.email}</a>}
+          {telephone && <a href={dial(telephone)}>{telephone}</a>}
+        </span>
+      )}
+    </td>
   );
 }
 
-export function OfficialsDirectory({
-  groups,
-  totalCount,
-  barangayCount,
-  maps,
-}: {
-  groups: DirectoryGroup[];
-  totalCount: number;
-  barangayCount: number;
-  maps?: Record<string, ReactNode>;
-}) {
+export function OfficialsDirectory({ groups, totalCount, initial }: { groups: DirectoryGroup[]; totalCount: number; initial: string }) {
   const [query, setQuery] = useState("");
   const [role, setRole] = useState<RoleFilter>("all");
-  const [barangay, setBarangay] = useState("all");
+  const [selected, setSelected] = useState(initial);
   const [contactOnly, setContactOnly] = useState(false);
   const field = useRef<HTMLInputElement>(null);
+  const heading = useRef<HTMLHeadingElement>(null);
 
-  // The site search hands over the name it could not find.
+  // The site search hands over the name it could not find; a barangay page can hand over its barangay.
   useEffect(() => {
-    const name = new URLSearchParams(window.location.search).get("name");
+    const params = new URLSearchParams(window.location.search);
+    const name = params.get("name");
+    const barangay = params.get("barangay");
     if (name) setQuery(name);
-  }, []);
+    if (barangay && groups.some((group) => group.slug === barangay)) setSelected(barangay);
+  }, [groups]);
 
   const everyone = useMemo(() => groups.flatMap((group) => group.entries.map((entry) => ({
-    item: entry,
+    item: { entry, group },
     words: wordsOf(`${plainName(entry.name)} barangay ${group.barangay} ${entry.position} ${SEAT_WORDS[entry.position] ?? ""}`),
   }))), [groups]);
 
-  const { filtered, exact } = useMemo(() => {
+  const searching = query.trim() !== "" || role !== "all" || contactOnly;
+  const { rows, exact } = useMemo(() => {
     const { found, exact } = search(everyone, query);
-    const hits = new Set(found.map(({ item }) => item));
     return {
       exact,
-      filtered: groups
-        .filter((group) => barangay === "all" || group.barangay === barangay)
-        .map((group) => ({
-          ...group,
-          entries: group.entries.filter((entry) =>
-            hits.has(entry) &&
-            (role === "all" || entry.bucket === role) &&
-            (!contactOnly || Boolean(entry.email || entry.telephone))),
-        }))
-        .filter((group) => group.entries.length > 0),
+      rows: found.map(({ item }) => item).filter(({ entry }) =>
+        (role === "all" || entry.bucket === role) && (!contactOnly || Boolean(entry.email || entry.telephone))),
     };
-  }, [everyone, groups, query, role, barangay, contactOnly]);
-
-  const shownCount = filtered.reduce((sum, group) => sum + peopleIn(group.entries).length, 0);
-  // A search shows the people it found. Without one, a barangay shows its whole council.
-  const searching = query.trim() !== "" || role !== "all" || contactOnly;
-  const hasFilters = query.trim() !== "" || role !== "all" || barangay !== "all" || contactOnly;
+  }, [everyone, query, role, contactOnly]);
+  const people = new Set(rows.map(({ entry, group }) => `${group.slug} ${entry.name}`)).size;
+  const group = groups.find((item) => item.slug === selected) ?? groups[0];
 
   function clearFilters() {
-    field.current?.focus({ preventScroll: true });
     setQuery("");
     setRole("all");
-    setBarangay("all");
     setContactOnly(false);
+    field.current?.focus({ preventScroll: true });
   }
 
-  const leadBySlug = new Map(
-    groups.map((group) => [group.slug, group.entries.find((entry) => entry.bucket === "pb")?.name]),
-  );
+  function choose(slug: string) {
+    setSelected(slug);
+    setQuery("");
+    setRole("all");
+    setContactOnly(false);
+    // On a phone the table sits below the list, so take the reader to it.
+    requestAnimationFrame(() => {
+      if (matchMedia("(max-width: 900px)").matches) heading.current?.scrollIntoView({ block: "start" });
+    });
+  }
 
   return (
-    <div>
-      <div className="dir-tools" role="group" aria-label="Directory filters">
-        <div className="field">
-          <i className="bi bi-search" aria-hidden="true" />
-          <input
-            ref={field}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search a name or barangay"
-            aria-label="Search officials by name, barangay, or position"
-          />
-        </div>
-        <div className="field">
-          <select value={barangay} onChange={(event) => setBarangay(event.target.value)} aria-label="Filter by barangay">
-            <option value="all">All {barangayCount} barangays</option>
-            {groups.map((group) => (
-              <option key={group.slug} value={group.barangay}>{group.barangay}</option>
-            ))}
-          </select>
-        </div>
-        <div className="field">
-          <select value={role} onChange={(event) => setRole(event.target.value as RoleFilter)} aria-label="Filter by position">
-            {ROLE_FILTERS.map((filter) => (
-              <option key={filter.value} value={filter.value}>{filter.label}</option>
-            ))}
-          </select>
-        </div>
-      </div>
-
-      <div className="dir-status">
-        <p aria-live="polite">
-          {shownCount.toLocaleString("en-PH")} of {totalCount.toLocaleString("en-PH")} officials in {filtered.length}{" "}
-          {filtered.length === 1 ? "barangay" : "barangays"}
-          {!exact && shownCount > 0 && ". No exact match, so these are close spellings."}
-        </p>
-        {hasFilters && <button type="button" onClick={clearFilters}>Clear filters</button>}
-        <label className="check">
+    <div className="gov-dir">
+      <aside className="gov-dir-side" aria-label="Find an official">
+        <label className="gov-field-label" htmlFor="dir-q">Find a name or barangay</label>
+        <input
+          id="dir-q"
+          ref={field}
+          className="gov-input"
+          type="search"
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          placeholder="Type a name"
+          aria-describedby="dir-status"
+        />
+        <label className="gov-field-label" htmlFor="dir-role">Position</label>
+        <select id="dir-role" className="gov-input" value={role} onChange={(event) => setRole(event.target.value as RoleFilter)}>
+          {ROLE_FILTERS.map((filter) => <option key={filter.value} value={filter.value}>{filter.label}</option>)}
+        </select>
+        <label className="check gov-dir-check">
           <input type="checkbox" checked={contactOnly} onChange={(event) => setContactOnly(event.target.checked)} />
           Only with a published contact
         </label>
-      </div>
-
-      {filtered.length === 0 ? (
-        <div className="empty">
-          <p>No listed official matches these filters.</p>
-          <button type="button" className="btn btn-secondary" onClick={clearFilters}>Clear filters</button>
-        </div>
-      ) : (
-        <div className="rows">
-          {filtered.map((group) => (
-            <details key={group.slug} className="row dir-group disclose" open={hasFilters}>
-              <summary>
-                <span className="dir-group-head">
-                  {maps?.[group.slug]}
-                  <h2>{group.barangay}</h2>
-                  <span className="dir-lead">
-                    {leadBySlug.get(group.slug) && (
-                      <>{plainName(leadBySlug.get(group.slug)!)}<span>Captain</span></>
-                    )}
-                  </span>
-                  <span className="fine">{peopleIn(group.entries).length} {searching ? "found" : "listed"}</span>
-                </span>
-              </summary>
-              <div className="dir-body">
-                {searching ? <ul className="dir-people">
-                  {peopleIn(group.entries).map((name) => (
-                    <DirectoryPerson key={name} entries={group.entries.filter((entry) => entry.name === name)} office={Boolean(group.officeLine)} />
-                  ))}
-                </ul> : <BarangayPeople officials={group.entries} place={{ slug: group.slug, name: group.barangay }} contacts="all" />}
-                <p className="fine dir-end">
-                  {searching && group.officeLine && (
-                    <>Barangay office line <a href={dial(group.officeLine)}>{group.officeLine}</a>. </>
-                  )}
-                  <Link href={`/government/barangays/${group.slug}`}>Open the {group.barangay} profile</Link>
-                </p>
-              </div>
-            </details>
+        <label className="gov-field-label gov-dir-pick-label" htmlFor="dir-barangay">Barangay</label>
+        <select id="dir-barangay" className="gov-input gov-dir-pick" value={group.slug} onChange={(event) => choose(event.target.value)}>
+          {groups.map((item) => <option key={item.slug} value={item.slug}>{item.barangay}</option>)}
+        </select>
+        <ul className="gov-dir-list" aria-label={`All ${groups.length} barangays`}>
+          {groups.map((item) => (
+            <li key={item.slug}>
+              <button type="button" aria-pressed={!searching && item.slug === group.slug} onClick={() => choose(item.slug)}>{item.barangay}</button>
+            </li>
           ))}
-        </div>
-      )}
+        </ul>
+      </aside>
+
+      <div className="gov-dir-main">
+        <p id="dir-status" className="sr-only" aria-live="polite">
+          {searching
+            ? `${people.toLocaleString("en-PH")} of ${totalCount.toLocaleString("en-PH")} officials found${!exact && people > 0 ? ", close spellings" : ""}.`
+            : `${group.barangay}: ${new Set(group.entries.map((entry) => entry.name)).size} officials.`}
+        </p>
+        {searching ? (
+          <>
+            <div className="gov-dir-head">
+              <h2 ref={heading} tabIndex={-1}>{people === 0 ? "No match" : `${people.toLocaleString("en-PH")} ${people === 1 ? "official" : "officials"} found`}</h2>
+              <button type="button" className="gov-more" onClick={clearFilters}>Clear search</button>
+            </div>
+            {!exact && people > 0 && <p className="fine">No exact match, so these are close spellings.</p>}
+            {rows.length === 0 ? (
+              <div className="gov-dir-empty">
+                <p>No listed official matches. Check the spelling, try the surname only, or pick a barangay from the list.</p>
+                <p className="fine">Seats missing from the DILG list are left out, not shown as vacant. <Link href="/faq#wrong">Tell us about a missing name</Link>.</p>
+              </div>
+            ) : (
+              <table className="gov-tbl">
+                <thead><tr><th scope="col">Name</th><th scope="col">Position</th><th scope="col">Barangay</th><th scope="col">Term</th></tr></thead>
+                <tbody>
+                  {rows.map((row) => (
+                    <tr key={`${row.group.slug}-${row.entry.name}-${row.entry.position}`} className={row.entry.bucket === "pb" ? "is-lead" : undefined}>
+                      <NameCell {...row} />
+                      <td>{row.entry.position}</td>
+                      <td><Link href={`/government/barangays/${row.group.slug}`}>{row.group.barangay}</Link></td>
+                      <td>{row.entry.termOrdinal ?? ""}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </>
+        ) : (
+          <>
+            <div className="gov-dir-head">
+              <h2 ref={heading} tabIndex={-1}>{group.barangay}</h2>
+              <Link className="gov-more" href={`/government/barangays/${group.slug}`}>Open barangay page <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+            </div>
+            <table className="gov-tbl">
+              <caption className="sr-only">Officials of {group.barangay}, as listed by DILG</caption>
+              <thead><tr><th scope="col">Name</th><th scope="col">Position</th><th scope="col">Term</th></tr></thead>
+              <tbody>
+                {group.entries.map((entry) => (
+                  <tr key={`${entry.name}-${entry.position}`} className={entry.bucket === "pb" ? "is-lead" : undefined}>
+                    <NameCell entry={entry} group={group} />
+                    <td>{entry.position}</td>
+                    <td>{entry.termOrdinal ?? ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {group.officeLine && (
+              <p className="gov-dir-office">Barangay office line, listed for most officials: <a href={dial(group.officeLine)}>{group.officeLine}</a></p>
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }
