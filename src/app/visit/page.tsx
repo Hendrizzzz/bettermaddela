@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { WhereMap } from "@/components/maps/WhereMap";
 import { RecordMetaGroup } from "@/components/RecordMeta";
 import { getRecord } from "@/data/civic";
@@ -41,10 +42,14 @@ const ON_MAP = [
 export default function VisitPage() {
   return (
     <>
-      <PageHeader title="Places to see" breadcrumbs={[{ label: "Home", href: "/" }, { label: "Places to see" }]} />
+      <PageHeader
+        title="Places to see"
+        description="Rapids, waterfalls and caves across Maddela, on a real map, with the festival and the river food."
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Places to see" }]}
+      />
 
-      <section className="section section--lead">
-        <div className="container visit-lead">
+      <section className="section" data-r="">
+        <div className="container visit-lead rise">
           <WhereMap
             links
             near
@@ -54,7 +59,7 @@ export default function VisitPage() {
           <div>
             <h2>Seven places, spread across six barangays</h2>
             <p>The map lights the whole barangay, not the exact spot.</p>
-            <div className="visit-care">
+            <div className="pg-alert">
               <i className="bi bi-exclamation-triangle" aria-hidden="true" />
               <p><strong>Ask before you travel.</strong> Fees, opening hours and river safety are not confirmed. <Link href="/contact#provincial-government-main-line">Call the provincial government</Link></p>
             </div>
@@ -100,6 +105,13 @@ export default function VisitPage() {
           <RecordMetaGroup records={[{ label: "festival and food", record: community }]} />
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/legal-history/", title: "History", text: "How Maddela came to be, on a map" },
+          { href: "/barangays/", title: "Barangays", text: "Where each place is, and who leads it" },
+          { href: "/contact/", title: "Before you travel", text: "Who to ask about fees, hours and the river" },
+        ]}
+      />
     </>
   );
 }

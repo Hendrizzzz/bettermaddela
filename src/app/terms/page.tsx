@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 
 export const metadata: Metadata = {
   title: "Terms of Use",
@@ -11,11 +12,12 @@ export default function TermsPage() {
     <>
       <PageHeader
         title="Terms of Use"
+        description="What this independent site offers, what it cannot do, and how its records change."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms of Use" }]}
       />
-      <section className="section">
+      <section className="section" data-r="">
         <div className="container">
-          <div className="legal-wrapper">
+          <div className="legal-wrapper rise">
             <aside className="legal-toc">
               <h2>On this page</h2>
               <nav aria-label="Terms sections"><a href="#introduction">Introduction</a><a href="#information">Civic information</a><a href="#no-transactions">No transactions</a><a href="#external-links">External links</a><a href="#availability">Availability</a></nav>
@@ -30,6 +32,13 @@ export default function TermsPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/sources/", title: "Check our sources", text: "Every record and when we checked it" },
+          { href: "/privacy/", title: "Privacy", text: "What stays on your device" },
+          { href: "/services/", title: "All services", text: "Where to go for each task" },
+        ]}
+      />
     </>
   );
 }

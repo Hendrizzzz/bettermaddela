@@ -251,6 +251,31 @@ await story("the data downloads list nine tables, a manifest and the files", "/s
   await section.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
 });
 
+await story("the open data page offers every table as CSV and JSON, and the manifest", "/open-data/", {}, async (page) => {
+  const main = page.locator("main");
+  if ((await main.locator('a[href^="/data/"][href$=".csv"][download]').count()) !== 9) throw new Error("it does not offer nine CSV files");
+  if ((await main.locator('a[href^="/data/"][href$=".json"][download]').count()) !== 9) throw new Error("it does not offer nine JSON files");
+  await main.locator('a[href="/data/index.json"]').waitFor();
+});
+
+await story("the search page lists what its address asks for, and offers a way on when nothing matches", "/search/?q=dipintin", {}, async (page) => {
+  await page.locator('main a[href^="/government/barangays/dipintin"]').first().waitFor();
+  const form = page.getByRole("search").last();
+  await form.getByRole("searchbox").fill("qqqzzz");
+  await form.getByRole("searchbox").press("Enter");
+  await page.waitForURL(/q=qqqzzz/);
+  await until(page, "nonsense words still list results", () => !document.querySelector('main a[href^="/government/barangays/"]'));
+  await page.locator('main a[href="/services/"]').first().waitFor();
+});
+
+await story("a missing page searches without leaving a dead end", "/404.html", {}, async (page) => {
+  const form = page.locator('main form[action="/search/"]');
+  await form.getByRole("searchbox").fill("dipintin");
+  await form.getByRole("searchbox").press("Enter");
+  await page.waitForURL(/\/search\/\?q=dipintin/);
+  await page.locator('main a[href^="/government/barangays/dipintin"]').first().waitFor();
+});
+
 await story("a barangay page shows its schools and BIR land tax values, and the tax page links there", "/government/barangays/poblacion-norte/", {}, async (page) => {
   const schools = page.locator("#schools");
   await schools.getByRole("heading", { level: 2 }).waitFor();

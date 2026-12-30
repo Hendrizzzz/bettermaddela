@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { SourcesList, type SourceListRecord } from "@/components/SourcesList";
 import { records, sources, sourcesFor, type CivicRecord } from "@/data/civic";
 import withheld from "../../../research/2026-12-withheld-records.json";
@@ -60,18 +61,19 @@ export default function SourcesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSourcesJsonLd()) }} />
       <PageHeader
         title="Check our sources"
+        description="Where every fact on this site comes from, when we checked it, and what it cannot tell you."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sources" }]}
+        kpis={[
+          { value: records.length.toLocaleString("en-PH"), label: "records on this site" },
+          { value: sources.length.toLocaleString("en-PH"), label: "documents and datasets behind them" },
+          { value: withheld.records.length.toLocaleString("en-PH"), label: "records taken down in December 2026 because they were outdated, unconfirmed or not needed" },
+        ]}
       />
 
-      <section className="section section--lead">
-        <div className="container">
-          <div className="proof">
-            <p><strong>{records.length}</strong> records on this site</p>
-            <p><strong>{sources.length}</strong> documents and datasets behind them</p>
-            <p><strong>{withheld.records.length}</strong> records taken down in December 2026 because they were outdated, unconfirmed or not needed</p>
-          </div>
+      <section className="section" data-r="">
+        <div className="container src-page">
           <SourcesList records={list} topics={topics} />
-          <div className="note">
+          <div className="src-gap">
             <h2>Not published yet</h2>
             <p>
               We are still looking for official papers naming the full Sangguniang Bayan, a current municipal phone list, local
@@ -82,7 +84,12 @@ export default function SourcesPage() {
             Something wrong? <Link href="/faq#wrong">See how to tell us</Link>.
           </p>
           <div className="downloads" id="download">
-            <h2>Download the data</h2>
+            <div className="section-head">
+              <div>
+                <h2>Download the data</h2>
+                <p>The same tables, with what each holds, are on the <Link href="/open-data/">open data page</Link>.</p>
+              </div>
+            </div>
             <ul className="rows">
               {getDownloadCatalog().map((item) => (
                 <li className="row" key={item.id}>
@@ -119,6 +126,13 @@ export default function SourcesPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/open-data/", title: "Open data", text: "Every table as CSV and JSON" },
+          { href: "/faq/#wrong", title: "Found a mistake?", text: "How to tell us, and what we change" },
+          { href: "/legal-history/", title: "History", text: "The laws that made Maddela, on a map" },
+        ]}
+      />
     </>
   );
 }

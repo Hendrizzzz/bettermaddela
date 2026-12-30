@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -26,19 +28,19 @@ export default function AccessibilityPage() {
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Accessibility" }]}
       />
 
-      <section className="section">
+      <section className="section" data-r="">
         <div className="container">
           <div className="section-head"><h2>What the site supports</h2></div>
-          <div className="themes">
-            {features.map(([title, text]) => (
-              <div key={title}><h3>{title}</h3><p>{text}</p></div>
+          <ul className="a11y-list">
+            {features.map(([title, text], index) => (
+              <li key={title} className="rise" style={{ "--i": index } as CSSProperties}><h3>{title}</h3><p>{text}</p></li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section className="section section--wash">
-        <div className="container faq">
+      <section className="section section--wash" data-r="">
+        <div className="container faq rise">
           <h2>How it is checked</h2>
           <p className="lead-text">
             Automated checks are part of the release gate, but automation cannot prove complete accessibility.
@@ -48,8 +50,8 @@ export default function AccessibilityPage() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
+      <section className="section" data-r="">
+        <div className="container rise">
           <div className="section-head">
             <div>
               <h2>Something not working for you?</h2>
@@ -61,6 +63,13 @@ export default function AccessibilityPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/faq/", title: "Questions and answers", text: "What this site is, and where its facts come from" },
+          { href: "/privacy/", title: "Privacy", text: "Larger text and language stay on your device" },
+          { href: "/sitemap/", title: "All pages", text: "Every page of this site in one list" },
+        ]}
+      />
     </>
   );
 }

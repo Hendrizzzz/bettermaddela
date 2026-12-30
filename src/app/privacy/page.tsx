@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 
 export const metadata: Metadata = {
   title: "Privacy",
@@ -12,12 +13,13 @@ export default function PrivacyPage() {
     <>
       <PageHeader
         title="Privacy Policy"
+        description="What this site keeps on your device, who else sees your visit, and how people named here can ask for a change."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
 
-      <section className="section">
+      <section className="section" data-r="">
         <div className="container">
-          <div className="legal-wrapper">
+          <div className="legal-wrapper rise">
             <aside className="legal-toc">
               <h2>On this page</h2>
               <nav aria-label="Privacy sections">
@@ -70,6 +72,13 @@ export default function PrivacyPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/faq/#wrong", title: "If you are named here", text: "How to ask for a correction or removal" },
+          { href: "/security/", title: "Report a security problem", text: "Privately, through GitHub" },
+          { href: "/terms/", title: "Terms of use", text: "What this site is and is not" },
+        ]}
+      />
     </>
   );
 }
