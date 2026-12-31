@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { SourcesList, type SourceListRecord } from "@/components/SourcesList";
 import { records, sources, sourcesFor, type CivicRecord } from "@/data/civic";
 import withheld from "../../../research/2026-12-withheld-records.json";
@@ -60,21 +61,22 @@ export default function SourcesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSourcesJsonLd()) }} />
       <PageHeader
         title="Check our sources"
+        description="Where every fact on this site comes from, when we checked it, and what it cannot tell you."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sources" }]}
+        kpis={[
+          { value: records.length.toLocaleString("en-PH"), label: "records on this site" },
+          { value: sources.length.toLocaleString("en-PH"), label: "documents and datasets behind them" },
+          { value: withheld.records.length.toLocaleString("en-PH"), label: "records taken down in December 2026 because they were outdated, unconfirmed or not needed" },
+        ]}
       />
 
-      <section className="section section--lead">
-        <div className="container">
-          <div className="proof">
-            <p><strong>{records.length}</strong> records on this site</p>
-            <p><strong>{sources.length}</strong> documents and datasets behind them</p>
-            <p><strong>{withheld.records.length}</strong> records taken down in December 2026 because they were outdated, unconfirmed or not needed</p>
-          </div>
+      <section className="section" data-r="">
+        <div className="container src-page">
           <SourcesList records={list} topics={topics} />
-          <div className="note">
+          <div className="src-gap">
             <h2>Not published yet</h2>
             <p>
-              We are still looking for official papers naming the full council, a current municipal phone list, local
+              We are still looking for official papers naming the full Sangguniang Bayan, a current municipal phone list, local
               emergency numbers, service fees and steps, ordinances after July 2020 and the approved municipal budget.
             </p>
           </div>
@@ -82,7 +84,12 @@ export default function SourcesPage() {
             Something wrong? <Link href="/faq#wrong">See how to tell us</Link>.
           </p>
           <div className="downloads" id="download">
-            <h2>Download the data</h2>
+            <div className="section-head">
+              <div>
+                <h2>Download the data</h2>
+                <p>The same tables, with what each holds, are on the <Link href="/open-data/">open data page</Link>.</p>
+              </div>
+            </div>
             <ul className="rows">
               {getDownloadCatalog().map((item) => (
                 <li className="row" key={item.id}>
@@ -109,8 +116,9 @@ export default function SourcesPage() {
               <li>Boundaries: UN OCHA Philippines COD-AB, <a href="https://creativecommons.org/licenses/by/3.0/igo/legalcode" target="_blank" rel="noopener noreferrer">CC BY-IGO 3.0</a>, simplified</li>
               <li>Satellite pictures: contains modified Copernicus Sentinel data 2026, and 2021 to 2026 for the wide picture on the history page</li>
               <li>1950 border on the history page: drawn by BetterMaddela from the directions in Executive Order No. 368, approximate</li>
+              <li>Home page map: NASA Blue Marble Next Generation, then <a href="https://s2maps.eu" target="_blank" rel="noopener noreferrer">Sentinel-2 cloudless</a> 2016 by EOX IT Services GmbH (contains modified Copernicus Sentinel data 2016), <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, then Copernicus Sentinel data 2026</li>
               <li>Storm paths: NOAA IBTrACS</li>
-              <li>Logo: drawn by BetterMaddela. The letters are Bricolage Grotesque, © 2022 The Bricolage Grotesque Project Authors, <a href="https://openfontlicense.org/" target="_blank" rel="noopener noreferrer">SIL Open Font License</a></li>
+              <li>Logo: drawn by BetterMaddela. An independent project mark, not an official seal.</li>
               <li>Land cover: © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></li>
               <li>Project photos: Department of Public Works and Highways, and local governments through DILG SubayBAYAN</li>
               <li>Icons: Bootstrap Icons, © The Bootstrap Authors, <a href="https://github.com/twbs/icons/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a></li>
@@ -119,6 +127,13 @@ export default function SourcesPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/open-data/", title: "Open data", text: "Every table as CSV and JSON" },
+          { href: "/faq/#wrong", title: "Found a mistake?", text: "How to tell us, and what we change" },
+          { href: "/legal-history/", title: "History", text: "The laws that made Maddela, on a map" },
+        ]}
+      />
     </>
   );
 }

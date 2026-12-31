@@ -257,7 +257,7 @@ test("buildTaxDatesIcs produces a compliant, deterministic calendar matching loc
 
     const description = unescapeIcsText(event.DESCRIPTION);
     assert.match(description, /Republic Act No\. 7160/);
-    assert.match(description, /The town council may extend or change local tax dates/);
+    assert.match(description, /The Sangguniang Bayan may extend or change local tax dates/);
     assert.match(description, /confirm with the Municipal Treasurer before paying/i);
     assert.match(description, /independent volunteer civic-information project/);
     assert.ok(description.includes(expectedServiceUrl), "Missing service backlink in description");

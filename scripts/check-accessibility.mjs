@@ -18,7 +18,9 @@ const findings = [];
 
 try {
   browser = await chromium.launch({ channel: "chrome", headless: true });
-  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  // With reduced motion every part shows in its finished state. Otherwise the scan reads
+  // text halfway through a fade, and skips parts further down that have not faded in yet.
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: "reduce" });
 
   const waiting = [...routes];
   const worker = async () => { for (let route; (route = waiting.shift());) await scan(route); };

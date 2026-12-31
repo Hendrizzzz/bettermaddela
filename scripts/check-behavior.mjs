@@ -51,40 +51,93 @@ async function story(title, path, { clock, ...options }, run) {
 }
 const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, ...(name === "firefox" ? {} : { isMobile: true }) };
 
-// The home slides: a group of questions, one marked as current, and a sideways list with one slide for each.
-const shows = (index) => {
-  const asks = [...document.querySelectorAll('[role="group"] button')].filter((button) => button.parentElement.querySelector("[aria-current]"));
-  const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === asks.length && list.scrollWidth > list.clientWidth);
-  if (!track) return false;
-  const want = index < 0 ? asks.length + index : index, left = track.getBoundingClientRect().left;
-  const near = [...track.children].map((slide) => Math.abs(slide.getBoundingClientRect().left - left));
-  return asks[want].getAttribute("aria-current") === "true" && near[want] < track.clientWidth * 0.15;
-};
-const asks = (page) => page.locator('main [role="group"]:has(> button[aria-current]) > button');
-
-await story("home slides follow the page's scroll on a computer", "/", {}, async (page) => {
-  await asks(page).first().scrollIntoViewIfNeeded();
-  await until(page, "the first slide is not up at the start", shows, 0);
-  let reached = false;
-  for (let step = 0; step < 80 && !reached; step += 1) {
-    await page.evaluate(() => scrollBy({ top: 250, behavior: "instant" }));
-    await page.waitForTimeout(60);
-    reached = await asks(page).last().getAttribute("aria-current") === "true";
+// The home map: a group of view buttons, one pressed, over a satellite map whose barangays open their pages.
+const views = (page) => page.locator('main [role="group"]:has(> button[aria-pressed]) > button');
+const pressed = (name) => [...document.querySelectorAll('main [role="group"] > button[aria-pressed="true"]')].some((button) => button.textContent === name);
+const mapBox = () => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number);
+/** A point on screen where the given barangay outline is the topmost thing. */
+const spotOn = (slug) => {
+  const shape = document.querySelector(`main svg [data-slug="${slug}"]`);
+  if (!shape) return null;
+  const box = shape.getBoundingClientRect();
+  for (let row = 1; row < 12; row += 1) for (let column = 1; column < 12; column += 1) {
+    const x = box.left + (box.width * column) / 12, y = box.top + (box.height * row) / 12;
+    if (document.elementFromPoint(x, y) === shape) return [x, y];
   }
-  await until(page, "scrolling down did not bring the last slide", shows, -1);
-  await asks(page).nth(1).click();
-  await until(page, "picking the second question did not show its slide", shows, 1);
+  return null;
+};
+
+await story("the home map flies to Maddela, names a barangay with its 2024 population, and opens it", "/", {}, async (page) => {
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await until(page, "the barangay outlines did not load", () => document.querySelectorAll("main svg [data-slug]").length === 32);
+  await page.waitForTimeout(3500);
+  const spot = await page.evaluate(spotOn, "dipintin");
+  if (!spot) throw new Error("Dipintin cannot be pointed at on the map");
+  await page.mouse.move(...spot);
+  await until(page, "hovering Dipintin did not show its people in 2024", () => /Dipintin[\s\S]*\d[\d,]* \D+ 2024/.test(document.querySelector("main .hm-tip")?.innerText ?? ""));
+  await page.mouse.click(...spot);
+  await page.waitForURL("**/government/barangays/dipintin/**");
 });
 
-await story("home slides follow a tap and a swipe on a phone", "/", phone, async (page) => {
-  await asks(page).nth(2).tap();
-  await until(page, "tapping the third question did not show its slide", shows, 2);
-  await page.evaluate(() => {
-    const count = document.querySelectorAll('main [role="group"]:has(> button[aria-current]) > button').length;
-    const track = [...document.querySelectorAll("main ul")].find((list) => list.children.length === count && list.scrollWidth > list.clientWidth);
-    track.scrollTo({ left: track.children[1].offsetLeft - track.children[0].offsetLeft, behavior: "instant" });
-  });
-  await until(page, "swiping to the second slide did not mark its question", shows, 1);
+await story("the home map scrolls the page until it is clicked, then zooms, and the view buttons fly there", "/", {}, async (page) => {
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await page.waitForTimeout(3500);
+  const map = page.locator('main svg[role="application"]'), area = await map.boundingBox();
+  const before = await page.evaluate(mapBox);
+  await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
+  await page.mouse.wheel(0, 300);
+  await until(page, "scrolling over the map did not move the page", () => scrollY > 0);
+  if ((await page.evaluate(mapBox))[2] !== before[2]) throw new Error("scrolling zoomed the map before it was clicked");
+  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  const box = await map.boundingBox();
+  await page.mouse.click(box.x + 8, box.y + box.height / 2);
+  await page.mouse.wheel(0, -300);
+  await until(page, "scrolling after a click did not zoom in", (width) => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number)[2] < width, before[2]);
+  await views(page).last().click();
+  await until(page, "the last view button did not fly there", () => document.querySelector('main [role="group"] > button:last-child').getAttribute("aria-pressed") === "true");
+  await map.focus();
+  const width = (await page.evaluate(mapBox))[2];
+  await page.keyboard.press("-");
+  await until(page, "the minus key did not zoom out", (old) => document.querySelector('main svg[role="application"]').getAttribute("viewBox").split(" ").map(Number)[2] > old, width);
+});
+
+await story("the home map zooms with its buttons, without a wheel or a pinch", "/", { reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the map did not start on Maddela", pressed, "Maddela", 3000);
+  const width = async () => (await page.evaluate(mapBox))[2], start = await width();
+  await page.locator("main .hm-zoom button").first().click();
+  if ((await width()) >= start) throw new Error("the plus button did not zoom in");
+  await page.locator("main .hm-zoom button").last().click();
+  await page.locator("main .hm-zoom button").last().click();
+  if ((await width()) <= start) throw new Error("the minus button did not zoom out");
+});
+
+if (name !== "firefox") await story("on a touch screen the first tap names a barangay and the second opens it", "/", { ...phone, reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the barangay outlines did not load", () => document.querySelectorAll("main svg [data-slug]").length === 32);
+  await page.locator('main svg[role="application"]').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  const box = await page.locator('main svg [data-slug="villa-gracia"]').boundingBox(), spot = [box.x + box.width / 2, box.y + box.height / 2];
+  await page.touchscreen.tap(...spot);
+  await until(page, "the first tap did not name Villa Gracia", () => { const tip = document.querySelector("main .hm-tip"); return /Villa Gracia/.test(tip.innerText) && getComputedStyle(tip).opacity === "1"; });
+  if (!page.url().endsWith("/") || page.url().includes("villa-gracia")) throw new Error("the first tap already left the page");
+  await page.touchscreen.tap(...spot);
+  await page.waitForURL("**/government/barangays/villa-gracia/**");
+});
+
+await story("the home map skips its opening flight for people who ask for less motion", "/", { reducedMotion: "reduce" }, async (page) => {
+  await until(page, "the map did not start on Maddela", pressed, "Maddela", 3000);
+});
+
+await story("the home map on a phone loads light, and its view buttons scroll sideways", "/", phone, async (page) => {
+  const pictures = [];
+  page.on("request", (request) => /\/images\/map\/(maddela|town)-/.test(request.url()) && pictures.push(request.url()));
+  await until(page, "the map did not land on Maddela", pressed, "Maddela");
+  await page.waitForTimeout(3500);
+  if (pictures.length) throw new Error(`a first visit fetched the close-up pictures: ${pictures.join(", ")}`);
+  if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) throw new Error("the page is wider than the phone");
+  const group = page.locator('main [role="group"]:has(> button[aria-pressed])');
+  if (!(await group.evaluate((element) => element.scrollWidth >= element.clientWidth && getComputedStyle(element).overflowX === "auto"))) throw new Error("the view buttons cannot scroll sideways");
+  await views(page).last().tap();
+  await until(page, "tapping the last view button did not fly there", () => document.querySelector('main [role="group"] > button:last-child').getAttribute("aria-pressed") === "true");
 });
 
 await story("site search opens a barangay, and says so when nothing matches", "/", {}, async (page) => {
@@ -158,14 +211,14 @@ await story("the questions page reads in Filipino after switching", "/faq/", {},
 
 await story("ordinance search shows only what matches", "/legislative/", {}, async (page) => {
   const field = page.getByRole("main").getByRole("searchbox");
-  const shown = () => page.locator("main details li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));
+  const shown = () => page.locator("main .gov-ord-list li").evaluateAll((items) => items.filter((item) => item.checkVisibility()).map((item) => item.textContent.toLowerCase()));
   await field.fill("tricycle");
-  await until(page, "nothing opened", () => [...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+  await until(page, "nothing matched", () => { const seen = [...document.querySelectorAll("main .gov-ord-list li")].filter((item) => item.checkVisibility()); return seen.length > 0 && seen.every((item) => item.textContent.toLowerCase().includes("tricycle")) && /found/.test(document.querySelector("main [aria-live]")?.textContent ?? ""); });
   const found = await shown(), said = Number((await page.locator("main [aria-live]").first().innerText()).match(/\d+/)?.[0]);
   if (found.some((text) => !text.includes("tricycle"))) throw new Error("it shows titles without the word");
   if (found.length !== said) throw new Error(`it says ${said} but shows ${found.length}`);
   await field.fill("qqqzzz");
-  await until(page, "nonsense words still show titles", () => ![...document.querySelectorAll("main details li")].some((item) => item.checkVisibility()));
+  await until(page, "nonsense words still show titles", () => ![...document.querySelectorAll("main .gov-ord-list li")].some((item) => item.checkVisibility()));
 });
 
 await story("the storm map starts, pauses, jumps and shows a month", "/statistics/", {}, async (page) => {
@@ -211,13 +264,27 @@ await story("the government page labels community-reported added council seats",
 });
 
 await story("the officials list narrows to one barangay", "/government/barangay-officials/", {}, async (page) => {
-  const choice = page.getByRole("main").getByRole("combobox", { name: /barangay/i });
-  const barangay = await choice.locator("option").nth(5).getAttribute("value");
-  await choice.selectOption(barangay);
-  await until(page, `choosing ${barangay} did not leave only ${barangay}`, (want) => {
-    const groups = [...document.querySelectorAll("main details h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent.trim());
-    return groups.length === 1 && groups[0] === want;
+  const pick = page.getByRole("main").getByRole("list", { name: /barangays/i }).getByRole("button").nth(5);
+  const barangay = (await pick.innerText()).trim();
+  await pick.click();
+  await until(page, `choosing ${barangay} did not show only ${barangay}`, (want) => {
+    const headings = [...document.querySelectorAll("main h2")].filter((heading) => heading.checkVisibility()).map((heading) => heading.textContent.trim());
+    const pages = [...document.querySelectorAll('main a[href^="/government/barangays/"]')].filter((link) => link.checkVisibility()).map((link) => link.getAttribute("href"));
+    return headings.includes(want) && new Set(pages).size === 1 && document.querySelector('main button[aria-pressed="true"]')?.textContent.trim() === want;
   }, barangay);
+});
+
+await story("an officials search finds a name across barangays and clears back", "/government/barangay-officials/", {}, async (page) => {
+  const main = page.getByRole("main"), field = main.getByRole("searchbox");
+  await field.fill("kagawad");
+  await until(page, "a seat word finds no Sangguniang Barangay members", () => {
+    const cells = [...document.querySelectorAll("main tbody tr td:nth-child(2)")].map((cell) => cell.textContent);
+    return cells.length > 0 && cells.every((text) => text === "Sangguniang Barangay Member");
+  });
+  await field.fill("qqqzzz");
+  await until(page, "nonsense still lists officials", () => document.querySelectorAll("main tbody tr").length === 0);
+  await main.getByRole("button", { name: /clear/i }).first().click();
+  await until(page, "clearing did not bring a barangay back", () => document.querySelectorAll("main tbody tr").length > 0 && document.querySelector('main button[aria-pressed="true"]') !== null);
 });
 
 await story("picking a need leaves the places that offer it, with the way there", "/services/health/", {}, async (page) => {
@@ -229,11 +296,44 @@ await story("picking a need leaves the places that offer it, with the way there"
   if (!(await way.getAttribute("href")).endsWith("destination=16.3286384,121.6587085")) throw new Error("the directions do not go to the hospital");
 });
 
+await story("the barangays map names a barangay under the pointer and opens it on a click", "/barangays/", {}, async (page) => {
+  const shape = page.locator('main svg path[data-slug="balligui"]');
+  await shape.scrollIntoViewIfNeeded();
+  await shape.hover();
+  await until(page, "pointing at Balligui did not name it with its people", () => /Balligui/.test(document.querySelector(".choro-tip")?.textContent ?? "") && /\d people/.test(document.querySelector(".choro-tip").textContent));
+  await shape.click();
+  await page.waitForURL("**/government/barangays/balligui/**");
+  await page.getByRole("heading", { level: 1, name: /balligui/i }).waitFor();
+});
+
+await story("the barangays page lists all 32 by people and its picker opens the chosen one", "/barangays/", {}, async (page) => {
+  const main = page.getByRole("main");
+  if ((await main.locator('ol a[href^="/government/barangays/"]').count()) !== 32) throw new Error("the list does not link all 32 barangays");
+  await main.getByRole("combobox", { name: /barangay/i }).selectOption("dipintin");
+  await main.locator('a[href="/government/barangays/dipintin/"]').filter({ hasText: /open/i }).click();
+  await page.waitForURL("**/government/barangays/dipintin/**");
+});
+
 await story("choosing a barangay offers that barangay's page", "/services/environment/", {}, async (page) => {
   const main = page.getByRole("main");
   await main.getByRole("combobox", { name: /barangay/i }).selectOption("dipintin");
   await main.locator('a[href="/government/barangays/dipintin/"]').click();
   await page.waitForURL("**/government/barangays/dipintin/**");
+});
+
+await story("the mayor's office has no phone number, so the contact page offers its email instead", "/contact/", {}, async (page) => {
+  const office = page.locator("#municipal");
+  if ((await office.locator('a[href^="mailto:"]').count()) < 2) throw new Error("the unpublished phone line does not offer the email");
+  if (await office.locator('a[href^="tel:"]').count()) throw new Error("the mayor's office shows a phone number no record gives");
+  await office.locator('a[href*="/maps/dir/"]').waitFor();
+});
+
+await story("every service page and the contact page end with where to go next", "/services/", {}, async (page) => {
+  const paths = ["/services/", "/contact/", ...["certificates", "business", "tax-payments", "social-services", "health", "agriculture", "infrastructure", "education", "public-safety", "environment"].map((slug) => `/services/${slug}/`)];
+  for (const path of paths) {
+    if (path !== "/services/") await open(page, path);
+    if ((await page.locator("main nav.next-steps li a").count()) < 3) throw new Error(`${path} does not end with three next steps`);
+  }
 });
 
 await story("the chosen language holds on the next page", "/", {}, async (page) => {
@@ -251,10 +351,35 @@ await story("the data downloads list nine tables, a manifest and the files", "/s
   await section.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
 });
 
+await story("the open data page offers every table as CSV and JSON, and the manifest", "/open-data/", {}, async (page) => {
+  const main = page.locator("main");
+  if ((await main.locator('a[href^="/data/"][href$=".csv"][download]').count()) !== 9) throw new Error("it does not offer nine CSV files");
+  if ((await main.locator('a[href^="/data/"][href$=".json"][download]').count()) !== 9) throw new Error("it does not offer nine JSON files");
+  await main.locator('a[href="/data/index.json"]').waitFor();
+});
+
+await story("the search page lists what its address asks for, and offers a way on when nothing matches", "/search/?q=dipintin", {}, async (page) => {
+  await page.locator('main a[href^="/government/barangays/dipintin"]').first().waitFor();
+  const form = page.getByRole("search").last();
+  await form.getByRole("searchbox").fill("qqqzzz");
+  await form.getByRole("searchbox").press("Enter");
+  await page.waitForURL(/q=qqqzzz/);
+  await until(page, "nonsense words still list results", () => !document.querySelector('main a[href^="/government/barangays/"]'));
+  await page.locator('main a[href="/services/"]').first().waitFor();
+});
+
+await story("a missing page searches without leaving a dead end", "/404.html", {}, async (page) => {
+  const form = page.locator('main form[action="/search/"]');
+  await form.getByRole("searchbox").fill("dipintin");
+  await form.getByRole("searchbox").press("Enter");
+  await page.waitForURL(/\/search\/\?q=dipintin/);
+  await page.locator('main a[href^="/government/barangays/dipintin"]').first().waitFor();
+});
+
 await story("a barangay page shows its schools and BIR land tax values, and the tax page links there", "/government/barangays/poblacion-norte/", {}, async (page) => {
   const schools = page.locator("#schools");
   await schools.getByRole("heading", { level: 2 }).waitFor();
-  if (!(await schools.locator("ul li").count())) throw new Error("Poblacion Norte lists no schools");
+  if (!(await schools.locator("ul.facil-schools li").count())) throw new Error("Poblacion Norte lists no schools");
   const zonal = page.locator("#zonal-values");
   const zonalText = await zonal.innerText();
   if (!zonalText.includes("030-2022")) throw new Error("BIR zonal values do not cite Department Order 030-2022");
@@ -323,7 +448,7 @@ for (const [kind, options] of [["a computer", {}], ["a phone", phone]]) {
   });
 }
 
-await story("home slides still answer after a visitor starts at the bottom of the page", "/", {}, async (page) => {
+await story("the home map still answers after a visitor starts at the bottom of the page", "/", {}, async (page) => {
   for (const arrive of ["reload", "back"]) {
     await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" }));
     await until(page, "the page did not reach its end", () => scrollY > innerHeight);
@@ -334,11 +459,21 @@ await story("home slides still answer after a visitor starts at the bottom of th
       await page.goBack();
       await page.waitForURL((url) => url.pathname === "/");
     }
-    await asks(page).first().waitFor();
-    await asks(page).nth(1).scrollIntoViewIfNeeded();
-    await asks(page).nth(1).click();
-    await until(page, `the slides did not answer after ${arrive}`, shows, 1);
+    await views(page).first().scrollIntoViewIfNeeded();
+    await views(page).nth(1).click();
+    await until(page, `the view buttons did not answer after ${arrive}`, () => document.querySelector('main [role="group"] > button:nth-child(2)').getAttribute("aria-pressed") === "true");
   }
+});
+
+await story("printing shows every part finished, with no number caught while it counts up", "/government/", {}, async (page) => {
+  await page.emulateMedia({ media: "print" });
+  const left = await page.evaluate(() => {
+    window.dispatchEvent(new Event("beforeprint"));
+    const hidden = [...document.querySelectorAll("[data-r] :is(.rise, .fade)")].filter((part) => getComputedStyle(part).opacity !== "1").length;
+    const wrong = [...document.querySelectorAll("[data-count]")].filter((part) => Number(part.textContent.replace(/[^0-9.]/g, "")) !== Number(part.dataset.count)).length;
+    return { hidden, wrong };
+  });
+  if (left.hidden || left.wrong) throw new Error(`${left.hidden} parts would print blank and ${left.wrong} numbers would print wrong`);
 });
 
 await story("a source link opens the right record", "/projects/", {}, async (page) => {

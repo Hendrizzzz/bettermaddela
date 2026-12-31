@@ -2,7 +2,7 @@
 
 export const contactCopy = {
   en: {
-    title: "Who to call", crumb: "Contact", emergency: "Emergency hotlines", nine: "Police, fire, medical, disaster", cross: "Philippine Red Cross",
+    title: "Contact", crumb: "Contact", emergency: "Emergency hotlines", nineTitle: "National emergency hotline", nine: "Police, fire, medical, disaster", cross: "Philippine Red Cross", crossNote: "Emergency hotline", offices: "Other offices",
     free: "911 is free, day and night. You can speak Ilocano or Tagalog.",
     deaf: "We have not confirmed that 911 takes texts. If you cannot hear or speak, ask someone near you to call.",
     local: "Direct numbers for Maddela’s police, fire and rescue teams are not confirmed, so they are left out. This website cannot take emergency calls.",
@@ -10,11 +10,11 @@ export const contactCopy = {
     power: "Electricity", powerNote: "For lost power and bills. In danger, call 911.",
     province: "Province of Quirino", provinceNote: (date: string) => `From the province’s own pages, ${date}.`,
     national: "National agencies", cashBring: "What to bring for cash help", nationalNote: (date: string) => `From agency pages, ${date}.`,
-    mistake: "Found a mistake?", mistakeNote: "Tell us which page and what is wrong. You can also ask us to correct or remove details about you.", report: "See how to tell us",
+    mistake: "See something wrong?", mistakeNote: "BetterMaddela is run by volunteers. Tell us which page and what is wrong; corrections are checked against public records before they are published.", report: "Report a correction", aboutYou: "Ask to change information about you",
     check: "Checking a figure yourself?", psa: "PSA record for Maddela", zip: "PHLPost ZIP codes", sources: "All our sources",
   },
   fil: {
-    title: "Sino ang tatawagan", crumb: "Contact", emergency: "Mga numerong pang-emergency", nine: "Pulis, bumbero, medikal, sakuna", cross: "Philippine Red Cross",
+    title: "Contact", crumb: "Contact", emergency: "Mga numerong pang-emergency", nineTitle: "Pambansang emergency hotline", nine: "Pulis, bumbero, medikal, sakuna", cross: "Philippine Red Cross", crossNote: "Emergency hotline", offices: "Iba pang opisina",
     free: "Libre ang 911, araw at gabi. Puwede kang mag-Ilocano o mag-Tagalog.",
     deaf: "Hindi pa namin tiyak kung tumatanggap ng text ang 911. Kung hindi ka makarinig o makapagsalita, makiusap sa taong malapit sa iyo na siya ang tumawag sa 911.",
     local: "Hindi pa namin nakukumpirma ang direktang numero ng pulis, bumbero at rescue ng Maddela, kaya wala ito rito. Hindi tumatanggap ng tawag sa emergency ang website na ito.",
@@ -22,7 +22,7 @@ export const contactCopy = {
     power: "Kuryente", powerNote: "Para sa brownout at bill. Kung may panganib, tumawag sa 911.",
     province: "Lalawigan ng Quirino", provinceNote: (date: string) => `Mula sa mga pahina ng lalawigan, ${date}.`,
     national: "Mga pambansang ahensya", cashBring: "Dadalhin para sa tulong na pera", nationalNote: (date: string) => `Mula sa mga pahina ng ahensya, ${date}.`,
-    mistake: "May nakita kang mali?", mistakeNote: "Sabihin kung aling page at ano ang mali. Puwede mo ring ipatama o ipaalis ang detalye tungkol sa iyo.", report: "Tingnan kung paano",
+    mistake: "May nakita kang mali?", mistakeNote: "Mga boluntaryo ang nagpapatakbo ng BetterMaddela. Sabihin kung aling page at ano ang mali; sinusuri sa mga pampublikong talaan ang bawat pagtatama bago ilathala.", report: "Ipaalam ang pagtatama", aboutYou: "Ipatama o ipaalis ang detalye tungkol sa iyo",
     check: "Gusto mong suriin ang isang numero?", psa: "PSA record ng Maddela", zip: "Mga ZIP code ng PHLPost", sources: "Lahat ng aming sanggunian",
   },
 };

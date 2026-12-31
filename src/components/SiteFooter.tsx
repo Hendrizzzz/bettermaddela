@@ -13,54 +13,60 @@ export function SiteFooter() {
   const away = (href: string, label: string) => (
     <li><a href={href} target="_blank" rel="noopener noreferrer">{label} <i className="bi bi-arrow-up-right" aria-hidden="true" /><span className="sr-only"> {t("new-tab")}</span></a></li>
   );
+  const to = (href: string, label: string) => <li><Link href={href}>{label}</Link></li>;
 
   return (
     <footer className="site-footer" lang={language === "fil" ? "fil" : "en"}>
       <div className="container">
-        <div className="footer-main">
+        <nav className="footer-main" aria-label="Footer">
           <div className="footer-brand">
-            <Link href="/" aria-label="BetterMaddela home">
+            <Link href="/">
               <Logo dark />
             </Link>
-            <p>{t("footer-tagline")}</p>
+            <p>{t("footer-tagline")} {t("footer-attribution-note")}</p>
           </div>
 
-          <nav className="footer-column" aria-label={t("footer-explore")}>
-            <h2 className="footer-heading">{t("footer-explore")}</h2>
+          <div className="footer-column">
+            <h2 className="footer-heading">{t("footer-government")}</h2>
             <ul>
-              <li><Link href="/news">{t("footer-news")}</Link></li>
-              <li><Link href="/government/barangay-officials">{t("footer-officials")}</Link></li>
-              <li><Link href="/population">{t("footer-population")}</Link></li>
-              <li><Link href="/visit">{t("footer-visit")}</Link></li>
-              <li><Link href="/legal-history">{t("footer-history")}</Link></li>
-              <li><Link href="/sources">{t("footer-sources")}</Link></li>
+              {to("/government", t("footer-town-officials"))}
+              {to("/government/barangay-officials", t("footer-officials"))}
+              {to("/barangays", t("footer-barangays"))}
+              {to("/legislative", t("footer-ordinances"))}
+              {to("/legal-history", t("footer-history"))}
+              {to("/news", t("footer-news"))}
             </ul>
-          </nav>
-
-          <nav className="footer-column" aria-label={t("footer-quick-links")}>
-            <h2 className="footer-heading">{t("footer-quick-links")}</h2>
-            <ul>
-              <li><Link href="/faq">{t("footer-faq")}</Link></li>
-              <li><Link href="/faq#wrong">{t("footer-wrong")}</Link></li>
-              <li><Link href="/accessibility">{t("footer-accessibility")}</Link></li>
-              <li><Link href="/privacy">{t("footer-privacy")}</Link></li>
-              <li><Link href="/terms">{t("footer-terms")}</Link></li>
-              <li><Link href="/security">{t("footer-security")}</Link></li>
-              <li><Link href="/sitemap">{t("footer-sitemap")}</Link></li>
-            </ul>
-          </nav>
+          </div>
 
           <div className="footer-column">
-            <h2 className="footer-heading">{t("footer-resources")}</h2>
+            <h2 className="footer-heading">{t("footer-transparency")}</h2>
             <ul>
-              {away("https://data.gov.ph", t("footer-open-data"))}
+              {to("/budget", t("footer-budget"))}
+              {to("/projects", t("footer-projects"))}
+              {to("/statistics", t("footer-statistics"))}
+              {to("/population", t("footer-population"))}
+              {to("/open-data", t("footer-data"))}
+              {to("/sources", t("footer-sources"))}
               {away("https://www.foi.gov.ph/", t("footer-foi"))}
+            </ul>
+          </div>
+
+          <div className="footer-column">
+            <h2 className="footer-heading">{t("footer-about")}</h2>
+            <ul>
+              {to("/faq#wrong", t("footer-wrong"))}
+              {to("/faq", t("footer-faq"))}
+              {to("/visit", t("footer-visit"))}
+              {to("/accessibility", t("footer-accessibility"))}
+              {to("/privacy", t("footer-privacy"))}
+              {to("/terms", t("footer-terms"))}
+              {to("/security", t("footer-security"))}
+              {to("/sitemap", t("footer-sitemap"))}
               {away("https://github.com/Hendrizzzz/bettermaddela", t("footer-contribute"))}
               {away("https://github.com/Jayke770/betteraurora", t("footer-foundation"))}
             </ul>
-            <p>{t("footer-attribution-note")}</p>
           </div>
-        </div>
+        </nav>
 
         <div className="footer-bottom">
           <strong>{t("footer-disclaimer")}</strong>

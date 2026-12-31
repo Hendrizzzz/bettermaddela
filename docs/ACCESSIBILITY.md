@@ -35,18 +35,19 @@ more for every shared layout and interaction:
 
 | Route | Layout / interaction represented |
 | --- | --- |
-| `/` | Home: search and satellite map hero, services, three figures, photos, officials, news, weather |
+| `/` | Home: search, one satellite map with view and zoom buttons, services, officials, news, budget, hotlines, weather |
 | `/services` | Services index: task tiles, the three places to go, a barangay choice and voter dates |
 | `/services/certificates` | Service category layout (every category shares it): where to go, street map with directions, barangay choice |
 | `/government` | Mayor, vice mayor and council, with vote charts |
 | `/government/officials` | Council votes and name checks |
 | `/government/barangays/dipintin` | Barangay detail layout with locator and land maps (every barangay shares it) |
-| `/barangays` | Satellite map, picker and question map |
+| `/barangays` | Map shaded by population, picker, and every barangay as a link |
 | `/statistics`, `/population` | Glance-first numeric and chart layouts |
 | `/budget`, `/projects` | Money charts and coin piles; public works map with filters |
 | `/legislative`, `/news`, `/legal-history`, `/visit` | Feed layouts; border history on a map |
 | `/contact`, `/sources` | Contact/corrections (with the municipal hall street map) and source directory |
 | `/faq` | Accordion layout |
+| `/search`, `/open-data` | Search results with a way on when nothing matches; table downloads |
 | `/privacy`, `/accessibility` | Policy page layout (shared by `/terms`, `/security`) |
 | `/_not-found` | Error-state layout |
 
@@ -121,17 +122,30 @@ Checks run on each representative route:
   link also names its table for screen readers. Automated only: no screen reader and no
   physical phone.
 
-### Things that move (round 11)
+- 2026-12-31: re-run after round 13 (the redesign). It found the two logo links named without
+  their visible words, no focus outline on the home map, and a search page that took focus
+  past the skip link. All three are fixed. Both scans now read pages in their finished
+  state, because axe read half-faded text as low contrast. Both commands then pass: 23
+  representative routes at 3 widths, 1146 keyboard stops. A separate one-off sweep of 39
+  routes at ten sizes from 320 to 2560px, with larger text and Filipino, found and led to
+  fixes for sideways scrolling, cut names and chart text under 11px. Automated only: no
+  screen reader, no physical phone and no residents took part.
+
+### Things that move (round 11, updated in round 13)
 
 - The storm map starts by itself, so it can be stopped at any moment with "Pause" or
   "Show all" (WCAG 2.2.2). It does not start when reduced motion is on, and it waits
   while it is off screen. The names it shows are also in the text beside the map, which
   is announced only when the picture is not running.
-- The home slides are a plain list. Moving keyboard focus into a slide brings that slide
-  into view. With reduced motion, a short window or no scripts, the list scrolls sideways
-  and nothing is held in place.
+- Parts that rise, draw or count up do so once as they come on screen. With reduced
+  motion, without scripts and on paper they are simply finished.
 
 ### Places and maps
+
+- The home map can be used without dragging, pinching or scrolling: four buttons go to a
+  place, two zoom, and the arrow, plus, minus and 0 keys work while it has focus. On a
+  touch screen the first tap names a barangay and the second opens it. Every barangay is
+  also a link on the Barangays page, and the map's name says so.
 
 - A street map picture names the place in its alternative text and opens directions. It is
   left out of the tab order because the "Get directions" button beside it does the same.

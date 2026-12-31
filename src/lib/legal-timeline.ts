@@ -57,3 +57,23 @@ export const TIMELINE_COPY: Record<string, TimelineCopy> = {
     sentence: "Creates Quirino State University and makes the Maddela Institute of Technology part of it.",
   },
 };
+
+/**
+ * The history page's five steps. Each names the reviewed laws behind it; the years and
+ * any number in the sentence are read from those records on the page.
+ */
+export interface HistoryStep {
+  title: string;
+  /** Legal-instrument record ids, oldest first. */
+  laws: string[];
+  /** A milestone with no law record of its own, matched by the end of its period in the history profile. */
+  profileYear?: string;
+}
+
+export const HISTORY_STEPS: HistoryStep[] = [
+  { title: "One of ten Nueva Vizcaya towns", laws: ["legal-eo-368-1950"] },
+  { title: "Part of Quirino", laws: ["legal-ra-4734-1966", "legal-ra-5554-1969", "legal-ra-6394-1971"] },
+  { title: "Nagtipunan is formed", laws: ["legal-bp-345-1983"] },
+  { title: "A protected landscape", laws: ["legal-proc-779-2005"], profileYear: "2004" },
+  { title: "A state university", laws: ["legal-ra-10230-2012"] },
+];

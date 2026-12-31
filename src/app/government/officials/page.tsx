@@ -1,72 +1,93 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 import { RecordMetaGroup } from "@/components/RecordMeta";
-import { Bars } from "@/components/viz/charts";
+import { VoteBars, namedRows } from "@/components/government/VoteBars";
 import { getRecord } from "@/data/civic";
 import { plainName } from "@/lib/names";
 
 interface Vote { ballotName: string; votes: number; won: boolean }
 const termRecord = getRecord<{ leaders: { name: string; title: string; evidenceContext: string }[]; limitations: string }>("maddela-officials-2025-term");
-const electionRecord = getRecord<{ councilors: Vote[] }>("maddela-election-results-2025");
+const electionRecord = getRecord<{ electionDate: string; councilors: Vote[] }>("maddela-election-results-2025");
 
 export const metadata: Metadata = {
-  title: "Council votes, May 2025",
-  description: "How many votes each elected member of the Maddela council received in May 2025, and how the names were checked.",
+  title: "Sangguniang Bayan votes, May 2025",
+  description: "How many votes each candidate for the Maddela Sangguniang Bayan received in May 2025, and how the names of the winners were checked.",
 };
 
+const format = (value: number) => value.toLocaleString("en-PH");
+
 export default function OfficialsPage() {
-  const members = termRecord.data.leaders.filter((leader) => leader.title === "Sangguniang Bayan Member");
-  const winners = electionRecord.data.councilors.filter((entry) => entry.won);
-  const format = (value: number) => value.toLocaleString("en-PH");
-  const top = winners[0];
+  const members = termRecord.data.leaders.filter((leader) => leader.title === "Sangguniang Bayan Member").map((leader) => plainName(leader.name));
+  const { councilors, electionDate } = electionRecord.data;
+  const rows = namedRows(councilors, members);
+  const seats = councilors.filter((entry) => entry.won).length;
+  const [top] = rows;
+  const lastIn = rows[seats - 1];
+  const firstOut = rows[seats];
+  const month = new Date(`${electionDate}T00:00:00+08:00`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "Asia/Manila" });
 
   return (
     <>
       <PageHeader
-        title="How the council was elected"
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Council votes" }]}
+        title="How the Sangguniang Bayan was elected"
+        description={`Votes for the Sangguniang Bayan members of Maddela, ${month}, and how we checked who won.`}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Sangguniang Bayan votes" }]}
+        kpis={[
+          { value: seats, label: `Seats filled by the ${month} vote` },
+          { value: councilors.length, label: "Candidates on the ballot" },
+          { value: format(top.votes), label: `Most votes, ${top.name}` },
+          ...(firstOut ? [{ value: format(lastIn.votes - firstOut.votes), label: `Votes between the last seat and the next candidate` }] : []),
+        ]}
       />
-      <section className="section section--lead">
-        <div className="container figs">
-          <section className="fig">
-            <h2>{plainName(members[0].name)} got the most votes for council</h2>
-            <div className="fig-body">
-              <Bars
-                label="Votes for the eight elected council members"
-                rows={winners.map((entry, index) => ({
-                  key: entry.ballotName,
-                  label: plainName(members[index].name),
-                  value: entry.votes,
-                  text: format(entry.votes),
-                  tone: entry === top ? "coral" as const : "river" as const,
-                }))}
-              />
+
+      <section className="section" data-r="">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 className="rise">Votes for each candidate</h2>
+              <p>Unofficial count: Comelec server figures published by Rappler, with all precincts reporting.</p>
             </div>
-            <p className="fig-note">Unofficial count: Comelec server figures published by Rappler, with all precincts reporting.</p>
-          </section>
-          <section className="fig">
-            <h2>How we checked the names</h2>
-            <div className="fig-body">
-              <p>
-                We matched the May 2025 results with Comelec’s 2022 candidate list. A full name appears only where both agree. We have not seen
-                Comelec’s signed certificate for Maddela.
-              </p>
-              <details className="disclose disclose--inline fig-more">
-                <summary>See the check for each name</summary>
-                <ul className="rows disclose-body">
-                  {termRecord.data.leaders.map((leader) => (
-                    <li className="row who" key={leader.name}><h3>{plainName(leader.name)}</h3><p>{leader.evidenceContext}</p></li>
-                  ))}
-                </ul>
-                <p className="fine">{termRecord.data.limitations}</p>
-              </details>
-            </div>
-          </section>
-          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "2025 election", record: electionRecord }]} />
-          <p><Link className="text-link" href="/legislative">See town ordinances <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
+          </div>
+          <div className="gov-panel">
+            <VoteBars rows={rows} seats={seats} />
+          </div>
         </div>
       </section>
+
+      <section className="section section--wash" data-r="">
+        <div className="container">
+          <div className="section-head">
+            <div>
+              <h2 className="rise">How we checked the names</h2>
+              <p>
+                We matched the {month} results with Comelec&apos;s 2022 candidate list. A full name appears only where both agree. We have not seen
+                Comelec&apos;s signed certificate for Maddela.
+              </p>
+            </div>
+          </div>
+          <ul className="gov-checks">
+            {termRecord.data.leaders.map((leader, index) => (
+              <li key={leader.name} className="rise" style={{ "--i": index } as CSSProperties}>
+                <h3>{plainName(leader.name)}</h3>
+                <p className="gov-role">{leader.title.replace(/ Member$/, " member")}</p>
+                <p>{leader.evidenceContext}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="fine gov-org-note">{termRecord.data.limitations}</p>
+          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "2025 election", record: electionRecord }]} />
+        </div>
+      </section>
+
+      <NextSteps
+        items={[
+          { href: "/government", title: "Municipal government", text: "Municipal Mayor, Municipal Vice Mayor and the Sangguniang Bayan" },
+          { href: "/legislative", title: "Ordinances", text: "What the Sangguniang Bayan has passed" },
+          { href: "/faq#wrong", title: "Is a name wrong?", text: "Send the correct name and a source" },
+        ]}
+      />
     </>
   );
 }

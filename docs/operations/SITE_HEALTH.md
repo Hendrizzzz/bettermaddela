@@ -18,7 +18,7 @@ the build it reads and uses the finished site:
   or external links. The limits are at the top of `scripts/check-output.mjs`. Raise one
   only on purpose.
 - `bun run test:behavior` visits the site in Chrome the way a person does: it searches,
-  taps the maps and slides, changes the language, opens a source, and comes back on
+  taps the maps, prints a page, changes the language, opens a source, and comes back on
   January 1 and long after the facts were last checked.
 - `bun run test:accessibility` scans every page. See `docs/ACCESSIBILITY.md`.
 

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps, type NextStep } from "@/components/layout/NextSteps";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { serviceCopy } from "@/lib/service-copy";
 
@@ -14,6 +15,8 @@ const Call = () => <a href="tel:911">911</a>;
 
 interface Copy {
   title: string;
+  lead: string;
+  next: { title: string; items: NextStep[] };
   topics: { title: string; items: { question: string; answer: ReactNode }[] }[];
   wrong: { title: string; names: string; yours: ReactNode; account: string; button: string; private: ReactNode };
 }
@@ -21,6 +24,15 @@ interface Copy {
 const faqCopy: { en: Copy; fil: Copy } = {
   en: {
     title: "Questions and answers",
+    lead: "What kind of site this is, where its facts come from, and how to ask for a correction.",
+    next: {
+      title: "Where to next",
+      items: [
+        { href: "/sources/", title: "Check our sources", text: "Every record, its source and when we checked it" },
+        { href: "/contact/", title: "Who to call", text: "911, the Red Cross and offices" },
+        { href: "/services/", title: "All services", text: "Certificates, permits, health and more" },
+      ],
+    },
     topics: [
       {
         title: "About BetterMaddela",
@@ -52,6 +64,15 @@ const faqCopy: { en: Copy; fil: Copy } = {
   },
   fil: {
     title: "Mga tanong at sagot",
+    lead: "Kung anong uri ng site ito, saan galing ang mga detalye, at paano humiling ng pagtatama.",
+    next: {
+      title: "Saan susunod",
+      items: [
+        { href: "/sources/", title: "Suriin ang mga sanggunian", text: "Bawat record, ang pinagmulan nito at kailan namin sinuri" },
+        { href: "/contact/", title: "Sino ang tatawagan", text: "911, Red Cross at mga opisina" },
+        { href: "/services/", title: "Lahat ng serbisyo", text: "Sertipiko, permit, kalusugan at iba pa" },
+      ],
+    },
     topics: [
       {
         title: "Tungkol sa BetterMaddela",
@@ -88,11 +109,11 @@ export function FaqView() {
   const t = faqCopy[language], wrong = t.wrong;
   return (
     <div lang={language}>
-      <PageHeader title={t.title} breadcrumbs={[{ label: serviceCopy[language].home, href: "/" }, { label: "FAQ" }]} />
-      <section className="section section--lead">
+      <PageHeader title={t.title} description={t.lead} breadcrumbs={[{ label: serviceCopy[language].home, href: "/" }, { label: "FAQ" }]} />
+      <section className="section" data-r="">
         <div className="container">
           {t.topics.map((topic, at) => (
-            <div className="faq" key={at}>
+            <div className="faq rise" style={{ "--i": at } as CSSProperties} key={at}>
               <h2>{topic.title}</h2>
               <div className="faq-list">
                 {topic.items.map((item, index) => (
@@ -104,7 +125,7 @@ export function FaqView() {
               </div>
             </div>
           ))}
-          <div className="faq" id="wrong">
+          <div className="faq faq--wrong" id="wrong">
             <h2>{wrong.title}</h2>
             <div className="faq-wrong">
               <p>{wrong.names}</p>
@@ -116,6 +137,7 @@ export function FaqView() {
           </div>
         </div>
       </section>
+      <NextSteps title={t.next.title} items={t.next.items} />
     </div>
   );
 }

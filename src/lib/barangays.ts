@@ -6,7 +6,7 @@ import { allWorks, toAtlas } from "@/lib/works";
 import type { MapBarangay } from "@/components/SatelliteMap";
 
 type Row = { psgcCode: string };
-export const householdRecord = getRecord<{ barangays: (Row & { households: number; householdPopulation: number })[] }>("barangay-households-2024");
+export const householdRecord = getRecord<{ referenceDate: string; householdsTotal: number; barangays: (Row & { households: number; householdPopulation: number })[] }>("barangay-households-2024");
 export const ageRecord = getRecord<{ barangays: (Row & { total: number; under15: number; age15to64: number; age65plus: number })[] }>("barangay-age-structure-2020");
 export const historyRecord = getRecord<{ referenceDates: string[]; barangays: (Row & { name: string; population: number[] })[] }>("barangay-population-2015-2024");
 

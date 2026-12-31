@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { NextSteps } from "@/components/layout/NextSteps";
 
 export const metadata: Metadata = {
   title: "Security",
@@ -13,12 +14,13 @@ export default function SecurityPage() {
     <>
       <PageHeader
         title="Report a security problem"
+        description="How to tell us privately about a weakness in this site, and what is in scope."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Security" }]}
       />
 
-      <section className="section">
+      <section className="section" data-r="">
         <div className="container">
-          <div className="legal-wrapper">
+          <div className="legal-wrapper rise">
             <aside className="legal-toc">
               <h2>On this page</h2>
               <nav aria-label="Security sections">
@@ -69,6 +71,13 @@ export default function SecurityPage() {
           </div>
         </div>
       </section>
+      <NextSteps
+        items={[
+          { href: "/faq/#wrong", title: "A wrong fact or name?", text: "That goes here instead" },
+          { href: "/privacy/", title: "Privacy", text: "What this site keeps and shares" },
+          { href: "/accessibility/", title: "Accessibility", text: "Report something that does not work for you" },
+        ]}
+      />
     </>
   );
 }

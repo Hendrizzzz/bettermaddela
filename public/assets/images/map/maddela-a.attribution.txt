@@ -1,0 +1,8 @@
+Maddela seen from space on November 17, 2026, western half (121.49 to 121.7804 degrees east), for the home map
+Picture: Copernicus Sentinel-2 scene S2B_51QUU_20261117_0_L2A, true-colour bands at 10 metres, resampled to about 20 metres a pixel.
+Credit: Contains modified Copernicus Sentinel data 2026
+Source: https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/51/Q/UU/2026/11/S2B_51QUU_20261117_0_L2A/TCI.tif (Element 84 Earth Search copy of the scene)
+Rights: Copernicus Sentinel data terms, free and open for any use with credit: https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice
+Changes: Cut to 121.49 to 122.07 degrees east and 16.215 to 16.53 degrees north, reprojected to the map used on this site, brightened, colours matched to the Nueva Vizcaya and Quirino picture (region.webp), and split into two halves that overlap by 4 pixels so each file stays small.
+Original SHA-256: a6df1b2a634b00f71bb42ccde0c0a987dcf15a29d99b80051d3c8f5424fbd16d (whole picture before the split)
+Retrieved: 2026-12-31

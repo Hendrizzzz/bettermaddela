@@ -145,28 +145,3 @@ export function DotStrip({ values, current, label, format }: { values: number[];
     </div>
   );
 }
-
-/** Two bars back to back for each age group. */
-export function Pyramid({ rows, left, right, label, format }: {
-  rows: { label: string; left: number; right: number }[];
-  left: string;
-  right: string;
-  label: string;
-  format: (value: number) => string;
-}) {
-  const top = Math.max(...rows.flatMap((row) => [row.left, row.right]));
-  return (
-    <div className="pyramid" role="img" aria-label={label}>
-      <p aria-hidden="true"><strong className="text-river">{left}</strong><span>Age</span><strong className="text-forest">{right}</strong></p>
-      <ul aria-hidden="true">
-        {rows.map((row) => (
-          <li key={row.label}>
-            <span className="pyramid-side"><em>{format(row.left)}</em><i className="tone-river" style={{ width: `${(row.left / top) * 78}%` }} /></span>
-            <span className="pyramid-age">{row.label}</span>
-            <span className="pyramid-side"><i className="tone-forest" style={{ width: `${(row.right / top) * 78}%` }} /><em>{format(row.right)}</em></span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

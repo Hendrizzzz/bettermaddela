@@ -35,10 +35,10 @@ function isMobileNavigation() {
 const navLinks = [
   ["/government", "nav-government"],
   ["/barangays", "nav-barangays"],
-  ["/statistics", "nav-statistics"],
   ["/budget", "nav-budget"],
   ["/projects", "nav-projects"],
   ["/legislative", "nav-legislative"],
+  ["/statistics", "nav-statistics"],
   ["/contact", "nav-contact"],
 ] as const;
 
@@ -130,7 +130,7 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
     <header className="site-header" lang={language === "fil" ? "fil" : "en"}>
       <div className="container header-inner">
         <div className="logo-container">
-          <Link href="/" aria-label="BetterMaddela home">
+          <Link href="/">
             <Logo />
           </Link>
         </div>
@@ -156,8 +156,8 @@ export function SiteHeader({ searchIndex }: { searchIndex: SearchEntry[] }) {
               </ul>
             </li>
             {navLinks.map(([href, key]) => {
-              const current = pathname.startsWith(href) || (href === "/barangays" && pathname.startsWith("/government/barangay"));
-              const active = current && !(href === "/government" && pathname.startsWith("/government/barangay"));
+              const current = pathname.startsWith(href) || (href === "/barangays" && pathname.startsWith("/government/barangays"));
+              const active = current && !(href === "/government" && pathname.startsWith("/government/barangays"));
               return (
                 <li key={href}>
                   <Link href={href} className={active ? "active" : ""} aria-current={active ? "page" : undefined} onClick={() => { if (isMobileNavigation()) leave(); }}>{t(key)}</Link>

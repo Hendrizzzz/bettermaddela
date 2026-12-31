@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
+import { Reveal } from "@/components/layout/Reveal";
 import { TopBar, type EmergencyLine } from "@/components/TopBar";
 import { getRecord } from "@/data/civic";
 import { buildOrganizationJsonLd, serializeJsonLd } from "@/lib/data-exports";
@@ -63,6 +64,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* Pages are written in English. A translated part sets lang={language} from useLanguage(). */}
           <main id="main-content" lang="en" tabIndex={-1}>{children}</main>
           <SiteFooter />
+          <Reveal />
         </LanguageProvider>
       </body>
     </html>

@@ -36,6 +36,10 @@ const translations = {
     "footer-contribute": "Contribute on GitHub", "footer-foundation": "BetterAurora",
     "footer-attribution-note": "Adapted from BetterAurora. Attribution does not imply endorsement.",
     "footer-disclaimer": "Independent community project, not an official government website.",
+    "footer-government": "Government", "footer-transparency": "Transparency", "footer-about": "About",
+    "footer-town-officials": "Municipal officials", "footer-barangays": "Barangays", "footer-ordinances": "Ordinances",
+    "footer-budget": "Budget", "footer-projects": "Projects", "footer-statistics": "Statistics", "footer-data": "Open data downloads",
+    "info-not-official": "Not an official website of the Municipality of Maddela.", "info-independent-bold": "Independent community project.",
   },
   fil: {
     "nav-services": "Serbisyo", "nav-government": "Pamahalaan", "nav-barangays": "Barangay",
@@ -69,6 +73,10 @@ const translations = {
     "footer-contribute": "Mag-ambag sa GitHub", "footer-foundation": "BetterAurora",
     "footer-attribution-note": "Hinango mula sa BetterAurora. Hindi ibig sabihin nito na ineendorso nila ang proyektong ito.",
     "footer-disclaimer": "Malayang proyektong pangkomunidad, hindi opisyal na website ng pamahalaan.",
+    "footer-government": "Pamahalaan", "footer-transparency": "Transparency", "footer-about": "Tungkol",
+    "footer-town-officials": "Mga opisyal ng munisipyo", "footer-barangays": "Mga barangay", "footer-ordinances": "Mga ordinansa",
+    "footer-budget": "Badyet", "footer-projects": "Mga proyekto", "footer-statistics": "Estadistika", "footer-data": "I-download ang data",
+    "info-not-official": "Hindi opisyal na website ng Munisipyo ng Maddela.", "info-independent-bold": "Malayang proyektong pangkomunidad.",
   },
 } as const;
 

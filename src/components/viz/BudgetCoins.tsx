@@ -107,7 +107,7 @@ export function BudgetCoins({ lines, next, nextAsOf, nextChecked, barangays, doc
         })}
       </div>
       <p className="key" aria-hidden="true">
-        <span>One coin is ₱5 million</span>
+        <span>One mark is ₱5 million</span>
         {KINDS.map(({ kind, label }) => <span key={kind}><i className={`coin coin--${kind}`} />{label}</span>)}
       </p>
 

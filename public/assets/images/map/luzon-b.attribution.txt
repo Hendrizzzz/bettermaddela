@@ -1,0 +1,9 @@
+Northern Luzon seen from space, southern half (14.8 to 16.7532 degrees north), for the home map
+Picture: Sentinel-2 cloudless 2016, a cloud-free mosaic of Copernicus Sentinel-2 images made by EOX IT Services GmbH.
+Credit: Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)
+Source: https://s2maps.eu
+Downloaded from: https://tiles.maps.eox.at/wms (WMS layer s2cloudless, BBOX 119.8,14.8,123.0,18.7, 2000 by 2438 pixels)
+Rights: The 2016 edition of Sentinel-2 cloudless is licensed under Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+Changes: Cut to 119.8 to 123 degrees east and 14.8 to 18.7 degrees north, drawn on the map used on this site, colours matched to the Nueva Vizcaya and Quirino picture (region.webp), and split into two halves that overlap by 4 pixels so each file stays small. The site shows it only over land.
+Original SHA-256: de84b583b576fd4399492358153cf778304f6fcf5882c21b812717de5e653431 (whole picture before the split)
+Retrieved: 2026-12-31

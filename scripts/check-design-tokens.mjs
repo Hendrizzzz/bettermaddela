@@ -5,11 +5,13 @@ import { join } from "node:path";
 // Anything outside them fails the build so stray values cannot return.
 const approvedHex = new Set([
   // ink, text, surfaces
-  "0c2b2a", "17403f", "4d6364", "ffffff", "f5fafa", "eaf4f4", "d3e3e3", "bcd9dd",
-  // the mark: river and forest, with their light versions for dark surfaces
-  "0b7285", "1b6b45", "4fc3d9", "7bd3a4",
-  // the one highlight, with a darker version for text
-  "e4572e", "c23f16",
+  "12201c", "163a32", "33443f", "0f241f", "5d6d68", "ffffff", "f5f7f6", "edf1f0", "dbe2e0", "c6d0cd",
+  // the brand: Maddela forest green, with its light versions for dark surfaces
+  "1f4d43", "2a6a5d", "9cc7bb", "dfeae6",
+  // the one accent, Maddela rust, with a darker version for small text
+  "a8480f", "8a3a0b",
+  // the sea in the NASA picture on the home map, so its edge does not show; not for the interface
+  "020619",
 ]);
 const approvedRgbaChannels = new Set(["12", "255"]);
 
@@ -40,8 +42,8 @@ for (const file of readdirSync(cssDir)) {
   // Type and corners. The tokens themselves are defined in :root of system.css.
   const rules = content.replace(/:root\s*\{[\s\S]*?\n\}/, "").replace(/@font-face\s*\{[^}]*\}/g, "");
   const closed = [
-    ["font-size", /^(var\(--text-(meta|body|lead|title|large|figure|big|h2|h1|hero|giant)\)|120%|0\.9375em)$/],
-    ["font-weight", /^(400|600|700)$/],
+    ["font-size", /^(var\(--text-(small|meta|body|lead|title|large|figure|big|h2|h1|hero|giant)\)|120%|0\.9375em)$/],
+    ["font-weight", /^(400|500|600|700)$/],
     ["border-radius", /^(0|4px|50%|var\(--radius(-sm|-lg)?\)| )+$/],
   ];
   for (const [property, allowed] of closed) {
