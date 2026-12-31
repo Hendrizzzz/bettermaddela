@@ -79,7 +79,7 @@
   --map-sea: #020619;
 
   /* Type */
-  --font-display: "Source Serif 4", Georgia, serif;
+  --font-display: "Public Sans", system-ui, sans-serif;
   --font-main: "Public Sans", system-ui, sans-serif;
   --text-small: 0.9375rem;
   --text-body: 1rem;
@@ -284,7 +284,7 @@ code { font-size: 0.9375em; }
   body .site-footer { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 /* A finger gets an answer at once: the thing pressed turns quiet grey, or a shade darker */
-:is(.phone-bar a, .fold > summary, .next-steps a, .source-notes > summary, .svc-tasks a, .home-services a, .home-links a, .home-news a, .btn-secondary, .icon-btn, .dropdown-menu a):active { background-color: var(--color-track); }
+:is(.phone-bar a, .fold > summary, .next-steps a, .source-notes > summary, .svc-tasks a, .home-tasks a, .home-links a, .home-news a, .btn-secondary, .icon-btn, .dropdown-menu a):active { background-color: var(--color-track); }
 .btn-primary:active { background-color: var(--color-brand-900); }
 
 /* Small phones: a telephone says "Emergency", so the line above every page stays one line */

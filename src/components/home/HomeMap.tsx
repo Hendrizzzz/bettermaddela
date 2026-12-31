@@ -150,6 +150,12 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
       map.style.setProperty("--pl", (0.3 + 0.25 * smooth(700, 250, w)).toFixed(2));
       map.style.setProperty("--mo", smooth(260, 150, w).toFixed(3));
       map.style.setProperty("--bo", smooth(130, 75, w).toFixed(3));
+      // A close-up picture fades away before its edges would show as a square on the wider map.
+      MAP_LAYERS.forEach((item, index) => {
+        if (index < 1) return;
+        const [x0, , x1] = boxOf(item.b), wide = index < 3 ? 1 : 1.5;
+        map.style.setProperty(`--l${index}`, smooth((x1 - x0) * wide * 2, (x1 - x0) * wide * 1.05, w).toFixed(3));
+      });
       map.dataset.level = w < 100 ? "brgy" : w < 210 ? "muni" : "prov";
       const r = size();
       for (const l of labels) {
@@ -309,10 +315,16 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     box.addEventListener("pointerleave", onLeave);
     window.addEventListener("resize", render);
     render();
-    // Opening flight: the Philippines, then down to Maddela. Any touch stops it.
-    const intro = reduced() ? 0 : window.setTimeout(() => flyTo(VIEWS.maddela, 2800), 600);
+    // Opening flight, once the map is on screen: the Philippines, then down to Maddela. Any touch stops it.
+    let intro = 0;
+    const seen = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      seen.disconnect();
+      intro = window.setTimeout(() => flyTo(VIEWS.maddela, 2800), 300);
+    }, { threshold: 0.4 });
+    if (!reduced()) seen.observe(box);
     return () => {
-      stop(); clearTimeout(intro); clearTimeout(toastTimer);
+      stop(); seen.disconnect(); clearTimeout(intro); clearTimeout(toastTimer);
       map.removeEventListener("pointerdown", onDown);
       map.removeEventListener("pointermove", onMove);
       map.removeEventListener("pointerup", onUp);
@@ -334,7 +346,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
   const layer = (index: number) => {
     const item = MAP_LAYERS[index];
     const tiles = item.tiles.map((tile) => picture(tile.file, tile.b));
-    return item.feather ? <g key={item.id} mask={`url(#hm-h-${item.id})`}><g mask={`url(#hm-v-${item.id})`}>{tiles}</g></g> : <g key={item.id}>{tiles}</g>;
+    return item.feather ? <g key={item.id} mask={`url(#hm-h-${item.id})`} style={index < 1 ? undefined : { opacity: `var(--l${index}, 0)` }}><g mask={`url(#hm-v-${item.id})`}>{tiles}</g></g> : <g key={item.id}>{tiles}</g>;
   };
 
   return (

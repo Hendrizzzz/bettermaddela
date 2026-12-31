@@ -26,7 +26,7 @@ p { max-width: none; }
 .mn-flow-band { opacity: 0.28 !important; }
 .home-hero-grid > :not(.home-hero-copy), .home-common, .home-links { display: none; }
 .home-band { padding: 10px 0; }
-.home-services { break-inside: avoid; }
+.home-tasks { break-inside: avoid; }
 .svc-town img { max-height: 260px; object-fit: cover; }
 
 /* The last lines stay with the page above, never alone on a sheet. */

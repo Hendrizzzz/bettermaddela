@@ -1,82 +1,86 @@
 "use client";
 
 import Link from "next/link";
-import { useRef } from "react";
+import { useRouter } from "next/navigation";
+import { useMemo, useRef, useState } from "react";
 import { HomeMap, type HomeMapBarangay, type HomeMapCopy, type HomeMapCore } from "@/components/home/HomeMap";
 import { Notes, Sources, type SourceRow } from "@/components/services/Parts";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { SearchEntry } from "@/lib/search-index";
 
-interface Share { id: string; amount: number; percent: number }
+type PhotoId = "hero" | "dike" | "road" | "corn";
 
 export interface HomeData {
   searchIndex: SearchEntry[];
-  facts: { population: number; populationYear: number; barangays: number; households: number; householdsYear: number };
+  facts: { population: number; populationYear: number; barangays: number };
   map: { core: HomeMapCore; barangays: HomeMapBarangay[]; hall: [number, number]; populationYear: number };
   mayor: string | null;
   viceMayor: string | null;
-  council: string[];
-  electionDate: string;
   news: { id: string; title: string; publisher: string; publishedAt: string; canonicalUrl: string }[];
-  budget: { year: number; available: number; sources: Share[]; uses: Share[] };
-  finishedWorks: number;
+  budget: { year: number; available: number; allotment: number; capital: number };
+  photos: Record<PhotoId, string>;
   hotlines: { red: boolean; number: string }[];
-  records: Record<"facts" | "officials" | "budget" | "hotlines", SourceRow[]>;
+  records: Record<"facts" | "officials" | "budget" | "hotlines" | "photos", SourceRow[]>;
 }
 
 const services = [
-  { slug: "certificates", icon: "bi-file-earmark-text", en: ["Civil registry documents", "Birth, marriage and death certificates, and PSA copies"], fil: ["Mga dokumento sa civil registry", "Birth, marriage at death certificate, at kopya mula sa PSA"] },
-  { slug: "business", icon: "bi-shop", en: ["Business permits", "New and renewal applications, and where to go first"], fil: ["Business permit", "Bago at renewal, at kung saan unang pupunta"] },
-  { slug: "tax-payments", icon: "bi-cash-coin", en: ["Real property tax", "Amilyar and other local taxes and fees"], fil: ["Amilyar", "Amilyar at iba pang lokal na buwis at bayarin"] },
-  { slug: "health", icon: "bi-heart-pulse", en: ["Health services", "Hospital, clinics and barangay health stations"], fil: ["Kalusugan", "Ospital, klinika at barangay health station"] },
-  { slug: "social-services", icon: "bi-people", en: ["Social welfare", "Assistance for seniors, persons with disability and families"], fil: ["Kapakanang panlipunan", "Tulong sa senior, PWD at mga pamilya"] },
-  { slug: "education", icon: "bi-mortarboard", en: ["Education", "Public schools, school dates and help with school"], fil: ["Edukasyon", "Pampublikong paaralan, petsa ng klase at tulong sa pag-aaral"] },
-  { slug: "agriculture", icon: "bi-flower1", en: ["Agriculture", "Programs and assistance for farmers"], fil: ["Agrikultura", "Mga programa at tulong para sa magsasaka"] },
-  { slug: "public-safety", icon: "bi-shield-check", en: ["Disaster preparedness", "Storm warnings, hazards and hotlines"], fil: ["Paghahanda sa sakuna", "Babala sa bagyo, panganib at mga hotline"] },
-  { slug: "infrastructure", icon: "bi-cone-striped", en: ["Roads and buildings", "Roads, water lines, building permits and power"], fil: ["Kalsada at gusali", "Kalsada, tubig, building permit at kuryente"] },
-  { slug: "environment", icon: "bi-recycle", en: ["Environment", "Waste collection and environmental concerns"], fil: ["Kapaligiran", "Pangongolekta ng basura at usaping pangkapaligiran"] },
+  { slug: "certificates", en: ["Get a birth, marriage or death certificate", "From the municipal hall, or a PSA copy by courier"], fil: ["Kumuha ng birth, marriage o death certificate", "Sa munisipyo, o kopya ng PSA na ipapadala sa iyo"] },
+  { slug: "business", en: ["Open or renew a business", "Business permit at the municipal hall"], fil: ["Magbukas o mag-renew ng negosyo", "Business permit sa munisipyo"] },
+  { slug: "tax-payments", en: ["Pay property tax", "Amilyar and other local fees"], fil: ["Magbayad ng amilyar", "Amilyar at iba pang lokal na bayarin"] },
+  { slug: "health", en: ["See a doctor or clinic", "Hospital, clinics and barangay health stations"], fil: ["Magpatingin sa doktor o klinika", "Ospital, klinika at barangay health station"] },
+  { slug: "social-services", en: ["Ask for assistance", "For seniors, persons with disability and families"], fil: ["Humingi ng tulong", "Para sa senior, PWD at mga pamilya"] },
+  { slug: "education", en: ["Find a school or school support", "Public schools and school dates"], fil: ["Humanap ng paaralan o tulong sa pag-aaral", "Mga pampublikong paaralan at petsa ng klase"] },
+  { slug: "agriculture", en: ["Get help for farmers", "Crop insurance and the agriculture office"], fil: ["Humingi ng tulong para sa magsasaka", "Crop insurance at opisina ng agrikultura"] },
+  { slug: "public-safety", en: ["Prepare for a storm", "Warnings, hazards and hotlines"], fil: ["Maghanda sa bagyo", "Mga babala, panganib at hotline"] },
+  { slug: "infrastructure", en: ["Report a road or building problem", "Roads, water lines, building permits and power"], fil: ["Mag-ulat ng sira sa kalsada o gusali", "Kalsada, tubig, building permit at kuryente"] },
+  { slug: "environment", en: ["Ask about garbage and the environment", "Waste collection and environmental concerns"], fil: ["Magtanong tungkol sa basura at kapaligiran", "Pangongolekta ng basura at usaping pangkapaligiran"] },
 ] as const;
+
+/** Photos beside the first one, each leading to the barangay it was taken in. */
+const around = [["dike", "san-pedro"], ["road", "cabua-an"], ["corn", "diduyon"]] as const;
 
 const arrow = <i className="bi bi-arrow-right" aria-hidden="true" />;
 
 const homeCopy = {
   en: {
     title: "Maddela, Quirino",
-    lede: "Services, officials, budget, projects and ordinances of the Municipality of Maddela, compiled by volunteers from public records.",
+    lede: "Find a service, an office, your barangay, or how public money is used.",
     search: "Search",
     common: "Common searches:",
-    commons: [["Birth certificate", "/services/certificates/"], ["Business permit", "/services/business/"], ["Real property tax", "/services/tax-payments/"], ["Barangay officials", "/government/barangay-officials/"]],
-    facts: { population: (year: number) => `Population, ${year} census`, barangays: "Barangays", households: (year: number) => `Households, ${year} census` },
+    commons: [["Birth certificate", "/services/certificates/"], ["Business permit", "/services/business/"], ["Real property tax", "/services/tax-payments/"]],
     services: "Services",
-    servicesNote: "Where to go, what to bring and what it costs, for common transactions with the municipality and national agencies.",
     allServices: "All services",
-    officials: "Municipal officials",
-    directory: "Government directory",
-    mayor: ["Municipal Mayor", "Chief executive of the municipality"],
-    viceMayor: ["Municipal Vice Mayor", "Presiding officer, Sangguniang Bayan"],
-    council: "Sangguniang Bayan members",
-    elected: (date: string) => `Elected ${date}`,
+    barangays: "Find your barangay",
+    barangaysNote: (people: string, year: number, count: number) => `${people} people live in the ${count} barangays of Maddela (${year} census).`,
+    barangaysHow: "Each page lists the barangay officials, clinics, schools and public works.",
+    choose: "Choose a barangay",
+    go: "Open",
+    allBarangays: "All barangays",
+    around: "Around Maddela",
+    visit: "Places to visit",
+    photoCredit: "Photo: ",
+    photos: {
+      hero: { alt: "Concrete road through green rice and corn fields towards forested mountains", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
+      dike: { alt: "Tall stone-filled wire dike beside green fields under a blue sky", caption: "Flood dike beside the fields, San Pedro", by: "DPWH, 2026" },
+      road: { alt: "People seen from behind on a mountain road above green valleys", caption: "Paved farm road, Cabua-an", by: "DILG" },
+      corn: { alt: "Corn kernels drying in the sun on a concrete road", caption: "Corn drying on the road, Diduyon", by: "DPWH, 2025" },
+    },
+    officials: "Who runs the municipality",
+    directory: "All municipal officials",
+    barangayOfficials: "Barangay officials",
+    mayor: "Municipal Mayor",
+    viceMayor: "Municipal Vice Mayor",
     news: "News",
     allNews: "All news",
     newTab: "(opens in a new tab)",
-    budget: "Budget and finances",
-    budgetNote: (year: number) => `Where the municipality’s money came from in ${year} and how it was used, from the Statement of Receipts and Expenditures.`,
-    fullBudget: "Full budget",
-    million: (value: string) => `₱${value} million`,
-    available: (year: number) => `available in ${year}, including loans and money carried over from ${year - 1}`,
-    sources: "Sources of funds",
-    uses: "Use of funds",
-    rounded: "Shares are rounded to the nearest percent, so a bar may add up to 99 or 101.",
-    rows: {
-      allotment: "National tax allotment", loans: "Loans", carried: (year: number) => `Carried over from ${year - 1}`, local: "Local taxes and fees", grants: "Grants and other aid",
-      operations: "Operations", capital: "Infrastructure and equipment", repayments: "Loan payments", commitments: "Kept for past commitments", unspent: "Unspent at year end",
-    },
+    budget: "Public money",
+    budgetLine: (year: number, total: string) => `The municipality had ₱${total} million available in ${year}.`,
+    budgetMore: (year: number, allotment: string, capital: string) => `That includes loans and cash left from ${year - 1}. ₱${allotment} million came from its share of national taxes. ₱${capital} million was spent on infrastructure and equipment.`,
     links: [
-      ["/budget/", "Annual budget", "Appropriations, receipts and spending by year"],
-      ["/projects/", "Infrastructure projects", (count: number) => `${count.toLocaleString("en-PH")} completed works on record, mapped by barangay`],
-      ["/legislative/", "Ordinances and resolutions", "Searchable list of measures of the Sangguniang Bayan"],
-      ["/sources/#download", "Open data", "Download the records on this site as CSV or JSON"],
+      ["/budget/", "See where it came from and went"],
+      ["/projects/", "See projects on a map"],
+      ["/legislative/", "Find an ordinance"],
     ],
     hotlines: "Emergency hotlines",
     national: "National emergency",
@@ -98,40 +102,42 @@ const homeCopy = {
   },
   fil: {
     title: "Maddela, Quirino",
-    lede: "Mga serbisyo, opisyal, pondo, proyekto at ordinansa ng Munisipyo ng Maddela, tinipon ng mga boluntaryo mula sa mga pampublikong tala.",
+    lede: "Hanapin ang serbisyo, opisina, iyong barangay, o kung paano ginagamit ang pondo ng bayan.",
     search: "Hanapin",
     common: "Madalas hanapin:",
-    commons: [["Birth certificate", "/services/certificates/"], ["Business permit", "/services/business/"], ["Amilyar", "/services/tax-payments/"], ["Mga opisyal ng barangay", "/government/barangay-officials/"]],
-    facts: { population: (year: number) => `Populasyon, census ${year}`, barangays: "Mga barangay", households: (year: number) => `Mga sambahayan, census ${year}` },
+    commons: [["Birth certificate", "/services/certificates/"], ["Business permit", "/services/business/"], ["Amilyar", "/services/tax-payments/"]],
     services: "Mga serbisyo",
-    servicesNote: "Saan pupunta, ano ang dadalhin at magkano, para sa mga karaniwang transaksyon sa munisipyo at sa mga ahensya ng bansa.",
     allServices: "Lahat ng serbisyo",
-    officials: "Mga opisyal ng munisipyo",
-    directory: "Direktoryo ng pamahalaan",
-    mayor: ["Punong Bayan", "Punong tagapagpaganap ng munisipyo"],
-    viceMayor: ["Pangalawang Punong Bayan", "Namumuno sa Sangguniang Bayan"],
-    council: "Mga kasapi ng Sangguniang Bayan",
-    elected: (date: string) => `Nahalal noong ${date}`,
+    barangays: "Hanapin ang iyong barangay",
+    barangaysNote: (people: string, year: number, count: number) => `${people} katao ang nakatira sa ${count} barangay ng Maddela (census ng ${year}).`,
+    barangaysHow: "Nasa bawat pahina ang mga opisyal ng barangay, klinika, paaralan at proyekto.",
+    choose: "Pumili ng barangay",
+    go: "Buksan",
+    allBarangays: "Lahat ng barangay",
+    around: "Sa paligid ng Maddela",
+    visit: "Mga lugar na mapupuntahan",
+    photoCredit: "Larawan: ",
+    photos: {
+      hero: { alt: "Kongkretong kalsada sa gitna ng palayan at maisan patungo sa magubat na bundok", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
+      dike: { alt: "Mataas na dike na bato at alambre sa tabi ng luntiang bukirin", caption: "Dike laban sa baha sa tabi ng bukirin, San Pedro", by: "DPWH, 2026" },
+      road: { alt: "Mga taong nakatalikod sa kalsada sa bundok, sa itaas ng luntiang lambak", caption: "Sementadong farm road, Cabua-an", by: "DILG" },
+      corn: { alt: "Mga butil ng mais na ibinibilad sa kongkretong kalsada", caption: "Ibinibilad na mais sa kalsada, Diduyon", by: "DPWH, 2025" },
+    },
+    officials: "Sino ang namumuno sa munisipyo",
+    directory: "Lahat ng opisyal ng munisipyo",
+    barangayOfficials: "Mga opisyal ng barangay",
+    mayor: "Punong Bayan",
+    viceMayor: "Pangalawang Punong Bayan",
     news: "Balita",
     allNews: "Lahat ng balita",
     newTab: "(magbubukas sa bagong tab)",
-    budget: "Pondo at pananalapi",
-    budgetNote: (year: number) => `Saan galing ang pera ng munisipyo noong ${year} at saan ito ginamit, mula sa Statement of Receipts and Expenditures.`,
-    fullBudget: "Buong pondo",
-    million: (value: string) => `₱${value} milyon`,
-    available: (year: number) => `magagamit noong ${year}, kasama ang utang at perang natira mula ${year - 1}`,
-    sources: "Pinagmulan ng pondo",
-    uses: "Gamit ng pondo",
-    rounded: "Bilugan sa pinakamalapit na porsiyento ang bawat bahagi, kaya maaaring 99 o 101 ang kabuuan.",
-    rows: {
-      allotment: "Bahagi sa buwis ng bansa (NTA)", loans: "Utang", carried: (year: number) => `Natira mula ${year - 1}`, local: "Lokal na buwis at bayarin", grants: "Grant at iba pang tulong",
-      operations: "Operasyon", capital: "Imprastraktura at kagamitan", repayments: "Bayad sa utang", commitments: "Nakalaan sa naunang pangako", unspent: "Hindi nagastos sa katapusan ng taon",
-    },
+    budget: "Pera ng bayan",
+    budgetLine: (year: number, total: string) => `May ₱${total} milyon na magagamit ang munisipyo noong ${year}.`,
+    budgetMore: (year: number, allotment: string, capital: string) => `Kasama rito ang utang at perang natira mula ${year - 1}. ₱${allotment} milyon ang galing sa bahagi nito sa buwis ng bansa. ₱${capital} milyon ang ginastos sa imprastraktura at kagamitan.`,
     links: [
-      ["/budget/", "Taunang pondo", "Laan, kita at gastos bawat taon"],
-      ["/projects/", "Mga proyektong imprastraktura", (count: number) => `${count.toLocaleString("en-PH")} natapos na proyektong nakatala, nakamapa ayon sa barangay`],
-      ["/legislative/", "Mga ordinansa at resolusyon", "Listahan ng mga panukala ng Sangguniang Bayan na mahahanap"],
-      ["/sources/#download", "Bukas na datos", "I-download ang mga tala ng site na ito bilang CSV o JSON"],
+      ["/budget/", "Tingnan kung saan galing at napunta"],
+      ["/projects/", "Tingnan ang mga proyekto sa mapa"],
+      ["/legislative/", "Maghanap ng ordinansa"],
     ],
     hotlines: "Mga emergency hotline",
     national: "Pambansang emergency",
@@ -163,33 +169,27 @@ export function HomeView({ data }: { data: HomeData }) {
   const longDate = (value: string) => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${value}T00:00:00+08:00`));
   const searchBox = useRef<HTMLDivElement>(null);
   const { year } = data.budget;
-  const rowName = (id: string) => {
-    const name = copy.rows[id as keyof typeof copy.rows];
-    return typeof name === "function" ? name(year) : name;
-  };
+  const router = useRouter();
+  const barangayNames = useMemo(() => [...data.map.barangays].sort((left, right) => left.name.localeCompare(right.name)), [data.map.barangays]);
   const mapCopy: HomeMapCopy = {
     ...copy.map,
     people: (count) => (language === "fil" ? `${count} katao noong ${data.map.populationYear}` : `${count} people in ${data.map.populationYear}`),
     credit: "© OCHA, NASA, EOX, Copernicus Sentinel",
     creditTitle: CREDIT_TITLE,
   };
-  const bar = (title: string, list: Share[]) => (
-    <div className="home-stack">
-      <h3>{title}</h3>
-      <div className="home-bar" role="img" aria-label={`${title}: ${list.map((row) => `${rowName(row.id)} ${row.percent}%`).join(", ")}`}>
-        {list.map((row, index) => <i key={row.id} className={`grow-x tone-${row.id}`} style={{ flex: row.amount, "--i": index } as React.CSSProperties} />)}
-      </div>
-      <ul className="home-keys">
-        {list.map((row) => <li key={row.id}><i className={`tone-${row.id}`} aria-hidden="true" /><b>{row.percent}%</b><span>{rowName(row.id)}</span></li>)}
-      </ul>
-    </div>
+  const [barangay, setBarangay] = useState("");
+  const millions = (value: number) => format(Math.round(value / 1e6));
+  const picture = (id: PhotoId, first = false) => (
+    <img src={data.photos[id]} alt={copy.photos[id].alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
   );
+  const caption = (id: PhotoId) => <figcaption>{copy.photos[id].caption}<span>{copy.photoCredit}{copy.photos[id].by}</span></figcaption>;
 
   return (
     <div lang={language} className="home">
       <section className="home-hero">
-        <div className="container home-hero-grid">
-          <div className="home-hero-copy">
+        <div className="container">
+          <figure className="home-hero-photo">{picture("hero", true)}{caption("hero")}</figure>
+          <div className="home-start">
             <h1>{copy.title}</h1>
             <p className="home-lede">{copy.lede}</p>
             <div className="home-search" ref={searchBox}>
@@ -200,11 +200,40 @@ export function HomeView({ data }: { data: HomeData }) {
               <span>{copy.common}</span>
               {copy.commons.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
             </p>
-            <dl className="home-facts" data-r>
-              <div><dt>{copy.facts.population(data.facts.populationYear)}</dt><dd data-count={data.facts.population}>{format(data.facts.population)}</dd></div>
-              <div><dt>{copy.facts.barangays}</dt><dd>{data.facts.barangays}</dd></div>
-              <div><dt>{copy.facts.households(data.facts.householdsYear)}</dt><dd data-count={data.facts.households}>{format(data.facts.households)}</dd></div>
-            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section className="home-band">
+        <div className="container home-side">
+          <div className="home-side-head">
+            <h2>{copy.services}</h2>
+            <Link className="home-more" href="/services/">{copy.allServices} {arrow}</Link>
+          </div>
+          <ul className="home-tasks">
+            {services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}/`}><h3>{service[language][0]}</h3><p>{service[language][1]}</p></Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="home-find">
+        <div className="container home-find-grid">
+          <div className="home-find-copy">
+            <h2>{copy.barangays}</h2>
+            <p>{copy.barangaysNote(format(data.facts.population), data.facts.populationYear, data.facts.barangays)} {copy.barangaysHow}</p>
+            <form className="home-pick" onSubmit={(event) => { event.preventDefault(); if (barangay) router.push(`/government/barangays/${barangay}/`); }}>
+              <label className="sr-only" htmlFor="home-barangay">{copy.choose}</label>
+              <select id="home-barangay" required value={barangay} onChange={(event) => setBarangay(event.target.value)}>
+                <option value="">{copy.choose}</option>
+                {barangayNames.map((entry) => <option key={entry.slug} value={entry.slug}>{entry.name}</option>)}
+              </select>
+              <button type="submit">{copy.go}</button>
+            </form>
+            <Link className="home-more" href="/barangays/">{copy.allBarangays} {arrow}</Link>
             <Sources rows={data.records.facts} />
           </div>
           <HomeMap core={data.map.core} barangays={data.map.barangays} hall={data.map.hall} copy={mapCopy} />
@@ -214,40 +243,21 @@ export function HomeView({ data }: { data: HomeData }) {
       <section className="home-band">
         <div className="container">
           <div className="home-head">
-            <div><h2>{copy.services}</h2><p>{copy.servicesNote}</p></div>
-            <Link className="home-more" href="/services/">{copy.allServices} {arrow}</Link>
+            <h2>{copy.around}</h2>
+            <Link className="home-more" href="/visit/">{copy.visit} {arrow}</Link>
           </div>
-          <ul className="home-services" data-r>
-            {services.map((service, index) => (
-              <li key={service.slug} className="rise" style={{ "--i": index % 5 } as React.CSSProperties}>
-                <Link href={`/services/${service.slug}/`}>
-                  <i className={`bi ${service.icon}`} aria-hidden="true" />
-                  <h3>{service[language][0]}</h3>
-                  <p>{service[language][1]}</p>
-                </Link>
-              </li>
+          <div className="home-photos">
+            {around.map(([id, slug]) => (
+              <Link key={id} href={`/government/barangays/${slug}/`}><figure>{picture(id)}{caption(id)}</figure></Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <section className="home-band home-band--alt">
+      <section className="home-band home-band--line">
         <div className="container home-two">
           <div>
-            <div className="home-col-head"><h2>{copy.officials}</h2><Link className="home-more" href="/government/">{copy.directory} {arrow}</Link></div>
-            <div className="home-leads">
-              {([[data.mayor, copy.mayor], [data.viceMayor, copy.viceMayor]] as const).map(([name, [role, note]]) => name && (
-                <div className="home-official" key={role}><span className="home-role">{role}</span><span className="home-who" lang="en">{name}</span><span className="home-note">{note}</span></div>
-              ))}
-            </div>
-            <div className="home-council">
-              <h3>{copy.council}</h3>
-              <p>{copy.elected(longDate(data.electionDate))}</p>
-              <ul lang="en">{data.council.map((name) => <li key={name}>{name}</li>)}</ul>
-            </div>
-          </div>
-          <div>
-            <div className="home-col-head"><h2>{copy.news}</h2><Link className="home-more" href="/news/">{copy.allNews} {arrow}</Link></div>
+            <h2>{copy.news}</h2>
             <ul className="home-news">
               {data.news.map((item) => (
                 <li key={item.id}>
@@ -256,31 +266,29 @@ export function HomeView({ data }: { data: HomeData }) {
                 </li>
               ))}
             </ul>
+            <Link className="home-more" href="/news/">{copy.allNews} {arrow}</Link>
+          </div>
+          <div>
+            <h2>{copy.officials}</h2>
+            <dl className="home-leads">
+              {([[data.mayor, copy.mayor], [data.viceMayor, copy.viceMayor]] as const).map(([name, role]) => name && (
+                <div key={role}><dt>{role}</dt><dd lang="en">{name}</dd></div>
+              ))}
+            </dl>
+            <p className="home-links"><Link className="home-more" href="/government/">{copy.directory} {arrow}</Link><Link className="home-more" href="/government/barangay-officials/">{copy.barangayOfficials} {arrow}</Link></p>
           </div>
           <div className="home-two-wide"><Sources rows={data.records.officials} /></div>
         </div>
       </section>
 
-      <section className="home-band">
-        <div className="container">
-          <div className="home-head">
-            <div><h2>{copy.budget}</h2><p>{copy.budgetNote(year)}</p></div>
-            <Link className="home-more" href="/budget/">{copy.fullBudget} {arrow}</Link>
-          </div>
-          <div className="home-budget">
-            <div className="home-chart" data-r>
-              <p className="home-total"><strong>{copy.million(format(Math.round(data.budget.available / 1e6)))}</strong><span>{copy.available(year)}</span></p>
-              {bar(copy.sources, data.budget.sources)}
-              {bar(copy.uses, data.budget.uses)}
-              <Sources rows={data.records.budget} />
-            </div>
-            <ul className="home-links">
-              {copy.links.map(([href, title, text]) => (
-                <li key={href}>
-                  <Link href={href}><h3>{title}</h3><p>{typeof text === "function" ? text(data.finishedWorks) : text}</p>{arrow}</Link>
-                </li>
-              ))}
-            </ul>
+      <section className="home-band home-band--line">
+        <div className="container home-side">
+          <h2>{copy.budget}</h2>
+          <div className="home-money">
+            <p className="home-money-line">{copy.budgetLine(year, millions(data.budget.available))}</p>
+            <p>{copy.budgetMore(year, millions(data.budget.allotment), millions(data.budget.capital))}</p>
+            <p className="home-links">{copy.links.map(([href, label]) => <Link key={href} className="home-more" href={href}>{label} {arrow}</Link>)}</p>
+            <Sources rows={data.records.budget} />
           </div>
         </div>
       </section>
@@ -300,9 +308,7 @@ export function HomeView({ data }: { data: HomeData }) {
         </div>
       </section>
 
-      <Notes rows={[...data.records.facts, ...data.records.officials, ...data.records.budget, ...data.records.hotlines]}>
-        <p>{copy.rounded}</p>
-      </Notes>
+      <Notes rows={[...data.records.facts, ...data.records.officials, ...data.records.budget, ...data.records.hotlines, ...data.records.photos]} />
     </div>
   );
 }
