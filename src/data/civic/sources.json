@@ -4963,6 +4963,45 @@
       "verifier": "research-agent:doh-nhfr-2026-12",
       "sourceState": "active",
       "notes": "Confirms NHFR is the official masterlist of health facilities in the Philippines and that Barangay Health Stations require a permanent structure, assigned health personnel, and FHSIS reporting to receive an NHFR code."
+    },
+    {
+      "id": "nasa-gibs-blue-marble-2026-12-31",
+      "title": "NASA Global Imagery Browse Services: Blue Marble Next Generation",
+      "publisher": "NASA Global Imagery Browse Services",
+      "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION=1.1.1&LAYERS=BlueMarble_NextGeneration&STYLES=&SRS=EPSG:4326&BBOX=116,4.3,127.2,21.3&WIDTH=1680&HEIGHT=2550&FORMAT=image/jpeg",
+      "documentType": "dataset",
+      "effectivePeriod": "Blue Marble Next Generation mosaic, as served on retrieval",
+      "retrievedAt": "2026-12-31",
+      "verifiedAt": "2026-12-31",
+      "verifier": "claude-redesign-2026-12-31",
+      "sourceState": "active",
+      "notes": "The exact map request the picture was downloaded with."
+    },
+    {
+      "id": "nasa-media-guidelines-2026-12-31",
+      "title": "Images and Media Usage Guidelines",
+      "publisher": "NASA",
+      "url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "documentType": "webpage",
+      "effectivePeriod": "Terms current on retrieval",
+      "retrievedAt": "2026-12-31",
+      "verifiedAt": "2026-12-31",
+      "verifier": "claude-redesign-2026-12-31",
+      "sourceState": "active",
+      "notes": "Says NASA content is generally not subject to copyright in the United States, may be used for informational purposes including web pages, and asks that NASA be acknowledged as the source."
+    },
+    {
+      "id": "eox-s2cloudless-2016-wms",
+      "title": "EOX::Maps map service: Sentinel-2 cloudless layer for 2016",
+      "publisher": "EOX IT Services GmbH",
+      "url": "https://tiles.maps.eox.at/wms?service=WMS&request=GetCapabilities&version=1.1.1",
+      "documentType": "dataset",
+      "effectivePeriod": "2016 mosaic, as served on retrieval",
+      "retrievedAt": "2026-12-31",
+      "verifiedAt": "2026-12-31",
+      "verifier": "claude-redesign-2026-12-31",
+      "sourceState": "active",
+      "notes": "The service description names layer s2cloudless as the 2016 edition, released under Creative Commons Attribution 4.0 International, and gives the credit line."
     }
   ]
 }

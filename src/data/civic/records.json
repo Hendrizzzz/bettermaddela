@@ -20012,6 +20012,30 @@
             "sha256": "f33a862456ff5ea43cc8eca2b623cb9fe0c7d7c7628f55c258dcaaa0594e9f98",
             "dimensions": "1080x608",
             "bytes": 81090
+          },
+          {
+            "name": "/assets/images/map/maddela-a.webp",
+            "sha256": "097a1e86976d782e8d9a782fa6fdc265554f28302615ee592f5f0ce7df8a671b",
+            "dimensions": "1613x1750",
+            "bytes": 618258
+          },
+          {
+            "name": "/assets/images/map/maddela-b.webp",
+            "sha256": "8d04974e4d3fb8f5091888d8c0ccbdc78464e4d5d6a779570b7281753407aa0d",
+            "dimensions": "1613x1750",
+            "bytes": 485836
+          },
+          {
+            "name": "/assets/images/map/town-a.webp",
+            "sha256": "62ffb30868457ae99c154e29df468d3026487619b4161b6fa41eba0cec822b2f",
+            "dimensions": "2444x1257",
+            "bytes": 567444
+          },
+          {
+            "name": "/assets/images/map/town-b.webp",
+            "sha256": "c226a7c5e0ae56d9b414d8fec37eb1288b931f30038ad65506045e9047185d8e",
+            "dimensions": "2444x1258",
+            "bytes": 601844
           }
         ],
         "credit": "Contains modified Copernicus Sentinel data 2026",
@@ -20020,7 +20044,7 @@
         "capturedAt": "2026-11-17",
         "sceneId": "S2B_51QUU_20261117_0_L2A",
         "modified": true,
-        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown. The area outside Maddela is painted one flat colour in the whole-municipality files, which keeps them small.",
+        "changes": "Red, green and blue bands were cropped, reprojected to the map used on this site, brightened and saved at screen size. Edges outside the downloaded scene are not shown. The area outside Maddela is painted one flat colour in the whole-municipality files, which keeps them small. The four close-up files for the home map were also colour-matched to the Nueva Vizcaya and Quirino picture and split into halves.",
         "limitations": "Taken on one day, November 17, 2026. Things smaller than about 10 meters do not show."
       },
       "sourceIds": [
@@ -20067,7 +20091,7 @@
       "nextReviewOn": "2027-12-22",
       "updateCadence": "manual",
       "owner": "BetterMaddela place and hazards reviewer",
-      "notes": "True colour from bands 4, 3 and 2 at 10 m. One picture covers the municipality, one covers the town and the San Pedro Bridge, and one frames each barangay.",
+      "notes": "True colour from bands 4, 3 and 2 at 10 m. One picture covers the municipality, one covers the town and the San Pedro Bridge, and one frames each barangay. The project owner accepted the four home map files on 2026-12-31 (owner-approval-2026-12-31).",
       "acceptedBy": "bettermaddela-review-2026-12-23-c",
       "acceptedAt": "2026-12-23T10:07:04+08:00"
     },
@@ -41563,6 +41587,132 @@
       "nextReviewOn": "2027-03-30",
       "acceptedBy": "owner-approval-2026-12-30",
       "acceptedAt": "2026-12-30T11:26:00+08:00"
+    },
+    {
+      "id": "philippines-blue-marble-home-map",
+      "type": "media-item",
+      "label": "Satellite picture of the Philippines",
+      "data": {
+        "files": [
+          {
+            "name": "/assets/images/map/philippines.webp",
+            "sha256": "65bb34399c94fc10781a5f8df901082e2e6c6a462da401ff6a8f6718d44d363d",
+            "dimensions": "1680x2550",
+            "bytes": 123022
+          }
+        ],
+        "credit": "NASA Blue Marble Next Generation",
+        "license": "NASA media usage guidelines (generally not subject to copyright in the United States; credit NASA)",
+        "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+        "modified": true,
+        "changes": "Cut to the Philippines, drawn on the map used on this site and saved at 1680 by 2550 pixels.",
+        "limitations": "A cloud-free mosaic, not a picture of one day. Things smaller than about 700 meters do not show."
+      },
+      "sourceIds": [
+        "nasa-gibs-blue-marble-2026-12-31",
+        "nasa-media-guidelines-2026-12-31"
+      ],
+      "claimSources": {
+        "files": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "credit": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "license": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "licenseUrl": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "modified": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "changes": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ],
+        "limitations": [
+          "nasa-gibs-blue-marble-2026-12-31",
+          "nasa-media-guidelines-2026-12-31"
+        ]
+      },
+      "status": "verified",
+      "updateCadence": "manual",
+      "owner": "BetterMaddela projects and media data steward",
+      "effectiveFrom": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "nextReviewOn": "2027-12-31",
+      "notes": "The widest background of the home map. Use does not imply that NASA endorses this site.",
+      "acceptedBy": "owner-approval-2026-12-31",
+      "acceptedAt": "2026-12-31T08:43:45+08:00"
+    },
+    {
+      "id": "northern-luzon-s2cloudless-2016-home-map",
+      "type": "media-item",
+      "label": "Satellite picture of northern Luzon, 2016",
+      "data": {
+        "files": [
+          {
+            "name": "/assets/images/map/luzon-a.webp",
+            "sha256": "95ecea3de2fea7f4b98f36c09261026aa034535edf94b69ed2e6eba04bcd2c71",
+            "dimensions": "2000x1221",
+            "bytes": 358052
+          },
+          {
+            "name": "/assets/images/map/luzon-b.webp",
+            "sha256": "595b002f098815c87ee6d2268614a31223505c6514fea8d52ebb49a46e4bc580",
+            "dimensions": "2000x1221",
+            "bytes": 437120
+          }
+        ],
+        "credit": "EOxCloudless https://cloudless.eox.at by EOX IT Services GmbH (Contains modified Copernicus Sentinel data 2016)",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "modified": true,
+        "changes": "Cut to northern Luzon, colours matched to the Nueva Vizcaya and Quirino picture, shown only over land, and split into two halves.",
+        "limitations": "Shows 2016, so newer roads and buildings are missing."
+      },
+      "sourceIds": [
+        "eox-s2cloudless-2016-wms"
+      ],
+      "claimSources": {
+        "files": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "credit": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "license": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "licenseUrl": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "modified": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "changes": [
+          "eox-s2cloudless-2016-wms"
+        ],
+        "limitations": [
+          "eox-s2cloudless-2016-wms"
+        ]
+      },
+      "status": "verified",
+      "updateCadence": "manual",
+      "owner": "BetterMaddela projects and media data steward",
+      "effectiveFrom": "2026-12-31",
+      "lastVerified": "2026-12-31",
+      "nextReviewOn": "2027-12-31",
+      "notes": "The middle background of the home map. Only the 2016 edition is free for this use; later editions have other terms.",
+      "acceptedBy": "owner-approval-2026-12-31",
+      "acceptedAt": "2026-12-31T08:43:45+08:00"
     }
   ]
 }

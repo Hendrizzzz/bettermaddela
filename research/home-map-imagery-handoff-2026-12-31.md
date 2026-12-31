@@ -1,25 +1,9 @@
 # Home map pictures: candidate media records (2026-12-31)
 
-Prepared by Claude Code during the redesign. **Not accepted.** The data contract says a
-reviewer other than the preparer must accept a record, so these stay out of
-`src/data/civic/` until the project owner, or a reviewer the owner names, checks them.
-The redesign must not be merged or deployed before that, because the home page shows
-these pictures.
-
-What the reviewer checks:
-
-- [ ] NASA's media guidelines allow this use, and the credit is enough:
-      https://www.nasa.gov/nasa-brand-center/images-and-media/
-- [ ] The EOX service calls layer `s2cloudless` the 2016 edition under CC BY 4.0:
-      https://tiles.maps.eox.at/wms?service=WMS&request=GetCapabilities&version=1.1.1
-- [ ] The four close-up files come from the scene already recorded in
-      `maddela-satellite-image-2026-11-17`.
-- [ ] The credits show on the map and in the `.attribution.txt` files in
-      `public/assets/images/map/`.
-
-After acceptance, add the sources to `sources.json` and the two records to `records.json`
-with `status: verified`, the reviewer in `acceptedBy`, `acceptedAt`, `lastVerified` and
-`nextReviewOn`. Add the four files below to `maddela-satellite-image-2026-11-17`.
+Prepared by Claude Code during the redesign. **Accepted by the project owner on
+2026-12-31** (`owner-approval-2026-12-31`), after being shown the sources, licences and
+credits below. The records are now in `src/data/civic/`, which is the version to trust.
+The rest of this file is kept as the evidence that was reviewed.
 
 ## Candidate sources
 
