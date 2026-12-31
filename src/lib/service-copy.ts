@@ -45,7 +45,7 @@ export const serviceCopy = {
       environment: ["Waste and environment", "Who to ask about garbage, and the land seen from above."],
     } as Record<string, [string, string]>,
     index: {
-      title: "Services", search: "Search a service, office or barangay",
+      title: "Services", search: "What do you need to do?",
       tasks: {
         certificates: "Municipal Civil Registrar, or a PSA copy by courier", business: "Business permit at the municipal hall", "tax-payments": "Amilyar, business tax and BIR land values",
         health: (total: number, year: string, every: boolean) => `${total} health facilities${every ? ", a health station in every barangay" : ""} (DOH, ${year})`,
@@ -60,7 +60,6 @@ export const serviceCopy = {
     health2: { kpiFacilities: (date: string) => `Health facilities on DOH’s list, ${date}`, kpiStations: "Barangays with a health station", kpiPhilHealth: (year: number) => `Places on PhilHealth’s ${year} lists` },
     education2: { kpiSchools: (sy: string) => `Schools, SY ${sy}`, kpiLearners: (sy: string) => `Learners, SY ${sy}`, kpiPublic: "Public schools" },
     other: "Something else?", officials: "Find your barangay officials", mayorEmail: "Mayor’s office email:", from: "to",
-    download: (label: string) => `Download ${label}:`, allDownloads: "All data downloads",
     place: {
       directions: "Get directions", map: "See on map", hallName: "Municipal hall", mapAlt: (name: string) => `Street map showing where ${name} is. Opens directions.`,
       mine: "Your barangay", choose: "Choose your barangay", see: (name: string) => `See ${name}`,
@@ -158,7 +157,7 @@ export const serviceCopy = {
       prices: "Rice and food prices", pricesNote: "What food costs in Quirino now and a year ago", rain: "Storms and rain by month", rainNote: "When the wet months usually come",
       unknown: "Free seeds, fertilizer and office hours are not confirmed yet.",
     },
-    storms: {
+    storms: { weather: "Weather now",
       warnings: "See the official warnings", pagasa: "PAGASA rain and storm warnings", pagasaNote: "Northern Luzon, Maddela included", hazard: "Is my house at risk?", hazardNote: "Flood, landslide and earthquake map, HazardHunterPH",
       centers: "Ask now where to evacuate", centersFor: "We have no confirmed list of evacuation centers. Ask your barangay or the municipal hall before a storm, not during it.",
       past: "Storms in Maddela", pastNote: "Which ones drove families from home",
@@ -186,7 +185,6 @@ export const serviceCopy = {
   fil: {
     home: "Home", services: "Mga serbisyo", hall: "Munisipyo, Poblacion Norte", free: "Libre",
     other: "Iba ba ang kailangan mo?", officials: "Hanapin ang mga opisyal ng barangay mo", mayorEmail: "Email ng opisina ng mayor:", from: "hanggang",
-    download: (label: string) => `I-download ang ${label}:`, allDownloads: "Lahat ng mada-download na datos",
     calendarNote: "Maaaring baguhin ng Sangguniang Bayan ang mga petsang ito.",
     view: {
       inPerson: "Personal na pumunta", delivered: "Ipa-deliver", step: (n: number) => `Hakbang ${n}`, dates: "Mga petsa", call: "Tumawag", ask: "Magtanong muna", online: "Online", free: "Libre",
@@ -331,7 +329,7 @@ export const serviceCopy = {
       prices: "Presyo ng bigas at pagkain", pricesNote: "Presyo sa Quirino ngayon at noong isang taon", rain: "Bagyo at ulan bawat buwan", rainNote: "Kung kailan karaniwang maulan",
       unknown: "Hindi pa namin nakukumpirma ang tungkol sa libreng binhi, abono at oras ng opisina.",
     },
-    storms: {
+    storms: { weather: "Panahon ngayon",
       warnings: "Tingnan ang opisyal na babala", pagasa: "Babala ng PAGASA sa ulan at bagyo", pagasaNote: "Northern Luzon, kasama ang Maddela", hazard: "Delikado ba sa bahay ko?", hazardNote: "Mapa ng baha, guho ng lupa at lindol, HazardHunterPH",
       centers: "Alamin na ngayon kung saan lilikas", centersFor: "Wala pa kaming tiyak na listahan ng evacuation center. Magtanong sa barangay o munisipyo bago ang bagyo, hindi habang bumabagyo.",
       past: "Mga bagyo sa Maddela", pastNote: "Alin ang nagpalikas ng mga pamilya",

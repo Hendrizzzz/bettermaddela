@@ -53,7 +53,7 @@ const entries: SearchEntry[] = [
   { kind: "page", href: "/statistics#prices", label: { en: "Rice and food prices", fil: "Presyo ng bigas at pagkain" }, keywords: "price cost eggs itlog chicken manok pork baboy fish isda tilapia bagas" },
   { kind: "page", href: "/statistics#power", label: { en: "How much higher is your light bill?", fil: "Gaano tumaas ang bayad sa ilaw?" }, keywords: "electricity electric rate bill singil" },
   { kind: "page", href: "/statistics#storms", label: { en: "Storms and rain in Maddela", fil: "Bagyo at ulan sa Maddela" }, keywords: "typhoon uwan" },
-  { kind: "page", href: "/#weather", label: { en: "Weather now", fil: "Panahon ngayon" }, keywords: "forecast temperature rain ulan init today tomorrow bukas" },
+  { kind: "page", href: "/services/public-safety#weather", label: { en: "Weather now", fil: "Panahon ngayon" }, keywords: "forecast temperature rain ulan init today tomorrow bukas" },
   { kind: "page", href: "/budget", label: { en: "Where the money goes", fil: "Saan napupunta ang pera" }, keywords: "budget badyet transparency spending income procurement bidding disclosure loan utang finance gastos pondo national gaa bettergov people 2027 pambansa barangay finances barangay accounts coa" },
   { kind: "page", href: "/projects", label: { en: "Public works map", fil: "Mapa ng mga proyekto" }, keywords: "project projects infrastructure road bridge building flood control dpwh contract contractor kalsada tulay" },
   { kind: "page", href: "/legislative", label: { en: "Ordinances", fil: "Mga ordinansa" }, keywords: "legislative resolution laws batas town rules curfew minors videoke karaoke market days palengke helmet smoking sigarilyo speed limit junk food jeep jeepney tricycle traysikel fare" },

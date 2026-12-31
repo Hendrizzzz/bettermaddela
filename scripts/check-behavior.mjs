@@ -19,6 +19,15 @@ async function open(page, path) {
   await until(page, `${path} never became interactive`, () => Object.keys(document.querySelector("#main-content") ?? {}).some((key) => key.startsWith("__reactFiber")), undefined, 30000);
 }
 
+/** Opens a row that holds more of a page, the way a visitor does. */
+async function unfold(page, id) {
+  const fold = page.locator(`details#${id}`);
+  if (!(await fold.evaluate((node) => node.open))) await fold.locator("> summary").click();
+  return fold;
+}
+/** Files and records are listed in "Sources and notes" at the end of a page. */
+const notes = (page) => unfold(page, "sources-and-notes");
+
 /** One visit with one purpose. Script errors and missing files fail it. Tried twice at most: a real break fails both times. */
 async function story(title, path, { clock, ...options }, run) {
   told += 1;
@@ -109,6 +118,20 @@ await story("the home map zooms with its buttons, without a wheel or a pinch", "
   await page.locator("main .hm-zoom button").last().click();
   await page.locator("main .hm-zoom button").last().click();
   if ((await width()) <= start) throw new Error("the minus button did not zoom out");
+});
+
+await story("on a phone the bar at the bottom goes to the four main places and never covers the end of a page", "/", phone, async (page) => {
+  const bar = page.locator("nav.phone-bar");
+  for (const path of ["/services/", "/barangays/", "/contact/", "/"]) {
+    await bar.locator(`a[href="${path}"]`).click();
+    await page.waitForURL((url) => url.pathname === path);
+    await until(page, `${path} is not marked as the place you are`, (want) => document.querySelector("nav.phone-bar [aria-current]")?.getAttribute("href") === want, path);
+  }
+  const hidden = await page.evaluate(() => {
+    scrollTo({ top: document.body.scrollHeight, behavior: "instant" });
+    return document.querySelector(".footer-bottom").getBoundingClientRect().bottom > document.querySelector("nav.phone-bar").getBoundingClientRect().top;
+  });
+  if (hidden) throw new Error("the bar covers the last lines of the page");
 });
 
 if (name !== "firefox") await story("on a touch screen the first tap names a barangay and the second opens it", "/", { ...phone, reducedMotion: "reduce" }, async (page) => {
@@ -222,6 +245,7 @@ await story("ordinance search shows only what matches", "/legislative/", {}, asy
 });
 
 await story("the storm map starts, pauses, jumps and shows a month", "/statistics/", {}, async (page) => {
+  await unfold(page, "storms");
   const box = page.locator("[data-mode]").filter({ has: page.getByRole("slider", { name: /storm/i }) });
   await box.locator('[role="img"]').first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   await box.and(page.locator('[data-mode="playing"]')).waitFor();
@@ -238,6 +262,7 @@ await story("the storm map starts, pauses, jumps and shows a month", "/statistic
 });
 
 await story("the storm map stays still for people who ask for less motion", "/statistics/", { reducedMotion: "reduce" }, async (page) => {
+  await unfold(page, "storms");
   const box = page.locator("[data-mode]").filter({ has: page.getByRole("slider", { name: /storm/i }) });
   await box.locator('[role="img"]').first().evaluate((node) => node.scrollIntoView({ block: "center", behavior: "instant" }));
   const moved = await box.and(page.locator('[data-mode="playing"]')).waitFor({ timeout: 3000 }).then(() => true, () => false);
@@ -380,17 +405,19 @@ await story("a barangay page shows its schools and BIR land tax values, and the 
   const schools = page.locator("#schools");
   await schools.getByRole("heading", { level: 2 }).waitFor();
   if (!(await schools.locator("ul.facil-schools li").count())) throw new Error("Poblacion Norte lists no schools");
-  const zonal = page.locator("#zonal-values");
+  const zonal = await unfold(page, "zonal-values");
   const zonalText = await zonal.innerText();
   if (!zonalText.includes("030-2022")) throw new Error("BIR zonal values do not cite Department Order 030-2022");
-  await zonal.locator("details > summary").click();
+  await zonal.locator(".fold-body details > summary").click();
   if (!(await zonal.locator("tbody tr").count())) throw new Error("BIR zonal values table has no rows");
-  await zonal.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
+  await (await notes(page)).locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
   await open(page, "/services/tax-payments/");
   const taxZonal = page.locator("#zonal-values");
-  await taxZonal.locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
   await taxZonal.getByRole("combobox").selectOption("poblacion-norte");
   await taxZonal.locator('a[href="/government/barangays/poblacion-norte/#zonal-values"]').waitFor();
+  await (await notes(page)).locator('a[href="/data/bir-zonal-values.csv"][download]').waitFor();
+  await open(page, "/government/barangays/poblacion-norte/#zonal-values");
+  await until(page, "a link to the land tax values does not open them", () => document.getElementById("zonal-values").open);
 });
 
 await story("the education page lists Maddela's 41 schools and opens a barangay's schools", "/services/education/", {}, async (page) => {
@@ -399,19 +426,20 @@ await story("the education page lists Maddela's 41 schools and opens a barangay'
   if (!text.includes("41") || !text.includes("9,901")) throw new Error("the education page does not show 41 schools and 9,901 learners");
   await section.locator("details > summary").click();
   if ((await section.locator("details ul li").count()) !== 41) throw new Error("the schools list does not show all 41 schools");
-  await section.locator('a[href="/data/schools.csv"][download]').waitFor();
   await section.locator('a[href="/government/barangays/poblacion-norte/#schools"]').first().waitFor();
+  await (await notes(page)).locator('a[href="/data/schools.csv"][download]').waitFor();
 });
 
 await story("the budget page shows combined barangay accounts and their download links", "/budget/#barangay-books", {}, async (page) => {
   const section = page.locator("#barangay-books");
+  await section.locator("details > summary").click();
   const text = await section.innerText();
   if (!text.includes("32 barangays") || !text.includes("123.4")) throw new Error("combined barangay accounts are missing 2025 totals");
   if (await page.locator("#disclosure-maddela-coa-barangay-finances-2014-2025").count()) throw new Error("combined barangay accounts leaked into disclosures");
-  await section.locator("details > summary").click();
   if ((await section.locator("tbody tr").count()) !== 12) throw new Error("combined barangay accounts table does not list 12 years");
-  await section.locator('a[href="/data/barangay-accounts.csv"][download]').waitFor();
-  await section.locator('a[href="/data/barangay-accounts.json"][download]').waitFor();
+  const files = await notes(page);
+  await files.locator('a[href="/data/barangay-accounts.csv"][download]').waitFor();
+  await files.locator('a[href="/data/barangay-accounts.json"][download]').waitFor();
 });
 
 await story("the 2027 budget compares four versions and lists what was left out", "/budget/#national", {}, async (page) => {
@@ -431,7 +459,7 @@ await story("the tax page offers the 2027 dates as a calendar file", "/services/
   if (!(await page.request.get(await link.evaluate((node) => node.href))).ok()) throw new Error("the calendar file is missing");
 });
 
-await story("voter registration offers its dates as a calendar file", "/services/", { clock: "2026-12-28T09:00:00+08:00" }, async (page) => {
+await story("voter registration offers its dates as a calendar file", "/services/#vote", { clock: "2026-12-28T09:00:00+08:00" }, async (page) => {
   const link = page.locator('#vote a[href="/calendar/maddela-voter-registration-2027.ics"][download]');
   await link.waitFor();
   if (!(await page.request.get(await link.evaluate((node) => node.href))).ok()) throw new Error("the calendar file is missing");
@@ -477,7 +505,7 @@ await story("printing shows every part finished, with no number caught while it 
 });
 
 await story("a source link opens the right record", "/projects/", {}, async (page) => {
-  const link = page.locator('main a[href*="/sources"][href*="#record-"]').first(), id = (await link.getAttribute("href")).split("#")[1];
+  const link = (await notes(page)).locator('a[href*="/sources"][href*="#record-"]').first(), id = (await link.getAttribute("href")).split("#")[1];
   const opened = (want) => { const record = document.getElementById(want); return Boolean(record?.open) && record.querySelector("a, p").checkVisibility(); };
   await link.click();
   await page.waitForURL(`**/sources/#${id}`);

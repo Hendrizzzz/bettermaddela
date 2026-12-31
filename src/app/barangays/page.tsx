@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { DataLinks } from "@/components/DataLinks";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { BarangayChoropleth, BarangayPicker } from "@/components/maps/BarangayChoropleth";
 import { getRecord } from "@/data/civic";
 import { atlas } from "@/lib/atlas";
@@ -86,7 +85,7 @@ export default function BarangaysPage() {
           <div className="section-head">
             <div>
               <h2>Where people live</h2>
-              <p>Darker means more people. Choose a barangay on the map to open its page.</p>
+              <p>Choose a barangay on the map to see its count and open its page.</p>
             </div>
             <BarangayPicker places={rows.map(({ slug, name }) => ({ slug, name }))} />
           </div>
@@ -122,14 +121,7 @@ export default function BarangaysPage() {
             <ol>{rows.slice(0, Math.ceil(rows.length / 2)).map((row, index) => <Bar key={row.slug} row={row} index={index} />)}</ol>
             <ol start={Math.ceil(rows.length / 2) + 1}>{rows.slice(Math.ceil(rows.length / 2)).map((row, index) => <Bar key={row.slug} row={row} index={index + 16} />)}</ol>
           </div>
-          <p className="fine">Bars show people in the {year(lastDate)} census; the dark line marks the {year(firstDate)} census. A name opens that barangay&rsquo;s officials, schools, clinics and land.</p>
-          <DataLinks files={[{ id: "barangays", label: "barangay population and households" }]} />
-          <RecordMetaGroup records={[
-            { label: "population", record: barangayRecord },
-            { label: "past population", record: historyRecord },
-            { label: "households", record: householdRecord },
-            { label: "boundaries", record: boundariesRecord },
-          ]} />
+          <Checked records={[barangayRecord, historyRecord, householdRecord]} />
         </div>
       </section>
 
@@ -138,6 +130,13 @@ export default function BarangaysPage() {
         { href: "/government/barangay-officials", title: "Barangay officials", text: `Punong Barangay, kagawad and SK of all ${barangayRecord.data.barangayCount} barangays` },
         { href: "/budget#barangay-books", title: "Barangay finances", text: `Combined accounts of the ${barangayRecord.data.barangayCount} barangays, ${coaYears[0]} to ${coaYears[coaYears.length - 1]}` },
       ]} />
+
+      <PageSources
+        records={[{ label: "Population", record: barangayRecord }, { label: "Past population", record: historyRecord }, { label: "Households", record: householdRecord }, { label: "Borders", record: boundariesRecord }]}
+        files={[{ id: "barangays", label: "Population and households" }]}
+      >
+        <p>Bars show people in the {year(lastDate)} census. The dark line marks the {year(firstDate)} census.</p>
+      </PageSources>
     </>
   );
 }

@@ -21,7 +21,7 @@ export default function OpenDataPage() {
     <>
       <PageHeader
         title="Open data"
-        description="Every data table on this site, free to download, with its source named."
+        description="Every list on this site, free to download and reuse with credit."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Open data" }]}
       />
       <section className="section" data-r="">
@@ -31,8 +31,7 @@ export default function OpenDataPage() {
               <li key={item.id} className="drow rise" style={{ "--i": index % 6 } as CSSProperties}>
                 <div className="drow-what">
                   <h2>{item.title}</h2>
-                  <p>{item.description}</p>
-                  <p className="drow-src">Source: {firstSource(item.credit)}. Checked <time dateTime={item.lastChecked}>{shortDate(item.lastChecked)}</time>.</p>
+                  <p>{firstSource(item.credit)}, checked <time dateTime={item.lastChecked}>{shortDate(item.lastChecked)}</time></p>
                 </div>
                 <span className="dn">{item.rowCount.toLocaleString("en-PH")} rows</span>
                 <p className="dl-btns">
@@ -45,15 +44,14 @@ export default function OpenDataPage() {
             <li className="drow rise" style={{ "--i": catalog.length % 6 } as CSSProperties}>
               <div className="drow-what">
                 <h2>Manifest of every file</h2>
-                <p>Each table&apos;s source, licence, columns, limits, last check date and SHA-256 checksum, so you can confirm your copy.</p>
+                <p>Sources, licences, columns, limits and checksums</p>
               </div>
               <span className="dn">{catalog.length} tables</span>
               <p className="dl-btns"><a className="btn btn-secondary btn-sm" href="/data/index.json">JSON<span className="sr-only">, manifest</span></a></p>
             </li>
           </ul>
           <p className="fine od-note">
-            Licence: each source&apos;s own terms apply, and they are named for every table in the manifest. Personal contacts, internal notes and unverified drafts are left out.
-            Cite BetterMaddela and the original source when you reuse a file.
+            Each source&apos;s own terms apply and are named in the manifest. Credit BetterMaddela and the original source when you reuse a file.
           </p>
         </div>
       </section>

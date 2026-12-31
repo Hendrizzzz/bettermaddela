@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import PageHeader from "@/components/layout/PageHeader";
+import { Fold, Folds } from "@/components/layout/Folds";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { getRecord, getSource, records, type CivicRecord } from "@/data/civic";
 import region from "@/data/atlas/region.json";
 import { HISTORY_STEPS, TIMELINE_COPY } from "@/lib/legal-timeline";
@@ -99,7 +100,7 @@ function LawRow({ record }: { record: CivicRecord<LegalData> }) {
           {data.conditionalProvision && <p>{data.conditionalProvision}</p>}
           <p>{data.effectivity}</p>
           {url && <p><a className="text-link" href={url} target="_blank" rel="noreferrer">Read the full text <i className="bi bi-arrow-up-right" aria-hidden="true" /></a></p>}
-          <RecordMeta record={record} />
+          <Checked records={[record]} />
         </div>
       </details>
     </li>
@@ -156,9 +157,8 @@ export default function HistoryPage() {
           </div>
           <p className="fine hist-note">
             The 1950 border is drawn from the bearings and distances in item 9 of {law(HISTORY_STEPS[0].laws[0]).data.instrument}, so it is approximate.
-            Today&apos;s border: OCHA COD-AB. None of these lines is a survey.
+            Today&apos;s border: OCHA COD-AB.
           </p>
-          <RecordMetaGroup records={[{ label: "borders", record: borders }, { label: "satellite image", record: satellite }]} />
         </div>
       </section>
 
@@ -168,7 +168,7 @@ export default function HistoryPage() {
             <h2>Before 1950</h2>
             <p className="pg-sub">{earlyStory}</p>
             {earlyCaution && <p className="fine">{earlyCaution}</p>}
-            <RecordMetaGroup records={[{ label: "history", record: history }]} />
+            <Checked records={[history]} />
           </div>
           <div className="pg-panel rise" style={{ "--i": 1 } as CSSProperties}>
             <h2>Know more of this history?</h2>
@@ -180,13 +180,11 @@ export default function HistoryPage() {
 
       <section className="section" data-r="">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <h2>Every law about Maddela we found</h2>
-              <p>{lawsByDate.length} national laws, oldest first. Open one for its exact title, what it says and a link to the full text.</p>
-            </div>
-          </div>
-          <ul className="hist-laws rise">{lawsByDate.map((record) => <LawRow key={record.id} record={record} />)}</ul>
+          <Folds>
+            <Fold id="laws" level={2} title="Every law about Maddela we found" note={`${lawsByDate.length} national laws, oldest first, each with its exact title and full text`}>
+              <ul className="hist-laws">{lawsByDate.map((record) => <LawRow key={record.id} record={record} />)}</ul>
+            </Fold>
+          </Folds>
         </div>
       </section>
 
@@ -197,6 +195,10 @@ export default function HistoryPage() {
           { href: "/barangays/", title: `The ${barangays.data.barangayCount} barangays`, text: "Where people live today" },
         ]}
       />
+
+      <PageSources records={[{ label: "1950 and present borders", record: borders }, { label: "Satellite image", record: satellite }, { label: "Local history", record: history }, ...lawsByDate.map((record) => ({ label: record.data.instrument, record }))]}>
+        <p>The lines on the map are not a survey.</p>
+      </PageSources>
     </>
   );
 }

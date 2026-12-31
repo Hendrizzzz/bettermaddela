@@ -23,14 +23,13 @@ export function SiteFooter() {
             <Link href="/">
               <Logo dark />
             </Link>
-            <p>{t("footer-tagline")} {t("footer-attribution-note")}</p>
+            <p>{t("footer-tagline")}</p>
           </div>
 
           <div className="footer-column">
             <h2 className="footer-heading">{t("footer-government")}</h2>
             <ul>
               {to("/government", t("footer-town-officials"))}
-              {to("/government/barangay-officials", t("footer-officials"))}
               {to("/barangays", t("footer-barangays"))}
               {to("/legislative", t("footer-ordinances"))}
               {to("/legal-history", t("footer-history"))}
@@ -44,26 +43,20 @@ export function SiteFooter() {
               {to("/budget", t("footer-budget"))}
               {to("/projects", t("footer-projects"))}
               {to("/statistics", t("footer-statistics"))}
-              {to("/population", t("footer-population"))}
               {to("/open-data", t("footer-data"))}
               {to("/sources", t("footer-sources"))}
-              {away("https://www.foi.gov.ph/", t("footer-foi"))}
             </ul>
           </div>
 
           <div className="footer-column">
             <h2 className="footer-heading">{t("footer-about")}</h2>
             <ul>
-              {to("/faq#wrong", t("footer-wrong"))}
               {to("/faq", t("footer-faq"))}
-              {to("/visit", t("footer-visit"))}
+              {to("/contact#corrections", t("footer-wrong"))}
               {to("/accessibility", t("footer-accessibility"))}
               {to("/privacy", t("footer-privacy"))}
-              {to("/terms", t("footer-terms"))}
-              {to("/security", t("footer-security"))}
               {to("/sitemap", t("footer-sitemap"))}
               {away("https://github.com/Hendrizzzz/bettermaddela", t("footer-contribute"))}
-              {away("https://github.com/Jayke770/betteraurora", t("footer-foundation"))}
             </ul>
           </div>
         </nav>
@@ -71,8 +64,7 @@ export function SiteFooter() {
         <div className="footer-bottom">
           <strong>{t("footer-disclaimer")}</strong>
           <span className="print-only" suppressHydrationWarning>{SITE_URL.replace("https://", "")}{pathname}</span>
-          <span>{t("footer-cost-label")}: ₱0</span>
-          <span>© BetterMaddela, MIT and CC BY 4.0</span>
+          <span>{t("footer-attribution-note")} <a href="https://github.com/Jayke770/betteraurora" target="_blank" rel="noopener noreferrer">{t("footer-foundation")}<span className="sr-only"> {t("new-tab")}</span></a>. MIT, CC BY 4.0.</span>
         </div>
       </div>
     </footer>

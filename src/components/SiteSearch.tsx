@@ -12,7 +12,7 @@ const MAX_RESULTS = 7;
 const searchCopy = {
   en: {
     label: "Search BetterMaddela",
-    placeholder: "Search a service, office or barangay",
+    placeholder: "What do you need?",
     empty: "Nothing matches that yet.",
     browse: "Browse all services",
     person: "Looking for a barangay official?",
@@ -23,7 +23,7 @@ const searchCopy = {
   },
   fil: {
     label: "Maghanap sa BetterMaddela",
-    placeholder: "Maghanap ng serbisyo o barangay",
+    placeholder: "Ano ang kailangan?",
     empty: "Wala pang tumutugma.",
     browse: "Tingnan ang lahat ng serbisyo",
     person: "May hinahanap na opisyal ng barangay?",
@@ -132,6 +132,7 @@ export function SiteSearch({
           type="search"
           role="combobox"
           autoComplete="off"
+          enterKeyHint="search"
           autoFocus={autoFocus}
           aria-autocomplete="list"
           aria-expanded={showPanel && matches.length > 0}

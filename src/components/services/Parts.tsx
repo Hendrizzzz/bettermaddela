@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useId, type CSSProperties, type ReactNode } from "react";
-import { RecordLinks } from "@/components/RecordLinks";
+import { CheckedDates } from "@/components/Checked";
+import { SourceNotes, type SourceFile } from "@/components/SourceNotes";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { CalendarFileMeta } from "@/lib/calendar-ics";
@@ -218,26 +219,16 @@ export function More({ links }: { links: { href: string; title: string; note?: s
   );
 }
 
-/** Quiet CSV/JSON download links. */
-export function DownloadFiles({ csvUrl, jsonUrl, label }: { csvUrl: string; jsonUrl: string; label: string }) {
-  const { language } = useLanguage();
-  const copy = serviceCopy[language];
-  return (
-    <div className="data-links svc-files">
-      <p>
-        <span>{copy.download(label)}</span>
-        {/* Plain links, so no slash is added after the file name. */}
-        <a href={csvUrl} download>CSV<span className="sr-only">, {label}</span></a>
-        <a href={jsonUrl} download>JSON<span className="sr-only">, {label}</span></a>
-      </p>
-      <p><Link href="/sources#download">{copy.allDownloads}</Link></p>
-    </div>
-  );
-}
-
 export interface SourceRow { id: string; label: { en: string; fil: string }; checked: string; reviewBy: string }
 
+/** The overdue warning for facts nearby. Silent while they are inside their review date. */
 export function Sources({ rows }: { rows: SourceRow[] }) {
+  return <CheckedDates dates={rows.map(({ checked, reviewBy }) => ({ lastVerified: checked, nextReviewOn: reviewBy }))} />;
+}
+
+/** The closed "Sources and notes" at the foot of a page, in the reader's language. */
+export function Notes({ rows, files, children }: { rows: SourceRow[]; files?: SourceFile[]; children?: ReactNode }) {
   const { language } = useLanguage();
-  return <RecordLinks records={rows.map((row) => ({ ...row, label: rows.length > 1 ? row.label[language] : undefined }))} />;
+  const unique = rows.filter(({ id }, index) => rows.findIndex((row) => row.id === id) === index);
+  return <SourceNotes records={unique.map(({ id, label }) => ({ id, label: label[language] }))} files={files}>{children}</SourceNotes>;
 }

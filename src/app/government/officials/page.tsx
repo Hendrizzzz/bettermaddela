@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { VoteBars, namedRows } from "@/components/government/VoteBars";
 import { getRecord } from "@/data/civic";
 import { plainName } from "@/lib/names";
@@ -76,8 +76,7 @@ export default function OfficialsPage() {
               </li>
             ))}
           </ul>
-          <p className="fine gov-org-note">{termRecord.data.limitations}</p>
-          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "2025 election", record: electionRecord }]} />
+          <Checked records={[termRecord, electionRecord]} />
         </div>
       </section>
 
@@ -88,6 +87,10 @@ export default function OfficialsPage() {
           { href: "/faq#wrong", title: "Is a name wrong?", text: "Send the correct name and a source" },
         ]}
       />
+
+      <PageSources records={[{ label: "Elected officials", record: termRecord }, { label: "May 2025 election", record: electionRecord }]}>
+        <p>{termRecord.data.limitations}</p>
+      </PageSources>
     </>
   );
 }

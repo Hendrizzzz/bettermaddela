@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EnglishOnly } from "@/components/layout/EnglishOnly";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { DataLinks } from "@/components/DataLinks";
-import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
+import { Fold, Folds } from "@/components/layout/Folds";
+import { Checked, PageSources } from "@/components/PageSources";
 import { BarangayCouncil, type ListedOfficial } from "@/components/government/BarangayPeople";
 import { landParts } from "@/components/maps/LandMap";
 import { getRecord } from "@/data/civic";
@@ -154,9 +154,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 /** Five kinds of land, named the way the land cover page names them. */
 const LAND_NAMES: Record<string, string> = {
-  "trees, orchards included": "Tree cover, orchards included",
+  "trees, orchards included": "Tree cover",
   farmland: "Cropland",
-  "grass and bare ground": "Grass and bare ground",
+  "grass and bare ground": "Grass and bare soil",
   "rivers and ponds": "River and water",
   "houses and roads": "Built-up",
 };
@@ -224,8 +224,8 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
                   {outline.ring > 0 && <circle className="loc-ring" cx={outline.center[0]} cy={outline.center[1]} r={outline.ring} />}
                 </svg>
                 <p>
-                  {name} in Maddela.{" "}
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">See the area in Google Maps<span className="sr-only"> (opens in a new tab; shows the barangay area, not the hall)</span></a>
+                  {name} in Maddela<br />
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">Open in Google Maps<span className="sr-only"> (opens in a new tab; shows the barangay area, not the hall)</span></a>
                 </p>
               </div>
             </div>
@@ -234,7 +234,7 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
                 <img src={`/assets/images/satellite/barangay-${slug}.webp`} alt={`Barangay ${name} seen from space, with its boundary drawn in white`} width={1080} height={720} />
                 <svg viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={outline.d} vectorEffect="non-scaling-stroke" /></svg>
               </div>
-              <figcaption>{name} from space, {satelliteDate}. {SATELLITE_CREDIT}. The line is a simplified boundary, not a survey.</figcaption>
+              <figcaption>{name} from space, {satelliteDate}. Copernicus Sentinel-2.</figcaption>
             </figure>
           </div>
           {here.length > 0 && (
@@ -248,12 +248,12 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
           <div className="section-head">
             <div>
               <h2>Barangay officials</h2>
-              <p>DILG Barangay Officials Profiling System, {officialsMonth}. Elected in October 2023; a 2026 law moved the next election to November 13, 2028.</p>
+              <p>DILG Barangay Officials Profiling System, {officialsMonth}.</p>
             </div>
             <Link className="text-link" href="/government/barangay-officials">All barangay officials <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
           </div>
           <BarangayCouncil officials={officials} name={name} mayor={mayor} />
-          <RecordMetaGroup records={[{ label: `DILG list of barangay officials, ${officialsMonth}`, record: officialsRecord }, { label: "who sits in a Sangguniang Barangay", record: officeDuties }, { label: "municipal office email", record: officesRecord }]} />
+          <Checked records={[officialsRecord, officesRecord]} />
         </div>
       </section>
 
@@ -295,27 +295,25 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
                 ))}
               </ul>
             ) : <p className="facil-none">DepEd’s list for school year {SCHOOL_YEAR} records no school in {name}. <Link href="/services/education#schools">See the nearest of Maddela’s schools</Link>.</p>}
-            <p className="fine">DOH National Health Facility Registry, {healthMonth}. DepEd school list, school year {SCHOOL_YEAR}. Phone numbers, opening hours and exact map points are not confirmed from these lists.</p>
-            <RecordMetaGroup records={[{ label: "health facilities", record: healthRecord }, { label: "schools", record: schoolsRecord }]} />
+            <Checked records={[healthRecord, schoolsRecord]} />
           </section>
 
           <section className="brgy-panel" data-r="">
             <h2>What the land is used for</h2>
             {land.length > 0 ? (
               <>
-                <p className="brgy-sub">Share of the barangay’s area, 2021, read from satellite images.</p>
+                <p className="brgy-sub">Share of the barangay’s area, 2021.</p>
                 <div className="lcbar" role="img" aria-label={`Land cover in 2021: ${land.map((part) => `${LAND_NAMES[part.label] ?? part.label}, ${part.value.toFixed(0)} percent`).join("; ")}`}>
-                  {land.filter((part) => part.value > 0).map((part, index) => <i key={part.label} className={`grow-x tone-${part.tone}`} style={{ "--i": index, flexGrow: part.value } as React.CSSProperties} />)}
+                  {land.filter((part) => part.value > 0).map((part, index) => <i key={part.label} className={`grow-x land-${part.tone}`} style={{ "--i": index, flexGrow: part.value } as React.CSSProperties} />)}
                 </div>
                 <ul className="lckeys" aria-hidden="true">
                   {land.filter((part) => part.value >= 0.5).map((part) => (
-                    <li key={part.label}><i className={`tone-${part.tone}`} /><b>{part.value.toFixed(0)}%</b><span>{LAND_NAMES[part.label] ?? part.label}</span></li>
+                    <li key={part.label}><i className={`land-${part.tone}`} /><b>{part.value.toFixed(0)}%</b><span>{LAND_NAMES[part.label] ?? part.label}</span></li>
                   ))}
                 </ul>
               </>
             ) : <p className="brgy-sub">No land cover reading is recorded for {name}. <Link href="/statistics">See land cover for the whole town</Link>.</p>}
-            <p className="fine">© ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium. CC BY 4.0.</p>
-            <RecordMetaGroup records={[{ label: "land in 2021", record: landRecord }, { label: "boundaries", record: boundariesRecord }, { label: "satellite image", record: satelliteRecord }]} />
+            <Checked records={[landRecord]} />
 
             <h2 className="brgy-panel-next">{works.length ? `${works.length} public ${works.length === 1 ? "work" : "works"} on record` : "No public works on record"}</h2>
             <p className="brgy-sub">
@@ -324,65 +322,61 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
                 : <>The project records we checked name no work in {name}. Some may be missing; the map shows every work with a place.</>}
             </p>
             <Link className="btn btn-secondary btn-sm brgy-btn" href={`/projects?barangay=${slug}`}>See them on the map <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-            <p className="fine">You can ask about these at your barangay assembly, held at least twice a year.</p>
-            <RecordMetaGroup records={[...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord }, { label: "barangay assembly", record: officeDuties }]} />
+            <Checked records={[...municipalRecords, dpwhRecord]} />
           </section>
         </div>
       </section>
 
-      <section className="section">
-        <div className="container brgy-panels">
-          <section className="brgy-panel" id="zonal-values" data-r="">
-            <h2>BIR land tax values</h2>
-            {zonalBarangay ? (
-              <>
-                <p className="brgy-figure">₱{format(zonalBarangay.minValuePerSqm)}{zonalBarangay.maxValuePerSqm !== zonalBarangay.minValuePerSqm && <> to ₱{format(zonalBarangay.maxValuePerSqm)}</>} <span>per square meter in {name}, effective {zonalEffectivityDate}</span></p>
-                <p className="brgy-sub">BIR Department Order {zonalRecord.data.departmentOrder}. The floor for national transfer taxes (capital gains, estate and donor’s tax), not a selling price and not the municipal property tax (amilyar). Confirm with BIR RDO No. 16 in Cabarroguis before filing.</p>
-                <details className="disclose disclose--inline fig-more">
-                  <summary>See all {zonalRows.length} street and land tax values</summary>
-                  <div className="disclose-body">
-                    <div className="table-scroll" role="region" aria-label={`BIR land tax values in ${name}, scrolls sideways`} tabIndex={0}>
-                      <table>
-                        <caption className="sr-only">BIR Department Order {zonalRecord.data.departmentOrder} land tax values in Barangay {name}</caption>
-                        <thead>
-                          <tr>
-                            <th scope="col">Street or area</th>
-                            <th scope="col">Land type</th>
-                            <th scope="col" className="numeric">Value per sq m</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {zonalRows.map((entry) => (
-                            <tr key={entry.row}>
-                              <th scope="row">{zonalPlace(entry)}</th>
-                              <td>{zonalLandType(entry.classification)}</td>
-                              <td className="numeric">₱{format(entry.valuePerSqm)}</td>
+      <section className="section" data-r="">
+        <div className="container">
+          <Folds>
+            <Fold id="zonal-values" level={2} title="BIR land tax values" note={zonalBarangay ? `₱${format(zonalBarangay.minValuePerSqm)}${zonalBarangay.maxValuePerSqm !== zonalBarangay.minValuePerSqm ? ` to ₱${format(zonalBarangay.maxValuePerSqm)}` : ""} per square meter` : "None listed here"}>
+              {zonalBarangay ? (
+                <>
+                  <p className="brgy-figure">₱{format(zonalBarangay.minValuePerSqm)}{zonalBarangay.maxValuePerSqm !== zonalBarangay.minValuePerSqm && <> to ₱{format(zonalBarangay.maxValuePerSqm)}</>} <span>per square meter in {name}, effective {zonalEffectivityDate}</span></p>
+                  <p className="brgy-sub">BIR Department Order {zonalRecord.data.departmentOrder}. The floor for national transfer taxes (capital gains, estate and donor’s tax), not a selling price and not the municipal property tax (amilyar). Confirm with BIR RDO No. 16 in Cabarroguis before filing.</p>
+                  <details className="disclose disclose--inline fig-more">
+                    <summary>See all {zonalRows.length} street and land tax values</summary>
+                    <div className="disclose-body">
+                      <div className="table-scroll" role="region" aria-label={`BIR land tax values in ${name}, scrolls sideways`} tabIndex={0}>
+                        <table>
+                          <caption className="sr-only">BIR Department Order {zonalRecord.data.departmentOrder} land tax values in Barangay {name}</caption>
+                          <thead>
+                            <tr>
+                              <th scope="col">Street or area</th>
+                              <th scope="col">Land type</th>
+                              <th scope="col" className="numeric">Value per sq m</th>
                             </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                          </thead>
+                          <tbody>
+                            {zonalRows.map((entry) => (
+                              <tr key={entry.row}>
+                                <th scope="row">{zonalPlace(entry)}</th>
+                                <td>{zonalLandType(entry.classification)}</td>
+                                <td className="numeric">₱{format(entry.valuePerSqm)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
                     </div>
-                  </div>
-                </details>
-              </>
-            ) : (
-              <p className="brgy-sub">BIR Department Order {zonalRecord.data.departmentOrder} lists no value for {name}. Ask BIR RDO No. 16 in Cabarroguis, or <Link href="/services/tax-payments#zonal-values">see the town-wide values</Link>.</p>
-            )}
-            <Link className="text-link" href="/services/tax-payments#zonal-values">Town-wide land tax values <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-            <DataLinks files={[{ id: "bir-zonal-values", label: "BIR land tax values" }]} />
-            <RecordMeta record={zonalRecord} />
-          </section>
-
-          <section className="brgy-panel" id="accounts" data-r="">
-            <h2>Barangay money</h2>
-            <p className="brgy-figure">₱{(coaLast.revenue / 1000).toFixed(1)} million <span>revenue of all {coaLast.barangayCount} barangays together, {coaLast.year}</span></p>
-            <p className="brgy-sub">
-              The Commission on Audit publishes the accounts of Maddela’s barangays only as one combined total, {coaFirst.year} to {coaLast.year}. {name}’s own budget and accounts are not in these reports. Ask the barangay hall for its budget, or see the combined accounts year by year.
-            </p>
-            <Link className="text-link" href="/budget#barangay-books">Combined barangay accounts <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-            <DataLinks files={[{ id: "barangay-accounts", label: "combined barangay accounts" }]} />
-            <RecordMeta record={coaRecord} />
-          </section>
+                  </details>
+                </>
+              ) : (
+                <p className="brgy-sub">BIR Department Order {zonalRecord.data.departmentOrder} lists no value for {name}. Ask BIR RDO No. 16 in Cabarroguis, or <Link href="/services/tax-payments#zonal-values">see the town-wide values</Link>.</p>
+              )}
+              <Link className="text-link" href="/services/tax-payments#zonal-values">Town-wide land tax values <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+              <Checked records={[zonalRecord]} />
+            </Fold>
+            <Fold id="accounts" level={2} title="Barangay money" note={`Published only as one total for all ${coaLast.barangayCount} barangays`}>
+              <p className="brgy-figure">₱{(coaLast.revenue / 1000).toFixed(1)} million <span>revenue of all {coaLast.barangayCount} barangays together, {coaLast.year}</span></p>
+              <p className="brgy-sub">
+                The Commission on Audit publishes the accounts of Maddela’s barangays only as one combined total, {coaFirst.year} to {coaLast.year}. {name}’s own budget and accounts are not in these reports. Ask the barangay hall for its budget, or see the combined accounts year by year.
+              </p>
+              <Link className="text-link" href="/budget#barangay-books">Combined barangay accounts <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+              <Checked records={[coaRecord]} />
+            </Fold>
+          </Folds>
         </div>
       </section>
 
@@ -391,6 +385,23 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
         { href: "/barangays", title: "Compare with other barangays", text: `All ${barangayRecord.data.barangays.length}, by population` },
         { href: "/faq#wrong", title: "Something wrong on this page?", text: "Report a correction" },
       ]} />
+
+      <PageSources
+        records={[
+          { label: "Population", record: barangayRecord }, { label: "Past population", record: historyRecord }, { label: "Households", record: householdRecord },
+          { label: `DILG list of barangay officials, ${officialsMonth}`, record: officialsRecord }, { label: "Barangay offices and assemblies", record: officeDuties }, { label: "Municipal office email", record: officesRecord },
+          { label: "Health facilities", record: healthRecord }, { label: "Schools", record: schoolsRecord },
+          { label: "Land in 2021", record: landRecord }, { label: "Borders", record: boundariesRecord }, { label: "Satellite image", record: satelliteRecord },
+          ...municipalRecords.map((record, index) => ({ label: `Local projects, ${["2026", "2025", "2022 to 2024"][index]}`, record })), { label: "DPWH contracts", record: dpwhRecord },
+          { label: "BIR land tax values", record: zonalRecord }, { label: "Combined barangay accounts", record: coaRecord },
+        ]}
+        files={[{ id: "bir-zonal-values", label: "BIR land tax values" }, { id: "barangay-accounts", label: "Combined barangay accounts" }]}
+      >
+        <p>Officials were elected in October 2023. A 2026 law moved the next barangay election to November 13, 2028.</p>
+        <p>Clinics are from the DOH National Health Facility Registry, {healthMonth}, and schools from the DepEd list for school year {SCHOOL_YEAR}. Neither confirms phone numbers, opening hours or exact map points.</p>
+        <p>The border is simplified, not a survey. {SATELLITE_CREDIT}. Land cover © ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0. Tree cover includes orchards.</p>
+        <p>You can ask about public works and the barangay budget at your barangay assembly, held at least twice a year.</p>
+      </PageSources>
     </>
   );
 }

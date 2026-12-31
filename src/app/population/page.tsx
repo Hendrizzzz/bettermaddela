@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { AgeSex, HBars, LineChart, SectionHead } from "@/components/viz/money";
 import { getRecord } from "@/data/civic";
 import { historyRecord, places } from "@/lib/barangays";
@@ -76,7 +76,7 @@ export default function PopulationPage() {
               </table>
             </div>
           </details>
-          <RecordMetaGroup records={[{ label: "population", record: history }, { label: "growth rates", record: growth }]} />
+          <Checked records={[history, growth]} />
         </div>
       </section>
 
@@ -88,7 +88,7 @@ export default function PopulationPage() {
               rows={ages.data.ageGroups.map((entry) => ({ age: entry.ageGroup.replace("-", " to ").replace("+", " and over"), male: entry.male, female: entry.female }))}
               label={`People by age and sex in the ${year(ages.data.referenceDate)} census: ${ages.data.ageGroups.map((entry) => `${entry.ageGroup}, ${entry.male} male and ${entry.female} female`).join("; ")}`}
             />
-            <RecordMeta record={ages} />
+            <Checked records={[ages]} />
           </div>
           <div className="mn-panel" data-r="">
             <h2>Children, adults and older people</h2>
@@ -103,7 +103,7 @@ export default function PopulationPage() {
             />
             <h3 className="mn-panel-sub">Births and deaths</h3>
             <p>{format(newer.total)} babies were born to mothers living in Maddela in {newer.year}, down from {format(older.total)} in {older.year}. {format(deaths.total)} residents died in {deaths.year}.</p>
-            <RecordMeta record={births} />
+            <Checked records={[births]} />
           </div>
         </div>
       </section>
@@ -118,7 +118,7 @@ export default function PopulationPage() {
           <div className="mn-panel mn-panel--cols">
             <HBars label={`People in each barangay, ${year(dates[newest])} census`} rows={byBarangay.map((entry) => ({ key: entry.slug, label: entry.name, value: entry.people, text: format(entry.people) }))} />
           </div>
-          <RecordMeta record={historyRecord} />
+          <Checked records={[historyRecord]} />
         </div>
       </section>
 
@@ -127,7 +127,7 @@ export default function PopulationPage() {
           <SectionHead title="Indigenous communities" />
           <div className="mn-panel mn-panel--text">
             <p>{agta.data.statement}</p>
-            <RecordMeta record={agta} />
+            <Checked records={[agta]} />
           </div>
         </div>
       </section>
@@ -137,6 +137,8 @@ export default function PopulationPage() {
         { href: "/statistics", title: "More statistics", text: "Poverty, homes, prices, storms and land" },
         { href: "/sources#download", title: "Download the numbers", text: "Every data table we publish, as CSV or JSON" },
       ]} />
+
+      <PageSources records={[{ label: "Population", record: history }, { label: "Growth rates", record: growth }, { label: "Age and sex", record: ages }, { label: "Births and deaths", record: births }, { label: "People in each barangay", record: historyRecord }, { label: "Indigenous communities", record: agta }]} />
     </>
   );
 }

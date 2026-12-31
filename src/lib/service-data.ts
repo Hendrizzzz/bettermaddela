@@ -1,3 +1,4 @@
+import type { WeatherConfigData } from "@/components/LiveWeather";
 import { getRecord } from "@/data/civic";
 import type { SourceRow, Spot } from "@/components/services/Parts";
 import { CALENDAR_FILES } from "@/lib/calendar-ics";
@@ -227,7 +228,8 @@ export const serviceData = {
     const links = getRecord<{ links: { id: string; url: string }[] }>("maddela-storm-warning-links").data.links;
     return {
       pagasa: links.find(({ id }) => id === "pagasa")!.url, hazard: links.find(({ id }) => id === "hazardhunter")!.url,
-      sources: [row("national-emergency-hotlines-2026", "911 and 143", "911 at 143"), row("maddela-storm-warning-links", "warnings", "mga babala")],
+      sources: [row("national-emergency-hotlines-2026", "911 and 143", "911 at 143"), row("maddela-storm-warning-links", "warnings", "mga babala"), row("maddela-weather-config", "weather point", "lugar ng panahon")],
+      weather: getRecord<WeatherConfigData>("maddela-weather-config").data,
     };
   },
   infrastructure: () => {

@@ -32,7 +32,7 @@ const copy = {
   en: {
     title: "Search BetterMaddela",
     label: "Search for a service, office, page or barangay",
-    placeholder: "Search services, offices or barangays",
+    placeholder: "What do you need?",
     button: "Search",
     groups: { service: "Services", page: "Pages", barangay: "Barangays" } as Record<Kind, string>,
     barangay: "Map, officials, schools and health facilities", part: "goes to one part of the page",
@@ -58,7 +58,7 @@ const copy = {
   fil: {
     title: "Maghanap sa BetterMaddela",
     label: "Maghanap ng serbisyo, opisina, pahina o barangay",
-    placeholder: "Maghanap ng serbisyo, opisina o barangay",
+    placeholder: "Ano ang kailangan?",
     button: "Hanapin",
     groups: { service: "Mga serbisyo", page: "Mga pahina", barangay: "Mga barangay" } as Record<Kind, string>,
     barangay: "Mapa, mga opisyal, paaralan at pasilidad pangkalusugan", part: "sa isang bahagi ng pahina",

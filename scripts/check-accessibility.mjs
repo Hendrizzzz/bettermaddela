@@ -34,6 +34,8 @@ try {
     if (!response?.ok()) {
       findings.push(`${route}: returned HTTP ${response?.status() ?? "unknown"}`);
     } else {
+      // A closed row is hidden from the scan, so every row is opened first.
+      await page.evaluate(() => document.querySelectorAll("details").forEach((row) => { row.open = true; }));
       const results = await new AxeBuilder({ page }).analyze();
       for (const violation of results.violations) {
         const targets = violation.nodes

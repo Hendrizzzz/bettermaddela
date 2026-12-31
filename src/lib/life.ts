@@ -1,7 +1,5 @@
 import type { Good } from "@/components/viz/Basket";
-import type { CrowdGroup } from "@/components/viz/Crowd";
 import { getRecord } from "@/data/civic";
-import { outOf } from "@/lib/share";
 
 /** Figures about daily life, worked out once from the reviewed records and used by Home and Statistics. */
 interface Category { category: string; households?: number; units?: number }
@@ -26,14 +24,6 @@ export const unitsOf = (rows: Category[], test: RegExp) =>
 export const monthYear = (month: string) =>
   new Intl.DateTimeFormat("en-PH", { month: "short", year: "numeric" }).format(new Date(`${month}-15T00:00:00`));
 const lastYear = (month: string) => `${Number(month.slice(0, 4)) - 1}${month.slice(4)}`;
-
-const { under15, age15to64, age65plus } = lifeRecords.ages.data.broadAges;
-export const ageShares = outOf([under15, age15to64, age65plus]);
-export const ageGroups = (labels: [string, string, string]): CrowdGroup[] => [
-  { key: "young", label: labels[0], count: ageShares[0], tone: "sky", shape: "child" },
-  { key: "grown", label: labels[1], count: ageShares[1], tone: "white" },
-  { key: "older", label: labels[2], count: ageShares[2], tone: "coral", shape: "elder" },
-];
 
 const foodNow = lifeRecords.food.data.monthly[lifeRecords.food.data.monthly.length - 1];
 const foodBefore = lifeRecords.food.data.monthly.find((entry) => entry.month === lastYear(foodNow.month))!;

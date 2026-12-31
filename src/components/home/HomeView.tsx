@@ -3,15 +3,11 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { HomeMap, type HomeMapBarangay, type HomeMapCopy, type HomeMapCore } from "@/components/home/HomeMap";
-import { NextSteps } from "@/components/layout/NextSteps";
-import { LiveWeather, type WeatherConfigData } from "@/components/LiveWeather";
-import { RecordLinks } from "@/components/RecordLinks";
+import { Notes, Sources, type SourceRow } from "@/components/services/Parts";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { SearchEntry } from "@/lib/search-index";
 
-type Words = { en: string; fil: string };
-interface RecordRow { id: string; label: Words; checked?: string; reviewBy?: string }
 interface Share { id: string; amount: number; percent: number }
 
 export interface HomeData {
@@ -26,8 +22,7 @@ export interface HomeData {
   budget: { year: number; available: number; sources: Share[]; uses: Share[] };
   finishedWorks: number;
   hotlines: { red: boolean; number: string }[];
-  weather: WeatherConfigData;
-  records: Record<"facts" | "officials" | "budget" | "hotlines", RecordRow[]>;
+  records: Record<"facts" | "officials" | "budget" | "hotlines", SourceRow[]>;
 }
 
 const services = [
@@ -75,7 +70,7 @@ const homeCopy = {
     rounded: "Shares are rounded to the nearest percent, so a bar may add up to 99 or 101.",
     rows: {
       allotment: "National tax allotment", loans: "Loans", carried: (year: number) => `Carried over from ${year - 1}`, local: "Local taxes and fees", grants: "Grants and other aid",
-      operations: "Operations", capital: "Infrastructure and equipment", repayments: "Loan payments", commitments: "Carried over for earlier commitments", unspent: "Unspent at year end",
+      operations: "Operations", capital: "Infrastructure and equipment", repayments: "Loan payments", commitments: "Kept for past commitments", unspent: "Unspent at year end",
     },
     links: [
       ["/budget/", "Annual budget", "Appropriations, receipts and spending by year"],
@@ -87,13 +82,6 @@ const homeCopy = {
     national: "National emergency",
     redCross: "Philippine Red Cross",
     allHotlines: "All hotlines and offices",
-    weather: "Weather now",
-    next: [
-      { href: "/barangays/", title: "Your barangay", text: (count: number) => `Officials, population, schools and works in each of the ${count} barangays` },
-      { href: "/legal-history/", title: "History", text: "How Maddela went from a Nueva Vizcaya town to part of Quirino" },
-      { href: "/statistics/", title: "Statistics", text: "Population, prices, storms and rain over the years" },
-      { href: "/contact/", title: "Contact", text: "Offices, hotlines and how to report a mistake on this site" },
-    ],
     map: {
       label: "Satellite map of the Philippines centred on Maddela, Quirino. Drag to move, plus and minus keys zoom, arrow keys move, 0 returns to Maddela. Every barangay page is also listed on the Barangays page.",
       views: { philippines: "Philippines", quirino: "Quirino", maddela: "Maddela", town: "Town centre" },
@@ -149,13 +137,6 @@ const homeCopy = {
     national: "Pambansang emergency",
     redCross: "Philippine Red Cross",
     allHotlines: "Lahat ng hotline at opisina",
-    weather: "Panahon ngayon",
-    next: [
-      { href: "/barangays/", title: "Ang barangay mo", text: (count: number) => `Mga opisyal, populasyon, paaralan at proyekto sa bawat isa sa ${count} barangay` },
-      { href: "/legal-history/", title: "Kasaysayan", text: "Paano naging bahagi ng Quirino ang Maddela mula sa Nueva Vizcaya" },
-      { href: "/statistics/", title: "Estadistika", text: "Populasyon, presyo, bagyo at ulan sa paglipas ng mga taon" },
-      { href: "/contact/", title: "Makipag-ugnayan", text: "Mga opisina, hotline at paano mag-ulat ng mali sa site na ito" },
-    ],
     map: {
       label: "Mapa mula sa satellite ng Pilipinas na nakatuon sa Maddela, Quirino. I-drag para gumalaw, plus at minus para mag-zoom, mga arrow key para gumalaw, 0 para bumalik sa Maddela. Nakalista rin ang bawat barangay sa pahina ng mga Barangay.",
       views: { philippines: "Pilipinas", quirino: "Quirino", maddela: "Maddela", town: "Sentro ng bayan" },
@@ -180,7 +161,6 @@ export function HomeView({ data }: { data: HomeData }) {
   const locale = language === "fil" ? "fil-PH" : "en-PH";
   const format = (value: number) => value.toLocaleString("en-PH");
   const longDate = (value: string) => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", day: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${value}T00:00:00+08:00`));
-  const rows = (list: RecordRow[]) => list.map((record) => ({ ...record, label: record.label[language] }));
   const searchBox = useRef<HTMLDivElement>(null);
   const { year } = data.budget;
   const rowName = (id: string) => {
@@ -225,7 +205,7 @@ export function HomeView({ data }: { data: HomeData }) {
               <div><dt>{copy.facts.barangays}</dt><dd>{data.facts.barangays}</dd></div>
               <div><dt>{copy.facts.households(data.facts.householdsYear)}</dt><dd data-count={data.facts.households}>{format(data.facts.households)}</dd></div>
             </dl>
-            <RecordLinks records={rows(data.records.facts)} />
+            <Sources rows={data.records.facts} />
           </div>
           <HomeMap core={data.map.core} barangays={data.map.barangays} hall={data.map.hall} copy={mapCopy} />
         </div>
@@ -254,7 +234,7 @@ export function HomeView({ data }: { data: HomeData }) {
       <section className="home-band home-band--alt">
         <div className="container home-two">
           <div>
-            <div className="home-col-head"><h2>{copy.officials}</h2><Link className="home-more" href="/government/">{copy.directory}</Link></div>
+            <div className="home-col-head"><h2>{copy.officials}</h2><Link className="home-more" href="/government/">{copy.directory} {arrow}</Link></div>
             <div className="home-leads">
               {([[data.mayor, copy.mayor], [data.viceMayor, copy.viceMayor]] as const).map(([name, [role, note]]) => name && (
                 <div className="home-official" key={role}><span className="home-role">{role}</span><span className="home-who" lang="en">{name}</span><span className="home-note">{note}</span></div>
@@ -267,7 +247,7 @@ export function HomeView({ data }: { data: HomeData }) {
             </div>
           </div>
           <div>
-            <div className="home-col-head"><h2>{copy.news}</h2><Link className="home-more" href="/news/">{copy.allNews}</Link></div>
+            <div className="home-col-head"><h2>{copy.news}</h2><Link className="home-more" href="/news/">{copy.allNews} {arrow}</Link></div>
             <ul className="home-news">
               {data.news.map((item) => (
                 <li key={item.id}>
@@ -277,7 +257,7 @@ export function HomeView({ data }: { data: HomeData }) {
               ))}
             </ul>
           </div>
-          <div className="home-two-wide"><RecordLinks records={rows(data.records.officials)} /></div>
+          <div className="home-two-wide"><Sources rows={data.records.officials} /></div>
         </div>
       </section>
 
@@ -285,17 +265,14 @@ export function HomeView({ data }: { data: HomeData }) {
         <div className="container">
           <div className="home-head">
             <div><h2>{copy.budget}</h2><p>{copy.budgetNote(year)}</p></div>
-            <Link className="home-more" href="/budget/">{copy.fullBudget}</Link>
+            <Link className="home-more" href="/budget/">{copy.fullBudget} {arrow}</Link>
           </div>
           <div className="home-budget">
             <div className="home-chart" data-r>
               <p className="home-total"><strong>{copy.million(format(Math.round(data.budget.available / 1e6)))}</strong><span>{copy.available(year)}</span></p>
               {bar(copy.sources, data.budget.sources)}
               {bar(copy.uses, data.budget.uses)}
-              <div className="home-chart-src">
-                <p className="fine">{copy.rounded}</p>
-                <RecordLinks records={rows(data.records.budget)} />
-              </div>
+              <Sources rows={data.records.budget} />
             </div>
             <ul className="home-links">
               {copy.links.map(([href, title, text]) => (
@@ -317,20 +294,15 @@ export function HomeView({ data }: { data: HomeData }) {
                 <a key={line.number} href={`tel:${line.number}`}><small>{line.red ? copy.redCross : copy.national}</small><b>{line.number}</b></a>
               ))}
             </div>
-            <Link className="home-more" href="/contact/">{copy.allHotlines}</Link>
+            <Link className="home-more" href="/contact/">{copy.allHotlines} {arrow}</Link>
           </div>
-          <RecordLinks records={rows(data.records.hotlines)} />
+          <Sources rows={data.records.hotlines} />
         </div>
       </section>
 
-      <section className="section home-band home-weather">
-        <div className="container">
-          <div className="home-col-head"><h2>{copy.weather}</h2></div>
-          <LiveWeather config={data.weather} />
-        </div>
-      </section>
-
-      <NextSteps items={copy.next.map((step) => ({ ...step, text: typeof step.text === "function" ? step.text(data.facts.barangays) : step.text }))} title={language === "fil" ? "Saan susunod" : "Where to next"} />
+      <Notes rows={[...data.records.facts, ...data.records.officials, ...data.records.budget, ...data.records.hotlines]}>
+        <p>{copy.rounded}</p>
+      </Notes>
     </div>
   );
 }

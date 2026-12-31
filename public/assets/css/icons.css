@@ -29,6 +29,7 @@
 .bi-flower1::before { content: "\f3cd"; }
 .bi-geo-alt::before { content: "\f3e8"; }
 .bi-heart-pulse::before { content: "\f76f"; }
+.bi-house::before { content: "\f425"; }
 .bi-hurricane::before { content: "\f427"; }
 .bi-list::before { content: "\f479"; }
 .bi-mortarboard::before { content: "\f6fe"; }
@@ -42,6 +43,7 @@
 .bi-shop::before { content: "\f543"; }
 .bi-signpost-2::before { content: "\f546"; }
 .bi-sun-fill::before { content: "\f5a1"; }
+.bi-telephone::before { content: "\f5c1"; }
 .bi-thermometer-half::before { content: "\f5cd"; }
 .bi-water::before { content: "\f617"; }
 .bi-wind::before { content: "\f61d"; }

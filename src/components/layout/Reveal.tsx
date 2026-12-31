@@ -50,8 +50,13 @@ export function Reveal() {
       counting.clear();
       root.classList.remove("anim");
     };
-    window.addEventListener("beforeprint", finish);
-    return () => { finish(); window.removeEventListener("beforeprint", finish); };
+    // Rows that are closed on screen are opened for paper, then closed again.
+    let opened: HTMLDetailsElement[] = [];
+    const print = () => { finish(); opened = [...document.querySelectorAll<HTMLDetailsElement>("details.fold:not([open])")]; opened.forEach((row) => { row.open = true; }); };
+    const after = () => opened.forEach((row) => { row.open = false; });
+    window.addEventListener("beforeprint", print);
+    window.addEventListener("afterprint", after);
+    return () => { finish(); window.removeEventListener("beforeprint", print); window.removeEventListener("afterprint", after); };
   }, [pathname]);
   return null;
 }

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMeta } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { officeNumber } from "@/components/government/BarangayPeople";
 import { OfficialsDirectory, type DirectoryEntry, type DirectoryGroup } from "@/components/government/OfficialsDirectory";
 import { getRecord } from "@/data/civic";
@@ -69,11 +69,11 @@ export default function BarangayOfficialsPage() {
     <>
       <PageHeader
         title="Barangay officials"
-        description="Elected in October 2023: the Punong Barangay (barangay captain), Sangguniang Barangay members and the Sangguniang Kabataan (SK). Secretaries and treasurers are appointed. A 2026 law moved the next barangay election to November 13, 2028."
+        description="Elected in October 2023. The next barangay election is on November 13, 2028."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Barangay officials" }]}
         kpis={[
           { value: <span data-count={people}>{format(people)}</span>, label: `Officials in ${groups.length} barangays, ${checked}` },
-          { value: count("Punong Barangay"), label: "Punong Barangay" },
+          { value: count("Punong Barangay"), label: "Punong Barangay (barangay captain)" },
           { value: count("Sangguniang Barangay Member"), label: "Sangguniang Barangay members" },
           { value: count("SK Chairperson", "SK Member"), label: "SK Chairpersons and members" },
         ]}
@@ -82,13 +82,7 @@ export default function BarangayOfficialsPage() {
       <section className="section" data-r="">
         <div className="container">
           <OfficialsDirectory groups={groups} totalCount={people} initial={initial} />
-          <div className="gov-dir-foot">
-            <p className="fine">
-              Names as printed in the DILG Barangay Officials Profiling System, {checked}. Phone numbers and email addresses are shown only where the system lists them.
-              Seats missing from the source are left out, not shown as vacant.
-            </p>
-            <RecordMeta record={officialsRecord} />
-          </div>
+          <Checked records={[officialsRecord]} />
         </div>
       </section>
 
@@ -96,7 +90,7 @@ export default function BarangayOfficialsPage() {
         <div className="container gov-grid2">
           <div className="gov-panel">
             <h2 className="rise">Punong Barangay by term</h2>
-            <p className="gov-sub">How many of the {captains.length} are in their first, second or third term in a row, as DILG lists it.</p>
+            <p className="gov-sub">How many of the {captains.length} are in their first, second or third term.</p>
             <ol className="gov-bars gov-terms">
               {terms.map(({ term, count: n }, index) => (
                 <li key={term} className="is-won">
@@ -125,6 +119,11 @@ export default function BarangayOfficialsPage() {
           { href: `/sources#record-${officialsRecord.id}`, title: "Where the list comes from", text: "The DILG source, and how we copied it" },
         ]}
       />
+
+      <PageSources records={[{ label: "DILG list of barangay officials", record: officialsRecord }]}>
+        <p>Names as printed in the DILG Barangay Officials Profiling System, {checked}. Phone numbers and email addresses are shown only where the system lists them. Seats missing from the source are left out, not shown as vacant.</p>
+        <p>Secretaries and treasurers are appointed, not elected. A 2026 law moved the next barangay election to November 13, 2028. Terms are counted in a row, as DILG lists them.</p>
+      </PageSources>
     </>
   );
 }
