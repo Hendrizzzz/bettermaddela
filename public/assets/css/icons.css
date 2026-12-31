@@ -1,6 +1,6 @@
 /* Made by scripts/make-icons.py. Do not edit by hand.
    Bootstrap Icons 1.11.1, Copyright (c) 2019-2023 The Bootstrap Authors, MIT License, only the icons this site uses. */
-@font-face { font-family: "bootstrap-icons"; font-display: block; src: url("/assets/fonts/icons.woff2") format("woff2"); }
+@font-face { font-family: "bootstrap-icons"; font-display: block; src: url("/assets/fonts/icons.woff2?v=4b4a20bd") format("woff2"); }
 .bi::before, [class^="bi-"]::before, [class*=" bi-"]::before { display: inline-block; font-family: bootstrap-icons !important; font-style: normal; font-weight: 400; font-variant: normal; line-height: 1; text-transform: none; vertical-align: -.125em; -webkit-font-smoothing: antialiased; }
 .bi-arrow-clockwise::before { content: "\f116"; }
 .bi-arrow-right::before { content: "\f138"; }

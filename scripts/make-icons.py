@@ -39,11 +39,13 @@ cut.populate(unicodes=[int(codes[name], 16) for name in used])
 cut.subset(font)
 font.flavor = "woff2"
 font.save("public/assets/fonts/icons.woff2")
+# Browsers keep fonts for 30 days, so the address changes with the icons. Without this, returning visitors see blanks.
+version = hashlib.sha256(Path("public/assets/fonts/icons.woff2").read_bytes()).hexdigest()[:8]
 
 rules = "\n".join(f'.{name}::before {{ content: "\\{codes[name]}"; }}' for name in used)
 Path("public/assets/css/icons.css").write_text(f"""/* Made by scripts/make-icons.py. Do not edit by hand.
    Bootstrap Icons 1.11.1, Copyright (c) 2019-2023 The Bootstrap Authors, MIT License, only the icons this site uses. */
-@font-face {{ font-family: "bootstrap-icons"; font-display: block; src: url("/assets/fonts/icons.woff2") format("woff2"); }}
+@font-face {{ font-family: "bootstrap-icons"; font-display: block; src: url("/assets/fonts/icons.woff2?v={version}") format("woff2"); }}
 .bi::before, [class^="bi-"]::before, [class*=" bi-"]::before {{ display: inline-block; font-family: bootstrap-icons !important; font-style: normal; font-weight: 400; font-variant: normal; line-height: 1; text-transform: none; vertical-align: -.125em; -webkit-font-smoothing: antialiased; }}
 {rules}
 """, "utf8", newline="\n")

@@ -13,7 +13,7 @@ page wants it: use the nearest step.
 
 | Token | Font | Used for |
 | --- | --- | --- |
-| `--font-display` | Source Serif 4 | Page titles, section titles and panel titles only (`h1` to `h4`) |
+| `--font-display` | Public Sans | Page titles, section titles and panel titles only (`h1` to `h4`) |
 | `--font-main` | Public Sans | Everything else: text, buttons, menus, labels, tables and **every number** |
 
 A heading that only labels a row or a small list uses Public Sans at weight 600. Numbers
@@ -137,7 +137,11 @@ section title: 32px.
 
 ## Page pattern
 
-Every page is built in this order, and nothing else goes at page level:
+The home page leads with a photo of Maddela and the search, then services as tasks, the
+barangay finder and its map, photos, news and officials, and one plain line on public
+money. It has no charts, no icon tiles and no row of figures.
+
+Every other page is built in this order, and nothing else goes at page level:
 
 1. Page header on the wash: breadcrumbs, title, at most one line, and at most four key
    figures.

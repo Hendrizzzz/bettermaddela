@@ -77,6 +77,7 @@ const spotOn = (slug) => {
 };
 
 await story("the home map flies to Maddela, names a barangay with its 2024 population, and opens it", "/", {}, async (page) => {
+  await page.locator('main svg[role="application"]').scrollIntoViewIfNeeded();
   await until(page, "the map did not land on Maddela", pressed, "Maddela");
   await until(page, "the barangay outlines did not load", () => document.querySelectorAll("main svg [data-slug]").length === 32);
   await page.waitForTimeout(3500);
@@ -89,15 +90,16 @@ await story("the home map flies to Maddela, names a barangay with its 2024 popul
 });
 
 await story("the home map scrolls the page until it is clicked, then zooms, and the view buttons fly there", "/", {}, async (page) => {
+  await page.locator('main svg[role="application"]').scrollIntoViewIfNeeded();
   await until(page, "the map did not land on Maddela", pressed, "Maddela");
   await page.waitForTimeout(3500);
   const map = page.locator('main svg[role="application"]'), area = await map.boundingBox();
-  const before = await page.evaluate(mapBox);
+  const before = await page.evaluate(mapBox), top = await page.evaluate(() => scrollY);
   await page.mouse.move(area.x + area.width / 2, area.y + area.height / 2);
   await page.mouse.wheel(0, 300);
-  await until(page, "scrolling over the map did not move the page", () => scrollY > 0);
+  await until(page, "scrolling over the map did not move the page", (from) => scrollY > from, top);
   if ((await page.evaluate(mapBox))[2] !== before[2]) throw new Error("scrolling zoomed the map before it was clicked");
-  await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+  await page.evaluate((from) => scrollTo({ top: from, behavior: "instant" }), top);
   const box = await map.boundingBox();
   await page.mouse.click(box.x + 8, box.y + box.height / 2);
   await page.mouse.wheel(0, -300);
@@ -153,6 +155,7 @@ await story("the home map skips its opening flight for people who ask for less m
 await story("the home map on a phone loads light, and its view buttons scroll sideways", "/", phone, async (page) => {
   const pictures = [];
   page.on("request", (request) => /\/images\/map\/(maddela|town)-/.test(request.url()) && pictures.push(request.url()));
+  await page.locator('main svg[role="application"]').scrollIntoViewIfNeeded();
   await until(page, "the map did not land on Maddela", pressed, "Maddela");
   await page.waitForTimeout(3500);
   if (pictures.length) throw new Error(`a first visit fetched the close-up pictures: ${pictures.join(", ")}`);

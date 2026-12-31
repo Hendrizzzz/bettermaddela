@@ -5,8 +5,10 @@ import mapOutlines from "@/data/atlas/home-map-outlines.json";
 import { getRecord } from "@/data/civic";
 import { atlas } from "@/lib/atlas";
 import { plainName } from "@/lib/names";
+import { photo } from "@/lib/photos";
 import { buildSearchIndex } from "@/lib/search-index";
-import { allWorks } from "@/lib/works";
+
+const PHOTOS = { hero: "dpwh-photo-villa-hermosa-sur-road-fields-2026-08", dike: "dpwh-photo-san-pedro-dike-2-2026-10", road: "subaybayan-photo-35114", corn: "dpwh-photo-diduyon-corn-drying-2025-11" };
 
 // COD-AB spells a few barangays differently ("Divisoria Sur (Bisangal)", "Santo Niño"); match on letters only.
 const key = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
@@ -22,21 +24,16 @@ const withDates = (rows: { id: string; label: { en: string; fil: string } }[]) =
   const { lastVerified, nextReviewOn } = getRecord(row.id);
   return { ...row, checked: lastVerified, reviewBy: nextReviewOn };
 });
-const percent = (part: number, whole: number) => Math.round((part / whole) * 100);
 
 // Reads every reviewed record on the server and hands the client view only the fields it shows.
 export default function HomePage() {
   const population = getRecord<{ population: number; referenceDate: string }>("population-2024-popcen");
   const barangayList = getRecord<{ barangayCount: number; populationReferenceDate: string }>("barangay-dataset-2026q2");
-  const households = getRecord<{ householdsTotal: number; referenceDate: string }>("barangay-households-2024");
   const term = getRecord<{ leaders: { name: string; title: string }[] }>("maddela-officials-2025-term");
-  const election = getRecord<{ electionDate: string }>("maddela-election-results-2025");
   const news = getRecord<{ items: { id: string; title: string; publisher: string; publishedAt: string; canonicalUrl: string }[] }>("maddela-news-feed");
   const money = getRecord<{
-    nationalTaxAllotmentActual: number; localSourcesActual: number; extraordinaryReceiptsGrantsDonationsAidsTrustFundActual: number;
-    totalCurrentOperatingIncomeActual: number; acquisitionOfLoansActualGeneralFund: number; cashBalanceBeginning: number;
-    totalCurrentOperatingExpendituresActual: number; capitalInvestmentExpendituresActual: number; loanAmortizationPaymentActual: number;
-    continuingAppropriationDeducted: number; cashBalanceEnd: number; reportingPeriod: string;
+    nationalTaxAllotmentActual: number; totalCurrentOperatingIncomeActual: number; acquisitionOfLoansActualGeneralFund: number;
+    cashBalanceBeginning: number; capitalInvestmentExpendituresActual: number; reportingPeriod: string;
   }>("maddela-fdp-sre-cy2025");
   const points = getRecord<{ places: { id: string; lat: number; lng: number }[] }>("maddela-place-points");
   const hall = points.data.places.find((place) => place.id === "town-hall")!;
@@ -46,8 +43,6 @@ export default function HomePage() {
   // Money available in 2025: cash at the start of the year, income, and loans received.
   const m = money.data;
   const available = m.cashBalanceBeginning + m.totalCurrentOperatingIncomeActual + m.acquisitionOfLoansActualGeneralFund;
-  const share = (rows: [string, number][]) => rows.map(([id, amount]) => ({ id, amount, percent: percent(amount, available) }));
-  const finished = allWorks.filter((work) => work.status === "Completed").length;
   const year = (date: string) => Number(date.slice(0, 4));
 
   const data: HomeData = {
@@ -56,8 +51,6 @@ export default function HomePage() {
       population: population.data.population,
       populationYear: year(population.data.referenceDate),
       barangays: barangayList.data.barangayCount,
-      households: households.data.householdsTotal,
-      householdsYear: year(households.data.referenceDate),
     },
     map: {
       core: mapCore as unknown as HomeMapCore,
@@ -67,8 +60,6 @@ export default function HomePage() {
     },
     mayor: holders("Municipal Mayor")[0] ?? null,
     viceMayor: holders("Municipal Vice Mayor")[0] ?? null,
-    council: holders("Sangguniang Bayan Member"),
-    electionDate: election.data.electionDate,
     news: [...news.data.items]
       .sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))
       .slice(0, 3)
@@ -76,39 +67,31 @@ export default function HomePage() {
     budget: {
       year: Number(m.reportingPeriod.match(/\d{4}/)![0]),
       available,
-      sources: share([
-        ["allotment", m.nationalTaxAllotmentActual],
-        ["loans", m.acquisitionOfLoansActualGeneralFund],
-        ["carried", m.cashBalanceBeginning],
-        ["local", m.localSourcesActual],
-        ["grants", m.extraordinaryReceiptsGrantsDonationsAidsTrustFundActual],
-      ]),
-      uses: share([
-        ["operations", m.totalCurrentOperatingExpendituresActual],
-        ["capital", m.capitalInvestmentExpendituresActual],
-        ["repayments", m.loanAmortizationPaymentActual],
-        ["commitments", m.continuingAppropriationDeducted],
-        ["unspent", m.cashBalanceEnd],
-      ]),
+      allotment: m.nationalTaxAllotmentActual,
+      capital: m.capitalInvestmentExpendituresActual,
     },
-    finishedWorks: finished,
+    photos: { hero: photo(PHOTOS.hero).file, dike: photo(PHOTOS.dike).file, road: photo(PHOTOS.road).file, corn: photo(PHOTOS.corn).file },
     hotlines: hotlines.data.entries.map(({ service, details }) => ({ red: /red cross/i.test(service), number: details })),
     records: {
       facts: withDates([
         { id: population.id, label: { en: "population", fil: "populasyon" } },
         { id: barangayList.id, label: { en: "barangays", fil: "mga barangay" } },
-        { id: households.id, label: { en: "households", fil: "mga sambahayan" } },
         { id: "maddela-barangay-boundaries-codab-2026-08", label: { en: "map borders", fil: "mga hangganan sa mapa" } },
         { id: points.id, label: { en: "municipal hall point", fil: "punto ng munisipyo" } },
         { id: "maddela-satellite-image-2026-11-17", label: { en: "satellite pictures", fil: "mga larawan mula sa satellite" } },
       ]),
       officials: withDates([
         { id: term.id, label: { en: "elected officials", fil: "mga nahalal na opisyal" } },
-        { id: election.id, label: { en: "2025 election", fil: "halalan 2025" } },
         { id: news.id, label: { en: "news", fil: "balita" } },
       ]),
       budget: withDates([{ id: money.id, label: { en: "2025 receipts and spending", fil: "kita at gastos 2025" } }]),
       hotlines: withDates([{ id: "national-emergency-hotlines-2026", label: { en: "hotlines", fil: "mga hotline" } }]),
+      photos: withDates([
+        { id: PHOTOS.hero, label: { en: "photo of Villa Hermosa Sur", fil: "larawan ng Villa Hermosa Sur" } },
+        { id: PHOTOS.dike, label: { en: "photo of San Pedro", fil: "larawan ng San Pedro" } },
+        { id: PHOTOS.road, label: { en: "photo of Cabua-an", fil: "larawan ng Cabua-an" } },
+        { id: PHOTOS.corn, label: { en: "photo of Diduyon", fil: "larawan ng Diduyon" } },
+      ]),
     },
   };
   return <HomeView data={data} />;
