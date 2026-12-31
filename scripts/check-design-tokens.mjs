@@ -21,6 +21,10 @@ const css = new Map();
 for (const file of readdirSync(cssDir)) {
   if (file.endsWith(".css")) css.set(file, readFileSync(join(cssDir, file), "utf8").replace(/\/\*[\s\S]*?\*\//g, ""));
 }
+// One rule left open silently switches off every rule after it.
+for (const [file, content] of css) {
+  if (content.split("{").length !== content.split("}").length) errors.push(`${file}: a { or } is missing its pair`);
+}
 const root = css.get("system.css").match(/:root\s*\{([\s\S]*?)\n\}/)[1];
 const tokens = new Map([...root.matchAll(/(--[\w-]+):\s*([^;]+);/g)].map((match) => [match[1], match[2].trim()]));
 

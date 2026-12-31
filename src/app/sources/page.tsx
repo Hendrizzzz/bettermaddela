@@ -61,13 +61,8 @@ export default function SourcesPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildSourcesJsonLd()) }} />
       <PageHeader
         title="Check our sources"
-        description="Where every fact on this site comes from, when we checked it, and what it cannot tell you."
+        description={`Where every fact on this site comes from and when we checked it: ${records.length.toLocaleString("en-PH")} records, from ${sources.length.toLocaleString("en-PH")} documents and datasets. We took down ${withheld.records.length.toLocaleString("en-PH")} more in December 2026 because they were outdated, unconfirmed or not needed.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Sources" }]}
-        kpis={[
-          { value: records.length.toLocaleString("en-PH"), label: "records on this site" },
-          { value: sources.length.toLocaleString("en-PH"), label: "documents and datasets behind them" },
-          { value: withheld.records.length.toLocaleString("en-PH"), label: "records taken down in December 2026 because they were outdated, unconfirmed or not needed" },
-        ]}
       />
 
       <section className="section" data-r="">

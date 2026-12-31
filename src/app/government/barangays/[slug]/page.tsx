@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { EnglishOnly } from "@/components/layout/EnglishOnly";
+import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { Fold, Folds } from "@/components/layout/Folds";
 import { Checked, PageSources } from "@/components/PageSources";
@@ -10,6 +10,7 @@ import { landParts } from "@/components/maps/LandMap";
 import { getRecord } from "@/data/civic";
 import { atlas, SATELLITE_CREDIT, satelliteFrame } from "@/lib/atlas";
 import { historyRecord, householdRecord, pick, places } from "@/lib/barangays";
+import { barangayHeaderPhoto } from "@/lib/photos";
 import { slugify } from "@/lib/slugify";
 import { spots } from "@/lib/visit";
 import { allWorks, dpwhRecord, municipalRecords } from "@/lib/works";
@@ -192,56 +193,16 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
   const [left, top, right, bottom] = satelliteFrame(slug);
   const [lng, lat] = outline.geo;
   const hasMayor = mayorOffice?.details.includes(name);
-  const lede = `${classification} barangay.${hasMayor ? ` The ${mayor.office} is here.` : ""}`;
+  const lede = `${classification} barangay with ${format(population)} people in ${format(homes.households)} households (${lastYear} census), ${change === 0 ? `the same as in ${firstYear}` : `${format(Math.abs(change))} ${change > 0 ? "more" : "fewer"} people than in ${firstYear}`}.${hasMayor ? ` The ${mayor.office} is here.` : ""}`;
 
   return (
     <>
-      <section className="page-header brgy-head" data-r="">
-        <div className="container">
-          <nav className="breadcrumbs" aria-label="Breadcrumb">
-            <span><Link href="/">Home</Link><span aria-hidden="true">/</span></span>
-            <span><Link href="/barangays">Barangays</Link><span aria-hidden="true">/</span></span>
-            <span><span aria-current="page">{name}</span></span>
-          </nav>
-          <div className="brgy-head-grid">
-            <div>
-              <h1 className="rise"><span className="sr-only">Barangay </span>{name}</h1>
-              <EnglishOnly />
-              <p className="page-header-desc rise" style={{ "--i": 1 } as React.CSSProperties}>{lede}</p>
-              <div className="kpis">
-                <div><b data-count={population}>{format(population)}</b><span>People, {lastYear}</span></div>
-                <div><b data-count={homes.households}>{format(homes.households)}</b><span>Households, {homesYear}</span></div>
-                <div>
-                  <b data-count={Math.abs(change)}>{change > 0 ? "+" : change < 0 ? "−" : ""}{format(Math.abs(change))}</b>
-                  <span>{change > 0 ? "More" : change < 0 ? "Fewer" : "The same number of"} people than in {firstYear} ({format(past[0])})</span>
-                </div>
-              </div>
-              <div className="brgy-locator">
-                <svg viewBox={`20 20 ${atlas.width - 40} ${atlas.height - 40}`} role="img" aria-label={`Where ${name} is in Maddela`}>
-                  <path className="loc-town" d={atlas.outline} />
-                  {places.map((entry) => <path key={entry.slug} className="loc-line" d={entry.d} />)}
-                  <path className="loc-here" d={outline.d} />
-                  {outline.ring > 0 && <circle className="loc-ring" cx={outline.center[0]} cy={outline.center[1]} r={outline.ring} />}
-                </svg>
-                <p>
-                  {name} in Maddela<br />
-                  <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">Open in Google Maps<span className="sr-only"> (opens in a new tab; shows the barangay area, not the hall)</span></a>
-                </p>
-              </div>
-            </div>
-            <figure className="brgy-photo rise" style={{ "--i": 2 } as React.CSSProperties}>
-              <div>
-                <img src={`/assets/images/satellite/barangay-${slug}.webp`} alt={`Barangay ${name} seen from space, with its boundary drawn in white`} width={1080} height={720} />
-                <svg viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={outline.d} vectorEffect="non-scaling-stroke" /></svg>
-              </div>
-              <figcaption>{name} from space, {satelliteDate}. Copernicus Sentinel-2.</figcaption>
-            </figure>
-          </div>
-          {here.length > 0 && (
-            <p className="brgy-visit">Places to see here: {here.map((spot, index) => <span key={spot.name}>{index > 0 && " and "}<Link href={`/visit#${slugify(spot.name)}`}>{spot.name}</Link></span>)}</p>
-          )}
-        </div>
-      </section>
+      <PageHeader
+        title={name}
+        description={lede}
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Barangays", href: "/barangays" }, { label: name }]}
+        photo={barangayHeaderPhoto(slug, name)}
+      />
 
       <section className="section brgy-officials" data-r="">
         <div className="container">
@@ -327,7 +288,39 @@ export default async function BarangayDetailPage({ params }: { params: Promise<{
         </div>
       </section>
 
-      <section className="section" data-r="">
+      <section className="section" data-r="" id="where">
+        <div className="container">
+          <h2>Where it is</h2>
+          <div className="brgy-head-grid">
+            <figure className="brgy-photo rise" style={{ "--i": 2 } as React.CSSProperties}>
+              <div>
+                <img src={`/assets/images/satellite/barangay-${slug}.webp`} alt={`Barangay ${name} seen from space, with its boundary drawn in white`} width={1080} height={720} />
+                <svg viewBox={`${left} ${top} ${right - left} ${bottom - top}`} preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={outline.d} vectorEffect="non-scaling-stroke" /></svg>
+              </div>
+              <figcaption>{name} from space, {satelliteDate}. Copernicus Sentinel-2.</figcaption>
+            </figure>
+            <div>
+              <div className="brgy-locator">
+                <svg viewBox={`20 20 ${atlas.width - 40} ${atlas.height - 40}`} role="img" aria-label={`Where ${name} is in Maddela`}>
+                  <path className="loc-town" d={atlas.outline} />
+                  {places.map((entry) => <path key={entry.slug} className="loc-line" d={entry.d} />)}
+                  <path className="loc-here" d={outline.d} />
+                  {outline.ring > 0 && <circle className="loc-ring" cx={outline.center[0]} cy={outline.center[1]} r={outline.ring} />}
+                </svg>
+                <p>
+                  {name} in Maddela<br />
+                  <a href={`https://www.google.com/maps/search/?api=1&query=${lat},${lng}`} target="_blank" rel="noreferrer">Open in Google Maps<span className="sr-only"> (opens in a new tab; shows the barangay area, not the hall)</span></a>
+                </p>
+              </div>
+          {here.length > 0 && (
+            <p className="brgy-visit">Places to see here: {here.map((spot, index) => <span key={spot.name}>{index > 0 && " and "}<Link href={`/visit#${slugify(spot.name)}`}>{spot.name}</Link></span>)}</p>
+          )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--wash" data-r="">
         <div className="container">
           <Folds>
             <Fold id="zonal-values" level={2} title="BIR land tax values" note={zonalBarangay ? `₱${format(zonalBarangay.minValuePerSqm)}${zonalBarangay.maxValuePerSqm !== zonalBarangay.minValuePerSqm ? ` to ₱${format(zonalBarangay.maxValuePerSqm)}` : ""} per square meter` : "None listed here"}>

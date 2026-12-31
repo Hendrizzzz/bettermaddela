@@ -32,14 +32,8 @@ export default function OfficialsPage() {
     <>
       <PageHeader
         title="How the Sangguniang Bayan was elected"
-        description={`Votes for the Sangguniang Bayan members of Maddela, ${month}, and how we checked who won.`}
+        description={`Votes for the Sangguniang Bayan members of Maddela, ${month}, and how we checked who won. ${councilors.length} candidates ran for ${seats} seats.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Sangguniang Bayan votes" }]}
-        kpis={[
-          { value: seats, label: `Seats filled by the ${month} vote` },
-          { value: councilors.length, label: "Candidates on the ballot" },
-          { value: format(top.votes), label: `Most votes, ${top.name}` },
-          ...(firstOut ? [{ value: format(lastIn.votes - firstOut.votes), label: `Votes between the last seat and the next candidate` }] : []),
-        ]}
       />
 
       <section className="section" data-r="">

@@ -378,12 +378,7 @@ export default function BudgetPage() {
       <PageHeader
         title="Budget and finances"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Budget" }]}
-        kpis={[
-          { value: <span data-count={Math.round(total / 1e6)}>{formatMillions(total)}</span>, label: "Available in 2025" },
-          { value: <span data-count={Math.round(now.nationalTaxAllotmentActual / 1e6)}>{formatMillions(now.nationalTaxAllotmentActual)}</span>, label: "National tax allotment, 2025" },
-          { value: <span data-count={Math.round(now.capitalInvestmentExpendituresActual / 1e6)}>{formatMillions(now.capitalInvestmentExpendituresActual)}</span>, label: "Capital investment, 2025" },
-          { value: <span data-count={Math.round(now.cashBalanceEnd / 1e6)}>{formatMillions(now.cashBalanceEnd)}</span>, label: "Cash at end of 2025" },
-        ]}
+        description={`In 2025 the municipality had ${wholeMillions(total).replace("M", " million")} available. ${wholeMillions(now.nationalTaxAllotmentActual).replace("M", " million")} was its share of national taxes. It spent ${wholeMillions(now.capitalInvestmentExpendituresActual).replace("M", " million")} on infrastructure and equipment.`}
       />
 
       <section className="mn-band" data-r="">
@@ -396,10 +391,10 @@ export default function BudgetPage() {
         </div>
       </section>
 
-      <section className="mn-band section--wash">
+      <section className="mn-band section--wash" data-r="">
         <div className="container mn-grid2">
-          <div className="mn-panel" data-r="">
-            <h2>National tax allotment</h2>
+              <div className="mn-panel">
+                <h2>National tax allotment by year</h2>
             <p className="mn-sub">Share of national taxes received each year. Dashed: years with no published figure.</p>
             <LineChart
               points={national}
@@ -410,25 +405,22 @@ export default function BudgetPage() {
               label={`National tax allotment by year: ${national.map(({ tick, text }) => `${tick}, ${text}`).join("; ")}. No figure was published for the years between.`}
             />
             <Checked records={[shares, year2024, year2025]} />
-          </div>
-          <div className="mn-panel" data-r="">
-            <h2>Largest items, 2026 procurement plan</h2>
+              </div>
+              <div className="mn-panel">
+                <h2>What it planned to buy in 2026</h2>
             <p className="mn-sub">Annual Procurement Plan. A plan sets a ceiling; it is not spending.</p>
             <HBars
               label="Largest items in the 2026 procurement plan"
               rows={plan.map(({ name, amount }) => ({ key: name, label: PLAN_NAMES[name] ?? name, value: amount, text: formatMillions(amount) }))}
             />
             <Checked records={[plan2026]} />
-          </div>
+              </div>
         </div>
       </section>
 
-      <section className="mn-band" data-r="" id="barangay-books">
+      <section className="mn-band" id="barangay-books" data-r="">
         <div className="container">
-          <SectionHead
-            title="Barangay finances"
-            sub={`Combined income of all ${barangayBooks.data.barangayCount} barangays, from Commission on Audit reports. Lighter: years with incomplete reports.`}
-          />
+          <SectionHead title="Barangay finances" sub={`Combined income of all ${barangayBooks.data.barangayCount} barangays, from Commission on Audit reports. Lighter bars are years with incomplete reports.`} />
           <div className="mn-panel">
             <Columns
               label={`Combined income of Maddela’s ${barangayBooks.data.barangayCount} barangays by year: ${series.map((entry) => `${entry.year}, ${inTenthsMillions(entry.revenue)} million${entry.submittedCount < entry.barangayCount ? ` (${entry.submittedCount} of ${entry.barangayCount} barangays)` : ""}`).join("; ")}`}

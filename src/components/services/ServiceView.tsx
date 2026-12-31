@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import PageHeader, { type Kpi } from "@/components/layout/PageHeader";
+import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps, type NextStep } from "@/components/layout/NextSteps";
 import { Alert, Band, BarangayPick, CalendarLink, DateStrip, Fact, Head, MapCredit, MapLink, Missing, More, Notes, Panel, Place, Sources, step, telHref, Ticks, TownHall, directionsTo, type BarangayChoice } from "@/components/services/Parts";
 import { LiveWeather } from "@/components/LiveWeather";
@@ -30,20 +30,6 @@ function useHash() {
   return [hash, setHash] as const;
 }
 
-/** "3 to 8 working days" as two numbers, for the bar under a delivery time. */
-const dayRange = (text: string) => {
-  const found = text.match(/(\d+)\s*to\s*(\d+)/);
-  return found ? [Number(found[1]), Number(found[2])] as const : null;
-};
-
-/** Working days drawn on a 0 to 10 track. */
-function DayBar({ text, index }: { text: string; index: number }) {
-  const range = dayRange(text);
-  if (!range) return null;
-  const [from, to] = range.map((day) => Math.min(day, 10));
-  return <span className="svc-daytrack" aria-hidden="true"><i className="grow-x" style={{ ...step(index), left: `${from * 10}%`, width: `${(to - from) * 10}%` }} /></span>;
-}
-
 function Certificates({ data, copy, language, barangays, mayorEmail }: Shared & { data: ServiceData["certificates"] }) {
   const t = copy.certificates, v = copy.view;
   // Until NBI's new system starts, its application links only open a notice.
@@ -58,12 +44,10 @@ function Certificates({ data, copy, language, barangays, mayorEmail }: Shared & 
             </TownHall>
           </Panel>
           <Panel kicker={v.delivered} title={t.online} sub={t.note} index={1}>
-            <div className="svc-axis" aria-hidden="true"><span>0</span><span>5</span><span>10 {v.workingDays}</span></div>
-            {data.psa.map((shop, index) => (
+            {data.psa.map((shop) => (
               <div className="svc-offer" key={shop.id}>
                 <div className="svc-offer-top"><b>{shop.name}</b><span className="svc-price">{peso(shop.deliveredPesos.birthMarriageDeath)}<span className="sr-only"> {t.delivered}</span></span></div>
                 <p className="svc-note">{v.deliveredIn} <Fact>{shop.deliveryOutsideManila}</Fact></p>
-                <DayBar text={shop.deliveryOutsideManila} index={index + 2} />
                 <p className="svc-note">
                   {v.cenomar(peso(shop.deliveredPesos.cenomarCenodeath))}
                   {shop.viewOnlinePesos && <>. {t.view(peso(shop.viewOnlinePesos.birthMarriageDeath))}</>}
@@ -600,7 +584,7 @@ const FILES: { [Key in Slug]?: { csvUrl: string; jsonUrl: string; label: (copy: 
 };
 
 /** One service, in this order: who to see and where, what to bring and pay, then what is not known yet. */
-export function ServiceView({ slug, data, barangays, mayorEmail, kpis }: { slug: Slug; data: ServiceData[Slug]; barangays: BarangayChoice[]; mayorEmail: string; kpis?: { en: Kpi[]; fil: Kpi[] } }) {
+export function ServiceView({ slug, data, barangays, mayorEmail, summary }: { slug: Slug; data: ServiceData[Slug]; barangays: BarangayChoice[]; mayorEmail: string; summary?: Record<Language, string> }) {
   const { language } = useLanguage();
   const copy = serviceCopy[language];
   const shared = { copy, language, barangays, mayorEmail };
@@ -619,7 +603,7 @@ export function ServiceView({ slug, data, barangays, mayorEmail, kpis }: { slug:
   };
   return (
     <div lang={language} className="svc-page">
-      <PageHeader title={title} description={lede} kpis={kpis?.[language]} breadcrumbs={[{ label: copy.home, href: "/" }, { label: copy.services, href: "/services" }, { label: title }]} />
+      <PageHeader title={title} description={<>{lede}{summary && <> {summary[language]}</>}</>} breadcrumbs={[{ label: copy.home, href: "/" }, { label: copy.services, href: "/services" }, { label: title }]} />
       {pages[slug]()}
       <div className="container"><Sources rows={data.sources} /></div>
       <NextSteps title={copy.view.nextTitle} items={nextFor(slug, copy.view)} />

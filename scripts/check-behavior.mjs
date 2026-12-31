@@ -182,7 +182,7 @@ await story("site search sends urgent and everyday words to the right page", "/"
   const answers = { asawa: "/contact", "sinasaktan ako": "/contact", binubugbog: "/contact", nahimatay: "/contact", ginahasa: "/contact", bakwit: "/services/public-safety", gamot: "/services/health", hospital: "/services/health", "history of maddela": "/legal-history", patay: "/services/certificates", lindol: "/services/public-safety", cabuaan: "/government/barangays/cabua-an" };
   const home = page.url();
   for (const [words, path] of Object.entries(answers)) {
-    if (page.url() !== home) await page.goto(home);
+    if (page.url() !== home) await open(page, "/");
     const form = page.getByRole("search").first(), field = form.getByRole("combobox");
     await field.fill(words);
     await form.getByRole("option").first().waitFor();

@@ -18,7 +18,7 @@ export const serviceCopy = {
       askEmail: "Email the Mayor’s office to ask", whoToCall: "See who to call", allBarangays: "Find your barangay",
       townAlt: "Maddela’s town centre and the Cagayan River seen from space",
       townCaption: "The town centre and the Cagayan River from space, November 17, 2026. Contains modified Copernicus Sentinel data 2026.",
-      workingDays: "working days", deliveredIn: "Delivered in", bring: "What to bring", registrar: "Municipal Civil Registrar", cenomar: (price: string) => `CENOMAR ${price}`,
+      deliveredIn: "Delivered in", bring: "What to bring", registrar: "Municipal Civil Registrar", cenomar: (price: string) => `CENOMAR ${price}`,
       related: "Related documents", nextTitle: "Where to next", directionsFor: (place: string) => `Directions to ${place}`,
       next: {
         all: ["All services", "Ten things people come to the town for"], contact: ["Contact the municipality", "Office of the Municipal Mayor"],
@@ -57,8 +57,6 @@ export const serviceCopy = {
       seeOffices: "See the offices", voteTitle: "Register to vote",
     },
     contact: { mayor: "Office of the Municipal Mayor", address: "Address", email: "Email", phone: "Phone", notYet: "Not published yet.", emailInstead: "Email instead", hallAt: (where: string) => `Municipal hall, ${where}` },
-    health2: { kpiFacilities: (date: string) => `Health facilities on DOH’s list, ${date}`, kpiStations: "Barangays with a health station", kpiPhilHealth: (year: number) => `Places on PhilHealth’s ${year} lists` },
-    education2: { kpiSchools: (sy: string) => `Schools, SY ${sy}`, kpiLearners: (sy: string) => `Learners, SY ${sy}`, kpiPublic: "Public schools" },
     other: "Something else?", officials: "Find your barangay officials", mayorEmail: "Mayor’s office email:", from: "to",
     place: {
       directions: "Get directions", map: "See on map", hallName: "Municipal hall", mapAlt: (name: string) => `Street map showing where ${name} is. Opens directions.`,
@@ -191,7 +189,7 @@ export const serviceCopy = {
       askEmail: "Mag-email sa opisina ng mayor para magtanong", whoToCall: "Tingnan kung sino ang tatawagan", allBarangays: "Hanapin ang barangay mo",
       townAlt: "Ang sentro ng bayan ng Maddela at ang Ilog Cagayan mula sa kalawakan",
       townCaption: "Ang sentro ng bayan at ang Ilog Cagayan mula sa kalawakan, Nobyembre 17, 2026. Contains modified Copernicus Sentinel data 2026.",
-      workingDays: "araw ng trabaho", deliveredIn: "Darating sa loob ng", bring: "Mga dadalhin", registrar: "Municipal Civil Registrar", cenomar: (price: string) => `CENOMAR ${price}`,
+      deliveredIn: "Darating sa loob ng", bring: "Mga dadalhin", registrar: "Municipal Civil Registrar", cenomar: (price: string) => `CENOMAR ${price}`,
       related: "Kaugnay na papeles", nextTitle: "Saan susunod", directionsFor: (place: string) => `Paano pumunta sa ${place}`,
       next: {
         all: ["Lahat ng serbisyo", "Sampung dahilan ng pagpunta sa bayan"], contact: ["Kontakin ang munisipyo", "Opisina ng Punong Bayan"],
@@ -230,8 +228,6 @@ export const serviceCopy = {
       seeOffices: "Tingnan ang mga opisina", voteTitle: "Magparehistro para bumoto",
     },
     contact: { mayor: "Opisina ng Punong Bayan", address: "Address", email: "Email", phone: "Telepono", notYet: "Hindi pa nailalathala.", emailInstead: "Mag-email na lang", hallAt: (where: string) => `Munisipyo, ${where}` },
-    health2: { kpiFacilities: (date: string) => `Mga health facility sa listahan ng DOH, ${date}`, kpiStations: "Barangay na may health station", kpiPhilHealth: (year: number) => `Mga lugar sa listahan ng PhilHealth, ${year}` },
-    education2: { kpiSchools: (sy: string) => `Mga paaralan, SY ${sy}`, kpiLearners: (sy: string) => `Mga mag-aaral, SY ${sy}`, kpiPublic: "Pampublikong paaralan" },
     place: {
       directions: "Paano pumunta", map: "Tingnan sa mapa", hallName: "Munisipyo", mapAlt: (name: string) => `Mapa ng kalye kung nasaan ang ${name}. Bubukas ang direksyon.`,
       mine: "Barangay mo", choose: "Piliin ang barangay mo", see: (name: string) => `Tingnan ang ${name}`,

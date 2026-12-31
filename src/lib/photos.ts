@@ -1,7 +1,7 @@
 import { records, type CivicRecord } from "@/data/civic";
 
 export interface PlacePhoto { file: string; alt: string; caption: string }
-interface MediaData extends PlacePhoto { projectCode?: string }
+interface MediaData extends PlacePhoto { projectCode?: string; dimensions: string; credit: string }
 
 const media = records.filter((record): record is CivicRecord<MediaData> =>
   record.type === "media-item" && typeof (record.data as { file?: unknown }).file === "string");
@@ -45,4 +45,14 @@ const PLACES: Record<string, string> = {
   "villa-hermosa-sur": "dpwh-photo-villa-hermosa-sur-road-fields-2026-08",
   "villa-jose-v-ylanan": "subaybayan-photo-34928",
 };
+
+/** A photo for the top of a page, with its size and who took it. */
+export function headerPhoto(id: string, caption: string) {
+  const record = media.find((entry) => entry.id === id);
+  if (!record) throw new Error(`No reviewed photo ${id}`);
+  const [width, height] = record.data.dimensions.split("x").map(Number);
+  return { file: record.data.file, alt: record.data.alt, width, height, caption, by: record.data.credit.includes("DILG") ? "DILG" : "DPWH" };
+}
+/** Villa Gracia's photo has a camera mark in its middle, so it is not shown large. */
+export const barangayHeaderPhoto = (slug: string, name: string) => (PLACES[slug] && slug !== "villa-gracia" ? headerPhoto(PLACES[slug], name) : undefined);
 export const placePhoto = (slug: string) => (PLACES[slug] ? photo(PLACES[slug]) : null);

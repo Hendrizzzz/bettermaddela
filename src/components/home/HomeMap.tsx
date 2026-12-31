@@ -208,7 +208,11 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     };
 
     let hinted = false;
-    const hideHint = () => { if (!hinted) { hinted = true; hint.style.opacity = "0"; } };
+    // A visitor's own move always wins: the opening flight is called off if it has not begun yet.
+    let intro = 0;
+    let seen: IntersectionObserver | undefined;
+    const cancelIntro = () => { seen?.disconnect(); clearTimeout(intro); };
+    const hideHint = () => { cancelIntro(); if (!hinted) { hinted = true; hint.style.opacity = "0"; } };
     const fmt = new Intl.NumberFormat("en-PH");
     const onHover = (e: PointerEvent) => {
       if (flying) return;
@@ -231,6 +235,7 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     let drag: { x: number; y: number; vb: View } | null = null, pinch: { d: number; w: number } | null = null;
     const pointers = new Map<number, PointerEvent>();
     const onDown = (e: PointerEvent) => {
+      cancelIntro();
       if (e.button !== 0) return;
       stop(); engaged = true; moved = false; hideHint();
       down = e.target as Element;
@@ -316,15 +321,14 @@ export function HomeMap({ core, barangays, hall, copy }: { core: HomeMapCore; ba
     window.addEventListener("resize", render);
     render();
     // Opening flight, once the map is on screen: the Philippines, then down to Maddela. Any touch stops it.
-    let intro = 0;
-    const seen = new IntersectionObserver(([entry]) => {
+    seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
-      seen.disconnect();
+      seen?.disconnect();
       intro = window.setTimeout(() => flyTo(VIEWS.maddela, 2800), 300);
     }, { threshold: 0.4 });
     if (!reduced()) seen.observe(box);
     return () => {
-      stop(); seen.disconnect(); clearTimeout(intro); clearTimeout(toastTimer);
+      stop(); cancelIntro(); clearTimeout(toastTimer);
       map.removeEventListener("pointerdown", onDown);
       map.removeEventListener("pointermove", onMove);
       map.removeEventListener("pointerup", onUp);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { Fold, Folds } from "@/components/layout/Folds";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { Checked, PageSources } from "@/components/PageSources";
 import { AgeSex, HBars, LineChart, SectionHead } from "@/components/viz/money";
@@ -45,12 +46,7 @@ export default function PopulationPage() {
       <PageHeader
         title="Population"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Statistics", href: "/statistics" }, { label: "Population" }]}
-        kpis={[
-          { value: <span data-count={last.population}>{format(last.population)}</span>, label: `People, ${year(last.referenceDate)} census` },
-          { value: <span data-count={last.population - first.population}>+{format(last.population - first.population)}</span>, label: `People gained, ${year(first.referenceDate)} to ${year(last.referenceDate)}` },
-          { value: `${recent.percent.toFixed(2)}%`, label: `Yearly growth, ${recent.period.replace("-", " to ")}` },
-          { value: ages.data.derived.medianAgeYears.toFixed(1), label: `Median age in years, ${year(ages.data.referenceDate)}` },
-        ]}
+        description={`${format(last.population)} people lived in Maddela in the ${year(last.referenceDate)} census, ${format(last.population - first.population)} more than in ${year(first.referenceDate)}. In ${year(ages.data.referenceDate)}, half of the people were younger than ${ages.data.derived.medianAgeYears.toFixed(1)}.`}
       />
 
       <section className="mn-band" data-r="">
@@ -80,19 +76,13 @@ export default function PopulationPage() {
         </div>
       </section>
 
-      <section className="mn-band section--wash">
-        <div className="container mn-grid2">
-          <div className="mn-panel" data-r="">
-            <h2>Age and sex, {year(ages.data.referenceDate)}</h2>
-            <AgeSex
-              rows={ages.data.ageGroups.map((entry) => ({ age: entry.ageGroup.replace("-", " to ").replace("+", " and over"), male: entry.male, female: entry.female }))}
-              label={`People by age and sex in the ${year(ages.data.referenceDate)} census: ${ages.data.ageGroups.map((entry) => `${entry.ageGroup}, ${entry.male} male and ${entry.female} female`).join("; ")}`}
-            />
-            <Checked records={[ages]} />
-          </div>
-          <div className="mn-panel" data-r="">
-            <h2>Children, adults and older people</h2>
-            <p className="mn-sub">People counted in the {year(ages.data.referenceDate)} census, out of {format(ages.data.total)}.</p>
+      <section className="mn-band section--wash" data-r="" id="ages">
+        <div className="container">
+          <SectionHead
+            title={`How old people are, ${year(ages.data.referenceDate)}`}
+            sub={`${format(under15)} children under 15 and ${format(age65plus)} people aged 65 and over, out of ${format(ages.data.total)} counted.`}
+          />
+              <div className="mn-panel">
             <HBars
               label={`People by broad age group, ${year(ages.data.referenceDate)}`}
               rows={[
@@ -101,34 +91,35 @@ export default function PopulationPage() {
                 { key: "older", label: "65 and over", value: age65plus, text: format(age65plus) },
               ]}
             />
-            <h3 className="mn-panel-sub">Births and deaths</h3>
+            <AgeSex
+              rows={ages.data.ageGroups.map((entry) => ({ age: entry.ageGroup.replace("-", " to ").replace("+", " and over"), male: entry.male, female: entry.female }))}
+              label={`People by age and sex in the ${year(ages.data.referenceDate)} census: ${ages.data.ageGroups.map((entry) => `${entry.ageGroup}, ${entry.male} male and ${entry.female} female`).join("; ")}`}
+            />
+              </div>
+              <Checked records={[ages]} />
+        </div>
+      </section>
+
+      <section className="mn-band">
+        <div className="container">
+          <SectionHead title="More about the people" />
+          <Folds>
+            <Fold id="barangays" title={`People in each barangay, ${year(dates[newest])}`} note={`All ${byBarangay.length} barangays, largest first`}>
+              <div className="mn-panel mn-panel--cols">
+                <HBars label={`People in each barangay, ${year(dates[newest])} census`} rows={byBarangay.map((entry) => ({ key: entry.slug, label: entry.name, value: entry.people, text: format(entry.people) }))} />
+              </div>
+              <p><Link className="text-link" href="/barangays">Compare with {year(dates[0])} and open a barangay <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
+              <Checked records={[historyRecord]} />
+            </Fold>
+            <Fold id="births" title="Births and deaths" note={`${format(newer.total)} births and ${format(deaths.total)} deaths of residents in ${newer.year}`}>
             <p>{format(newer.total)} babies were born to mothers living in Maddela in {newer.year}, down from {format(older.total)} in {older.year}. {format(deaths.total)} residents died in {deaths.year}.</p>
             <Checked records={[births]} />
-          </div>
-        </div>
-      </section>
-
-      <section className="mn-band" data-r="" id="barangays">
-        <div className="container">
-          <SectionHead
-            title={`People in each barangay, ${year(dates[newest])}`}
-            sub={`All ${byBarangay.length} barangays, largest first, from the ${year(dates[newest])} census.`}
-            more={<Link className="text-link" href="/barangays">Open a barangay <i className="bi bi-arrow-right" aria-hidden="true" /></Link>}
-          />
-          <div className="mn-panel mn-panel--cols">
-            <HBars label={`People in each barangay, ${year(dates[newest])} census`} rows={byBarangay.map((entry) => ({ key: entry.slug, label: entry.name, value: entry.people, text: format(entry.people) }))} />
-          </div>
-          <Checked records={[historyRecord]} />
-        </div>
-      </section>
-
-      <section className="mn-band section--wash" data-r="">
-        <div className="container">
-          <SectionHead title="Indigenous communities" />
-          <div className="mn-panel mn-panel--text">
-            <p>{agta.data.statement}</p>
-            <Checked records={[agta]} />
-          </div>
+            </Fold>
+            <Fold id="indigenous" title="Indigenous communities" note="The Agta in Maddela">
+              <p>{agta.data.statement}</p>
+              <Checked records={[agta]} />
+            </Fold>
+          </Folds>
         </div>
       </section>
 

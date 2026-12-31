@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headerPhoto } from "@/lib/photos";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { Checked, PageSources } from "@/components/PageSources";
@@ -72,12 +73,8 @@ export default function BarangaysPage() {
       <PageHeader
         title={`${barangayRecord.data.barangayCount} barangays`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Barangays" }]}
-        kpis={[
-          { value: format(total), label: `People, ${year(lastDate)} census` },
-          { value: format(householdRecord.data.householdsTotal), label: `Households, ${year(householdRecord.data.referenceDate)}` },
-          { value: most.name, label: `Most people, ${format(most.population)}` },
-          { value: fewest.name, label: `Fewest people, ${format(fewest.population)}` },
-        ]}
+        description={`${format(total)} people live in ${format(householdRecord.data.householdsTotal)} households across Maddela (${year(lastDate)} census). ${most.name} has the most people and ${fewest.name} the fewest.`}
+        photo={headerPhoto("subaybayan-photo-35114", "Farm road, Cabua-an")}
       />
 
       <section className="section brgys-map" data-r="">
@@ -112,6 +109,7 @@ export default function BarangaysPage() {
         <div className="container">
           <div className="section-head">
             <h2>Every barangay, largest first</h2>
+            <p>The bar shows people in {year(lastDate)}. The dark line shows {year(firstDate)}.</p>
             <p className="brgys-key" aria-hidden="true">
               <span><i className="brgys-key-fill" />{year(lastDate)}</span>
               <span><i className="brgys-key-tick" />{year(firstDate)}</span>
@@ -134,9 +132,7 @@ export default function BarangaysPage() {
       <PageSources
         records={[{ label: "Population", record: barangayRecord }, { label: "Past population", record: historyRecord }, { label: "Households", record: householdRecord }, { label: "Borders", record: boundariesRecord }]}
         files={[{ id: "barangays", label: "Population and households" }]}
-      >
-        <p>Bars show people in the {year(lastDate)} census. The dark line marks the {year(firstDate)} census.</p>
-      </PageSources>
+      />
     </>
   );
 }
