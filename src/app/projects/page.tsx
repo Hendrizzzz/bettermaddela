@@ -1,31 +1,16 @@
 import type { Metadata } from "next";
+import { headerPhoto } from "@/lib/photos";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { Checked, PageSources } from "@/components/PageSources";
 import { Columns, SectionHead, type Fill } from "@/components/viz/money";
 import { KINDS } from "@/components/works/kinds";
 import { WorksMap } from "@/components/works/WorksMap";
-import { records, type CivicRecord } from "@/data/civic";
 import { atlas, SATELLITE_CREDIT } from "@/lib/atlas";
 import { places } from "@/lib/barangays";
+import { completedWorks } from "@/lib/completed-works";
 import { photoByCode } from "@/lib/photos";
 import { allWorks, dpwhRecord, municipalRecords, shortPeso, statusLine, type WorkKind } from "@/lib/works";
-
-interface MediaData { file: string; alt: string; caption: string; projectCode?: string; capturedAt?: string; sourcePage: string }
-
-const photos = records.filter((record): record is CivicRecord<MediaData> => record.type === "media-item");
-
-/**
- * Completion photos published by DPWH, each tied to a finished work. Most records carry the work's code;
- * the Governor's Rapids photo names its contract only in the caption, so the code and a short title are given here.
- */
-const COMPLETED: { id: string; code?: string; title?: string }[] = [
-  { id: "dpwh-photo-governors-rapids-2026-03", code: "25BK0001", title: "Access road to Governor’s Rapids" },
-  { id: "dpwh-photo-villa-hermosa-norte-dike-2026-04" },
-  { id: "dpwh-photo-kimmalugong-road-1-2026-07", title: "Road to Kimmalugong Falls" },
-];
-
-/** Same colours as the map: rust roads, green buildings, light green water, dark bridges. */
 
 const monthYear = (date: string) => new Intl.DateTimeFormat("en-PH", { month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${date}T00:00:00+08:00`));
 
@@ -40,27 +25,15 @@ export default function ProjectsPage() {
   const first = years[0], last = years[years.length - 1];
   const located = allWorks.filter((work) => work.point).length;
 
-  const gallery = COMPLETED.map(({ id, code, title }) => {
-    const record = photos.find((entry) => entry.id === id);
-    if (!record) throw new Error(`No reviewed photo ${id}`);
-    const work = allWorks.find((entry) => entry.code === (code ?? record.data.projectCode));
-    if (work?.status !== "Completed") throw new Error(`${id} does not show a finished work`);
-    const name = title ?? record.data.caption;
-    const where = work.barangayName && !name.includes(work.barangayName) ? `, ${work.barangayName}` : "";
-    return { id, work, file: record.data.file, alt: record.data.alt, caption: `${name}${where}`, taken: record.data.capturedAt ? monthYear(record.data.capturedAt) : null };
-  });
+  const gallery = completedWorks.map((entry) => ({ ...entry, taken: entry.capturedAt ? monthYear(entry.capturedAt) : null }));
 
   return (
     <>
       <PageHeader
         title="Infrastructure projects"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
-        kpis={[
-          { value: <span data-count={allWorks.length}>{allWorks.length}</span>, label: `Public works on record, ${first} to ${last}` },
-          { value: <span data-count={count("road")}>{count("road")}</span>, label: "Roads" },
-          { value: <span data-count={count("building")}>{count("building")}</span>, label: "Buildings" },
-          { value: <span data-count={count("water") + count("bridge")}>{count("water") + count("bridge")}</span>, label: "Water works and bridges" },
-        ]}
+        description={`${allWorks.length} public works are on record from ${first} to ${last}: ${count("road")} roads, ${count("building")} buildings, and ${count("water") + count("bridge")} water works and bridges.`}
+        photo={headerPhoto("dpwh-photo-san-pedro-dike-2-2026-10", "Flood dike, San Pedro, 2026")}
       />
 
       <section className="mn-band" data-r="">
@@ -82,23 +55,6 @@ export default function ProjectsPage() {
 
       <section className="mn-band section--wash" data-r="">
         <div className="container">
-          <SectionHead title="Works per funding year" />
-          <div className="mn-panel">
-            <Columns
-              height={300}
-              label={`Public works per funding year by kind: ${years.map((year) => `${year}: ${KINDS.map(({ key, label }) => `${allWorks.filter((work) => work.year === year && work.kind === key).length} ${label.toLowerCase()}`).join(", ")}`).join("; ")}`}
-              columns={years.map((year) => {
-                const those = allWorks.filter((work) => work.year === year);
-                return { key: String(year), tick: String(year), text: String(those.length), parts: KINDS.map(({ key }) => ({ value: those.filter((work) => work.kind === key).length, fill: key })) };
-              })}
-            />
-            <p className="mn-legend mn-after" aria-hidden="true">{KINDS.map(({ key, label }) => <span key={key}><i className={`kind-${key}`} />{label}</span>)}</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mn-band" data-r="">
-        <div className="container">
           <SectionHead title="Completed works" sub="Completion photos published by DPWH." />
           <div className="mn-grid3">
             {gallery.map(({ id, work, file, alt, caption, taken }, index) => (
@@ -110,6 +66,23 @@ export default function ProjectsPage() {
                 </figcaption>
               </figure>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="mn-band" data-r="">
+        <div className="container">
+          <SectionHead title="Works per funding year" />
+          <div className="mn-panel">
+            <Columns
+              height={300}
+              label={`Public works per funding year by kind: ${years.map((year) => `${year}: ${KINDS.map(({ key, label }) => `${allWorks.filter((work) => work.year === year && work.kind === key).length} ${label.toLowerCase()}`).join(", ")}`).join("; ")}`}
+              columns={years.map((year) => {
+                const those = allWorks.filter((work) => work.year === year);
+                return { key: String(year), tick: String(year), text: String(those.length), parts: KINDS.map(({ key }) => ({ value: those.filter((work) => work.kind === key).length, fill: key })) };
+              })}
+            />
+            <p className="mn-legend mn-after" aria-hidden="true">{KINDS.map(({ key, label }) => <span key={key}><i className={`kind-${key}`} />{label}</span>)}</p>
           </div>
         </div>
       </section>

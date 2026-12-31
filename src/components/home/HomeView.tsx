@@ -7,9 +7,9 @@ import { HomeMap, type HomeMapBarangay, type HomeMapCopy, type HomeMapCore } fro
 import { Notes, Sources, type SourceRow } from "@/components/services/Parts";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useLanguage } from "@/contexts/LanguageContext";
+import type { CompletedKey } from "@/lib/completed-works";
 import type { SearchEntry } from "@/lib/search-index";
 
-type PhotoId = "hero" | "dike" | "road" | "corn";
 
 export interface HomeData {
   searchIndex: SearchEntry[];
@@ -19,7 +19,8 @@ export interface HomeData {
   viceMayor: string | null;
   news: { id: string; title: string; publisher: string; publishedAt: string; canonicalUrl: string }[];
   budget: { year: number; available: number; allotment: number; capital: number };
-  photos: Record<PhotoId, string>;
+  hero: string;
+  finished: { key: CompletedKey; file: string; href: string; amount: number; year: number; taken: string }[];
   hotlines: { red: boolean; number: string }[];
   records: Record<"facts" | "officials" | "budget" | "hotlines" | "photos", SourceRow[]>;
 }
@@ -36,9 +37,6 @@ const services = [
   { slug: "infrastructure", en: ["Report a road or building problem", "Roads, water lines, building permits and power"], fil: ["Mag-ulat ng sira sa kalsada o gusali", "Kalsada, tubig, building permit at kuryente"] },
   { slug: "environment", en: ["Ask about garbage and the environment", "Waste collection and environmental concerns"], fil: ["Magtanong tungkol sa basura at kapaligiran", "Pangongolekta ng basura at usaping pangkapaligiran"] },
 ] as const;
-
-/** Photos beside the first one, each leading to the barangay it was taken in. */
-const around = [["dike", "san-pedro"], ["road", "cabua-an"], ["corn", "diduyon"]] as const;
 
 const arrow = <i className="bi bi-arrow-right" aria-hidden="true" />;
 
@@ -57,14 +55,16 @@ const homeCopy = {
     choose: "Choose a barangay",
     go: "Open",
     allBarangays: "All barangays",
-    around: "Around Maddela",
     visit: "Places to visit",
     photoCredit: "Photo: ",
-    photos: {
-      hero: { alt: "Concrete road through green rice and corn fields towards forested mountains", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
-      dike: { alt: "Tall stone-filled wire dike beside green fields under a blue sky", caption: "Flood dike beside the fields, San Pedro", by: "DPWH, 2026" },
-      road: { alt: "People seen from behind on a mountain road above green valleys", caption: "Paved farm road, Cabua-an", by: "DILG" },
-      corn: { alt: "Corn kernels drying in the sun on a concrete road", caption: "Corn drying on the road, Diduyon", by: "DPWH, 2025" },
+    hero: { alt: "Concrete road through green rice and corn fields towards forested mountains", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
+    finished: "Finished public works",
+    allWorks: "All projects on a map",
+    workCost: (cost: string, year: number) => `₱${cost} million, DPWH budget for ${year}`,
+    works: {
+      rapids: { alt: "Completed concrete access road winding through farmland with guardrails", caption: "Road to Governor’s Rapids, Divisoria Sur" },
+      dike: { alt: "Stone-filled wire dike between corn fields and the Cagayan River", caption: "Flood dike, Villa Hermosa Norte" },
+      falls: { alt: "Completed concrete road curving through banana plants and forest", caption: "Road to Kimmalugong Falls, Jose Ancheta" },
     },
     officials: "Who runs the municipality",
     directory: "All municipal officials",
@@ -79,8 +79,8 @@ const homeCopy = {
     budgetMore: (year: number, allotment: string, capital: string) => `That includes loans and cash left from ${year - 1}. ₱${allotment} million came from its share of national taxes. ₱${capital} million was spent on infrastructure and equipment.`,
     links: [
       ["/budget/", "See where it came from and went"],
-      ["/projects/", "See projects on a map"],
       ["/legislative/", "Find an ordinance"],
+      ["/sources/#download", "Download the data"],
     ],
     hotlines: "Emergency hotlines",
     national: "National emergency",
@@ -114,14 +114,16 @@ const homeCopy = {
     choose: "Pumili ng barangay",
     go: "Buksan",
     allBarangays: "Lahat ng barangay",
-    around: "Sa paligid ng Maddela",
     visit: "Mga lugar na mapupuntahan",
     photoCredit: "Larawan: ",
-    photos: {
-      hero: { alt: "Kongkretong kalsada sa gitna ng palayan at maisan patungo sa magubat na bundok", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
-      dike: { alt: "Mataas na dike na bato at alambre sa tabi ng luntiang bukirin", caption: "Dike laban sa baha sa tabi ng bukirin, San Pedro", by: "DPWH, 2026" },
-      road: { alt: "Mga taong nakatalikod sa kalsada sa bundok, sa itaas ng luntiang lambak", caption: "Sementadong farm road, Cabua-an", by: "DILG" },
-      corn: { alt: "Mga butil ng mais na ibinibilad sa kongkretong kalsada", caption: "Ibinibilad na mais sa kalsada, Diduyon", by: "DPWH, 2025" },
+    hero: { alt: "Kongkretong kalsada sa gitna ng palayan at maisan patungo sa magubat na bundok", caption: "Villa Hermosa Sur", by: "DPWH, 2026" },
+    finished: "Mga natapos na proyekto",
+    allWorks: "Lahat ng proyekto sa mapa",
+    workCost: (cost: string, year: number) => `₱${cost} milyon, pondo ng DPWH para sa ${year}`,
+    works: {
+      rapids: { alt: "Tapos na kongkretong kalsada sa gitna ng bukirin, may mga guardrail", caption: "Kalsada patungong Governor’s Rapids, Divisoria Sur" },
+      dike: { alt: "Dike na bato at alambre sa pagitan ng maisan at Ilog Cagayan", caption: "Dike laban sa baha, Villa Hermosa Norte" },
+      falls: { alt: "Tapos na kongkretong kalsada sa gitna ng mga saging at gubat", caption: "Kalsada patungong Kimmalugong Falls, Jose Ancheta" },
     },
     officials: "Sino ang namumuno sa munisipyo",
     directory: "Lahat ng opisyal ng munisipyo",
@@ -136,8 +138,8 @@ const homeCopy = {
     budgetMore: (year: number, allotment: string, capital: string) => `Kasama rito ang utang at perang natira mula ${year - 1}. ₱${allotment} milyon ang galing sa bahagi nito sa buwis ng bansa. ₱${capital} milyon ang ginastos sa imprastraktura at kagamitan.`,
     links: [
       ["/budget/", "Tingnan kung saan galing at napunta"],
-      ["/projects/", "Tingnan ang mga proyekto sa mapa"],
       ["/legislative/", "Maghanap ng ordinansa"],
+      ["/sources/#download", "I-download ang datos"],
     ],
     hotlines: "Mga emergency hotline",
     national: "Pambansang emergency",
@@ -179,16 +181,16 @@ export function HomeView({ data }: { data: HomeData }) {
   };
   const [barangay, setBarangay] = useState("");
   const millions = (value: number) => format(Math.round(value / 1e6));
-  const picture = (id: PhotoId, first = false) => (
-    <img src={data.photos[id]} alt={copy.photos[id].alt} loading={first ? "eager" : "lazy"} fetchPriority={first ? "high" : undefined} decoding="async" />
-  );
-  const caption = (id: PhotoId) => <figcaption>{copy.photos[id].caption}<span>{copy.photoCredit}{copy.photos[id].by}</span></figcaption>;
+  const monthYear = (value: string) => new Intl.DateTimeFormat(locale, { year: "numeric", month: "long", timeZone: "Asia/Manila" }).format(new Date(`${value}T00:00:00+08:00`));
 
   return (
     <div lang={language} className="home">
       <section className="home-hero">
         <div className="container">
-          <figure className="home-hero-photo">{picture("hero", true)}{caption("hero")}</figure>
+          <figure className="home-hero-photo">
+            <img src={data.hero} alt={copy.hero.alt} loading="eager" fetchPriority="high" decoding="async" />
+            <figcaption>{copy.hero.caption}<span>{copy.photoCredit}{copy.hero.by}</span></figcaption>
+          </figure>
           <div className="home-start">
             <h1>{copy.title}</h1>
             <p className="home-lede">{copy.lede}</p>
@@ -233,7 +235,7 @@ export function HomeView({ data }: { data: HomeData }) {
               </select>
               <button type="submit">{copy.go}</button>
             </form>
-            <Link className="home-more" href="/barangays/">{copy.allBarangays} {arrow}</Link>
+            <p className="home-links"><Link className="home-more" href="/barangays/">{copy.allBarangays} {arrow}</Link><Link className="home-more" href="/visit/">{copy.visit} {arrow}</Link></p>
             <Sources rows={data.records.facts} />
           </div>
           <HomeMap core={data.map.core} barangays={data.map.barangays} hall={data.map.hall} copy={mapCopy} />
@@ -242,15 +244,35 @@ export function HomeView({ data }: { data: HomeData }) {
 
       <section className="home-band">
         <div className="container">
-          <div className="home-head">
-            <h2>{copy.around}</h2>
-            <Link className="home-more" href="/visit/">{copy.visit} {arrow}</Link>
+          <div className="home-side">
+            <h2>{copy.budget}</h2>
+            <div className="home-money">
+              <p className="home-money-line">{copy.budgetLine(year, millions(data.budget.available))}</p>
+              <p>{copy.budgetMore(year, millions(data.budget.allotment), millions(data.budget.capital))}</p>
+              <p className="home-links">{copy.links.map(([href, label]) => <Link key={href} className="home-more" href={href}>{label} {arrow}</Link>)}</p>
+            </div>
           </div>
-          <div className="home-photos">
-            {around.map(([id, slug]) => (
-              <Link key={id} href={`/government/barangays/${slug}/`}><figure>{picture(id)}{caption(id)}</figure></Link>
+          <div className="home-head home-head--works">
+            <h3>{copy.finished}</h3>
+            <Link className="home-more" href="/projects/">{copy.allWorks} {arrow}</Link>
+          </div>
+          <ul className="home-photos">
+            {data.finished.map((work) => (
+              <li key={work.key}>
+                <Link href={work.href}>
+                  <figure>
+                    <img src={work.file} alt={copy.works[work.key].alt} loading="lazy" decoding="async" />
+                    <figcaption>
+                      <b>{copy.works[work.key].caption}</b>
+                      <span>{copy.workCost((work.amount / 1e6).toFixed(1), work.year)}</span>
+                      <span>{copy.photoCredit}DPWH, {monthYear(work.taken)}</span>
+                    </figcaption>
+                  </figure>
+                </Link>
+              </li>
             ))}
-          </div>
+          </ul>
+          <Sources rows={data.records.budget} />
         </div>
       </section>
 
@@ -278,18 +300,6 @@ export function HomeView({ data }: { data: HomeData }) {
             <p className="home-links"><Link className="home-more" href="/government/">{copy.directory} {arrow}</Link><Link className="home-more" href="/government/barangay-officials/">{copy.barangayOfficials} {arrow}</Link></p>
           </div>
           <div className="home-two-wide"><Sources rows={data.records.officials} /></div>
-        </div>
-      </section>
-
-      <section className="home-band home-band--line">
-        <div className="container home-side">
-          <h2>{copy.budget}</h2>
-          <div className="home-money">
-            <p className="home-money-line">{copy.budgetLine(year, millions(data.budget.available))}</p>
-            <p>{copy.budgetMore(year, millions(data.budget.allotment), millions(data.budget.capital))}</p>
-            <p className="home-links">{copy.links.map(([href, label]) => <Link key={href} className="home-more" href={href}>{label} {arrow}</Link>)}</p>
-            <Sources rows={data.records.budget} />
-          </div>
         </div>
       </section>
 

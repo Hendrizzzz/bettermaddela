@@ -69,14 +69,8 @@ export default function BarangayOfficialsPage() {
     <>
       <PageHeader
         title="Barangay officials"
-        description="Elected in October 2023. The next barangay election is on November 13, 2028."
+        description={`Find who serves in your barangay. ${format(people)} officials in ${groups.length} barangays are listed, ${checked}. The next barangay election is on November 13, 2028.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government", href: "/government" }, { label: "Barangay officials" }]}
-        kpis={[
-          { value: <span data-count={people}>{format(people)}</span>, label: `Officials in ${groups.length} barangays, ${checked}` },
-          { value: count("Punong Barangay"), label: "Punong Barangay (barangay captain)" },
-          { value: count("Sangguniang Barangay Member"), label: "Sangguniang Barangay members" },
-          { value: count("SK Chairperson", "SK Member"), label: "SK Chairpersons and members" },
-        ]}
       />
 
       <section className="section" data-r="">

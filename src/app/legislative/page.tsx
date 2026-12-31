@@ -73,14 +73,30 @@ export default function LegislativePage() {
       <PageHeader
         title="Ordinances"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Ordinances" }]}
-        kpis={[
-          { value: <span data-count={listed}>{listed}</span>, label: "Ordinances on the town's list" },
-          { value: first, label: "Oldest on the list" },
-          { value: newest, label: "Newest on the list" },
-        ]}
+        description={`The town’s own list has ${listed} ordinances, from ${first} to ${newest}. Search by subject or number, then open the scanned paper.`}
       />
 
-      <section className="section" data-r="">
+      <section className="section">
+        <div className="container">
+          <OrdinanceSearch total={entries.length} listed={listed}>
+            {ordered.map((entry) => {
+              const { no, date } = split(entry);
+              return (
+                <li key={entry.url + entry.number}>
+                  <a className="gov-ord" href={entry.url} target="_blank" rel="noreferrer">
+                    <span className="gov-ord-no">No. {no}<em>{date}</em></span>
+                    <span className="gov-ord-t">{topic(entry.title)}{entry.note && <small> ({entry.note})</small>}</span>
+                    <span className="gov-ord-pdf"><i className="bi bi-file-earmark-text" aria-hidden="true" /> PDF<span className="sr-only">, opens the scanned paper in a new tab</span></span>
+                  </a>
+                </li>
+              );
+            })}
+          </OrdinanceSearch>
+          <Checked records={[listRecord]} />
+        </div>
+      </section>
+
+      <section className="section section--wash" data-r="">
         <div className="container">
           <div className="section-head">
             <div>
@@ -115,26 +131,6 @@ export default function LegislativePage() {
               of the Sangguniang Bayan at the municipal hall.
             </span>
           </p>
-        </div>
-      </section>
-
-      <section className="section section--wash">
-        <div className="container">
-          <OrdinanceSearch total={entries.length} listed={listed}>
-            {ordered.map((entry) => {
-              const { no, date } = split(entry);
-              return (
-                <li key={entry.url + entry.number}>
-                  <a className="gov-ord" href={entry.url} target="_blank" rel="noreferrer">
-                    <span className="gov-ord-no">No. {no}<em>{date}</em></span>
-                    <span className="gov-ord-t">{topic(entry.title)}{entry.note && <small> ({entry.note})</small>}</span>
-                    <span className="gov-ord-pdf"><i className="bi bi-file-earmark-text" aria-hidden="true" /> PDF<span className="sr-only">, opens the scanned paper in a new tab</span></span>
-                  </a>
-                </li>
-              );
-            })}
-          </OrdinanceSearch>
-          <Checked records={[listRecord]} />
         </div>
       </section>
 

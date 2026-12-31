@@ -45,8 +45,8 @@ boundary. Only a successful verified build output should reach hosting. The gene
 `out` directory contains public files and must never be treated as a private storage
 boundary.
 
-The browser executes the exported application. Fonts (Public Sans
-and Source Serif 4) and the icons in use are served from this site. The
+The browser executes the exported application. The font (Public
+Sans) and the icons in use are served from this site. The
 homepage requests a public model forecast from Open-Meteo. These are third-party
 network boundaries and receive ordinary request metadata. Maps are satellite images and
 SVG outlines served from this site. No third-party script is loaded into BetterMaddela's own document,

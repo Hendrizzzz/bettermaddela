@@ -41,9 +41,9 @@ non-code asset must have a documented source, rights holder, license or permissi
 required attribution, and modification status. Material without a demonstrable reuse
 basis must be removed before release.
 
-The public interface serves the Public Sans and Source Serif 4 fonts from this site,
-both under the SIL Open Font License 1.1 (licence texts in `public/assets/fonts/`). The
-logo name and the share cards use Public Sans and Source Serif 4 too. The generated street
+The public interface serves the Public Sans font from this site, and the share cards also
+use Source Serif 4, both under the SIL Open Font License 1.1 (licence texts in `public/assets/fonts/`). The
+logo name uses Public Sans too. The generated street
 maps still use Onest, also under the SIL Open Font License 1.1. The icons are a subset of
 Bootstrap Icons 1.11.1 under the MIT License. Each photo, food picture, and satellite image has its creator,
 source, license, and changes recorded in the attribution text file beside it in

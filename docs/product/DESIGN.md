@@ -72,7 +72,7 @@ Text and surfaces:
 | `--color-text-soft` | `#33443f` | Secondary text |
 | `--color-text-light` | `#5d6d68` | Supporting lines, dates, captions. The lightest text allowed |
 | `--color-white` | `#ffffff` | Page and panels |
-| `--color-wash` | `#f5f7f6` | Page header and every second section |
+| `--color-wash` | `#f5f7f6` | A row under the pointer |
 | `--color-track` | `#edf1f0` | The empty part of a bar, a quiet note |
 | `--color-line` | `#dbe2e0` | Hairlines and panel borders |
 | `--color-line-strong` | `#c6d0cd` | Borders of fields and white buttons |
@@ -132,22 +132,24 @@ shape beside it.
 | `--motion-fast` | `160ms` | Hover and press |
 | `--ease-out-soft` | `cubic-bezier(0.23, 1, 0.32, 1)` | Things that move into place |
 
-Gaps, margins and padding are 2px or a multiple of 4px. Inside a panel: 28px. Under a
+Gaps, margins and padding are 2px or a multiple of 4px. Under a
 section title: 32px.
 
 ## Page pattern
 
 The home page leads with a photo of Maddela and the search, then services as tasks, the
-barangay finder and its map, photos, news and officials, and one plain line on public
-money. It has no charts, no icon tiles and no row of figures.
+barangay finder and its map. Public money comes next: one plain sentence, then finished
+public works as photos with their cost. News, officials and hotlines close it. It has no charts, no icon tiles and no row of figures.
 
 Every other page is built in this order, and nothing else goes at page level:
 
-1. Page header on the wash: breadcrumbs, title, at most one line, and at most four key
-   figures.
-2. Two or three sections, white and wash in turn. Each has one title, at most one line,
-   and **one** picture, chart, map, list or pair of panels.
-3. Anything more goes in rows that open (`Folds`), one line each.
+1. Page header: breadcrumbs, title, and the answer in one to three plain sentences. No
+   row of figures. A real photo of the place beside it, where there is one.
+2. Two to four sections with a line between them, what people came for first. Each has one
+   title, at most one line, and **one** picture, chart, map, list or pair of parts.
+3. The main comparisons stay in view; this is a record people check, not a
+   directory. Anything more goes in rows that open
+   (`Folds`), one line each.
 4. "Where to next": three links.
 5. "Sources and notes" (`SourceNotes`), closed. Downloads, methods and dates go here. A
    fact that is overdue for a check says so beside the fact instead.
@@ -159,10 +161,10 @@ Every other page is built in this order, and nothing else goes at page level:
 | Green button | One to a section: the main thing to do. 46px high |
 | White button | The other choices. 46px high, or 40px inside a panel |
 | Text link | Green, weight 600, with an arrow. The arrow points up and right when it leaves the site. Underlined only inside a sentence |
-| Panel | White, 1px line, 10px corners, 28px inside. No shadow, no coloured edge |
+| Panel | No box. A part with its own title starts under a 2px dark line. Only a person, a place on a list, a hotline or a warning has a thin border |
 | Warning | White box, 1px line, a rust circle icon, and what to do next |
 | Icon | One colour, no tile behind it, beside a word that says the same |
-| Photo | Real, credited on the picture, and sharp at the size shown |
+| Photo | Real, credited on or under the picture, and never wider than its own pixels (`page-photo`) |
 | Phone bar | Home, Services, Barangays, Contact, at the bottom of a phone screen. The full menu and search stay at the top. Hidden when the screen is lower than 480px |
 | Press | Whatever is tapped turns grey, or darker, at once |
 | Tap target | 44px high or more when it stands alone |

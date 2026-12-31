@@ -4,11 +4,13 @@ import mapCore from "@/data/atlas/home-map.json";
 import mapOutlines from "@/data/atlas/home-map-outlines.json";
 import { getRecord } from "@/data/civic";
 import { atlas } from "@/lib/atlas";
+import { completedWorks } from "@/lib/completed-works";
 import { plainName } from "@/lib/names";
 import { photo } from "@/lib/photos";
 import { buildSearchIndex } from "@/lib/search-index";
+import { dpwhRecord } from "@/lib/works";
 
-const PHOTOS = { hero: "dpwh-photo-villa-hermosa-sur-road-fields-2026-08", dike: "dpwh-photo-san-pedro-dike-2-2026-10", road: "subaybayan-photo-35114", corn: "dpwh-photo-diduyon-corn-drying-2025-11" };
+const HERO = "dpwh-photo-villa-hermosa-sur-road-fields-2026-08";
 
 // COD-AB spells a few barangays differently ("Divisoria Sur (Bisangal)", "Santo Niño"); match on letters only.
 const key = (name: string) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\(.*?\)/g, "").replace(/[^a-z0-9]/g, "");
@@ -70,7 +72,11 @@ export default function HomePage() {
       allotment: m.nationalTaxAllotmentActual,
       capital: m.capitalInvestmentExpendituresActual,
     },
-    photos: { hero: photo(PHOTOS.hero).file, dike: photo(PHOTOS.dike).file, road: photo(PHOTOS.road).file, corn: photo(PHOTOS.corn).file },
+    hero: photo(HERO).file,
+    finished: completedWorks.map(({ id, key, work, file, capturedAt }) => {
+      if (!work.amount || !capturedAt || !work.barangay) throw new Error(`${id} needs a cost, a barangay and a photo date to show on Home`);
+      return { key, file, href: `/government/barangays/${work.barangay}/`, amount: work.amount, year: work.year, taken: capturedAt };
+    }),
     hotlines: hotlines.data.entries.map(({ service, details }) => ({ red: /red cross/i.test(service), number: details })),
     records: {
       facts: withDates([
@@ -84,13 +90,14 @@ export default function HomePage() {
         { id: term.id, label: { en: "elected officials", fil: "mga nahalal na opisyal" } },
         { id: news.id, label: { en: "news", fil: "balita" } },
       ]),
-      budget: withDates([{ id: money.id, label: { en: "2025 receipts and spending", fil: "kita at gastos 2025" } }]),
+      budget: withDates([
+        { id: money.id, label: { en: "2025 receipts and spending", fil: "kita at gastos 2025" } },
+        { id: dpwhRecord.id, label: { en: "DPWH contracts", fil: "mga kontrata ng DPWH" } },
+      ]),
       hotlines: withDates([{ id: "national-emergency-hotlines-2026", label: { en: "hotlines", fil: "mga hotline" } }]),
       photos: withDates([
-        { id: PHOTOS.hero, label: { en: "photo of Villa Hermosa Sur", fil: "larawan ng Villa Hermosa Sur" } },
-        { id: PHOTOS.dike, label: { en: "photo of San Pedro", fil: "larawan ng San Pedro" } },
-        { id: PHOTOS.road, label: { en: "photo of Cabua-an", fil: "larawan ng Cabua-an" } },
-        { id: PHOTOS.corn, label: { en: "photo of Diduyon", fil: "larawan ng Diduyon" } },
+        { id: HERO, label: { en: "photo of Villa Hermosa Sur", fil: "larawan ng Villa Hermosa Sur" } },
+        ...completedWorks.map(({ id, work }) => ({ id, label: { en: `photo of ${work.barangayName}`, fil: `larawan ng ${work.barangayName}` } })),
       ]),
     },
   };

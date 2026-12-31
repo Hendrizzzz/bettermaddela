@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import type { Kpi } from "@/components/layout/PageHeader";
 import { ServiceView } from "@/components/services/ServiceView";
 import { serviceCategories } from "@/lib/service-categories";
 import { longDate, serviceCopy, type Language } from "@/lib/service-copy";
@@ -21,33 +20,23 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
   return isSlug(category) ? { title: serviceCopy.en.pages[category][0], description: serviceCategories[category].description } : { title: "Services" };
 }
 
-const both = (make: (language: Language) => Kpi[]) => ({ en: make("en"), fil: make("fil") });
 const count = (value: number) => value.toLocaleString("en-PH");
 
-/** Key figures under the title, where the records give a count with its date. */
-function kpisFor(slug: Slug) {
+/** One plain sentence under the title, where the records give a count with its date. */
+function summaryFor(slug: Slug): Record<Language, string> | undefined {
   if (slug === "health") {
-    const { nhfr, places, list } = serviceData.health();
-    return both((language) => {
-      const t = serviceCopy[language].health2;
-      return [
-        { value: count(nhfr.total), label: t.kpiFacilities(longDate(nhfr.asOf, language)) },
-        { value: `${count(nhfr.bhsCount)} ${language === "fil" ? "sa" : "of"} ${count(serviceData.barangays.length)}`, label: t.kpiStations },
-        { value: count(places.length), label: t.kpiPhilHealth(list.year) },
-      ];
-    });
+    const { nhfr, places, list } = serviceData.health(), barangays = count(serviceData.barangays.length);
+    return {
+      en: `DOH lists ${count(nhfr.total)} health facilities here (${longDate(nhfr.asOf, "en")}), and ${count(nhfr.bhsCount)} of ${barangays} barangays have a health station. ${count(places.length)} places are on PhilHealth’s ${list.year} lists.`,
+      fil: `May ${count(nhfr.total)} health facility dito sa listahan ng DOH (${longDate(nhfr.asOf, "fil")}), at ${count(nhfr.bhsCount)} sa ${barangays} barangay ang may health station. ${count(places.length)} lugar ang nasa listahan ng PhilHealth para sa ${list.year}.`,
+    };
   }
   if (slug === "education") {
-    const { schoolsSummary: s } = serviceData.education();
-    const sy = s.schoolYear.replace("-", "–");
-    return both((language) => {
-      const t = serviceCopy[language].education2;
-      return [
-        { value: count(s.totalSchools), label: t.kpiSchools(sy) },
-        { value: count(s.totalLearners), label: t.kpiLearners(sy) },
-        { value: count(s.publicSchools), label: t.kpiPublic },
-      ];
-    });
+    const { schoolsSummary: s } = serviceData.education(), sy = s.schoolYear.replace("-", "–");
+    return {
+      en: `Maddela had ${count(s.totalSchools)} schools, ${count(s.publicSchools)} of them public, with ${count(s.totalLearners)} learners in school year ${sy}.`,
+      fil: `May ${count(s.totalSchools)} paaralan sa Maddela, ${count(s.publicSchools)} ang pampubliko, na may ${count(s.totalLearners)} mag-aaral noong school year ${sy}.`,
+    };
   }
   return undefined;
 }
@@ -55,5 +44,5 @@ function kpisFor(slug: Slug) {
 export default async function ServiceCategoryPage({ params }: { params: Promise<{ category: string }> }) {
   const { category } = await params;
   if (!isSlug(category)) notFound();
-  return <ServiceView slug={category} data={serviceData[category]()} barangays={serviceData.barangays} mayorEmail={serviceData.mayorEmail} kpis={kpisFor(category)} />;
+  return <ServiceView slug={category} data={serviceData[category]()} barangays={serviceData.barangays} mayorEmail={serviceData.mayorEmail} summary={summaryFor(category)} />;
 }

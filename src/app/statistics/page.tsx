@@ -73,12 +73,7 @@ export default function StatisticsPage() {
       <PageHeader
         title="Statistics"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Statistics" }]}
-        kpis={[
-          { value: <span data-count={latest.population}>{latest.population.toLocaleString("en-PH")}</span>, label: `People, ${census(latest.referenceDate)} census` },
-          { value: <span data-count={households.data.numberOfHouseholds}>{households.data.numberOfHouseholds.toLocaleString("en-PH")}</span>, label: `Households, ${census(households.data.referenceDate)} census` },
-          { value: perHome.toFixed(1), label: `People per household, ${census(households.data.referenceDate)}` },
-          { value: `${pov.latest.estimatePercent.toFixed(1)}%`, label: `Poverty incidence, ${pov.latest.year} estimate` },
-        ]}
+        description={`${latest.population.toLocaleString("en-PH")} people lived in Maddela in the ${census(latest.referenceDate)} census, about ${perHome.toFixed(0)} to a household. An estimated ${pov.latest.estimatePercent.toFixed(1)}% were below the poverty line in ${pov.latest.year}.`}
       />
 
       <section className="mn-band" data-r="" id="people">
