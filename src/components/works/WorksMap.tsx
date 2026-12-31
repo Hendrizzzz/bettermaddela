@@ -30,7 +30,7 @@ function frameOf(outline: string) {
  * when the map comes into view, and can be played again or dragged. The list under the map holds
  * every work, with the same filters, so nothing depends on being able to use the map.
  */
-export function WorksMap({ works, barangays, outlines, outline, width, height, photos, start, credit }: {
+export function WorksMap({ works, barangays, outlines, outline, width, height, photos, start }: {
   works: MapWork[];
   barangays: { slug: string; name: string }[];
   outlines: { slug: string; d: string }[];
@@ -40,7 +40,6 @@ export function WorksMap({ works, barangays, outlines, outline, width, height, p
   height: number;
   photos: Record<string, WorkPhoto>;
   start: string;
-  credit: string;
 }) {
   const [kind, setKind] = useState<WorkKind | "all">("all");
   const [current, setCurrent] = useState(start);
@@ -163,10 +162,8 @@ export function WorksMap({ works, barangays, outlines, outline, width, height, p
             <p className="wk-now" aria-live={playing ? "off" : "polite"}><b>{year}</b><span>{mapped.length} {mapped.length === 1 ? "work" : "works"} mapped</span></p>
           </div>
         </div>
-      <p className="fine mn-after">Point at or tap a dot to see the project. {mapped.length} of these {shown.length} works have a published location; the rest are in the list. DPWH reports the status of its own works, and local governments report theirs to DILG. The DPWH list ends in 2025. Satellite image: {credit}.</p>
-
       <details className="disclose disclose--inline mn-more">
-        <summary>See the list</summary>
+        <summary>See all {shown.length} in a list</summary>
         <div className="disclose-body">
           {shown.length === 0 && <p>No works on record match. Choose “All barangays” or another kind of work.</p>}
           <ul className="works">
@@ -190,10 +187,10 @@ export function WorksMap({ works, barangays, outlines, outline, width, height, p
             {counts.map((entry) => entry.count > 0 && <i key={entry.key} className={`kind-${entry.key}`} style={{ flexGrow: entry.count }} />)}
           </div>
           <div className="wk-kinds" role="group" aria-label="Show one kind of work">
-            <button type="button" aria-pressed={kind === "all"} onClick={() => { touched.current = true; setKind("all"); }}>All {here.length}</button>
+            <button type="button" aria-pressed={kind === "all"} onClick={() => { touched.current = true; setKind("all"); }}>All <b>{here.length}</b></button>
             {counts.map((entry) => (
               <button type="button" key={entry.key} aria-pressed={kind === entry.key} onClick={() => { touched.current = true; setKind(entry.key); }}>
-                <i className={`kind-${entry.key}`} aria-hidden="true" />{entry.label} {entry.count}
+                <i className={`kind-${entry.key}`} aria-hidden="true" />{entry.label} <b>{entry.count}</b>
               </button>
             ))}
           </div>
@@ -205,17 +202,10 @@ export function WorksMap({ works, barangays, outlines, outline, width, height, p
           </div>
           {work && <aside className="wk-card" aria-live={playing ? "off" : "polite"}>
             {photo && <img src={photo.file} alt={photo.alt} />}
-            <p className="wk-amount">{amountOf(work)}</p>
-            {work.amount && <p className="fine">{work.office === "dpwh" ? "DPWH budget" : "Money committed"}</p>}
-            <h3>{work.title}</h3>
-            <dl>
-              {work.barangayName && <div><dt>Barangay</dt><dd>{work.barangayName}</dd></div>}
-              <div><dt>Funding year</dt><dd>{work.year}</dd></div>
-              <div><dt>Status</dt><dd>{work.statusLine}</dd></div>
-              <div><dt>Project of</dt><dd>{officeOf(work)}</dd></div>
-              <div><dt>{work.office === "dpwh" ? "Contract number" : "Project number"}</dt><dd>{work.url ? <a href={work.url} target="_blank" rel="noopener noreferrer">{work.code}<span className="sr-only"> (opens in a new tab)</span></a> : work.code}</dd></div>
-            </dl>
+            <h3>{work.url ? <a href={work.url} target="_blank" rel="noopener noreferrer">{work.title}<span className="sr-only"> (opens in a new tab)</span></a> : work.title}</h3>
+            <p>{[work.amount ? `${amountOf(work)} ${work.office === "dpwh" ? "DPWH budget" : "committed"}` : amountOf(work), work.barangayName, work.year, work.statusLine].filter(Boolean).join(", ")}</p>
           </aside>}
+          <p className="fine wk-hint">Point at or tap a dot to see the project. Works without a published location are in the list.</p>
         </div>
       </div>
     </div>

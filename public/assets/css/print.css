@@ -1,7 +1,7 @@
 /* Paper: the pictures and facts only. Loaded last and only for printing. A barangay fits on both sides of one sheet. */
 @page { size: A4; margin: 11mm; }
 body { zoom: 0.62; }
-.site-header, .topbar, .footer-main, .skip-link, .breadcrumbs, .text-link, .btn, .search, .record-meta > :not(.print-only, .record-due), figcaption a, .disclose--inline:not([open]), nav, button { display: none; }
+.site-header, .topbar, .footer-main, .skip-link, .breadcrumbs, .text-link, .btn, .search, .source-notes, figcaption a, .disclose--inline:not([open]), nav, button { display: none; }
 .print-only { display: inline; }
 .page-header, .section, .section--wash { padding: 10px 0; border: 0; background: none; }
 .container { max-width: none; padding: 0; }
@@ -17,10 +17,8 @@ p { max-width: none; }
 
 /* Home: smaller tiles, no picker and no weather, because a printed forecast is old at once. */
 .section:has(.weather-widget, .weather-loading, .weather-error), .field, .search-tries, .works-play, .storms-all, .storms-tools { display: none; }
-.tiles { overflow: visible; grid-template-columns: repeat(5, 1fr); }
-.tile { min-height: 0; gap: 10px; padding: 12px; }
 /* Lists of files to download mean nothing on paper. */
-.section:has(#disclosure-heading) { display: none; }
+#documents { display: none; }
 
 /* Every part in its finished state, whether or not it was scrolled to. */
 [data-r] :is(.rise, .fade, .grow-x, .grow-y, .draw) { opacity: 1 !important; transform: none !important; stroke-dashoffset: 0 !important; animation: none !important; }
@@ -34,7 +32,7 @@ p { max-width: none; }
 /* The last lines stay with the page above, never alone on a sheet. */
 .site-footer { padding: 8px 0; background: none; break-before: avoid; }
 .footer-bottom, .footer-bottom * { margin: 0; padding: 0; border: 0; color: var(--color-text) !important; }
-.row > *, .years li { min-height: 0; padding-block: 5px; }
-.built li, figure, .fig, .cards li, .entry { break-inside: avoid; }
+.row > * { min-height: 0; padding-block: 5px; }
+.built li, figure, .entry { break-inside: avoid; }
 h1, h2, h3 { break-after: avoid; }
 main { -webkit-print-color-adjust: exact; print-color-adjust: exact; }

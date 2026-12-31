@@ -2,9 +2,10 @@ import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
+import { Fold, Folds } from "@/components/layout/Folds";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { OrdinanceSearch } from "@/components/government/OrdinanceSearch";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { getRecord, getSource, records } from "@/data/civic";
 
 export const metadata: Metadata = {
@@ -71,7 +72,6 @@ export default function LegislativePage() {
     <>
       <PageHeader
         title="Ordinances"
-        description="Local laws passed by the Sangguniang Bayan, the municipality's legislative body."
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Ordinances" }]}
         kpis={[
           { value: <span data-count={listed}>{listed}</span>, label: "Ordinances on the town's list" },
@@ -103,13 +103,13 @@ export default function LegislativePage() {
                 />
               ))}
               {chartEnd > last && <i className="gov-none" style={{ left: at(last + 1), right: 0 }} />}
-              {chartEnd > last && <b className="gov-none-label">Not online after {newest}</b>}
+              {chartEnd > last && <b className="gov-none-label">Not online<span className="gov-none-more"> after {newest}</span></b>}
               {decadeTicks.map((year) => <span key={year} style={{ left: at(year + 0.5) }}>{year}</span>)}
               <b style={{ left: at(peakYear + 0.5) }}>{peak}</b>
             </div>
           </div>
           <p className="gov-alert">
-            <i className="bi bi-exclamation-triangle" aria-hidden="true" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" /><path d="M12 8v5M12 16h.01" /></svg>
             <span>
               Ordinances passed after {newest} have not been published online. To read one, <Link href="/contact#municipal">ask the municipality</Link> or the Office
               of the Sangguniang Bayan at the municipal hall.
@@ -134,31 +134,28 @@ export default function LegislativePage() {
               );
             })}
           </OrdinanceSearch>
-          <RecordMetaGroup records={[{ label: "the list", record: listRecord }]} />
+          <Checked records={[listRecord]} />
         </div>
       </section>
 
       <section className="section" data-r="">
         <div className="container">
-          <div className="section-head">
-            <div>
-              <h2 className="rise">Town rules people ask about</h2>
-              <p>
-                From ordinances approved {Math.min(...ruleYears)} to {Math.max(...ruleYears)}. A rule may since have been changed. <Link href="/contact#municipal">Ask the municipal hall</Link> which are still in force.
-              </p>
-            </div>
-          </div>
-          <ul className="gov-rules">
-            {rulesRecord.data.rules.map((rule, index) => (
-              <li key={rule.key} className="rise" style={{ "--i": index } as CSSProperties}>
-                <h3>{rule.heading}</h3>
-                <p>{rule.rule}</p>
-                {rule.exceptions && <p className="fine">{rule.exceptions}</p>}
-                <Paper rule={rule} />
-              </li>
-            ))}
-          </ul>
-          <RecordMetaGroup records={[{ label: "these rules", record: rulesRecord }]} />
+          <Folds>
+            <Fold id="rules" level={2} title="Town rules people ask about" note={`From ordinances approved ${Math.min(...ruleYears)} to ${Math.max(...ruleYears)}`}>
+              <p className="fold-lede">A rule may since have been changed. <Link href="/contact#municipal">Ask the municipal hall</Link> which are still in force.</p>
+              <ul className="gov-rules">
+                {rulesRecord.data.rules.map((rule, index) => (
+                  <li key={rule.key} className="rise" style={{ "--i": index } as CSSProperties}>
+                    <h3>{rule.heading}</h3>
+                    <p>{rule.rule}</p>
+                    {rule.exceptions && <p className="fine">{rule.exceptions}</p>}
+                    <Paper rule={rule} />
+                  </li>
+                ))}
+              </ul>
+              <Checked records={[rulesRecord]} />
+            </Fold>
+          </Folds>
         </div>
       </section>
 
@@ -169,6 +166,8 @@ export default function LegislativePage() {
           { href: `/sources#record-${listRecord.id}`, title: "Where the list comes from", text: `The archived town list of ${listed}, and what we changed` },
         ]}
       />
+
+      <PageSources records={[{ label: "The town's list of ordinances", record: listRecord }, { label: "Town rules", record: rulesRecord }]} />
     </>
   );
 }

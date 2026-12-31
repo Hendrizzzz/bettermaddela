@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { BudgetStages } from "@/components/BudgetStages";
-import { DataLinks } from "@/components/DataLinks";
-import { RecordMeta, RecordMetaGroup } from "@/components/RecordMeta";
+import { Fold, Folds } from "@/components/layout/Folds";
+import { Checked, PageSources } from "@/components/PageSources";
 import { BudgetCoins } from "@/components/viz/BudgetCoins";
 import { Columns, HBars, LineChart, millions, MoneyFlow, SectionHead, type Stream } from "@/components/viz/money";
 import { TownBooks } from "@/components/viz/TownBooks";
@@ -270,7 +271,8 @@ function DisclosureEntry({ record }: { record: Disclosure }) {
           </p>
         )}
         {typeof limitations === "string" && <p className="fine">{limitations}</p>}
-        <RecordMeta record={record} />
+        <p><Link className="text-link" href={`/sources#record-${record.id}`}>Where this comes from <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
+        <Checked records={[record]} />
       </div>
     </details>
   );
@@ -341,15 +343,15 @@ export default function BudgetPage() {
   const into: Stream[] = [
     { label: "National tax allotment", value: now.nationalTaxAllotmentActual, fill: "river" },
     { label: "Loans", value: now.acquisitionOfLoansActualGeneralFund, fill: "coral" },
-    { label: "Cash at start of year", value: now.cashBalanceBeginning, fill: "sky" },
+    { label: "Cash at start of year", value: now.cashBalanceBeginning, fill: "sage" },
     { label: "Local taxes and fees", value: now.localSourcesActual, fill: "forest" },
     { label: "Grants and aid", value: now.externalSourcesActual - now.nationalTaxAllotmentActual, fill: "tint" },
   ];
   const out: Stream[] = [
     { label: "Operating expenses", value: now.totalCurrentOperatingExpendituresActual, fill: "river" },
     { label: "Capital investment", value: now.capitalInvestmentExpendituresActual, fill: "forest" },
-    { label: "Cash at end of year", value: now.cashBalanceEnd, fill: "sky" },
-    { label: "Carried over for earlier commitments", value: now.continuingAppropriationDeducted, fill: "tint" },
+    { label: "Cash at end of year", value: now.cashBalanceEnd, fill: "sage" },
+    { label: "Kept for past commitments", value: now.continuingAppropriationDeducted, fill: "tint" },
     { label: "Loan repayments", value: now.loanAmortizationPaymentActual, fill: "coral" },
   ];
   const total = into.reduce((sum, stream) => sum + stream.value, 0);
@@ -386,22 +388,11 @@ export default function BudgetPage() {
 
       <section className="mn-band" data-r="">
         <div className="container">
-          <SectionHead title="Where the money came from and where it went, 2025" sub="Statement of Receipts and Expenditures, full year. The town reported these amounts itself." />
+          <SectionHead title="Where the money came from and where it went, 2025" sub="Statement of Receipts and Expenditures, full year." />
           <div className="mn-panel mn-panel--flow">
             <MoneyFlow into={into} out={out} centre={[millions(total), "in 2025"]} label={`Money in 2025: ${listed(into)}. Money out: ${listed(out)}.`} />
           </div>
-          <details className="disclose disclose--inline mn-more">
-            <summary>See the exact amounts</summary>
-            <div className="disclose-body mn-tables">
-              {([["Money in", into], ["Money out", out]] as const).map(([title, streams]) => (
-                <table key={title}>
-                  <thead><tr><th scope="col">{title}</th><th scope="col" className="numeric">2025</th></tr></thead>
-                  <tbody>{streams.map((stream) => <tr key={stream.label}><th scope="row">{stream.label}</th><td className="numeric">{formatMoney(stream.value)}</td></tr>)}</tbody>
-                </table>
-              ))}
-            </div>
-          </details>
-          <RecordMeta record={year2025} />
+          <Checked records={[year2025]} />
         </div>
       </section>
 
@@ -418,8 +409,7 @@ export default function BudgetPage() {
               narrow={[330, 230]}
               label={`National tax allotment by year: ${national.map(({ tick, text }) => `${tick}, ${text}`).join("; ")}. No figure was published for the years between.`}
             />
-            <p className="fine">2008 to 2014 are shares announced by the budget department; 2024 and 2025 are amounts the town reported receiving. Not adjusted for rising prices.</p>
-            <RecordMetaGroup records={[{ label: "national shares", record: shares }, { label: "2024", record: year2024 }, { label: "2025", record: year2025 }]} />
+            <Checked records={[shares, year2024, year2025]} />
           </div>
           <div className="mn-panel" data-r="">
             <h2>Largest items, 2026 procurement plan</h2>
@@ -428,7 +418,7 @@ export default function BudgetPage() {
               label="Largest items in the 2026 procurement plan"
               rows={plan.map(({ name, amount }) => ({ key: name, label: PLAN_NAMES[name] ?? name, value: amount, text: formatMillions(amount) }))}
             />
-            <RecordMeta record={plan2026} />
+            <Checked records={[plan2026]} />
           </div>
         </div>
       </section>
@@ -440,20 +430,18 @@ export default function BudgetPage() {
             sub={`Combined income of all ${barangayBooks.data.barangayCount} barangays, from Commission on Audit reports. Lighter: years with incomplete reports.`}
           />
           <div className="mn-panel">
-            <p className="mn-lede">In {latestBarangayBooks.year} the {latestBarangayBooks.barangayCount} barangays together took in <b>{inTenthsMillions(latestBarangayBooks.revenue)} million</b> and spent {inTenthsMillions(latestBarangayBooks.expenses)} million.</p>
             <Columns
               label={`Combined income of Maddela’s ${barangayBooks.data.barangayCount} barangays by year: ${series.map((entry) => `${entry.year}, ${inTenthsMillions(entry.revenue)} million${entry.submittedCount < entry.barangayCount ? ` (${entry.submittedCount} of ${entry.barangayCount} barangays)` : ""}`).join("; ")}`}
               columns={series.map((entry) => ({
                 key: String(entry.year),
                 tick: String(entry.year),
                 text: `₱${Math.round(entry.revenue / 1000)}M`,
-                parts: [{ value: entry.revenue * 1000, fill: entry.submittedCount < entry.barangayCount ? "sky" : "river" }],
+                parts: [{ value: entry.revenue * 1000, fill: entry.submittedCount < entry.barangayCount ? "sage" : "river" }],
               }))}
             />
           </div>
-          <p className="fine mn-after">Separate from the town hall accounts and not individual barangay budgets. {partialBarangayYears}; 2019 uses the commission’s March 2021 errata.</p>
           <details className="disclose disclose--inline mn-more">
-            <summary>See all {series.length} years</summary>
+            <summary>See all {series.length} years in a table</summary>
             <div className="disclose-body">
               <div className="table-scroll table-scroll--year" role="region" aria-label="Combined barangay accounts by year, scrolls sideways" tabIndex={0}>
                 <table>
@@ -485,111 +473,106 @@ export default function BudgetPage() {
               <p className="fine">Amounts are in million pesos, rounded from the Commission on Audit’s printed thousand-peso totals. Assets and liabilities are counted on December 31 of each year.</p>
             </div>
           </details>
-          <DataLinks files={[{ id: "barangay-accounts", label: "combined barangay accounts" }]} />
-          <RecordMeta record={barangayBooks} />
+          <Checked records={[barangayBooks]} />
         </div>
       </section>
 
-      <section className="mn-band section--wash" data-r="" id="books">
+      <section className="mn-band section--wash">
         <div className="container">
-          <SectionHead
-            title="What the town owns and owes"
-            sub={<>At the end of {audit.year} the town owned {inMillions(audit.assets)} million and owed {inMillions(audit.liabilities)} million, by its audited accounts.</>}
-          />
-          <div className="mn-panel">
-            <TownBooks years={books} />
-          </div>
-          <p className="fine mn-after">At the end of {beforeLoans.year} it owed {inMillions(beforeLoans.liabilities)} million. The town then reported borrowing {inMillions((year2024.data.acquisitionOfLoansActual + now.acquisitionOfLoansActualGeneralFund) / 1000)} million in 2024 and 2025. Auditors found the {audit.year} accounts fairly stated; from {audited.data.series[0].year} to {audit.year - 1} they had reservations every year. A clean opinion is not proof that nothing was wasted.</p>
-          <details className="disclose disclose--inline mn-more">
-            <summary>See income and spending by year</summary>
-            <div className="disclose-body">
-              <table>
-                <thead><tr><th scope="col">Year</th><th scope="col" className="numeric">Income</th><th scope="col" className="numeric">Spending</th></tr></thead>
-                <tbody>{[...audited.data.series].reverse().map((entry) => (
-                  <tr key={entry.year}><th scope="row">{entry.year}</th><td className="numeric">{inMillions(entry.revenue)}M</td><td className="numeric">{inMillions(entry.expenses)}M</td></tr>
-                ))}</tbody>
-              </table>
-              <p className="fine">Audit reports count income when it is earned, not when it is paid, so these differ from the statement at the top of the page.</p>
+          <SectionHead title="More on the money" />
+          <Folds>
+            <Fold id="amounts" title="Exact amounts, 2025" note="Every line of the chart above, to the centavo">
+              <div className="mn-tables">
+              {([["Money in", into], ["Money out", out]] as const).map(([title, streams]) => (
+                <table key={title}>
+                  <thead><tr><th scope="col">{title}</th><th scope="col" className="numeric">2025</th></tr></thead>
+                  <tbody>{streams.map((stream) => <tr key={stream.label}><th scope="row">{stream.label}</th><td className="numeric">{formatMoney(stream.value)}</td></tr>)}</tbody>
+                </table>
+              ))}
             </div>
-          </details>
-          <DataLinks files={[{ id: "town-accounts", label: "town accounts" }]} />
-          <RecordMetaGroup records={[{ label: "audit reports", record: audited }, { label: "2024 loan", record: year2024 }, { label: "2025 loan", record: year2025 }]} />
-        </div>
-      </section>
-
-      <section className="mn-band" data-r="" id="national">
-        <div className="container">
-          <SectionHead
-            title="National budget lines for Maddela"
-            sub={<>The national budget set aside ₱{(setAside / 1e9).toFixed(1)} billion for projects in Maddela from {enactedLines[0].year} to {Math.max(...enactedLines.map(({ year }) => year))}. This is on top of the town’s own budget. Set aside does not mean spent or built.</>}
-          />
-          <div className="mn-panel">
-            <BudgetCoins lines={enactedLines} next={nextLines} nextAsOf={longDate(nextBudget.data.asOf)} nextChecked={longDate(nextBudget.lastVerified)} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />
-          </div>
-          <p className="fine mn-after">Repairs on long national roads that only carry Maddela’s name are left out, because the spot may be in another town. Lines found with the <a href="https://budget.bettergov.ph" target="_blank" rel="noreferrer">People’s Budget</a> data by the People’s Budget Coalition and BetterGov.PH (CC BY 4.0), then checked one by one against the printed budget.</p>
-          <DataLinks files={[{ id: "national-budget", label: "2020 to 2026 national budget lines" }]} />
-          <RecordMetaGroup records={[{ label: "2020 to 2026 budgets", record: enactedBudget }, { label: "2027 draft", record: nextBudget }]} />
-          <div className="mn-panel mn-panel--stages">
-            <BudgetStages />
-          </div>
-        </div>
-      </section>
-
-      <section className="mn-band section--wash" aria-labelledby="disclosure-heading">
-        <div className="container">
-          <SectionHead
-            id="disclosure-heading"
-            title="The documents behind these figures"
-            sub="The money statements and buying plans came from the national disclosure site, which was offline on December 23, 2026. We read them on August 23, 2026, and removed four records we could not check again, including the market loan and the annual budget."
-          />
-          <div className="mn-docs">
-            {groupedDisclosures.map((group) => (
-              <details className="row disclose ledger-fold" key={group.title}>
-                <summary><h3>{group.title}</h3><span className="fine">{group.records.length} {group.records.length === 1 ? "file" : "files"}</span></summary>
-                <div className="rows">
-                  {group.records.map((record) => <DisclosureEntry key={record.id} record={record} />)}
+            </Fold>
+            <Fold id="books" title="What the municipality owns and owes" note={`Audited accounts, ${audited.data.series[0].year} to ${audit.year}. At the end of ${audit.year} it owned ${inMillions(audit.assets)} million and owed ${inMillions(audit.liabilities)} million.`}>
+              <div data-r="">
+                <div className="mn-panel">
+                  <TownBooks years={books} />
                 </div>
-              </details>
-            ))}
-            <details className="row disclose ledger-fold">
-              <summary><h3>Selected purchases</h3><span className="fine">{procurementRecord.data.items.length} notices</span></summary>
-              <div className="rows">
-                {procurementRecord.data.items.map((item) => (
-                  <details className="row ledger disclose" key={item.id}>
-                    <summary>
-                      <span className="ledger-head">
-                        <span>
-                          <h4 className="ledger-title">{item.title}</h4>
-                          <span className="fine">{item.stage}, {formatDate(item.stageAsOf)}</span>
-                        </span>
-                        <span className="amount">
-                          {formatMoney(item.amount, item.currency)}
-                          <span className="amount-label">{item.amountLabel}</span>
-                        </span>
-                      </span>
-                    </summary>
-                    <div className="disclose-body">
-                      <dl className="facts">
-                        <div><dt>Buyer</dt><dd>{item.procuringEntity}</dd></div>
-                        <div><dt>Reference</dt><dd>{item.referenceNumber}</dd></div>
-                        <div><dt>Published</dt><dd><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></dd></div>
-                        {item.closingDate && <div><dt>Closed</dt><dd><time dateTime={item.closingDate}>{formatDate(item.closingDate)}</time></dd></div>}
-                        {item.quantity && <div><dt>Quantity</dt><dd>{item.quantity}</dd></div>}
-                      </dl>
-                      <p className="fine">{item.limitations}</p>
-                      <p>
-                        <a className="text-link" href={item.canonicalUrl} target="_blank" rel="noopener noreferrer">
-                          Open the notice <i className="bi bi-arrow-up-right" aria-hidden="true" />
-                        </a>
-                      </p>
+                <details className="disclose disclose--inline mn-more">
+                  <summary>See income and spending by year</summary>
+                  <div className="disclose-body">
+                    <table>
+                      <thead><tr><th scope="col">Year</th><th scope="col" className="numeric">Income</th><th scope="col" className="numeric">Spending</th></tr></thead>
+                      <tbody>{[...audited.data.series].reverse().map((entry) => (
+                        <tr key={entry.year}><th scope="row">{entry.year}</th><td className="numeric">{inMillions(entry.revenue)}M</td><td className="numeric">{inMillions(entry.expenses)}M</td></tr>
+                      ))}</tbody>
+                    </table>
+                    <p className="fine">Audit reports count income when it is earned, not when it is paid, so these differ from the statement at the top of the page.</p>
+                  </div>
+                </details>
+                <Checked records={[audited, year2024, year2025]} />
+              </div>
+            </Fold>
+            <Fold id="national" title="National budget lines for Maddela" note={`₱${(setAside / 1e9).toFixed(1)} billion set aside for projects here, ${enactedLines[0].year} to ${Math.max(...enactedLines.map(({ year }) => year))}. Set aside does not mean spent.`}>
+              <div data-r="">
+                <div className="mn-panel">
+                  <BudgetCoins lines={enactedLines} next={nextLines} nextAsOf={longDate(nextBudget.data.asOf)} nextChecked={longDate(nextBudget.lastVerified)} documents={budgetDocuments} barangays={places.map(({ slug, name }) => ({ slug, name })).sort((a, b) => a.name.localeCompare(b.name))} />
+                </div>
+                <Checked records={[enactedBudget, nextBudget]} />
+                <div className="mn-panel mn-panel--stages">
+                  <BudgetStages />
+                </div>
+              </div>
+            </Fold>
+            <Fold id="documents" title="Budget documents" note="Statements, plans and purchase notices we read">
+              <div className="mn-docs">
+                {groupedDisclosures.map((group) => (
+                  <details className="row disclose ledger-fold" key={group.title}>
+                    <summary><h3>{group.title}</h3><span className="fine">{group.records.length} {group.records.length === 1 ? "file" : "files"}</span></summary>
+                    <div className="rows">
+                      {group.records.map((record) => <DisclosureEntry key={record.id} record={record} />)}
                     </div>
                   </details>
                 ))}
+                <details className="row disclose ledger-fold">
+                  <summary><h3>Selected purchases</h3><span className="fine">{procurementRecord.data.items.length} notices</span></summary>
+                  <div className="rows">
+                    {procurementRecord.data.items.map((item) => (
+                      <details className="row ledger disclose" key={item.id}>
+                        <summary>
+                          <span className="ledger-head">
+                            <span>
+                              <h4 className="ledger-title">{item.title}</h4>
+                              <span className="fine">{item.stage}, {formatDate(item.stageAsOf)}</span>
+                            </span>
+                            <span className="amount">
+                              {formatMoney(item.amount, item.currency)}
+                              <span className="amount-label">{item.amountLabel}</span>
+                            </span>
+                          </span>
+                        </summary>
+                        <div className="disclose-body">
+                          <dl className="facts">
+                            <div><dt>Buyer</dt><dd>{item.procuringEntity}</dd></div>
+                            <div><dt>Reference</dt><dd>{item.referenceNumber}</dd></div>
+                            <div><dt>Published</dt><dd><time dateTime={item.publishedAt}>{formatDate(item.publishedAt)}</time></dd></div>
+                            {item.closingDate && <div><dt>Closed</dt><dd><time dateTime={item.closingDate}>{formatDate(item.closingDate)}</time></dd></div>}
+                            {item.quantity && <div><dt>Quantity</dt><dd>{item.quantity}</dd></div>}
+                          </dl>
+                          <p className="fine">{item.limitations}</p>
+                          <p>
+                            <a className="text-link" href={item.canonicalUrl} target="_blank" rel="noopener noreferrer">
+                              Open the notice <i className="bi bi-arrow-up-right" aria-hidden="true" />
+                            </a>
+                          </p>
+                        </div>
+                      </details>
+                    ))}
+                  </div>
+                  <p className="fine">{procurementRecord.data.limitations}</p>
+                  <Checked records={[procurementRecord]} />
+                </details>
               </div>
-              <p className="record-meta">{procurementRecord.data.limitations}</p>
-              <RecordMeta record={procurementRecord} />
-            </details>
-          </div>
+            </Fold>
+          </Folds>
         </div>
       </section>
 
@@ -598,6 +581,21 @@ export default function BudgetPage() {
         { href: "/sources#download", title: "Download the statements", text: "Town and barangay accounts and budget lines, as CSV or JSON" },
         { href: "/contact", title: "Ask about a figure", text: "Town office contacts, and how to report a mistake here" },
       ]} />
+
+      <PageSources
+        records={[
+          { label: "2025 receipts and spending", record: year2025 }, { label: "2024 receipts and spending", record: year2024 }, { label: "National tax shares, 2008 to 2014", record: shares },
+          { label: "2026 procurement plan", record: plan2026 }, { label: "Barangay accounts", record: barangayBooks }, { label: "Audit reports", record: audited },
+          { label: "National budgets, 2020 to 2026", record: enactedBudget }, { label: "2027 national budget, draft", record: nextBudget }, { label: "Purchase notices", record: procurementRecord },
+        ]}
+        files={[{ id: "town-accounts", label: "Town accounts" }, { id: "barangay-accounts", label: "Barangay accounts" }, { id: "national-budget", label: "National budget lines" }]}
+      >
+        <p>The municipality reported the 2025 amounts itself. Tax allotments for 2008 to 2014 are shares announced by the budget department; 2024 and 2025 are amounts the town reported receiving. Not adjusted for rising prices.</p>
+        <p>Barangay accounts: separate from the town hall accounts and not individual barangay budgets. {partialBarangayYears}; 2019 uses the commission’s March 2021 errata.</p>
+        <p>At the end of {beforeLoans.year} it owed {inMillions(beforeLoans.liabilities)} million. The town then reported borrowing {inMillions((year2024.data.acquisitionOfLoansActual + now.acquisitionOfLoansActualGeneralFund) / 1000)} million in 2024 and 2025. Auditors found the {audit.year} accounts fairly stated; from {audited.data.series[0].year} to {audit.year - 1} they had reservations every year. A clean opinion is not proof that nothing was wasted.</p>
+        <p>Repairs on long national roads that only carry Maddela’s name are left out, because the spot may be in another town. Lines found with the <a href="https://budget.bettergov.ph" target="_blank" rel="noreferrer">People’s Budget</a> data by the People’s Budget Coalition and BetterGov.PH (CC BY 4.0), then checked one by one against the printed budget.</p>
+        <p>The money statements and buying plans came from the national disclosure site, which was offline on December 23, 2026. We read them on August 23, 2026, and removed four records we could not check again, including the market loan and the annual budget.</p>
+      </PageSources>
     </>
   );
 }

@@ -1,7 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { PhoneBar } from "@/components/PhoneBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SkipLink } from "@/components/SkipLink";
+import { OpenTarget } from "@/components/layout/OpenTarget";
 import { Reveal } from "@/components/layout/Reveal";
 import { TopBar, type EmergencyLine } from "@/components/TopBar";
 import { getRecord } from "@/data/civic";
@@ -30,6 +32,10 @@ export const metadata: Metadata = {
     card: "summary_large_image",
   },
 };
+
+// The page reaches under a phone's notch and home bar; system.css keeps the content clear of both.
+// The browser's own bar takes the colour of the top bar.
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0f241f" };
 
 // Emergency numbers come only from the reviewed national-emergency-hotlines-2026
 // record; getRecord throws when it is absent, so nothing unreviewed can render.
@@ -64,7 +70,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {/* Pages are written in English. A translated part sets lang={language} from useLanguage(). */}
           <main id="main-content" lang="en" tabIndex={-1}>{children}</main>
           <SiteFooter />
+          <PhoneBar />
           <Reveal />
+          <OpenTarget />
         </LanguageProvider>
       </body>
     </html>

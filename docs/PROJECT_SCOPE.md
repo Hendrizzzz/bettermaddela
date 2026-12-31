@@ -46,7 +46,8 @@ exceptions are recorded in [`docs/ACCESSIBILITY.md`](ACCESSIBILITY.md).
 ## Glance-first direction (2026-08-26)
 
 Owner-approved product direction lives in
-[`docs/product/UX_PRINCIPLES.md`](product/UX_PRINCIPLES.md). Summary: the primary
+[`docs/product/UX_PRINCIPLES.md`](product/UX_PRINCIPLES.md), and the look in
+[`docs/product/DESIGN.md`](product/DESIGN.md). Summary: the primary
 user is a visual learner who glances; every surface leads with one dominant visual
 (big numbers, charts, timelines, org charts, maps) with full detail one click away.
 Motion is GSAP-only and reduced-motion-safe; the closed-token palette stays (no
@@ -55,7 +56,7 @@ is resident utility and must not outrank the transparency spine.
 
 Round 1 surfaces: location story, government-structure org chart, history timeline
 story, and a projects board. Content that still requires evidence collection before
-publication is tracked in that document's research-gated roadmap; missing datasets
+publication is tracked in [`docs/data/MISSING_DATA.md`](data/MISSING_DATA.md); missing datasets
 render as designed, honest unavailable states — never placeholders.
 
 ## Non-goals

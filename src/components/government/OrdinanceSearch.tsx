@@ -52,7 +52,7 @@ export function OrdinanceSearch({ children, total, listed }: { children: ReactNo
           {found === null
             ? ready ? `Showing ${shown} of ${total}, newest first.` : `${total} ordinances, newest first.`
             : found === 0 ? "None found. Try a shorter word or a year, such as 1996." : `${found} found.`}
-          {" "}{listed > total && `The town's list has ${listed}: we left out ${listed - total} rows (see the source note below).`} An ordinance on the list may since have been changed or repealed.
+          {" "}{listed > total && <>The town’s list has {listed}. <a href="#sources-and-notes">Why {listed - total} are left out</a>.</>} An ordinance on the list may since have been changed or repealed.
         </p>
         {ready && found === null && total > FIRST && (
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setAll((value) => !value)} aria-expanded={all}>

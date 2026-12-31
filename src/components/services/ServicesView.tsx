@@ -3,9 +3,10 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
+import { Fold, Folds } from "@/components/layout/Folds";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { SiteSearch } from "@/components/SiteSearch";
-import { Band, BarangayPick, CalendarLink, directionsTo, Fact, Head, Sources, step, type BarangayChoice, type SourceRow, type Spot } from "@/components/services/Parts";
+import { Band, CalendarLink, directionsTo, Fact, Head, Notes, Sources, step, type SourceRow, type Spot } from "@/components/services/Parts";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import type { CalendarFileMeta } from "@/lib/calendar-ics";
@@ -58,7 +59,7 @@ function Office({ index, name, where, tasks, children }: { index: number; name: 
 const fromRecord = ({ task, office, href }: Task) => ({ key: task, task: <Fact>{task}</Fact>, office: office && <Fact>{office}</Fact>, href });
 
 /** /services: pick a task, find which door to knock on, or register to vote. */
-export function ServicesView({ townHall, barangays, barangay, municipal, sources, voting, counts, countSources, searchIndex }: { townHall: Spot; barangays: BarangayChoice[]; barangay: Task[]; municipal: Task[]; sources: SourceRow[]; voting: Voting; counts: Counts; countSources: SourceRow[]; searchIndex: SearchEntry[] }) {
+export function ServicesView({ townHall, barangay, municipal, sources, voting, counts, countSources, searchIndex }: { townHall: Spot; barangay: Task[]; municipal: Task[]; sources: SourceRow[]; voting: Voting; counts: Counts; countSources: SourceRow[]; searchIndex: SearchEntry[] }) {
   const { language } = useLanguage();
   const copy = serviceCopy[language], t = copy.directory, x = copy.index, n = copy.view.next;
   const other = ([task, office]: string[], href: string) => ({ key: href, task, office, href });
@@ -86,35 +87,33 @@ export function ServicesView({ townHall, barangays, barangay, municipal, sources
             </li>
           ))}
         </ul>
-        <p className="fine svc-after">{t.note}</p>
         <Sources rows={countSources} />
       </Band>
       <Band wash>
         <Head title={x.which} sub={x.whichSub} />
         <ol className="svc-offices">
-          <Office index={0} name={t.barangayHall} where={x.barangayWhere} tasks={barangay.map(fromRecord)}>
-            <BarangayPick barangays={barangays} />
+          <Office index={0} name={t.barangayHall} where={x.barangayWhere} tasks={barangay.slice(0, 3).map(fromRecord)}>
+            <Link className="text-link" href="/barangays">{copy.view.allBarangays} <Arrow /></Link>
           </Office>
-          <Office index={1} name={t.townHall} where={x.townWhere} tasks={municipal.map(fromRecord)}>
+          <Office index={1} name={t.townHall} where={x.townWhere} tasks={municipal.slice(0, 3).map(fromRecord)}>
             <a className="text-link" href={directionsTo(townHall.lat, townHall.lng)} target="_blank" rel="noreferrer">{copy.place.directions} <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
           </Office>
           <Office
             index={2}
             name={x.elsewhere}
             where={x.elsewhereWhere}
-            tasks={[other(t.vote, "#vote"), other(t.cash, "/services/social-services#cash"), other(t.insurance, "/services/social-services#insurance"), other(t.id, "/services/certificates#national-id"), other(t.doctor, "/services/health")]}
+            tasks={[other(t.id, "/services/certificates#national-id"), other(t.cash, "/services/social-services#cash"), other(t.insurance, "/services/social-services#insurance")]}
           >
             <Link className="text-link" href="/contact#province">{x.seeOffices} <Arrow /></Link>
           </Office>
         </ol>
-        <p className="fine svc-after">{t.law}</p>
         <Sources rows={sources} />
       </Band>
-      <Band id="vote">
-        <div className="svc-panel svc-wide rise">
-          <p className="svc-kicker">{x.voteTitle}</p>
-          <Until date={voting.until} after={<h2>{t.ended(longDate(voting.until, language))}</h2>}>
-            <h2>{t.register} <span className="svc-rust">{longDate(voting.until, language)}</span></h2>
+      <Band>
+        <Folds>
+        <Fold id="vote" level={2} title={x.voteTitle} note={<Until date={voting.until} after={t.ended(longDate(voting.until, language))}>{t.register} {longDate(voting.until, language)}</Until>}>
+          <div className="svc-vote">
+          <Until date={voting.until} after={<p className="svc-sub">{t.ended(longDate(voting.until, language))}</p>}>
             <Until date={voting.dayBefore} after={<p className="svc-sub">{t.registerGo} <Fact>{voting.hours}</Fact></p>}>
               <p className="svc-sub"><strong>
                 <Until date={voting.unsureDay} after={t.closed(longDate(voting.closedThrough, language), longDate(voting.countsFrom, language))}>
@@ -127,7 +126,9 @@ export function ServicesView({ townHall, barangays, barangay, municipal, sources
           </Until>
           <p className="svc-note">{t.questions} <a href={`mailto:${voting.email}`}>{voting.email}</a></p>
           <Sources rows={voting.sources} />
-        </div>
+          </div>
+        </Fold>
+        </Folds>
       </Band>
       <NextSteps
         title={copy.view.nextTitle}
@@ -137,6 +138,10 @@ export function ServicesView({ townHall, barangays, barangay, municipal, sources
           { href: "/contact", title: n.emergency[0], text: n.emergency[1] },
         ]}
       />
+      <Notes rows={[...countSources, ...sources, ...voting.sources]}>
+        <p>{t.note}</p>
+        <p>{t.law}</p>
+      </Notes>
     </div>
   );
 }

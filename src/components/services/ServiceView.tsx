@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import PageHeader, { type Kpi } from "@/components/layout/PageHeader";
 import { NextSteps, type NextStep } from "@/components/layout/NextSteps";
-import { Alert, Band, BarangayPick, CalendarLink, DateStrip, DownloadFiles, Fact, Head, MapCredit, MapLink, Missing, More, Panel, Place, Sources, step, telHref, Ticks, TownHall, directionsTo, type BarangayChoice } from "@/components/services/Parts";
+import { Alert, Band, BarangayPick, CalendarLink, DateStrip, Fact, Head, MapCredit, MapLink, Missing, More, Notes, Panel, Place, Sources, step, telHref, Ticks, TownHall, directionsTo, type BarangayChoice } from "@/components/services/Parts";
+import { LiveWeather } from "@/components/LiveWeather";
 import { Until } from "@/components/Until";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy } from "@/lib/contact-copy";
@@ -184,7 +185,6 @@ function Taxes({ data, copy, language, barangays, mayorEmail }: Shared & { data:
           </div>
           <div className="svc-panel rise" style={step(1)}>
             <BarangayPick barangays={barangays} hash="zonal-values" label={t.zonalPickLabel} see={t.zonalSee} />
-            <DownloadFiles csvUrl="/data/bir-zonal-values.csv" jsonUrl="/data/bir-zonal-values.json" label={t.zonalDownloadLabel} />
           </div>
         </div>
       </Band>
@@ -332,14 +332,6 @@ const fromPsa = (item: string) => (item.includes("PSA birth certificate") ? "/se
 
 function Social({ data, copy, mayorEmail }: Shared & { data: ServiceData["social-services"] }) {
   const t = copy.social, v = copy.view;
-  // A link can name one folded list, such as /services/social-services#cash-school.
-  const [hash] = useHash();
-  useEffect(() => {
-    const target = document.getElementById(hash);
-    if (!(target instanceof HTMLDetailsElement)) return;
-    target.open = true;
-    target.scrollIntoView({ block: "start" });
-  }, [hash]);
   return (
     <>
       <Band>
@@ -477,7 +469,6 @@ function Education({ data, copy, language }: Shared & { data: ServiceData["educa
               </ul>
             </div>
           </details>
-          <DownloadFiles csvUrl="/data/schools.csv" jsonUrl="/data/schools.json" label={t.schoolsDownloadLabel} />
         </div>
       </Band>
     </>
@@ -527,6 +518,10 @@ function Storms({ data, copy, language, barangays }: Shared & { data: ServiceDat
             <BarangayPick barangays={barangays} />
           </Panel>
         </div>
+      </Band>
+      <Band id="weather">
+        <Head title={t.weather} />
+        <LiveWeather config={data.weather} />
       </Band>
     </>
   );
@@ -598,6 +593,12 @@ const nextFor = (slug: Slug, v: ServiceCopy["view"]): NextStep[] => {
   return more[slug];
 };
 
+/** The tables behind a service page, offered with its sources. */
+const FILES: { [Key in Slug]?: { csvUrl: string; jsonUrl: string; label: (copy: ServiceCopy) => string }[] } = {
+  "tax-payments": [{ csvUrl: "/data/bir-zonal-values.csv", jsonUrl: "/data/bir-zonal-values.json", label: (copy) => copy.tax.zonalDownloadLabel }],
+  education: [{ csvUrl: "/data/schools.csv", jsonUrl: "/data/schools.json", label: (copy) => copy.education.schoolsDownloadLabel }],
+};
+
 /** One service, in this order: who to see and where, what to bring and pay, then what is not known yet. */
 export function ServiceView({ slug, data, barangays, mayorEmail, kpis }: { slug: Slug; data: ServiceData[Slug]; barangays: BarangayChoice[]; mayorEmail: string; kpis?: { en: Kpi[]; fil: Kpi[] } }) {
   const { language } = useLanguage();
@@ -620,8 +621,9 @@ export function ServiceView({ slug, data, barangays, mayorEmail, kpis }: { slug:
     <div lang={language} className="svc-page">
       <PageHeader title={title} description={lede} kpis={kpis?.[language]} breadcrumbs={[{ label: copy.home, href: "/" }, { label: copy.services, href: "/services" }, { label: title }]} />
       {pages[slug]()}
-      <div className="container svc-sources"><Sources rows={data.sources} /></div>
+      <div className="container"><Sources rows={data.sources} /></div>
       <NextSteps title={copy.view.nextTitle} items={nextFor(slug, copy.view)} />
+      <Notes rows={data.sources} files={FILES[slug]?.map((file) => ({ ...file, label: file.label(copy) }))} />
     </div>
   );
 }

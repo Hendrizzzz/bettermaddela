@@ -1,7 +1,5 @@
 import { HomeView, type HomeData } from "@/components/home/HomeView";
 import type { HomeMapCore } from "@/components/home/HomeMap";
-import type { WeatherConfigData } from "@/components/LiveWeather";
-import { reviewDates } from "@/components/RecordMeta";
 import mapCore from "@/data/atlas/home-map.json";
 import mapOutlines from "@/data/atlas/home-map-outlines.json";
 import { getRecord } from "@/data/civic";
@@ -19,6 +17,11 @@ const mapBarangays = (mapOutlines as unknown as { barangays: [string, string][] 
   return { name: entry.name, slug: entry.slug, population: entry.population };
 });
 
+/** Each record with the dates that decide whether its facts are due for a check. */
+const withDates = (rows: { id: string; label: { en: string; fil: string } }[]) => rows.map((row) => {
+  const { lastVerified, nextReviewOn } = getRecord(row.id);
+  return { ...row, checked: lastVerified, reviewBy: nextReviewOn };
+});
 const percent = (part: number, whole: number) => Math.round((part / whole) * 100);
 
 // Reads every reviewed record on the server and hands the client view only the fields it shows.
@@ -90,25 +93,23 @@ export default function HomePage() {
     },
     finishedWorks: finished,
     hotlines: hotlines.data.entries.map(({ service, details }) => ({ red: /red cross/i.test(service), number: details })),
-    weather: getRecord<WeatherConfigData>("maddela-weather-config").data,
     records: {
-      facts: [
+      facts: withDates([
         { id: population.id, label: { en: "population", fil: "populasyon" } },
         { id: barangayList.id, label: { en: "barangays", fil: "mga barangay" } },
         { id: households.id, label: { en: "households", fil: "mga sambahayan" } },
         { id: "maddela-barangay-boundaries-codab-2026-08", label: { en: "map borders", fil: "mga hangganan sa mapa" } },
         { id: points.id, label: { en: "municipal hall point", fil: "punto ng munisipyo" } },
         { id: "maddela-satellite-image-2026-11-17", label: { en: "satellite pictures", fil: "mga larawan mula sa satellite" } },
-      ],
-      officials: [
+      ]),
+      officials: withDates([
         { id: term.id, label: { en: "elected officials", fil: "mga nahalal na opisyal" } },
         { id: election.id, label: { en: "2025 election", fil: "halalan 2025" } },
         { id: news.id, label: { en: "news", fil: "balita" } },
-      ],
-      budget: [{ id: money.id, label: { en: "2025 receipts and spending", fil: "kita at gastos 2025" } }],
-      hotlines: [{ id: "national-emergency-hotlines-2026", label: { en: "hotlines", fil: "mga hotline" } }],
+      ]),
+      budget: withDates([{ id: money.id, label: { en: "2025 receipts and spending", fil: "kita at gastos 2025" } }]),
+      hotlines: withDates([{ id: "national-emergency-hotlines-2026", label: { en: "hotlines", fil: "mga hotline" } }]),
     },
   };
-  for (const group of Object.values(data.records)) for (const entry of group) Object.assign(entry, reviewDates(getRecord(entry.id)));
   return <HomeView data={data} />;
 }

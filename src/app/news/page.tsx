@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMeta } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { getRecord } from "@/data/civic";
 
 const newsRecord = getRecord<{
@@ -49,8 +49,7 @@ export default function NewsPage() {
               </li>
             ))}
           </ul>
-          <p className="fine news-foot">We pick these stories and write the headlines. This is not every announcement about Maddela.</p>
-          <RecordMeta record={newsRecord} />
+          <Checked records={[newsRecord]} />
         </div>
       </section>
       <NextSteps
@@ -60,6 +59,10 @@ export default function NewsPage() {
           { href: "/", title: "Back to home", text: "Services, map and figures" },
         ]}
       />
+
+      <PageSources records={[{ label: "News list", record: newsRecord }]}>
+        <p>We pick these stories and write the headlines. This is not every announcement about Maddela.</p>
+      </PageSources>
     </>
   );
 }

@@ -151,11 +151,11 @@ export function BarangayCouncil({ officials, name, mayor }: { officials: ListedO
       </svg>
       <div className="council-row">
         <section className="rise" style={{ "--i": 1 } as React.CSSProperties}>
-          <h3>Sangguniang Barangay members (kagawad), {council.length} listed</h3>
+          <h3>Sangguniang Barangay (kagawad), {council.length} listed</h3>
           {council.length > 0 ? (
             <ul className="council-names">{council.map((person) => <li key={person.name}>{plainName(person.name)}{term(person) && <span className="sr-only">, {term(person)}</span>}</li>)}</ul>
           ) : <p className="council-missing">{ask}</p>}
-          {council.length + (alsoMember ? 1 : 0) < 7 && <p className="fine">The Sangguniang Barangay has seven elected members. DILG lists {council.length + (alsoMember ? 1 : 0)}.</p>}
+          {council.length + (alsoMember ? 1 : 0) < 7 && <p className="fine">DILG lists {council.length + (alsoMember ? 1 : 0)} of the seven seats.</p>}
         </section>
         <section className="rise" style={{ "--i": 2 } as React.CSSProperties}>
           <h3>Sangguniang Kabataan (SK)</h3>

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 
 /** Chart colours, all from the closed palette. River is the brand green. */
-export type Fill = "river" | "forest" | "coral" | "sky" | "tint" | "ink";
+export type Fill = "river" | "forest" | "sage" | "coral" | "sky" | "tint" | "ink" | "road" | "building" | "water" | "bridge";
 
 const stagger = (index: number) => ({ "--i": index }) as CSSProperties;
 const fixed = (value: number) => value.toFixed(1);
@@ -194,7 +194,7 @@ export function Columns({ columns, label, max, height = 280 }: { columns: Column
       ))}
     </ul>
   );
-  return <Sizes label={label} wide={wide} narrow={narrow} />;
+  return <Sizes label={label} wide={wide} narrow={narrow} className="mn-viz--columns" />;
 }
 
 /** Ranked bars: the name, a track, and the amount. */

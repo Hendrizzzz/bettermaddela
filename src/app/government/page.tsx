@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { VoteBars, namedRows } from "@/components/government/VoteBars";
 import { getRecord } from "@/data/civic";
 import { plainName } from "@/lib/names";
@@ -50,7 +50,7 @@ export default function GovernmentPage() {
     <>
       <PageHeader
         title="Municipal government"
-        description={`Officials elected on ${elected}, by votes counted on Comelec servers.`}
+        description={`Officials elected on ${elected}.`}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Government" }]}
       />
 
@@ -85,22 +85,19 @@ export default function GovernmentPage() {
                 ))}
               </ul>
               <h3 className="gov-exo-head">Three more seats are added by law</h3>
-              <p className="gov-cap gov-exo-note">Community-reported, awaiting official confirmation.</p>
+              <p className="gov-cap gov-exo-note">Community-reported, awaiting official confirmation. <Link href="/faq#wrong">Have the official record?</Link></p>
               <ul className="gov-sb gov-exo">
                 {exOfficioRecord.data.seats.map((seat, index) => (
                   <li key={seat.role}>
                     <span className="gov-role">{seatTitle(seat.formalTitle)}</span>
                     <b>{seat.name}</b>
-                    <span className="gov-cap">{seat.role}. Named by residents, not yet in an official record. <Link href="/faq#wrong">Have the record?</Link></span>
+                    <span className="gov-cap">{seat.role}</span>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
-          <p className="fine gov-org-note">
-            The Sangguniang Bayan is the municipality&apos;s legislative body: it passes ordinances and approves the budget. These are the winners of the {elected} election;
-            we have not seen a newer official list.
-          </p>
+          <Checked records={[termRecord, exOfficioRecord]} />
         </div>
       </section>
 
@@ -109,7 +106,7 @@ export default function GovernmentPage() {
           <div className="section-head">
             <div>
               <h2>May 2025 election</h2>
-              <p>Unofficial counts from Comelec servers, published by Rappler with all precincts in. Turnout is Comelec&apos;s own figure.</p>
+              <p>Unofficial count from Comelec servers, as published by Rappler.</p>
             </div>
           </div>
           <div className="gov-grid2">
@@ -136,7 +133,7 @@ export default function GovernmentPage() {
               <p className="gov-panel-more"><Link className="text-link" href="/government/officials">How we checked each name <i className="bi bi-arrow-right" aria-hidden="true" /></Link></p>
             </div>
           </div>
-          <RecordMetaGroup records={[{ label: "elected officials", record: termRecord }, { label: "added Sangguniang Bayan seats", record: exOfficioRecord }, { label: "2025 election", record: electionRecord }, { label: "turnout since 2013", record: turnoutRecord }, { label: "Municipal Mayor’s photo", record: oathRecord }]} />
+          <Checked records={[electionRecord, turnoutRecord]} />
         </div>
       </section>
 
@@ -147,6 +144,11 @@ export default function GovernmentPage() {
           { href: "/contact#municipal", title: "Contact the municipality", text: "Office of the Municipal Mayor" },
         ]}
       />
+
+      <PageSources records={[{ label: "Elected officials", record: termRecord }, { label: "Added Sangguniang Bayan seats", record: exOfficioRecord }, { label: "May 2025 election", record: electionRecord }, { label: "Turnout since 2013", record: turnoutRecord }, { label: "Municipal Mayor’s photo", record: oathRecord }]}>
+        <p>The officials are the winners of the {elected} election. We have not seen a newer official list. The vote count has all precincts in; turnout is Comelec&apos;s own figure.</p>
+        <p>The Sangguniang Bayan is the municipality&apos;s legislative body: it passes ordinances and approves the budget.</p>
+      </PageSources>
     </>
   );
 }

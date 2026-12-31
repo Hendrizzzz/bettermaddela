@@ -3,7 +3,7 @@ import Link from "next/link";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
 import { WhereMap } from "@/components/maps/WhereMap";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { getRecord } from "@/data/civic";
 import { enactedBudget } from "@/lib/national-budget";
 import { slugify } from "@/lib/slugify";
@@ -85,7 +85,7 @@ export default function VisitPage() {
             ))}
           </ul>
           <p className="fine">We do not have photos of the places themselves that we are free to use yet. If you took one, <a href="https://github.com/Hendrizzzz/bettermaddela" target="_blank" rel="noreferrer">share it on GitHub</a>.</p>
-          <RecordMetaGroup records={[{ label: "places", record: community }, { label: "road money", record: enactedBudget }, { label: "satellite image", record: satellite }, ...photos]} />
+          <Checked records={[community]} />
         </div>
       </section>
 
@@ -102,7 +102,6 @@ export default function VisitPage() {
               {FOOD.map(([name, what]) => <div key={name}><dt>{name}</dt><dd>{what}</dd></div>)}
             </dl>
           </div>
-          <RecordMetaGroup records={[{ label: "festival and food", record: community }]} />
         </div>
       </section>
       <NextSteps
@@ -112,6 +111,8 @@ export default function VisitPage() {
           { href: "/contact/", title: "Before you travel", text: "Who to ask about fees, hours and the river" },
         ]}
       />
+
+      <PageSources records={[{ label: "Places, festival and food", record: community }, { label: "Road money", record: enactedBudget }, { label: "Satellite image", record: satellite }, ...photos]} />
     </>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import PageHeader from "@/components/layout/PageHeader";
+import { Fold, Folds } from "@/components/layout/Folds";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { Band, directionsTo, Fact, MapLink, Sources, step, telHref, TownPicture, type SourceRow, type Spot } from "@/components/services/Parts";
+import { Band, directionsTo, Fact, Head, MapLink, Notes, Sources, step, telHref, TownPicture, type SourceRow, type Spot } from "@/components/services/Parts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { contactCopy, lineWords } from "@/lib/contact-copy";
 import { longDate, serviceCopy } from "@/lib/service-copy";
@@ -31,33 +32,27 @@ function Line({ text }: { text: string }) {
   );
 }
 
-function Directory({ id, title, note, group, mapLinks = {}, pageLinks = {}, children }: { id?: string; title: string; note: string; group: Group; mapLinks?: Record<string, string>; pageLinks?: Record<string, { href: string; label: string }>; children?: ReactNode }) {
-  const heading = useId();
+/** One group of offices, closed until it is wanted. */
+function Directory({ id, title, note, group, mapLinks = {}, pageLinks = {}, children }: { id: string; title: string; note: string; group: Group; mapLinks?: Record<string, string>; pageLinks?: Record<string, { href: string; label: string }>; children?: ReactNode }) {
   const { language } = useLanguage();
   return (
-    <section className="svc-directory" id={id} aria-labelledby={heading}>
-      <div>
-        <h2 id={heading}>{title}</h2>
-        <p className="svc-note">{note}</p>
-        <Sources rows={group.sources} />
-      </div>
-      <div>
-        <dl>
-          {group.entries.map((entry) => (
-            <div className="svc-entry" id={slugify(entry.office)} key={entry.office}>
-              <dt><Fact>{entry.office}</Fact></dt>
-              <dd>
-                {entry.details.split("; ").map((line) => <Line key={line} text={line} />)}
-                {entry.address && <span className="svc-entry-line">{entry.address}</span>}
-                {mapLinks[entry.office] && <MapLink href={mapLinks[entry.office]}>{serviceCopy[language].place.map}</MapLink>}
-                {pageLinks[entry.office] && <Link className="text-link" href={pageLinks[entry.office].href}>{pageLinks[entry.office].label} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>}
-              </dd>
-            </div>
-          ))}
-        </dl>
-        {children}
-      </div>
-    </section>
+    <Fold id={id} title={title} note={note}>
+      <dl>
+        {group.entries.map((entry) => (
+          <div className="svc-entry" id={slugify(entry.office)} key={entry.office}>
+            <dt><Fact>{entry.office}</Fact></dt>
+            <dd>
+              {entry.details.split("; ").map((line) => <Line key={line} text={line} />)}
+              {entry.address && <span className="svc-entry-line">{entry.address}</span>}
+              {mapLinks[entry.office] && <MapLink href={mapLinks[entry.office]}>{serviceCopy[language].place.map}</MapLink>}
+              {pageLinks[entry.office] && <Link className="text-link" href={pageLinks[entry.office].href}>{pageLinks[entry.office].label} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      {children}
+      <Sources rows={group.sources} />
+    </Fold>
   );
 }
 
@@ -79,10 +74,7 @@ export function ContactView({ emergency, mayor, power, provincial, national, map
           <a className="rise" href="tel:911"><span>{t.nineTitle}</span><b>911</b><em>{t.nine}</em></a>
           <a className="rise" style={step(1)} href="tel:143"><span>{t.cross}</span><b>143</b><em>{t.crossNote}</em></a>
         </div>
-        <div className="svc-facts">
-          <p><strong>{t.free}</strong> {t.deaf}</p>
-          <p className="svc-note">{t.local}</p>
-        </div>
+        <p className="svc-line">{t.free}</p>
         <Sources rows={emergency} />
       </Band>
 
@@ -98,19 +90,21 @@ export function ContactView({ emergency, mayor, power, provincial, national, map
             <div className="svc-actions">
               <a className="btn btn-primary" href={directionsTo(mayor.spot.lat, mayor.spot.lng)} target="_blank" rel="noreferrer">{copy.place.directions} <i className="bi bi-arrow-right" aria-hidden="true" /></a>
             </div>
-            <p className="svc-note">{t.townNote}</p>
             <Sources rows={mayor.sources} />
           </div>
           <div className="rise svc-town-side" style={step(1)}><TownPicture /></div>
         </div>
       </Band>
 
-      <Band label={t.offices}>
-        <Directory id="power" title={t.power} note={t.powerNote} group={power} />
-        <Directory id="province" title={t.province} note={t.provinceNote(longDate(provincial.retrievedOn, language))} group={provincial} mapLinks={mapLinks} />
-        <Directory title={t.national} note={t.nationalNote(longDate(national.retrievedOn, language))} group={national} pageLinks={{ [dswd]: { href: "/services/social-services#cash", label: t.cashBring } }}>
-          <Link className="text-link" href="/services/social-services#insurance">{copy.social.insurance} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
-        </Directory>
+      <Band>
+        <Head title={t.offices} />
+        <Folds>
+          <Directory id="power" title={t.power} note={t.powerNote} group={power} />
+          <Directory id="province" title={t.province} note={t.provinceFor} group={provincial} mapLinks={mapLinks} />
+          <Directory id="national" title={t.national} note={t.nationalFor} group={national} pageLinks={{ [dswd]: { href: "/services/social-services#cash", label: t.cashBring } }}>
+            <Link className="text-link" href="/services/social-services#insurance">{copy.social.insurance} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
+          </Directory>
+        </Folds>
       </Band>
 
       <Band id="corrections" wash>
@@ -121,9 +115,6 @@ export function ContactView({ emergency, mayor, power, provincial, national, map
             <Link className="btn btn-primary" href="/faq#wrong">{t.report} <i className="bi bi-arrow-right" aria-hidden="true" /></Link>
             <Link className="btn btn-secondary" href="/privacy#named">{t.aboutYou}</Link>
           </div>
-          <p className="fine">
-            {t.check} <a href={links.psa} target="_blank" rel="noopener noreferrer">{t.psa}</a>, <a href={links.zip} target="_blank" rel="noopener noreferrer">{t.zip}</a>, <Link href="/sources">{t.sources}</Link>
-          </p>
         </div>
       </Band>
 
@@ -135,6 +126,15 @@ export function ContactView({ emergency, mayor, power, provincial, national, map
           { href: "/sources", title: n.sources[0], text: n.sources[1] },
         ]}
       />
+      <Notes rows={[...emergency, ...mayor.sources, ...power.sources, ...provincial.sources, ...national.sources]}>
+        <p>{t.deaf}</p>
+        <p>{t.local}</p>
+        <p>{t.townNote}</p>
+        <p>{t.province}: {t.provinceNote(longDate(provincial.retrievedOn, language))} {t.national}: {t.nationalNote(longDate(national.retrievedOn, language))}</p>
+        <p>
+          {t.check} <a href={links.psa} target="_blank" rel="noopener noreferrer">{t.psa}</a>, <a href={links.zip} target="_blank" rel="noopener noreferrer">{t.zip}</a>, <Link href="/sources">{t.sources}</Link>
+        </p>
+      </Notes>
     </div>
   );
 }

@@ -21,7 +21,7 @@ export function TopBar({ lines }: { lines: EmergencyLine[] }) {
         <div className="topbar-calls">
           {lines.map((line) => (
             <a href={`tel:${line.number}`} key={line.number}>
-              {t(line.kind === "national" ? "call-emergency" : "call-red-cross")} <strong>{line.number}</strong>
+              <i className="bi bi-telephone" aria-hidden="true" /><span>{t(line.kind === "national" ? "call-emergency" : "call-red-cross")}</span> <strong>{line.number}</strong>
             </a>
           ))}
         </div>

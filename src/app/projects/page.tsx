@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import PageHeader from "@/components/layout/PageHeader";
 import { NextSteps } from "@/components/layout/NextSteps";
-import { DataLinks } from "@/components/DataLinks";
-import { RecordMetaGroup } from "@/components/RecordMeta";
+import { Checked, PageSources } from "@/components/PageSources";
 import { Columns, SectionHead, type Fill } from "@/components/viz/money";
 import { KINDS } from "@/components/works/kinds";
 import { WorksMap } from "@/components/works/WorksMap";
@@ -27,7 +26,6 @@ const COMPLETED: { id: string; code?: string; title?: string }[] = [
 ];
 
 /** Same colours as the map: rust roads, green buildings, light green water, dark bridges. */
-const FILL: Record<WorkKind, Fill> = { road: "coral", building: "river", water: "sky", bridge: "ink" };
 
 const monthYear = (date: string) => new Intl.DateTimeFormat("en-PH", { month: "long", year: "numeric", timeZone: "Asia/Manila" }).format(new Date(`${date}T00:00:00+08:00`));
 
@@ -77,30 +75,24 @@ export default function ProjectsPage() {
             height={atlas.height}
             photos={photoByCode}
             start={gallery[1].work.code}
-            credit={SATELLITE_CREDIT}
           />
-          <p className="fine">DPWH contracts {Math.min(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} to {Math.max(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} and municipal works from the DPWH transparency portal and DILG SubayBAYAN.</p>
-          <DataLinks files={[{ id: "local-projects", label: "local projects" }, { id: "dpwh-contracts", label: "DPWH contracts" }]} />
-          <RecordMetaGroup records={[
-            ...municipalRecords.map((record, index) => ({ label: `local projects ${["2026", "2025", "2022 to 2024"][index]}`, record })),
-            { label: "DPWH contracts", record: dpwhRecord },
-          ]} />
+          <Checked records={[...municipalRecords, dpwhRecord]} />
         </div>
       </section>
 
       <section className="mn-band section--wash" data-r="">
         <div className="container">
-          <SectionHead title="Works per funding year" sub="Every work on record, by the year its money was set aside." />
+          <SectionHead title="Works per funding year" />
           <div className="mn-panel">
             <Columns
               height={300}
               label={`Public works per funding year by kind: ${years.map((year) => `${year}: ${KINDS.map(({ key, label }) => `${allWorks.filter((work) => work.year === year && work.kind === key).length} ${label.toLowerCase()}`).join(", ")}`).join("; ")}`}
               columns={years.map((year) => {
                 const those = allWorks.filter((work) => work.year === year);
-                return { key: String(year), tick: String(year), text: String(those.length), parts: KINDS.map(({ key }) => ({ value: those.filter((work) => work.kind === key).length, fill: FILL[key] })) };
+                return { key: String(year), tick: String(year), text: String(those.length), parts: KINDS.map(({ key }) => ({ value: those.filter((work) => work.kind === key).length, fill: key })) };
               })}
             />
-            <p className="mn-legend mn-after" aria-hidden="true">{KINDS.map(({ key, label }) => <span key={key}><i className={`tone-${FILL[key]}`} />{label}</span>)}</p>
+            <p className="mn-legend mn-after" aria-hidden="true">{KINDS.map(({ key, label }) => <span key={key}><i className={`kind-${key}`} />{label}</span>)}</p>
           </div>
         </div>
       </section>
@@ -119,7 +111,6 @@ export default function ProjectsPage() {
               </figure>
             ))}
           </div>
-          <p className="fine mn-after">Photos cropped to remove camera stamps. Each shows the place on the day it was taken, not today.</p>
         </div>
       </section>
 
@@ -128,6 +119,17 @@ export default function ProjectsPage() {
         { href: "/budget", title: "How works are paid for", text: "The 2025 budget, from source to spending" },
         { href: "/contact", title: "Report a road or building problem", text: "Town office contacts, and who to tell" },
       ]} />
+
+      <PageSources
+        records={[
+          ...municipalRecords.map((record, index) => ({ label: `Local projects, ${["2026", "2025", "2022 to 2024"][index]}`, record })),
+          { label: "DPWH contracts", record: dpwhRecord },
+        ]}
+        files={[{ id: "local-projects", label: "Local projects" }, { id: "dpwh-contracts", label: "DPWH contracts" }]}
+      >
+        <p>DPWH contracts {Math.min(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} to {Math.max(...allWorks.filter((work) => work.office === "dpwh").map((work) => work.year))} and municipal works from the DPWH transparency portal and DILG SubayBAYAN. The funding year is the year the money was set aside.</p>
+        <p>Photos are cropped to remove camera stamps. Each shows the place on the day it was taken, not today. {SATELLITE_CREDIT}.</p>
+      </PageSources>
     </>
   );
 }

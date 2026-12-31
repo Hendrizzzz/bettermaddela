@@ -161,6 +161,9 @@ Checks run on each representative route:
   chosen.
 - Links that leave the site from the footer carry an arrow and hidden "opens in a new tab"
   text.
+- Rows that open are native `<details>`. The automated scan opens every row first, so nothing
+  in a closed row goes unchecked.
+- Words are 15px or larger, and words inside charts show at 13px or more, from 320px wide.
 - The barangay list has a visible label. Choosing one adds a link and never moves the page
   by itself.
 
